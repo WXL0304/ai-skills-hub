@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "categories": [
+    { "id": "A", "name": "AI & Automation", "name_zh": "AI 与自动化" },
+    { "id": "B", "name": "Software Development", "name_zh": "软件开发" },
+    { "id": "C", "name": "Data Analytics", "name_zh": "数据分析" },
+    { "id": "D", "name": "Business & Research", "name_zh": "商业与研究" },
+    { "id": "E", "name": "Project & Product Management", "name_zh": "项目与产品管理" },
+    { "id": "F", "name": "Finance & Sustainability", "name_zh": "金融与可持续发展" },
+    { "id": "G", "name": "Content & Design", "name_zh": "内容与设计" },
+    { "id": "H", "name": "Productivity & Knowledge Management", "name_zh": "效率与知识管理" }
+  ]
+}

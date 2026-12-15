@@ -1,0 +1,70 @@
+"""Scan files for secrets, personal paths and private terms before anything is published.
+
+Generic patterns run everywhere, including CI. Private terms (clients, employers, pen names) are read
+from <private>/denylist.json, so the list itself is never published. Matches are reported by rule and
+line only; the matched text is not printed.
+
+Usage: python scripts/security_check.py [path ...]     default: the repository
+"""
+import re
+import sys
+from pathlib import Path
+
+from common import REPO, load, private_dir, utf8_stdout
+
+PATTERNS = {
+    "private key": r"-----BEGIN [A-Z ]*PRIVATE KEY-----",
+    "GitHub token": r"\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,})\b",
+    "Anthropic or OpenAI key": r"\bsk-[A-Za-z0-9_-]{20,}",
+    "AWS key": r"\bAKIA[0-9A-Z]{16}\b",
+    "Google key": r"\bAIza[0-9A-Za-z_-]{35}\b",
+    "Slack token": r"\bxox[abprs]-[0-9A-Za-z-]{10,}",
+    "assigned secret": r"(?i)\b(?:api[_-]?key|secret|password|access[_-]?token)\b\s*[:=]\s*[\"'][^\"'\s]{12,}[\"']",
+    "personal path": r"(?i)(?:[a-z]:[\\/]+users[\\/]+|/users/|/home/)[a-z0-9._-]+[\\/]",
+    "email address": r"\b[\w.+-]+@(?!users\.noreply\.github\.com)[\w-]+\.[a-z]{2,}\b",
+}
+SKIP_DIRS = {".git", "dist", "__pycache__", "node_modules"}
+TEXT = {".py", ".js", ".json", ".md", ".html", ".css", ".yml", ".yaml", ".txt", ".svg", ""}
+
+
+def files(paths):
+    for p in map(Path, paths):
+        if p.is_file():
+            yield p
+        else:
+            for f in sorted(p.rglob("*")):
+                if f.is_file() and not SKIP_DIRS & set(f.relative_to(p).parts[:-1]):
+                    yield f
+
+
+def check(paths, terms=()):
+    findings, count = [], 0
+    for f in files(paths):
+        if f.suffix.lower() not in TEXT and f.name != ".gitignore":
+            findings.append((f, 0, "unexpected file type"))
+            continue
+        count += 1
+        for n, line in enumerate(f.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+            for rule, rx in PATTERNS.items():
+                if re.search(rx, line):
+                    findings.append((f, n, rule))
+            low = line.lower()
+            findings += [(f, n, "private term") for t in terms if t.lower() in low]
+    return findings, count
+
+
+def main(argv=None):
+    utf8_stdout()
+    argv = sys.argv[1:] if argv is None else argv
+    private = private_dir()
+    terms = load(private / "denylist.json", {"terms": []})["terms"]
+    findings, count = check(argv or [REPO], terms)
+    for f, n, rule in findings:
+        print(f"BLOCK {f}:{n} {rule}")
+    scope = f"{len(terms)} private terms" if terms else "generic patterns only, no private term list here"
+    print(f"{count} files checked ({scope}); {len(findings)} finding(s).")
+    return 1 if findings else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

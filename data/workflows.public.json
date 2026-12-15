@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "preview": false,
+  "updated": "2026-12-15",
+  "assets": [
+    {
+      "id": "wf-activity-book-production",
+      "name": "Activity book production",
+      "asset_type": "Workflow",
+      "description": "Produces print-ready children's seek-and-find activity books, from puzzle design to cover.",
+      "description_zh": "制作可付印的儿童找物活动书，从谜题设计到封面。",
+      "category": "G",
+      "tags": [
+        "Publishing",
+        "Image Generation",
+        "Layout"
+      ],
+      "source": "Custom",
+      "author": "Isaac Wang, with Claude",
+      "scope": "Project",
+      "command": "Project scripts",
+      "use_cases": [
+        "Self-publishing",
+        "Print layout"
+      ],
+      "input": "Story outline and illustrations",
+      "output": "64-page print PDF, cover wrap and quality report",
+      "dependencies": [
+        "Python",
+        "ReportLab",
+        "Pillow",
+        "potrace",
+        "AI image generation"
+      ],
+      "version": "Unknown",
+      "license": "All rights reserved",
+      "quality": {
+        "score": null,
+        "grade": "Unrated"
+      },
+      "test_status": "Partially Tested",
+      "test_note": "Project records, December 2026: three complete book packages were produced. The pipeline was not re-run for this inventory.",
+      "last_updated": "2026-12-14",
+      "documentation": "Unknown",
+      "source_url": "Unknown",
+      "project": {
+        "problem": "A picture-puzzle book needs dozens of consistent pages whose checklists and answers must match the art exactly.",
+        "problem_zh": "找物书有几十页内容，清单和答案必须与插图完全一致。",
+        "solution": "Puzzle data is the single source. Icons and answer circles are cut from the final art, so they always match.",
+        "solution_zh": "以谜题数据为唯一来源，图标和答案圈直接取自最终插图，保证一致。",
+        "architecture": "Structured puzzle data, image prompts, line-art vectorization, a ReportLab layout engine, then a human approval gate for each book.",
+        "results": [
+          "Three 64-page interiors with covers produced in December 2026"
+        ]
+      }
+    },
+    {
+      "id": "wf-animated-explainer-video",
+      "name": "Animated explainer video",
+      "asset_type": "Workflow",
+      "description": "Turns an article or report into an animated explainer video, rendered locally.",
+      "description_zh": "把文章或报告转成动画科普视频，全程本地渲染。",
+      "category": "G",
+      "tags": [
+        "Video",
+        "Automation",
+        "Bilingual"
+      ],
+      "source": "Custom",
+      "author": "Isaac Wang, with Claude",
+      "scope": "Project",
+      "command": "Project scripts",
+      "use_cases": [
+        "Educational videos",
+        "Business news explainers"
+      ],
+      "input": "Article, report or notes",
+      "output": "MP4 video, subtitles and a quality report",
+      "dependencies": [
+        "Python",
+        "skia-python",
+        "FFmpeg",
+        "Kokoro",
+        "IndexTTS"
+      ],
+      "version": "Unknown",
+      "license": "All rights reserved",
+      "quality": {
+        "score": null,
+        "grade": "Unrated"
+      },
+      "test_status": "Partially Tested",
+      "test_note": "2026-12-15: the render stage ran end to end on a 3-shot sample in English. Earlier project records show a 30-second bilingual test film.",
+      "last_updated": "2026-12-09",
+      "documentation": "Unknown",
+      "source_url": "Unknown",
+      "project": {
+        "problem": "Explainer videos in two languages and several aspect ratios normally mean repeated manual editing and paid tools.",
+        "problem_zh": "双语、多画幅的科普视频通常需要反复手工剪辑并依赖付费工具。",
+        "solution": "One storyboard file drives script, voice, animation, subtitles and checks for every language and format.",
+        "solution_zh": "用一份分镜文件统一驱动脚本、配音、动画、字幕和质检，覆盖所有语言与画幅。",
+        "architecture": "Storyboard JSON, local text to speech, a skia-python animation engine, FFmpeg compositing, then an automatic overflow and timing report.",
+        "results": [
+          "Runs without paid APIs",
+          "2026-12-15 check: a 3-shot English 9:16 video rendered with no layout warnings"
+        ]
+      }
+    },
+    {
+      "id": "wf-local-meeting-copilot",
+      "name": "Local meeting copilot",
+      "asset_type": "Workflow",
+      "description": "Suggests answers and next questions during live meetings, using models that run on the local computer.",
+      "description_zh": "会议中实时给出回答和追问建议，模型全部在本机运行。",
+      "category": "H",
+      "tags": [
+        "Meetings",
+        "Retrieval",
+        "Local LLM"
+      ],
+      "source": "Custom",
+      "author": "Isaac Wang, with Claude",
+      "scope": "Project",
+      "command": "Project scripts",
+      "use_cases": [
+        "Investor and partner calls",
+        "Meeting minutes"
+      ],
+      "input": "Live meeting audio, an agenda and approved answer cards",
+      "output": "Suggested replies, minutes and a follow-up draft",
+      "dependencies": [
+        "Python",
+        "Ollama",
+        "Meetingly (Apache-2.0)"
+      ],
+      "version": "Unknown",
+      "license": "All rights reserved",
+      "quality": {
+        "score": null,
+        "grade": "Unrated"
+      },
+      "test_status": "Partially Tested",
+      "test_note": "Project records, 10 to 11 December 2026: tested in a real Google Meet call and in local simulations. On 2026-12-15 only the retrieval script was re-run.",
+      "last_updated": "2026-12-11",
+      "documentation": "Unknown",
+      "source_url": "Unknown",
+      "project": {
+        "problem": "Answering detailed questions live, in a second language, without sending the conversation to a cloud service.",
+        "problem_zh": "在会议中用第二语言即时回答细节问题，同时不把对话内容传到云端。",
+        "solution": "A local middle layer decides when to answer, retrieves approved facts, and removes sentences it cannot support.",
+        "solution_zh": "本机中间层判断何时作答、检索已确认的事实，并剔除没有依据的句子。",
+        "architecture": "The open-source Meetingly app handles capture and transcription. A Python proxy adds BM25 retrieval, the agenda and output checks in front of a local 7B model.",
+        "results": [
+          "Right answer card in the top 4 for 94% of a 200-question test set",
+          "Median response of about 2 to 3 seconds in local tests",
+          "Two 30-minute continuous runs completed without a crash, mostly with synthetic speech"
+        ]
+      }
+    },
+    {
+      "id": "wf-skills-hub-maintenance",
+      "name": "Skills hub maintenance",
+      "asset_type": "Workflow",
+      "description": "Keeps this site current: scan, classify, review for privacy, approve, then publish.",
+      "description_zh": "维护本站：扫描、分类、隐私审查、批准，然后发布。",
+      "category": "A",
+      "tags": [
+        "Workflow Automation",
+        "GitHub",
+        "Privacy"
+      ],
+      "source": "Custom",
+      "author": "Isaac Wang, with Claude",
+      "scope": "Project",
+      "command": "/skills-hub",
+      "use_cases": [
+        "Skill inventory",
+        "Portfolio upkeep"
+      ],
+      "input": "Local skill folders",
+      "output": "Reviewed public data and this website",
+      "dependencies": [
+        "Python",
+        "GitHub Actions"
+      ],
+      "version": "Unknown",
+      "license": "MIT",
+      "quality": {
+        "score": null,
+        "grade": "Unrated"
+      },
+      "test_status": "Partially Tested",
+      "test_note": "2026-12-15: every local stage ran. Deployment has not been run yet.",
+      "last_updated": "2026-12-15",
+      "documentation": "Unknown",
+      "source_url": "Unknown",
+      "project": {
+        "problem": "AI skills pile up across folders, plugins and accounts, and publishing a list can leak private details.",
+        "problem_zh": "AI 技能分散在各个目录、插件和账户中，直接公开清单可能泄露隐私。",
+        "solution": "Private and public data are kept apart, and a record is published only after its exact wording is approved.",
+        "solution_zh": "私有数据与公开数据分离；每条记录的具体文字经批准后才会公开。",
+        "architecture": "Standard-library Python on the local computer, reviewed JSON in Git, and a static site built by GitHub Actions.",
+        "results": [
+          "Incremental scans with no commit when nothing changed",
+          "Automatic checks for secrets, personal paths and private terms"
+        ]
+      }
+    }
+  ]
+}

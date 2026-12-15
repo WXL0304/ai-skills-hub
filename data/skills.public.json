@@ -1,0 +1,1268 @@
+{
+  "schema_version": 1,
+  "preview": false,
+  "updated": "2026-12-15",
+  "assets": [
+    {
+      "id": "cmd-init",
+      "name": "init",
+      "asset_type": "Command",
+      "description": "Creates a CLAUDE.md file that documents a codebase.",
+      "description_zh": "为代码库生成 CLAUDE.md 说明文件。",
+      "category": "B",
+      "tags": [
+        "Documentation"
+      ],
+      "source": "Official",
+      "author": "Anthropic",
+      "scope": "Bundled",
+      "command": "/init",
+      "use_cases": [
+        "Project onboarding"
+      ],
+      "input": "Codebase",
+      "output": "CLAUDE.md",
+      "dependencies": [],
+      "version": "Unknown",
+      "license": "Unknown",
+      "quality": {
+        "score": null,
+        "grade": "Unrated"
+      },
+      "test_status": "Untested",
+      "last_updated": "Unknown",
+      "documentation": "https://code.claude.com/docs/en/commands",
+      "source_url": "https://code.claude.com/docs/en/commands"
+    },
+    {
+      "id": "cmd-schedule",
+      "name": "schedule",
+      "asset_type": "Command",
+      "description": "Creates and manages scheduled cloud tasks.",
+      "description_zh": "创建和管理云端定时任务。",
+      "category": "A",
+      "tags": [
+        "Workflow Automation",
+        "Scheduling"
+      ],
+      "source": "Official",
+      "author": "Anthropic",
+      "scope": "Bundled",
+      "command": "/schedule",
+      "use_cases": [
+        "Recurring tasks"
+      ],
+      "input": "Task and schedule",
+      "output": "Scheduled task",
+      "dependencies": [],
+      "version": "Unknown",
+      "license": "Unknown",
+      "quality": {
+        "score": null,
+        "grade": "Unrated"
+      },
+      "test_status": "Untested",
+      "last_updated": "Unknown",
+      "documentation": "https://code.claude.com/docs/en/commands",
+      "source_url": "https://code.claude.com/docs/en/commands"
+    },
+    {
+      "id": "cmd-security-review",
+      "name": "security-review",
+      "asset_type": "Command",
+      "description": "Reviews pending changes on a branch for security problems.",
+      "description_zh": "审查分支上待提交改动的安全问题。",
+      "category": "B",
+      "tags": [
+        "Security",
+        "Code Review"
+      ],
+      "source": "Official",
+      "author": "Anthropic",
+      "scope": "Bundled",
+      "command": "/security-review",
+      "use_cases": [
+        "Pre-merge security check"
+      ],
+      "input": "Branch changes",
+      "output": "Security findings",
+      "dependencies": [
+        "Git"
+      ],
+      "version": "Unknown",
+      "license": "Unknown",
+      "quality": {
+        "score": null,
+        "grade": "Unrated"
+      },
+      "test_status": "Untested",
+      "last_updated": "Unknown",
+      "documentation": "https://code.claude.com/docs/en/commands",
+      "source_url": "https://code.claude.com/docs/en/commands"
+    },
+    {
+      "id": "skill-android-widget-builder",
+      "name": "android-widget-builder",
+      "asset_type": "Skill",
+      "description": "Builds, changes or fixes a Home Screen widget for the Claude app on Android.",
+      "description_zh": "制作或修改 Android 版 Claude 应用的桌面小组件。",
+      "category": "B",
+      "tags": [
+        "Mobile",
+        "Widgets"
+      ],
+      "source": "Official",
+      "author": "Anthropic",
+      "scope": "Account",
+      "command": "/anthropic-skills:android-widget-builder",
+      "use_cases": [
+        "Home Screen widgets"
+      ],
+      "input": "Widget idea or existing widget",
+      "output": "Android widget",
+      "dependencies": [
+        "Claude app for Android"
+      ],
+      "version": "Unknown",
+      "license": "Unknown",
+      "quality": {
+        "score": null,
+        "grade": "Unrated"
+      },
+      "test_status": "Untested",
+      "last_updated": "Unknown",
+      "documentation": "Unknown",
+      "source_url": "Unknown"
+    },
+    {
+      "id": "skill-animation-studio",
+      "name": "animation-studio",
+      "asset_type": "Skill",
+      "description": "Turns text, articles, reports or photos into animated explainer videos in English and Chinese, rendered locally.",
+      "description_zh": "把文字、文章、报告或照片转成中英文动画讲解视频，本地渲染。",
+      "category": "G",
+      "tags": [
+        "Video",
+        "Animation",
+        "Bilingual"
+      ],
+      "source": "Custom",
+      "author": "Isaac Wang, with Claude",
+      "scope": "Project",
+      "command": "/animation-studio",
+      "use_cases": [
+        "Explainer videos",
+        "Data stories",
+        "Short-form hooks"
+      ],
+      "input": "Text, article link, report or photos",
+      "output": "MP4 videos, SRT subtitles and a quality report",
+      "dependencies": [
+        "Python",
+        "skia-python",
+        "FFmpeg",
+        "Kokoro",
+        "IndexTTS (Chinese voice)"
+      ],
+      "version": "Unknown",
+      "license": "All rights reserved",
+      "quality": {
+        "score": 87,
+        "grade": "A",
+        "dimensions": {
+          "clarity": 14,
+          "reusability": 17,
+          "automation": 13,
+          "documentation": 13,
+          "testing": 16,
+          "safety": 14
+        }
+      },
+      "test_status": "Verified",
+      "test_note": "2026-12-15: rendered a 3-shot English 9:16 video in an isolated folder. Finished without layout warnings. Chinese voice and other formats were not re-tested.",
+      "last_updated": "2026-12-02",
+      "documentation": "Unknown",
+      "source_url": "Unknown"
+    },
+    {
+      "id": "skill-built-in-browser",
+      "name": "built-in-browser",
+      "asset_type": "Skill",
+      "description": "Guides Claude's use of the browser pane inside the desktop app.",
+      "description_zh": "指导 Claude 使用桌面应用内置的浏览器。",
+      "category": "A",
+      "tags": [
+        "Browser Automation",
+        "Desktop"
+      ],
+      "source": "Official",
+      "author": "Anthropic",
+      "scope": "Account",
+      "command": "/anthropic-skills:built-in-browser",
+      "use_cases": [
+        "Web research",
+        "Page checks"
+      ],
+      "input": "Web task",
+      "output": "Completed browser steps",
+      "dependencies": [
+        "Claude desktop app"
+      ],
+      "version": "Unknown",
+      "license": "Unknown",
+      "quality": {
+        "score": null,
+        "grade": "Unrated"
+      },
+      "test_status": "Untested",
+      "last_updated": "Unknown",
+      "documentation": "Unknown",
+      "source_url": "Unknown"
+    },
+    {
+      "id": "skill-chrome-browser",
+      "name": "chrome-browser",
+      "asset_type": "Skill",
+      "description": "Guides Claude's use of the Claude in Chrome extension in the user's own browser.",
+      "description_zh": "指导 Claude 通过 Chrome 扩展操作用户自己的浏览器。",
+      "category": "A",
+      "tags": [
+        "Browser Automation",
+        "Chrome"
+      ],
+      "source": "Official",
+      "author": "Anthropic",
+      "scope": "Account",
+      "command": "/anthropic-skills:chrome-browser",
+      "use_cases": [
+        "Signed-in web tasks"
+      ],
+      "input": "Web task",
+      "output": "Completed browser steps",
+      "dependencies": [
+        "Claude in Chrome extension"
+      ],
+      "version": "Unknown",
+      "license": "Unknown",
+      "quality": {
+        "score": null,
+        "grade": "Unrated"
+      },
+      "test_status": "Untested",
+      "last_updated": "Unknown",
+      "documentation": "Unknown",
+      "source_url": "Unknown"
+    },
+    {
+      "id": "skill-claude-api",
+      "name": "claude-api",
+      "asset_type": "Skill",
+      "description": "Reference for building with the Claude API and SDKs.",
+      "description_zh": "Claude API 与 SDK 的开发参考。",
+      "category": "B",
+      "tags": [
+        "API Integration",
+        "LLM"
+      ],
+      "source": "Official",
+      "author": "Anthropic",
+      "scope": "Bundled",
+      "command": "/claude-api",
+      "use_cases": [
+        "LLM features",
+        "Model choice"
+      ],
+      "input": "Development question",
+      "output": "Guidance or code",
+      "dependencies": [],
+      "version": "Unknown",
+      "license": "Unknown",
+      "quality": {
+        "score": null,
+        "grade": "Unrated"
+      },
+      "test_status": "Untested",
+      "last_updated": "Unknown",
+      "documentation": "https://code.claude.com/docs/en/commands",
+      "source_url": "https://code.claude.com/docs/en/commands"
+    },
+    {
+      "id": "skill-claude-approvals",
+      "name": "claude-approvals",
+      "asset_type": "Skill",
+      "description": "Guides changes to Claude Approvals policy files and custom classifiers.",
+      "description_zh": "指导修改 Claude Approvals 的策略文件与分类器。",
+      "category": "B",
+      "tags": [
+        "GitHub",
+        "Code Review"
+      ],
+      "source": "Official",
+      "author": "Anthropic",
+      "scope": "Bundled",
+      "command": "/claude-approvals",
+      "use_cases": [
+        "Approval policies"
+      ],
+      "input": "Policy file",
+      "output": "Reviewed policy change",
+      "dependencies": [
+        "GitHub"
+      ],
+      "version": "Unknown",
+      "license": "Unknown",
+      "quality": {
+        "score": null,
+        "grade": "Unrated"
+      },
+      "test_status": "Untested",
+      "last_updated": "Unknown",
+      "documentation": "Unknown",
+      "source_url": "Unknown"
+    },
+    {
+      "id": "skill-code-review",
+      "name": "code-review",
+      "asset_type": "Skill",
+      "description": "Reviews a diff or pull request for correctness bugs at a chosen effort level.",
+      "description_zh": "按选定深度审查代码改动或 PR 中的错误。",
+      "category": "B",
+      "tags": [
+        "Code Review",
+        "Debugging"
+      ],
+      "source": "Official",
+      "author": "Anthropic",
+      "scope": "Bundled",
+      "command": "/code-review",
+      "use_cases": [
+        "Pre-merge review"
+      ],
+      "input": "Diff, branch or pull request",
+      "output": "Review findings",
+      "dependencies": [
+        "Git"
+      ],
+      "version": "Unknown",
+      "license": "Unknown",
+      "quality": {
+        "score": null,
+        "grade": "Unrated"
+      },
+      "test_status": "Untested",
+      "last_updated": "Unknown",
+      "documentation": "https://code.claude.com/docs/en/commands",
+      "source_url": "https://code.claude.com/docs/en/commands"
+    },
+    {
+      "id": "skill-computer-use",
+      "name": "computer-use",
+      "asset_type": "Skill",
+      "description": "Guides Claude through controlling native desktop apps with screenshots, clicks and typing.",
+      "description_zh": "指导 Claude 通过截图、点击和输入操作桌面应用。",
+      "category": "A",
+      "tags": [
+        "Desktop Automation"
+      ],
+      "source": "Official",
+      "author": "Anthropic",
+      "scope": "Account",
+      "command": "/anthropic-skills:computer-use",
+      "use_cases": [
+        "Native app tasks"
+      ],
+      "input": "Desktop task",
+      "output": "Completed desktop steps",
+      "dependencies": [
+        "Claude desktop app"
+      ],
+      "version": "Unknown",
+      "license": "Unknown",
+      "quality": {
+        "score": null,
+        "grade": "Unrated"
+      },
+      "test_status": "Untested",
+      "last_updated": "Unknown",
+      "documentation": "Unknown",
+      "source_url": "Unknown"
+    },
+    {
+      "id": "skill-consolidate-memory",
+      "name": "consolidate-memory",
+      "asset_type": "Skill",
+      "description": "Reviews saved memory files, merges duplicates and corrects stale facts.",
+      "description_zh": "整理记忆文件：合并重复项并修正过时信息。",
+      "category": "H",
+      "tags": [
+        "Memory",
+        "Knowledge Base"
+      ],
+      "source": "Official",
+      "author": "Anthropic",
+      "scope": "Account",
+      "command": "/anthropic-skills:consolidate-memory",
+      "use_cases": [
+        "Memory upkeep"
+      ],
+      "input": "Memory files",
+      "output": "Tidied memory files",
+      "dependencies": [],
+      "version": "Unknown",
+      "license": "Unknown",
+      "quality": {
+        "score": null,
+        "grade": "Unrated"
+      },
+      "test_status": "Untested",
+      "last_updated": "Unknown",
+      "documentation": "Unknown",
+      "source_url": "Unknown"
+    },
+    {
+      "id": "skill-dataviz",
+      "name": "dataviz",
+      "asset_type": "Skill",
+      "description": "A method for designing readable, accessible charts and dashboards, with a palette validator.",
+      "description_zh": "设计清晰、无障碍图表的方法，附配色校验工具。",
+      "category": "C",
+      "tags": [
+        "Data Visualization",
+        "Accessibility"
+      ],
+      "source": "Official",
+      "author": "Anthropic",
+      "scope": "Bundled",
+      "command": "/dataviz",
+      "use_cases": [
+        "Charts",
+        "Dashboards"
+      ],
+      "input": "Data and chart goal",
+      "output": "Chart design or code",
+      "dependencies": [
+        "Node.js (validator)"
+      ],
+      "version": "Bundled with Claude Code 2.1.347",
+      "license": "Unknown",
+      "quality": {
+        "score": null,
+        "grade": "Unrated"
+      },
+      "test_status": "Partially Tested",
+      "test_note": "2026-12-15: its method and palette were used to design this site's charts.",
+      "last_updated": "Unknown",
+      "documentation": "https://code.claude.com/docs/en/commands",
+      "source_url": "https://code.claude.com/docs/en/commands"
+    },
+    {
+      "id": "skill-deep-research",
+      "name": "deep-research",
+      "asset_type": "Skill",
+      "description": "Coordinates research across many sources and writes a synthesized report.",
+      "description_zh": "跨多个来源开展研究并撰写综合报告。",
+      "category": "D",
+      "tags": [
+        "Market Research",
+        "Literature Review"
+      ],
+      "source": "Official",
+      "author": "Anthropic",
+      "scope": "Account",
+      "command": "/anthropic-skills:deep-research",
+      "use_cases": [
+        "Market overviews",
+        "Option comparisons",
+        "Literature reviews"
+      ],
+      "input": "Research question",
+      "output": "Narrative report",
+      "dependencies": [
+        "Subagents",
+        "Web search"
+      ],
+      "version": "Unknown",
+      "license": "Unknown",
+      "quality": {
+        "score": null,
+        "grade": "Unrated"
+      },
+      "test_status": "Untested",
+      "last_updated": "Unknown",
+      "documentation": "Unknown",
+      "source_url": "Unknown"
+    },
+    {
+      "id": "skill-docs",
+      "name": "docs",
+      "asset_type": "Skill",
+      "description": "Creates and edits shareable Claude documents that people can comment on.",
+      "description_zh": "创建和编辑可分享、可评论的 Claude 文档。",
+      "category": "G",
+      "tags": [
+        "Document Generation",
+        "Collaboration"
+      ],
+      "source": "Official",
+      "author": "Anthropic",
+      "scope": "Account",
+      "command": "/anthropic-skills:docs",
+      "use_cases": [
+        "Reports",
+        "Proposals",
+        "SOPs"
+      ],
+      "input": "Topic or source material",
+      "output": "Claude Doc",
+      "dependencies": [
+        "Claude Docs connector"
+      ],
+      "version": "Unknown",
+      "license": "Unknown",
+      "quality": {
+        "score": null,
+        "grade": "Unrated"
+      },
+      "test_status": "Untested",
+      "last_updated": "Unknown",
+      "documentation": "Unknown",
+      "source_url": "Unknown"
+    },
+    {
+      "id": "skill-docx",
+      "name": "docx",
+      "asset_type": "Skill",
+      "description": "Creates, reads and edits Word documents, including templates, comments and tracked changes.",
+      "description_zh": "创建、读取和编辑 Word 文档，包括模板、批注和修订。",
+      "category": "G",
+      "tags": [
+        "Word",
+        "Document Generation"
+      ],
+      "source": "Official",
+      "author": "Anthropic",
+      "scope": "Account",
+      "command": "/anthropic-skills:docx",
+      "use_cases": [
+        "Word reports",
+        "Template filling",
+        "Tracked changes"
+      ],
+      "input": ".docx or .dotx file, or content",
+      "output": "Word document",
+      "dependencies": [],
+      "version": "Unknown",
+      "license": "Apache-2.0",
+      "quality": {
+        "score": null,
+        "grade": "Unrated"
+      },
+      "test_status": "Untested",
+      "last_updated": "Unknown",
+      "documentation": "https://github.com/anthropics/skills/tree/main/skills/docx",
+      "source_url": "https://github.com/anthropics/skills/tree/main/skills/docx"
+    },
+    {
+      "id": "skill-eval-builder",
+      "name": "eval-builder",
+      "asset_type": "Skill",
+      "description": "Tests and tunes code review on a repository's own history.",
+      "description_zh": "用仓库历史测试并调优代码审查。",
+      "category": "B",
+      "tags": [
+        "Testing",
+        "Code Review"
+      ],
+      "source": "Official",
+      "author": "Anthropic",
+      "scope": "Bundled",
+      "command": "/eval-builder",
+      "use_cases": [
+        "Review tuning"
+      ],
+      "input": "Repository history",
+      "output": "Evaluation results",
+      "dependencies": [
+        "Git"
+      ],
+      "version": "Unknown",
+      "license": "Unknown",
+      "quality": {
+        "score": null,
+        "grade": "Unrated"
+      },
+      "test_status": "Untested",
+      "last_updated": "Unknown",
+      "documentation": "Unknown",
+      "source_url": "Unknown"
+    },
+    {
+      "id": "skill-explain-usage",
+      "name": "explain-usage",
+      "asset_type": "Skill",
+      "description": "Explains where a session's tokens went, with one simple chart.",
+      "description_zh": "用一张简单图表说明会话的 token 用量去向。",
+      "category": "H",
+      "tags": [
+        "Usage Analysis"
+      ],
+      "source": "Official",
+      "author": "Anthropic",
+      "scope": "Account",
+      "command": "/anthropic-skills:explain-usage",
+      "use_cases": [
+        "Usage review"
+      ],
+      "input": "Current session",
+      "output": "Chart and explanation",
+      "dependencies": [],
+      "version": "Unknown",
+      "license": "Unknown",
+      "quality": {
+        "score": null,
+        "grade": "Unrated"
+      },
+      "test_status": "Untested",
+      "last_updated": "Unknown",
+      "documentation": "Unknown",
+      "source_url": "Unknown"
+    },
+    {
+      "id": "skill-fewer-permission-prompts",
+      "name": "fewer-permission-prompts",
+      "asset_type": "Skill",
+      "description": "Suggests an allowlist for common read-only commands, based on past sessions.",
+      "description_zh": "根据历史会话为常用只读命令生成允许列表。",
+      "category": "A",
+      "tags": [
+        "Configuration"
+      ],
+      "source": "Official",
+      "author": "Anthropic",
+      "scope": "Bundled",
+      "command": "/fewer-permission-prompts",
+      "use_cases": [
+        "Fewer prompts"
+      ],
+      "input": "Session transcripts",
+      "output": "Project settings",
+      "dependencies": [],
+      "version": "Unknown",
+      "license": "Unknown",
+      "quality": {
+        "score": null,
+        "grade": "Unrated"
+      },
+      "test_status": "Untested",
+      "last_updated": "Unknown",
+      "documentation": "https://code.claude.com/docs/en/commands",
+      "source_url": "https://code.claude.com/docs/en/commands"
+    },
+    {
+      "id": "skill-google-workspace",
+      "name": "google-workspace",
+      "asset_type": "Skill",
+      "description": "Creates and changes Google Docs, Sheets and Slides through the user's connectors.",
+      "description_zh": "通过连接器创建和修改 Google 文档、表格和幻灯片。",
+      "category": "H",
+      "tags": [
+        "Google Docs",
+        "Google Sheets",
+        "Google Slides"
+      ],
+      "source": "Official",
+      "author": "Anthropic",
+      "scope": "Account",
+      "command": "/anthropic-skills:google-workspace",
+      "use_cases": [
+        "Google file edits"
+      ],
+      "input": "Request and Google file",
+      "output": "Updated Google file",
+      "dependencies": [
+        "Google connectors"
+      ],
+      "version": "Unknown",
+      "license": "Unknown",
+      "quality": {
+        "score": null,
+        "grade": "Unrated"
+      },
+      "test_status": "Untested",
+      "last_updated": "Unknown",
+      "documentation": "Unknown",
+      "source_url": "Unknown"
+    },
+    {
+      "id": "skill-import-memory",
+      "name": "import-memory",
+      "asset_type": "Skill",
+      "description": "Imports a memory export from another AI assistant, adding to what is already saved.",
+      "description_zh": "导入其他 AI 助手导出的记忆，只增不覆盖。",
+      "category": "H",
+      "tags": [
+        "Memory",
+        "Migration"
+      ],
+      "source": "Official",
+      "author": "Anthropic",
+      "scope": "Account",
+      "command": "/anthropic-skills:import-memory",
+      "use_cases": [
+        "Switching assistants"
+      ],
+      "input": "Memory export",
+      "output": "Saved memories",
+      "dependencies": [],
+      "version": "Unknown",
+      "license": "Unknown",
+      "quality": {
+        "score": null,
+        "grade": "Unrated"
+      },
+      "test_status": "Untested",
+      "last_updated": "Unknown",
+      "documentation": "Unknown",
+      "source_url": "Unknown"
+    },
+    {
+      "id": "skill-iphone-widget-builder",
+      "name": "iphone-widget-builder",
+      "asset_type": "Skill",
+      "description": "Builds, changes or fixes Home and Lock Screen widgets for the Claude app on iPhone and iPad.",
+      "description_zh": "制作或修改 iPhone / iPad 版 Claude 应用的小组件。",
+      "category": "B",
+      "tags": [
+        "Mobile",
+        "Widgets"
+      ],
+      "source": "Official",
+      "author": "Anthropic",
+      "scope": "Account",
+      "command": "/anthropic-skills:iphone-widget-builder",
+      "use_cases": [
+        "Home and Lock Screen widgets"
+      ],
+      "input": "Widget idea or existing widget",
+      "output": "iOS widget",
+      "dependencies": [
+        "Claude app for iOS"
+      ],
+      "version": "Unknown",
+      "license": "Unknown",
+      "quality": {
+        "score": null,
+        "grade": "Unrated"
+      },
+      "test_status": "Untested",
+      "last_updated": "Unknown",
+      "documentation": "Unknown",
+      "source_url": "Unknown"
+    },
+    {
+      "id": "skill-keybindings-help",
+      "name": "keybindings-help",
+      "asset_type": "Skill",
+      "description": "Customizes keyboard shortcuts in Claude Code.",
+      "description_zh": "自定义 Claude Code 的键盘快捷键。",
+      "category": "A",
+      "tags": [
+        "Configuration"
+      ],
+      "source": "Official",
+      "author": "Anthropic",
+      "scope": "Bundled",
+      "command": "/keybindings-help",
+      "use_cases": [
+        "Shortcut changes"
+      ],
+      "input": "Desired shortcut",
+      "output": "Keybindings file",
+      "dependencies": [],
+      "version": "Unknown",
+      "license": "Unknown",
+      "quality": {
+        "score": null,
+        "grade": "Unrated"
+      },
+      "test_status": "Untested",
+      "last_updated": "Unknown",
+      "documentation": "Unknown",
+      "source_url": "Unknown"
+    },
+    {
+      "id": "skill-loop",
+      "name": "loop",
+      "asset_type": "Skill",
+      "description": "Repeats a prompt or command at an interval within a session.",
+      "description_zh": "在会话内按间隔重复执行提示词或命令。",
+      "category": "A",
+      "tags": [
+        "Workflow Automation",
+        "Scheduling"
+      ],
+      "source": "Official",
+      "author": "Anthropic",
+      "scope": "Bundled",
+      "command": "/loop",
+      "use_cases": [
+        "Status polling"
+      ],
+      "input": "Prompt and interval",
+      "output": "Repeated runs",
+      "dependencies": [],
+      "version": "Unknown",
+      "license": "Unknown",
+      "quality": {
+        "score": null,
+        "grade": "Unrated"
+      },
+      "test_status": "Untested",
+      "last_updated": "Unknown",
+      "documentation": "https://code.claude.com/docs/en/commands",
+      "source_url": "https://code.claude.com/docs/en/commands"
+    },
+    {
+      "id": "skill-morning",
+      "name": "morning",
+      "asset_type": "Skill",
+      "description": "Renders a styled morning brief, once or as a weekday task.",
+      "description_zh": "生成晨间简报，可单次运行或设为工作日任务。",
+      "category": "H",
+      "tags": [
+        "Daily Brief",
+        "Scheduling"
+      ],
+      "source": "Official",
+      "author": "Anthropic",
+      "scope": "Account",
+      "command": "/anthropic-skills:morning",
+      "use_cases": [
+        "Morning brief"
+      ],
+      "input": "Unknown",
+      "output": "HTML brief",
+      "dependencies": [],
+      "version": "Unknown",
+      "license": "Unknown",
+      "quality": {
+        "score": null,
+        "grade": "Unrated"
+      },
+      "test_status": "Untested",
+      "last_updated": "Unknown",
+      "documentation": "Unknown",
+      "source_url": "Unknown"
+    },
+    {
+      "id": "skill-pdf",
+      "name": "pdf",
+      "asset_type": "Skill",
+      "description": "Reads, creates, merges, splits, fills and OCRs PDF files.",
+      "description_zh": "读取、创建、合并、拆分、填写 PDF 并做文字识别。",
+      "category": "G",
+      "tags": [
+        "PDF",
+        "Information Extraction"
+      ],
+      "source": "Official",
+      "author": "Anthropic",
+      "scope": "Account",
+      "command": "/anthropic-skills:pdf",
+      "use_cases": [
+        "Text and table extraction",
+        "Form filling",
+        "OCR"
+      ],
+      "input": "PDF file or content",
+      "output": "PDF file or extracted data",
+      "dependencies": [],
+      "version": "Unknown",
+      "license": "Apache-2.0",
+      "quality": {
+        "score": null,
+        "grade": "Unrated"
+      },
+      "test_status": "Untested",
+      "last_updated": "Unknown",
+      "documentation": "https://github.com/anthropics/skills/tree/main/skills/pdf",
+      "source_url": "https://github.com/anthropics/skills/tree/main/skills/pdf"
+    },
+    {
+      "id": "skill-plugin-authoring",
+      "name": "plugin-authoring",
+      "asset_type": "Skill",
+      "description": "Builds modifications to Claude's own interface and behavior.",
+      "description_zh": "开发针对 Claude 界面与行为的扩展。",
+      "category": "A",
+      "tags": [
+        "Plugins",
+        "Interface"
+      ],
+      "source": "Official",
+      "author": "Anthropic",
+      "scope": "Bundled",
+      "command": "/plugin-authoring",
+      "use_cases": [
+        "Panels",
+        "Hooks"
+      ],
+      "input": "Desired change",
+      "output": "Plugin code",
+      "dependencies": [],
+      "version": "Unknown",
+      "license": "Unknown",
+      "quality": {
+        "score": null,
+        "grade": "Unrated"
+      },
+      "test_status": "Untested",
+      "last_updated": "Unknown",
+      "documentation": "Unknown",
+      "source_url": "Unknown"
+    },
+    {
+      "id": "skill-pptx",
+      "name": "pptx",
+      "asset_type": "Skill",
+      "description": "Creates, reads and edits PowerPoint decks, including templates, notes and comments.",
+      "description_zh": "创建、读取和编辑 PowerPoint，包括模板、备注和批注。",
+      "category": "G",
+      "tags": [
+        "PowerPoint",
+        "Presentation Design"
+      ],
+      "source": "Official",
+      "author": "Anthropic",
+      "scope": "Account",
+      "command": "/anthropic-skills:pptx",
+      "use_cases": [
+        "Slide decks",
+        "Deck edits"
+      ],
+      "input": ".pptx or .potx file, or content",
+      "output": "PowerPoint deck",
+      "dependencies": [],
+      "version": "Unknown",
+      "license": "Apache-2.0",
+      "quality": {
+        "score": null,
+        "grade": "Unrated"
+      },
+      "test_status": "Untested",
+      "last_updated": "Unknown",
+      "documentation": "https://github.com/anthropics/skills/tree/main/skills/pptx",
+      "source_url": "https://github.com/anthropics/skills/tree/main/skills/pptx"
+    },
+    {
+      "id": "skill-run",
+      "name": "run",
+      "asset_type": "Skill",
+      "description": "Launches a project's app to see a change working.",
+      "description_zh": "启动项目应用，确认改动真正生效。",
+      "category": "B",
+      "tags": [
+        "Testing",
+        "Debugging"
+      ],
+      "source": "Official",
+      "author": "Anthropic",
+      "scope": "Bundled",
+      "command": "/run",
+      "use_cases": [
+        "Change verification"
+      ],
+      "input": "Project",
+      "output": "Running app and observations",
+      "dependencies": [],
+      "version": "Unknown",
+      "license": "Unknown",
+      "quality": {
+        "score": null,
+        "grade": "Unrated"
+      },
+      "test_status": "Untested",
+      "last_updated": "Unknown",
+      "documentation": "https://code.claude.com/docs/en/commands",
+      "source_url": "https://code.claude.com/docs/en/commands"
+    },
+    {
+      "id": "skill-setup-claude",
+      "name": "setup-claude",
+      "asset_type": "Skill",
+      "description": "Walks through setup: role-matched plugins, connected tools and a first skill.",
+      "description_zh": "引导完成 Claude 设置：插件、工具连接和首个技能。",
+      "category": "A",
+      "tags": [
+        "Onboarding",
+        "Plugins"
+      ],
+      "source": "Official",
+      "author": "Anthropic",
+      "scope": "Account",
+      "command": "/anthropic-skills:setup-claude",
+      "use_cases": [
+        "First-time setup"
+      ],
+      "input": "Unknown",
+      "output": "Configured Claude account",
+      "dependencies": [],
+      "version": "Unknown",
+      "license": "Unknown",
+      "quality": {
+        "score": null,
+        "grade": "Unrated"
+      },
+      "test_status": "Untested",
+      "last_updated": "Unknown",
+      "documentation": "Unknown",
+      "source_url": "Unknown"
+    },
+    {
+      "id": "skill-ship",
+      "name": "ship",
+      "asset_type": "Skill",
+      "description": "Commits, pushes and opens a pull request, then follows it until it closes.",
+      "description_zh": "提交、推送并创建 PR，随后持续跟进直至关闭。",
+      "category": "B",
+      "tags": [
+        "GitHub",
+        "DevOps"
+      ],
+      "source": "Official",
+      "author": "Anthropic",
+      "scope": "Bundled",
+      "command": "/ship",
+      "use_cases": [
+        "Pull requests"
+      ],
+      "input": "Local changes",
+      "output": "Pull request",
+      "dependencies": [
+        "Git"
+      ],
+      "version": "Unknown",
+      "license": "Unknown",
+      "quality": {
+        "score": null,
+        "grade": "Unrated"
+      },
+      "test_status": "Untested",
+      "last_updated": "Unknown",
+      "documentation": "https://code.claude.com/docs/en/commands",
+      "source_url": "https://code.claude.com/docs/en/commands"
+    },
+    {
+      "id": "skill-simplify",
+      "name": "simplify",
+      "asset_type": "Skill",
+      "description": "Reviews changed code for reuse and simplification, then applies the fixes.",
+      "description_zh": "检查改动代码的复用与简化空间并直接修正。",
+      "category": "B",
+      "tags": [
+        "Code Review",
+        "Refactoring"
+      ],
+      "source": "Official",
+      "author": "Anthropic",
+      "scope": "Bundled",
+      "command": "/simplify",
+      "use_cases": [
+        "Code cleanup"
+      ],
+      "input": "Code changes",
+      "output": "Simplified code",
+      "dependencies": [
+        "Git"
+      ],
+      "version": "Unknown",
+      "license": "Unknown",
+      "quality": {
+        "score": null,
+        "grade": "Unrated"
+      },
+      "test_status": "Untested",
+      "last_updated": "Unknown",
+      "documentation": "https://code.claude.com/docs/en/commands",
+      "source_url": "https://code.claude.com/docs/en/commands"
+    },
+    {
+      "id": "skill-skill-creator",
+      "name": "skill-creator",
+      "asset_type": "Skill",
+      "description": "Creates and improves skills, and measures them with evaluations.",
+      "description_zh": "创建和改进技能，并通过评测衡量效果。",
+      "category": "A",
+      "tags": [
+        "Prompt Engineering",
+        "Skill Development"
+      ],
+      "source": "Official",
+      "author": "Anthropic",
+      "scope": "Account",
+      "command": "/anthropic-skills:skill-creator",
+      "use_cases": [
+        "New skills",
+        "Skill evaluation"
+      ],
+      "input": "Skill idea or existing skill",
+      "output": "SKILL.md and evaluation results",
+      "dependencies": [],
+      "version": "Unknown",
+      "license": "Apache-2.0",
+      "quality": {
+        "score": null,
+        "grade": "Unrated"
+      },
+      "test_status": "Untested",
+      "last_updated": "Unknown",
+      "documentation": "https://github.com/anthropics/skills/tree/main/skills/skill-creator",
+      "source_url": "https://github.com/anthropics/skills/tree/main/skills/skill-creator"
+    },
+    {
+      "id": "skill-skills-hub",
+      "name": "skills-hub",
+      "asset_type": "Skill",
+      "description": "Maintains this hub: scans skills, checks quality and privacy, previews the site and publishes after approval.",
+      "description_zh": "维护本技能库：扫描技能、检查质量与隐私、预览网站，经批准后发布。",
+      "category": "A",
+      "tags": [
+        "Workflow Automation",
+        "Skill Development",
+        "Privacy"
+      ],
+      "source": "Custom",
+      "author": "Isaac Wang, with Claude",
+      "scope": "Personal",
+      "command": "/skills-hub",
+      "use_cases": [
+        "Skill inventory",
+        "Dashboard updates"
+      ],
+      "input": "scan, update, audit, preview, report or publish",
+      "output": "Updated inventory, report or website",
+      "dependencies": [
+        "Python 3.10+",
+        "Git"
+      ],
+      "version": "Unknown",
+      "license": "MIT",
+      "quality": {
+        "score": 83,
+        "grade": "A",
+        "dimensions": {
+          "clarity": 14,
+          "reusability": 15,
+          "automation": 13,
+          "documentation": 14,
+          "testing": 13,
+          "safety": 14
+        }
+      },
+      "test_status": "Partially Tested",
+      "test_note": "2026-12-15: scan, update, audit, preview and report ran on real data, and a repeat scan found no changes. Publishing to GitHub has not been run yet.",
+      "last_updated": "2026-12-15",
+      "documentation": "Unknown",
+      "source_url": "Unknown"
+    },
+    {
+      "id": "skill-steward",
+      "name": "steward",
+      "asset_type": "Skill",
+      "description": "Watches an open pull request and handles conflicts, CI failures and comments.",
+      "description_zh": "跟进已开启的 PR，处理冲突、CI 失败和评论。",
+      "category": "B",
+      "tags": [
+        "GitHub",
+        "DevOps"
+      ],
+      "source": "Official",
+      "author": "Anthropic",
+      "scope": "Bundled",
+      "command": "/steward",
+      "use_cases": [
+        "Pull request upkeep"
+      ],
+      "input": "Pull request",
+      "output": "Updated pull request",
+      "dependencies": [
+        "Git"
+      ],
+      "version": "Unknown",
+      "license": "Unknown",
+      "quality": {
+        "score": null,
+        "grade": "Unrated"
+      },
+      "test_status": "Untested",
+      "last_updated": "Unknown",
+      "documentation": "https://code.claude.com/docs/en/commands",
+      "source_url": "https://code.claude.com/docs/en/commands"
+    },
+    {
+      "id": "skill-update-config",
+      "name": "update-config",
+      "asset_type": "Skill",
+      "description": "Configures Claude Code settings, permissions and hooks.",
+      "description_zh": "配置 Claude Code 的设置、权限和钩子。",
+      "category": "A",
+      "tags": [
+        "Configuration",
+        "Hooks"
+      ],
+      "source": "Official",
+      "author": "Anthropic",
+      "scope": "Bundled",
+      "command": "/update-config",
+      "use_cases": [
+        "Automated behaviors"
+      ],
+      "input": "Desired behavior",
+      "output": "Settings file",
+      "dependencies": [],
+      "version": "Unknown",
+      "license": "Unknown",
+      "quality": {
+        "score": null,
+        "grade": "Unrated"
+      },
+      "test_status": "Untested",
+      "last_updated": "Unknown",
+      "documentation": "https://code.claude.com/docs/en/commands",
+      "source_url": "https://code.claude.com/docs/en/commands"
+    },
+    {
+      "id": "skill-xlsx",
+      "name": "xlsx",
+      "asset_type": "Skill",
+      "description": "Creates, edits, cleans and converts spreadsheet files.",
+      "description_zh": "创建、编辑、清洗和转换电子表格文件。",
+      "category": "C",
+      "tags": [
+        "Excel",
+        "Data Cleaning"
+      ],
+      "source": "Official",
+      "author": "Anthropic",
+      "scope": "Account",
+      "command": "/anthropic-skills:xlsx",
+      "use_cases": [
+        "Formulas and charts",
+        "Messy data cleanup"
+      ],
+      "input": ".xlsx, .xlsm, .xltx, .csv or .tsv file",
+      "output": "Spreadsheet file",
+      "dependencies": [],
+      "version": "Unknown",
+      "license": "Apache-2.0",
+      "quality": {
+        "score": null,
+        "grade": "Unrated"
+      },
+      "test_status": "Untested",
+      "last_updated": "Unknown",
+      "documentation": "https://github.com/anthropics/skills/tree/main/skills/xlsx",
+      "source_url": "https://github.com/anthropics/skills/tree/main/skills/xlsx"
+    }
+  ]
+}

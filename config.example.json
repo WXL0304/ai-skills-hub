@@ -1,0 +1,7 @@
+{
+  "claude_dirs": [{ "path": "~/.claude", "scope": "Personal" }],
+  "workspaces": [{ "path": "~/projects" }],
+  "script_dirs": [],
+  "exclude_dirs": ["node_modules", ".venv", "venv", "vendor", "site-packages", ".git", "dist", "__pycache__"],
+  "snapshots": ["sources/account_skills.json", "sources/bundled_skills.json", "sources/connectors.json"]
+}

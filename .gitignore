@@ -1,0 +1,14 @@
+dist/
+__pycache__/
+*.pyc
+.env
+.env.*
+# Private data belongs outside this repository; these lines are a second guard.
+private/
+*.raw.json
+inventory.json
+curation.json
+assessments.json
+approvals.json
+denylist.json
+/config.json

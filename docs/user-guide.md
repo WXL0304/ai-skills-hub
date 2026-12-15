@@ -1,0 +1,53 @@
+# User guide
+
+## Everyday use
+
+In Claude Code, run `/skills-hub` with one of: `scan`, `update`, `audit`, `preview`, `report`, `publish`. Without Claude, use the scripts directly:
+
+```
+python scripts/hub.py scan
+python scripts/hub.py update
+python scripts/hub.py preview
+python scripts/hub.py approve
+python scripts/hub.py publish
+```
+
+`approve` lists what is waiting. Add `--ids a,b` or `--all` to approve. `publish` is a dry run until you add `--confirm`.
+
+On Windows, set `PYTHONUTF8=1` if non-English text looks wrong.
+
+## First-time setup
+
+1. Create a folder named `private` beside the repository.
+2. Copy `config.example.json` to `private/config.json` and list the folders you want scanned. Only these are read.
+3. Create `private/denylist.json` with words that must never be published: `{"terms": ["client name"]}`.
+4. Copy `skills/skills-hub` to `~/.claude/skills/skills-hub` and add `hub-path.txt` with the repository path.
+
+## Maintenance routine
+
+| When | Do |
+|---|---|
+| After adding or changing a skill | `update`, review the wording, `preview`, `publish` |
+| Monthly | `scan`, then `report` to look for duplicates and stale items |
+| After a failed deployment | Open the Actions tab, fix the first error, run `audit`, publish again |
+
+To undo a publication, revert the commit and push. To hide one record, set its `visibility` to `private` in `private/curation.json` and publish. Git history keeps earlier versions, so treat anything once published as public.
+
+## Optional scheduled scan
+
+A scheduled scan updates only the private inventory. In PowerShell:
+
+```powershell
+schtasks /Create /SC WEEKLY /D MON /ST 09:00 /TN "Skills Hub scan" /TR "python \"<repository path>\scripts\hub.py\" scan"
+```
+
+It sees files only. Run `/skills-hub scan` to refresh account skills and connectors.
+
+## Problems
+
+| Message | Fix |
+|---|---|
+| Missing config.json | Do steps 1 and 2 of the setup |
+| BLOCK ... private term | Reword the record in `private/curation.json` |
+| records waiting for approval | Run `approve`; edited wording must be approved again |
+| full testing points need a Verified status | Lower the testing points or record a passing run |

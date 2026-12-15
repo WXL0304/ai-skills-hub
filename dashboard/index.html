@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isaac's AI Skills Hub</title>
+<meta name="description" content="A maintained, searchable inventory of AI skills, workflows and projects.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-t="skip">Skip to content</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#overview">Isaac's AI Skills Hub</a>
+    <nav aria-label="Sections">
+      <a href="#library" data-t="navLibrary">Library</a>
+      <a href="#analytics" data-t="navAnalytics">Analytics</a>
+      <a href="#projects" data-t="navProjects">Projects</a>
+      <a href="#method" data-t="navMethod">Method</a>
+    </nav>
+    <div class="tools">
+      <button id="lang" type="button">中文</button>
+      <button id="theme" type="button" data-t="theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <p id="preview" class="notice" hidden data-t="preview">Private preview. These records have not been approved for publication.</p>
+  <p id="error" class="notice" role="alert" hidden></p>
+
+  <section id="overview">
+    <h1 data-t="title">AI skills, tracked and tested</h1>
+    <p class="lead" data-t="lead">The Claude skills available in my workspace and the workflows I have built with them. Official skills are credited to their authors, and only tested items are marked as verified.</p>
+    <dl id="tiles" class="tiles"></dl>
+  </section>
+
+  <section id="library">
+    <h2 data-t="navLibrary">Library</h2>
+    <div class="filters">
+      <label class="search"><span data-t="search">Search</span><input id="q" type="search" autocomplete="off"></label>
+      <label><span data-t="type">Type</span><select id="f-type"></select></label>
+      <label><span data-t="category">Category</span><select id="f-category"></select></label>
+      <label><span data-t="source">Source</span><select id="f-source"></select></label>
+      <label><span data-t="grade">Grade</span><select id="f-grade"></select></label>
+      <label><span data-t="status">Test status</span><select id="f-status"></select></label>
+      <label><span data-t="sort">Sort by</span><select id="sort"></select></label>
+    </div>
+    <p class="count"><span id="count" role="status"></span> <button id="reset" type="button" class="link" hidden data-t="reset">Clear filters</button></p>
+    <ul id="cards" class="cards"></ul>
+  </section>
+
+  <section id="analytics">
+    <h2 data-t="navAnalytics">Analytics</h2>
+    <div id="charts" class="charts"></div>
+  </section>
+
+  <section id="projects">
+    <h2 data-t="navProjects">Projects</h2>
+    <div id="project-list" class="projects"></div>
+  </section>
+
+  <section id="method">
+    <h2 data-t="navMethod">Method</h2>
+    <ul class="method">
+      <li data-t="m1">Skills, commands and workflows are counted separately.</li>
+      <li data-t="m2">A quality score needs written evidence in all six areas. Without it, an item stays unrated.</li>
+      <li data-t="m3">Verified means a real run passed. The test note says what was covered.</li>
+      <li data-t="m4">Official skills are tools I use, not my own work.</li>
+    </ul>
+  </section>
+</main>
+<footer class="wrap"><p><span data-t="updated">Last updated</span> <span id="updated"></span></p></footer>
+<script src="app.js"></script>
+</body>
+</html>

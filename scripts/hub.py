@@ -1,0 +1,163 @@
+"""One entry point for everyday maintenance (used by the /skills-hub skill).
+
+  python scripts/hub.py scan       read-only scan, then list what changed
+  python scripts/hub.py update     scan, classify, and refresh data/ with approved records only
+  python scripts/hub.py audit      validate data, check for secrets and private terms, run the tests
+  python scripts/hub.py preview    build the private preview (every candidate) and serve it locally
+  python scripts/hub.py report     write the private inventory report
+  python scripts/hub.py approve    show what is waiting; add --ids a,b or --all to approve it
+  python scripts/hub.py publish    show what would be published; add --confirm to commit and push
+"""
+import argparse
+import collections
+import functools
+import http.server
+import subprocess
+import sys
+import unittest
+
+import classify_skills
+import generate_dashboard
+import scan_skills
+import security_check
+import validate_inventory
+from common import DATA, REPO, load, private_dir, save_if_changed, sha, utf8_stdout
+
+PUBLISHED = ["README.md", "LICENSE", "CHANGELOG.md", ".gitignore", "config.example.json", "data", "skills",
+             "workflows", "docs", "scripts", "dashboard", "tests", ".github"]
+
+
+def git(*args, check=True):
+    r = subprocess.run(["git", "-C", str(REPO), *args], capture_output=True, text=True, encoding="utf-8")
+    if check and r.returncode:
+        sys.exit(f"git {args[0]} failed: {r.stderr.strip()}")
+    return r.stdout.strip()
+
+
+def update():
+    scan_skills.main()
+    return classify_skills.main([])
+
+
+def audit():
+    print("- data");     bad = validate_inventory.main([])
+    print("- security"); bad |= security_check.main([])
+    print("- tests")
+    suite = unittest.defaultTestLoader.discover(str(REPO / "tests"))
+    bad |= not unittest.TextTestRunner(verbosity=1).run(suite).wasSuccessful()
+    print("Audit passed." if not bad else "Audit FAILED.")
+    return int(bad)
+
+
+def build_preview():
+    private = private_dir()
+    classify_skills.main(["--preview"])
+    if validate_inventory.main([private / "preview-data"]) or security_check.main([private / "preview-data"]):
+        sys.exit("The preview data has problems; fix them before showing it.")
+    return generate_dashboard.build(private / "preview-data", private / "preview-site")
+
+
+def serve(folder, port):
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(folder))
+    print(f"Preview: http://127.0.0.1:{port}  (Ctrl+C to stop)")
+    http.server.ThreadingHTTPServer(("127.0.0.1", port), handler).serve_forever()
+
+
+def pending(records, approvals):
+    _, waiting = classify_skills.export(records, approvals, preview=False)
+    return waiting
+
+
+def approve(ids, everything):
+    private = private_dir()
+    records = {r["id"]: r for r in load(private / "inventory.json", [])}
+    approvals = load(private / "approvals.json", {})
+    waiting = pending(records.values(), approvals)
+    chosen = waiting if everything else [i for i in ids if i in waiting]
+    for i in set(ids) - set(waiting):
+        print("not waiting for approval:", i)
+    for i in chosen:
+        approvals[i] = sha(classify_skills.public_record(records[i]))
+    save_if_changed(private / "approvals.json", dict(sorted(approvals.items())))
+    print(f"Approved {len(chosen)}; still waiting: {len(waiting) - len(chosen)}")
+    for i in waiting:
+        if i not in chosen:
+            print("  waiting:", i)
+
+
+def report():
+    private = private_dir()
+    records = load(private / "inventory.json", [])
+    raw = load(private / "inventory.raw.json", {"limits": []})
+    active = [r for r in records if r["status"] == "active"]
+    lines = ["# Skill inventory report (private)", "",
+             f"Active assets: {len(active)}. Archived: {len(records) - len(active)}.", "",
+             "## By type and source", "", "| Type | Source | Count |", "|---|---|---:|"]
+    for (t, s), n in sorted(collections.Counter((r["asset_type"], r["source"]) for r in active).items()):
+        lines.append(f"| {t} | {s} | {n} |")
+    lines += ["", "## Assets", "", "| ID | Name | Category | Test status | Grade | Visibility |", "|---|---|---|---|---|---|"]
+    for r in active:
+        lines.append(f"| {r['id']} | {r['name']} | {r['category']} | {r['test_status']} | "
+                     f"{r['quality']['grade']} | {r['visibility']} |")
+    lines += ["", "## Duplicates and overlaps", ""]
+    lines += [f"- {d['kind']}: {d['a']} / {d['b']}" for d in load(private / "duplicates.json", [])] or ["- none"]
+    lines += ["", "## Access limits", ""] + ([f"- {x}" for x in raw["limits"]] or ["- none"])
+    out = private / "reports" / "inventory-report.md"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    print("Report written to", out)
+
+
+def publish(confirm):
+    update()
+    if audit():
+        sys.exit("Nothing was published.")
+    git("add", "--", *[p for p in PUBLISHED if (REPO / p).exists()])
+    diff = git("diff", "--cached", "--stat")
+    if not diff:
+        print("No changes to publish.")
+        return
+    print(diff)
+    if not confirm:
+        git("reset", "-q", check=False)
+        print("Dry run. Review the changes, then run again with --confirm to commit and push.")
+        return
+    if not git("remote"):
+        sys.exit("No remote is configured yet; see docs/user-guide.md.")
+    total = classify_skills.stats(load(DATA / "skills.public.json")["assets"])["total_skills"]
+    git("commit", "-m", f"Update public skills data ({total} skills)")
+    git("push", "-u", "origin", "HEAD")
+    print("Pushed. GitHub Actions validates the data and deploys the site.")
+
+
+def main():
+    utf8_stdout()
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("command", choices=["scan", "update", "audit", "preview", "report", "approve", "publish"])
+    ap.add_argument("--ids", default="")
+    ap.add_argument("--all", action="store_true")
+    ap.add_argument("--confirm", action="store_true")
+    ap.add_argument("--port", type=int, default=8787)
+    ap.add_argument("--build-only", action="store_true", help="preview: build without serving")
+    a = ap.parse_args()
+    if a.command == "scan":
+        scan_skills.main()
+    elif a.command == "update":
+        update()
+    elif a.command == "audit":
+        sys.exit(audit())
+    elif a.command == "preview":
+        folder = build_preview()
+        print("Built", folder)
+        if not a.build_only:
+            serve(folder, a.port)
+    elif a.command == "report":
+        report()
+    elif a.command == "approve":
+        approve([i for i in a.ids.split(",") if i], a.all)
+    elif a.command == "publish":
+        publish(a.confirm)
+
+
+if __name__ == "__main__":
+    main()
