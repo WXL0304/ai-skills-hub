@@ -190,7 +190,7 @@
         "grade": "Unrated"
       },
       "test_status": "Partially Tested",
-      "test_note": "2026-12-15: every local stage ran. Deployment has not been run yet.",
+      "test_note": "2026-12-15: every local stage ran, and the first deployment to GitHub Pages passed.",
       "last_updated": "2026-12-15",
       "documentation": "Unknown",
       "source_url": "Unknown",

@@ -1160,7 +1160,7 @@
         }
       },
       "test_status": "Partially Tested",
-      "test_note": "2026-12-15: scan, update, audit, preview and report ran on real data, and a repeat scan found no changes. Publishing to GitHub has not been run yet.",
+      "test_note": "2026-12-15: scan, update, audit, preview and report ran on real data, and a repeat scan found no changes. The publish command has not been run yet.",
       "last_updated": "2026-12-15",
       "documentation": "Unknown",
       "source_url": "Unknown"
