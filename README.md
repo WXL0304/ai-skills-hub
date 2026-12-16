@@ -1,12 +1,13 @@
 # AI Skills Hub
 
-![Project cover illustration](docs/cover.svg)
+[![Isaac AI Lab. Turning Ideas Into Intelligent Systems.](dashboard/assets/og/home.png)](https://wxl0304.github.io/ai-skills-hub/)
 
 The AI projects and Claude skills I build, the official skills I use, and what was tested, in one searchable dashboard.
 
 - **Dashboard:** [wxl0304.github.io/ai-skills-hub](https://wxl0304.github.io/ai-skills-hub/), built from `dashboard/`
 - **Data:** [`data/skills.public.json`](data/skills.public.json) and [`data/workflows.public.json`](data/workflows.public.json)
-- **Case studies:** [`docs/projects`](docs/projects)
+- **Case studies:** [on the site](https://wxl0304.github.io/ai-skills-hub/projects/), or as text in [`docs/projects`](docs/projects)
+- **Demo:** [39 seconds, no sound](https://wxl0304.github.io/ai-skills-hub/projects/#tour)
 
 ## Original skills
 
@@ -47,7 +48,7 @@ python scripts/hub.py --help
 python -m unittest discover tests
 ```
 
-See the [user guide](docs/user-guide.md), [architecture](docs/architecture.md), [method](docs/methodology.md) and [contributing notes](docs/contributing.md).
+See the [user guide](docs/user-guide.md), [maintenance guide](docs/maintenance.md), [architecture](docs/architecture.md), [design system](docs/design-system.md), [analytics](docs/analytics.md), [method](docs/methodology.md) and [contributing notes](docs/contributing.md).
 
 ## Limits
 
@@ -57,4 +58,4 @@ See the [user guide](docs/user-guide.md), [architecture](docs/architecture.md), 
 
 ## License
 
-Original code and text in this repository are under the [MIT License](LICENSE), except records marked "All rights reserved", which describe work whose source is not published here. Names of third-party products belong to their owners. This project is not affiliated with Anthropic.
+Original code and text in this repository are under the [MIT License](LICENSE), except records marked "All rights reserved", which describe work whose source is not published here. The fonts in `dashboard/assets/fonts` use the SIL Open Font License. Names of third-party products belong to their owners. This project is not affiliated with Anthropic.

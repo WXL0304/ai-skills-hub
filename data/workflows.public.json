@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "preview": false,
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "assets": [
     {
       "id": "wf-activity-book-production",
@@ -100,7 +100,66 @@
           "替换低分辨率插图",
           "将图书设置与脚本分离"
         ],
-        "repo": "https://github.com/WXL0304/ai-publishing-pipeline"
+        "repo": "https://github.com/WXL0304/ai-publishing-pipeline",
+        "status": "Working prototype",
+        "headline": "Three 64-page interiors passed the print-rule checks",
+        "headline_zh": "三本 64 页内页通过印刷规则检查",
+        "layers": [
+          [
+            "Plan",
+            "Every puzzle is written as data"
+          ],
+          [
+            "Draw",
+            "Art is generated, then cleaned into line art"
+          ],
+          [
+            "Lay out",
+            "ReportLab places art, checklists and answers"
+          ],
+          [
+            "Check",
+            "A script reads the finished PDF against print rules"
+          ],
+          [
+            "Approve",
+            "A person signs off each book"
+          ]
+        ],
+        "layers_zh": [
+          [
+            "规划",
+            "每个谜题先写成数据"
+          ],
+          [
+            "绘制",
+            "生成插图并清理为线稿"
+          ],
+          [
+            "排版",
+            "ReportLab 排入插图、清单和答案"
+          ],
+          [
+            "检查",
+            "脚本按印刷规则读取成品 PDF"
+          ],
+          [
+            "批准",
+            "每本书由人工签字确认"
+          ]
+        ],
+        "media": [
+          {
+            "src": "publishing-pages.webp",
+            "alt": "A puzzle page and its answer page from the public sample book",
+            "alt_zh": "公开示例书中的一页谜题和对应答案"
+          },
+          {
+            "src": "publishing-check.webp",
+            "alt": "Terminal output: the sample book is built and passes the print check",
+            "alt_zh": "终端输出：生成示例书并通过印刷检查"
+          }
+        ]
       }
     },
     {
@@ -199,7 +258,66 @@
           "为公开演示增加更多画面类型"
         ],
         "repo": "https://github.com/WXL0304/ai-explainer-studio",
-        "demo": "https://wxl0304.github.io/demos/explainer.html"
+        "demo": "https://wxl0304.github.io/demos/explainer.html",
+        "status": "Working prototype",
+        "headline": "One storyboard becomes 4 animated pages and 2 subtitle files",
+        "headline_zh": "一份分镜生成 4 个动画页面和 2 个字幕文件",
+        "layers": [
+          [
+            "Storyboard",
+            "One JSON file holds every language"
+          ],
+          [
+            "Voice",
+            "Text to speech runs on the computer"
+          ],
+          [
+            "Animate",
+            "A skia-python engine draws each scene"
+          ],
+          [
+            "Combine",
+            "FFmpeg joins picture, voice and subtitles"
+          ],
+          [
+            "Check",
+            "A report lists overflow and timing problems"
+          ]
+        ],
+        "layers_zh": [
+          [
+            "分镜",
+            "一个 JSON 文件包含所有语言"
+          ],
+          [
+            "配音",
+            "本机运行语音合成"
+          ],
+          [
+            "动画",
+            "skia-python 引擎绘制每个场景"
+          ],
+          [
+            "合成",
+            "FFmpeg 合并画面、配音和字幕"
+          ],
+          [
+            "检查",
+            "报告列出溢出和时间问题"
+          ]
+        ],
+        "media": [
+          {
+            "src": "explainer-scenes.webp",
+            "alt": "The same storyboard as a wide English page and a tall Chinese page",
+            "alt_zh": "同一份分镜生成的英文横屏页面和中文竖屏页面"
+          },
+          {
+            "src": "explainer-check.webp",
+            "alt": "Terminal output: both languages pass the layout and timing checks",
+            "alt_zh": "终端输出：两种语言都通过排版和时间检查"
+          }
+        ]
       }
     },
     {
@@ -297,7 +415,66 @@
           "用同一题库测试向量检索",
           "在多次真实会议中测量效果"
         ],
-        "repo": "https://github.com/WXL0304/local-meeting-copilot"
+        "repo": "https://github.com/WXL0304/local-meeting-copilot",
+        "status": "Working prototype",
+        "headline": "Right answer ranked first for 39 of 45 invented questions",
+        "headline_zh": "45 道虚构问题中，39 道首选正确",
+        "layers": [
+          [
+            "Capture",
+            "Meetingly records and transcribes on the computer"
+          ],
+          [
+            "Decide",
+            "A Python proxy checks whether a question was asked"
+          ],
+          [
+            "Find",
+            "BM25 search over approved answer cards"
+          ],
+          [
+            "Word",
+            "A local 7B model drafts the reply"
+          ],
+          [
+            "Guard",
+            "Numbers and phrases without support are removed"
+          ]
+        ],
+        "layers_zh": [
+          [
+            "采集",
+            "Meetingly 在本机录音和转写"
+          ],
+          [
+            "判断",
+            "Python 代理判断是否有人提问"
+          ],
+          [
+            "检索",
+            "用 BM25 搜索已批准的回答"
+          ],
+          [
+            "起草",
+            "本地 7B 模型组织语言"
+          ],
+          [
+            "核查",
+            "剔除没有依据的数字和表述"
+          ]
+        ],
+        "media": [
+          {
+            "src": "meeting-answers.webp",
+            "alt": "Terminal output: one question gets an approved answer, another gets a polite fallback",
+            "alt_zh": "终端输出：一个问题得到已批准的回答，另一个得到礼貌的缓答"
+          },
+          {
+            "src": "meeting-evaluation.webp",
+            "alt": "Terminal output of the 45-question evaluation, with the six misses listed",
+            "alt_zh": "45 题评估的终端输出，列出六个答错的问题"
+          }
+        ]
       }
     },
     {
@@ -391,7 +568,61 @@
           "增加每月质量报告"
         ],
         "repo": "https://github.com/WXL0304/ai-skills-hub",
-        "demo": "https://wxl0304.github.io/ai-skills-hub/"
+        "demo": "https://wxl0304.github.io/ai-skills-hub/",
+        "status": "Released",
+        "headline": "Every public record is approved word by word",
+        "headline_zh": "每条公开记录都逐字批准",
+        "layers": [
+          [
+            "Scan",
+            "Read-only scan of chosen folders"
+          ],
+          [
+            "Review",
+            "Records are classified and scored from evidence"
+          ],
+          [
+            "Protect",
+            "Secrets, personal paths and private terms are blocked"
+          ],
+          [
+            "Approve",
+            "The owner approves the exact wording"
+          ],
+          [
+            "Publish",
+            "GitHub Actions tests, builds and deploys"
+          ]
+        ],
+        "layers_zh": [
+          [
+            "扫描",
+            "只读扫描指定目录"
+          ],
+          [
+            "审核",
+            "依据证据分类和评分"
+          ],
+          [
+            "保护",
+            "拦截密钥、个人路径和隐私词"
+          ],
+          [
+            "批准",
+            "由所有者批准准确文字"
+          ],
+          [
+            "发布",
+            "GitHub Actions 测试、构建并部署"
+          ]
+        ],
+        "media": [
+          {
+            "src": "hub-checks.webp",
+            "alt": "Terminal output of the data, privacy and skill checks",
+            "alt_zh": "数据、隐私和技能检查的终端输出"
+          }
+        ]
       }
     }
   ]

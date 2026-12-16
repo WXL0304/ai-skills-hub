@@ -1,0 +1,520 @@
+"""Page templates for Isaac AI Lab. Pure functions: public data in, HTML out (standard library only).
+
+Every page exists in English at / and in Chinese at /zh/. Text comes from the approved data files and is
+escaped on the way in. The pages work without JavaScript; app.js adds filters, copy buttons and the theme.
+"""
+import json
+from html import escape
+
+from common import REPO
+
+REPO_URL = "https://github.com/WXL0304/ai-skills-hub"
+LAB = "Isaac AI Lab"
+NAV = [("", "Overview", "概览"), ("skills/", "Skills", "技能"), ("projects/", "Projects", "项目"), ("workflows/", "Workflows", "工作流"),
+       ("research/", "Research", "研究"), ("activity/", "Activity", "动态"), ("about/", "About", "关于")]
+POSITION = ("AI Automation, Business Intelligence, Project Management, and Applied AI Research.", "AI 自动化、商业智能、项目管理与应用型 AI 研究。")
+ZH = {
+    "Working prototype": "可运行原型", "Released": "已发布", "In development": "开发中", "Planned": "计划中", "Archived": "已归档", "Next": "下一步", "On hold": "暂缓",
+    "Verified": "已验证", "Partially Tested": "部分测试", "Untested": "未测试", "Failed": "失败", "Blocked": "受阻",
+    "Official": "官方", "Custom": "原创", "Third-Party": "第三方", "Unknown": "未知", "Unrated": "未评级", "All rights reserved": "保留所有权利",
+    "Release": "版本发布", "New skill": "新技能", "Milestone": "项目里程碑", "Research": "研究文章", "Test result": "测试结果",
+    "clarity": "明确性", "reusability": "可复用性", "automation": "自动化", "documentation": "文档", "testing": "测试", "safety": "安全",
+}
+
+
+class Page:
+    """Language, link depth and escaping for one page."""
+
+    def __init__(self, lang, path, base, version):
+        self.zh, self.base, self.version = lang == "zh", base, version
+        self.home = "../" * path.count("/")                 # this language's home page
+        self.root = self.home + ("../" if self.zh else "")  # files shared by both languages
+
+    def t(self, en, zh=None):
+        return escape((ZH.get(en, en) if zh is None else zh) if self.zh else en)
+
+    def raw(self, o, key):
+        return (self.zh and o.get(key + "_zh")) or o.get(key) or ""
+
+    def v(self, o, key):
+        return escape(str(self.raw(o, key)))
+
+    def url(self, path):
+        return self.home + path or "./"
+
+    def asset(self, name):
+        return f"{self.root}assets/{name}?v={self.version}"
+
+    def icon(self, name):
+        return f'<svg class="icon" aria-hidden="true"><use href="{self.asset("icons.svg")}#{name}"/></svg>'
+
+    def out(self, url, text, event="", cls=""):
+        return f'<a{attr("class", cls)} href="{escape(url)}" rel="noopener"{attr("data-event", event)}>{text}</a>'
+
+
+# Small helpers
+
+def attr(name, value):
+    return f' {name}="{value}"' if value else ""
+
+
+def tone(value):
+    return value.split()[0].lower()
+
+
+def slug(w):
+    return w["id"].removeprefix("wf-")
+
+
+def when(o):
+    return f'<time datetime="{o["date"]}">{o["date"]}</time>' if o.get("date") else ""
+
+
+def score_text(p, a):
+    q = a["quality"]
+    return p.t("Unrated") if q["score"] is None else f"{q['grade']} {q['score']}"
+
+
+def bullets(items):
+    return "<ul>" + "".join(f"<li>{escape(x)}</li>" for x in items) + "</ul>"
+
+
+def status(p, value):
+    return f'<span class="status s-{tone(value)}">{p.t(value)}</span>'
+
+
+def tested(p, a):
+    return f'<span class="t-{tone(a["test_status"])}">{p.t(a["test_status"])}</span>'
+
+
+def section(title, body, more_link="", ident=""):
+    return f'<section{attr("id", ident)}><div class="head"><h2>{title}</h2>{more_link}</div>{body}</section>'
+
+
+def intro(title, text):
+    return f'<div class="intro"><h1>{title}</h1><p>{text}</p></div>'
+
+
+def more(p, path, en, zh):
+    return f'<a class="more" href="{p.url(path)}">{p.t(en, zh)}{p.icon("arrow")}</a>'
+
+
+def picture(p, media, first=False, alt=None):
+    text = p.v(media, "alt") if alt is None else alt
+    return (f'<img src="{p.asset("media/" + media["src"])}" alt="{text}" width="1200" height="750" '
+            f'{"fetchpriority" if first else "loading"}="{"high" if first else "lazy"}" decoding="async">')
+
+
+def count_en(n, word):
+    return f"{n} {word}{'' if n == 1 else 's'}"
+
+
+def count(p, n, en, zh):
+    return p.t(count_en(n, en), f"{n} {zh}")
+
+
+def install_command(a):
+    """Only for skills whose source and license are in this repository."""
+    folder = REPO / "skills" / a["name"]
+    ours = a["source"] == "Custom" and a["license"] == "MIT" and a["source_url"] == f"{REPO_URL}/tree/main/skills/{a['name']}"
+    if ours and (folder / "SKILL.md").exists():
+        return f"git clone --depth 1 {REPO_URL}.git && mkdir -p ~/.claude/skills && cp -r ai-skills-hub/skills/{a['name']} ~/.claude/skills/"
+    return None
+
+
+# Activity: dated events taken only from published releases, recorded tests, skill versions, notes and milestones
+
+def activity(d):
+    names = {a["id"]: a["name"] for a in d["skills"] + d["workflows"]}
+    out = []
+
+    def add(kind, date, name, text, url, name_zh=None, text_zh=None):
+        out.append({"kind": kind, "date": date, "name": name, "name_zh": name_zh, "text": text, "text_zh": text_zh, "url": url})
+    for r in d["releases"]:
+        add("Release", r["date"], f"{r['repo']} {r['tag']}", "Published on GitHub.", r["url"], None, "已在 GitHub 发布。")
+    for m in d["site"].get("milestones", []):
+        add("Milestone", m["date"], m["name"], m["summary"], f"projects/{m['project'].removeprefix('wf-')}/", m.get("name_zh"), m.get("summary_zh"))
+    for k in d["site"].get("knowledge", []):
+        if k.get("date"):
+            add("Research", k["date"], k["name"], k["summary"], k["url"], k.get("name_zh"), k.get("summary_zh"))
+    for a in d["skills"]:
+        if install_command(a):
+            add("New skill", a["last_updated"], f"{a['name']} {a['version']}", a["description"], f"skills/#{a['id']}", None, a.get("description_zh"))
+    for e in d["evaluations"]:
+        if e["id"] in names:
+            add("Test result", e["date"], names[e["id"]], f"{e['passed']} of {e['tests']} automated tests passed.", f"skills/#{e['id']}",
+                None, f"{e['tests']} 项自动测试中通过 {e['passed']} 项。")
+    return sorted(out, key=lambda x: x["date"], reverse=True)
+
+
+def feed(p, items, heading="h3"):
+    def row(i):
+        name = p.v(i, "name")
+        link = p.out(i["url"], name, "activity-out") if i["url"].startswith("https://") else f'<a href="{p.url(i["url"])}">{name}</a>'
+        return (f'<li data-kind="{i["kind"]}">{when(i)}<span class="kind">{p.t(i["kind"])}</span>'
+                f'<div><{heading}>{link}</{heading}><p>{p.v(i, "text")}</p></div></li>')
+    return '<ol class="feed">' + "".join(map(row, items)) + "</ol>"
+
+
+def knowledge(p, items):
+    return '<ul class="notes">' + "".join(
+        f'<li><h3>{p.out(k["url"], p.v(k, "name"), "research-out")}</h3><p>{p.v(k, "summary")}</p>{when(k)}</li>' for k in items) + "</ul>"
+
+
+def roadmap(p, items):
+    return '<ul class="notes">' + "".join(f'<li>{status(p, r["status"])}<h3>{p.v(r, "name")}</h3><p>{p.v(r, "summary")}</p></li>' for r in items) + "</ul>"
+
+
+def flow(p, steps, label):
+    return f'<ol class="flow" aria-label="{label}">' + "".join(f"<li>{escape(s)}</li>" for s in steps) + "</ol>"
+
+
+# Overview
+
+def stats_strip(p, s):
+    items = [(s["total_skills"], "skills tracked", "个技能已收录"), (s["custom_skills"], "built here", "个原创技能"),
+             (s["verified_skills"], "verified by a real run", "个经实际运行验证"), (s["active_workflows"], "active workflows", "个在用工作流")]
+    return '<dl class="stats">' + "".join(f"<div><dt>{p.t(en, zh)}</dt><dd>{n}</dd></div>" for n, en, zh in items) + "</dl>"
+
+
+def project_card(p, w, caps="", level="h3", shot_no=0):
+    pr, link = w["project"], p.url(f"projects/{slug(w)}/")
+    shot = f'<a class="shot" href="{link}" tabindex="-1" aria-hidden="true">{picture(p, pr["media"][min(shot_no, len(pr["media"]) - 1)], alt="")}</a>' if pr.get("media") else ""
+    return (f'<article class="project"{attr("data-caps", caps)}>{shot}<div>{status(p, pr.get("status", "In development"))}'
+            f'<{level}><a href="{link}" data-event="project/{slug(w)}">{p.v(w, "name")}</a></{level}><p>{p.v(w, "description")}</p><p class="proof">{p.v(pr, "headline")}</p></div></article>')
+
+
+def overview(p, d):
+    cases, caps, ids = d["cases"], d["site"].get("capabilities", []), capability_ids(d)
+    media = next((w["project"]["media"][0] for w in cases if w["id"] == "wf-local-meeting-copilot" and w["project"].get("media")), None)
+    caption = p.t("Real output from the local meeting copilot, with invented data.", "本地会议助手的真实输出，使用虚构数据。")
+    figure = f"<figure>{picture(p, media, True)}<figcaption>{caption}</figcaption></figure>" if media else ""
+    out = [f'<div class="hero"><div class="wrap"><div><h1 lang="en">Turning Ideas Into Intelligent Systems.</h1>'
+           f'<p>{p.t(*POSITION)} {p.t("Every project shows what was tested and what was not.", "每个项目都写明测试了什么、哪些还没有测试。")}</p>'
+           f'<p class="actions"><a class="button" href="{p.url("projects/")}">{p.t("See the projects", "查看项目")}</a>'
+           f'<a class="button quiet" href="{p.url("skills/")}">{p.t("Browse the skills", "浏览技能")}</a></p></div>{figure}</div></div>',
+           f'<div class="wrap">{stats_strip(p, d["stats"])}']
+    if cases:
+        out.append(section(p.t("Featured projects", "精选项目"), '<div class="bento">' + "".join(project_card(p, w, shot_no=int(w["project"].get("media", [None])[0] is media)) for w in cases) + "</div>",
+                           more(p, "projects/", "All projects", "全部项目"), "projects"))
+    own = [a for a in d["skills"] if install_command(a)] or d["skills"][:4]
+    rows = "".join(f'<li><h3><a href="{p.url("skills/")}#{a["id"]}">{escape(a["name"])}</a></h3><p>{p.v(a, "description")}</p>{tested(p, a)}</li>' for a in own)
+    n = d["stats"]["total_skills"]
+    out.append(section(p.t("Skills library", "技能库"), f'<ul class="rows">{rows}</ul>', more(p, "skills/", f"Search all {n} skills", f"搜索全部 {n} 个技能"), "library"))
+    if caps:
+        out.append(section(p.t("Capability overview", "能力概览"), '<ul class="caps">' + "".join(
+            f'<li><h3><a href="{p.url("projects/")}#{ids[c["name"]]}">{p.v(c, "name")}</a></h3><p>{p.v(c, "summary")}</p>'
+            f'<p class="num">{count(p, len(c["projects"]), "project", "个项目")}{p.t(", ", "，")}{count(p, len(c["skills"]), "skill", "个技能")}</p></li>' for c in caps) + "</ul>", "", "capabilities"))
+    recent = {}
+    for a in activity(d):              # the newest entry of each kind, so the short list shows real variety
+        recent.setdefault(a["kind"], a)
+    out.append('<div class="pair">' + section(p.t("Recent activity", "最近动态"), feed(p, list(recent.values())), more(p, "activity/", "All activity", "全部动态"), "activity")
+               + section(p.t("Latest research", "最新研究"), knowledge(p, d["site"].get("knowledge", [])[:2]), more(p, "research/", "All research", "全部研究"), "research") + "</div>")
+    tiles = (("workflows/", "flow", "Workflows", "工作流", "Step by step, from input to output", "从输入到输出的每一步"),
+             ("research/#evaluation", "check", "Test evidence", "测试证据", "What was run and what passed", "运行了什么，通过了什么"),
+             ("activity/#roadmap", "clock", "Roadmap", "路线图", "What comes next and what is on hold", "接下来做什么，哪些暂缓"),
+             ("about/", "person", "About", "关于", "Who builds this and how it is reviewed", "由谁开发，如何审核"))
+    out.append(section(p.t("Explore more", "继续浏览"), '<ul class="explore">' + "".join(
+        f'<li><a href="{p.url(u)}">{p.icon(i)}<span><strong>{p.t(en, zh)}</strong>{p.t(a, b)}</span></a></li>' for u, i, en, zh, a, b in tiles) + "</ul>") + "</div>")
+    return "".join(out)
+
+
+# Skills
+
+def skill_item(p, a, cats, tests):
+    cmd, q = install_command(a), a["quality"]
+    rows = [(p.t("How to call it", "调用方式"), f"<code>{escape(a['command'])}</code>" if a["command"].startswith("/") else p.t(a["command"]))]
+    rows += [(p.t(en, zh), p.v(a, key)) for en, zh, key in (("Input", "输入", "input"), ("Output", "输出", "output")) if p.raw(a, key) not in ("", "Unknown")]
+    if a["dependencies"]:
+        rows.append((p.t("Needs", "依赖"), escape(", ".join(a["dependencies"]))))
+    rows += [(p.t("Author", "作者"), escape(a["author"])), (p.t("Version", "版本"), p.t(a["version"])), (p.t("License", "许可"), p.t(a["license"]))]
+    if a["id"] in tests:
+        e = tests[a["id"]]
+        rows.append((p.t("Automated tests", "自动测试"), p.t(f"{e['passed']} of {e['tests']} passed on {e['date']}", f"{e['date']} 通过 {e['passed']}/{e['tests']}")))
+    if a.get("test_note"):
+        rows.append((p.t("What was run", "运行内容"), p.v(a, "test_note")))
+    if q.get("dimensions"):
+        rows.append((p.t("Score details", "评分明细"), ", ".join(f"{p.t(k)} {v}" for k, v in q["dimensions"].items())))
+    if a["source_url"].startswith("https://"):
+        rows.append((p.t("Source", "来源"), p.out(a["source_url"], p.t("View the source", "查看来源"), f"skill-source/{a['name']}")))
+    install = "" if not cmd else (
+        f'<p class="label">{p.t("Install (macOS, Linux or Git Bash)", "安装（macOS、Linux 或 Git Bash）")}</p><div class="command"><code>{escape(cmd)}</code>'
+        f'<button type="button" data-copy="{escape(cmd)}" data-event="copy/{a["name"]}">{p.icon("copy")}<span>{p.t("Copy", "复制")}</span></button></div>')
+    words = " ".join([a["name"], a["description"], a.get("description_zh", ""), *a["tags"], *a["use_cases"]]).lower()
+    updated = "" if a["last_updated"] == "Unknown" else a["last_updated"]
+    return (f'<li id="{a["id"]}" class="skill" data-name="{escape(a["name"])}" data-text="{escape(words)}" data-category="{a["category"]}" data-source="{a["source"]}" '
+            f'data-status="{a["test_status"]}" data-score="{-1 if q["score"] is None else q["score"]}" data-updated="{updated}">'
+            f'<h2>{escape(a["name"])}</h2><p>{p.v(a, "description")}</p>'
+            f'<p class="facts"><span class="src-{a["source"].lower()}">{p.t(a["source"])}</span>{tested(p, a)}<span>{p.v(cats[a["category"]], "name")}</span><span>{score_text(p, a)}</span></p>'
+            f'<details data-event="skill/{a["name"]}"><summary>{p.t("Details", "详情")}<span class="sr"> {escape(a["name"])}</span></summary>{install}'
+            f'<dl>{"".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in rows)}</dl></details></li>')
+
+
+def skills_page(p, d):
+    cats, tests = {c["id"]: c for c in d["categories"]}, {e["id"]: e for e in d["evaluations"]}
+    items = sorted(d["skills"], key=lambda a: (not install_command(a), a["source"] != "Custom", a["name"]))
+    everything = ("", p.t("All", "全部"))
+
+    def select(ident, label, options):
+        return f'<label><span>{label}</span><select id="{ident}">' + "".join(f'<option value="{escape(v)}">{t}</option>' for v, t in options) + "</select></label>"
+
+    def present(key, order):
+        return [v for v in order if any(a[key] == v for a in items)]
+
+    def view(name, pressed, label):
+        return f'<button type="button" data-view="{name}" aria-pressed="{pressed}">{p.icon(name)}<span class="sr">{label}</span></button>'
+    filters = ('<div class="filters" id="filters">'
+               f'<label class="search"><span>{p.t("Search", "搜索")}</span><input id="q" type="search" autocomplete="off" placeholder="{p.t("Name, task or tag", "名称、用途或标签")}"></label>'
+               + select("f-category", p.t("Category", "分类"), [everything] + [(c, p.v(cats[c], "name")) for c in present("category", list(cats))])
+               + select("f-source", p.t("Source", "来源"), [everything] + [(s, p.t(s)) for s in present("source", ["Custom", "Official", "Third-Party"])])
+               + select("f-status", p.t("Verification", "验证状态"), [everything] + [(s, p.t(s)) for s in present("test_status", ["Verified", "Partially Tested", "Untested", "Failed", "Blocked"])])
+               + select("sort", p.t("Sort by", "排序"), [("", p.t("Original first", "原创优先")), ("name", p.t("Name", "名称")), ("score", p.t("Score", "评分")), ("updated", p.t("Last updated", "更新时间"))])
+               + f'<div class="views" role="group" aria-label="{p.t("Layout", "布局")}">{view("grid", "true", p.t("Grid view", "网格视图"))}{view("list", "false", p.t("List view", "列表视图"))}</div></div>')
+    n, skills = len(items), sum(a["asset_type"] == "Skill" for a in items)
+    total = p.t(f"{count_en(skills, 'skill')} and {count_en(n - skills, 'command')}.", f"{skills} 个技能和 {n - skills} 个命令。") + " "
+    lead = total + p.t("Original skills come first. Official skills are tools I use; they are credited to their authors and link to the original source where one is public.",
+               "原创技能排在前面。官方技能是我使用的工具，均注明作者；有公开来源的会附上链接。")
+    return (f'<div class="wrap">{intro(p.t("Skills library", "技能库"), lead)}{filters}'
+            f'<p class="count"><span id="count" role="status" data-text="{p.t("Showing {n} of {all}", "显示 {n} / {all} 项")}">{p.t(f"Showing {n} of {n}", f"显示 {n} / {n} 项")}</span> '
+            f'<button id="reset" type="button" class="plain" hidden>{p.t("Clear filters", "清除筛选")}</button></p>'
+            f'<ul id="skills" class="skills" data-view="grid">{"".join(skill_item(p, a, cats, tests) for a in items)}</ul>'
+            f'<p id="none" class="none" hidden>{p.t("No skill matches. Try fewer words or clear the filters.", "没有匹配的技能。请减少关键词或清除筛选。")}</p></div>')
+
+
+# Projects
+
+def capability_ids(d):
+    return {c["name"]: f"cap-{i}" for i, c in enumerate(d["site"].get("capabilities", []), 1)}
+
+
+def chips(ident, key, label, options):
+    return f'<div class="chips" id="{ident}" role="group" aria-label="{label}">' + "".join(
+        f'<button type="button" aria-pressed="{"true" if not v else "false"}" data-{key}="{v}">{t}</button>' for v, t in options) + "</div>"
+
+
+def projects_page(p, d):
+    ids, caps, by = capability_ids(d), d["site"].get("capabilities", []), {a["id"]: a for a in d["skills"] + d["workflows"]}
+
+    def listing(title, items):
+        return f"<div><h4>{title}</h4>" + (f"<ul>{''.join(items)}</ul>" if items else f'<p>{p.t("None yet", "暂无")}</p>') + "</div>"
+
+    def capability(c):
+        pr = [f'<li><a href="{p.url(f"projects/{slug(by[i])}/")}">{p.v(by[i], "name")}</a></li>' for i in c["projects"]]
+        sk = [f'<li><a href="{p.url("skills/")}#{i}">{escape(by[i]["name"])}</a></li>' for i in c["skills"]]
+        uses = [f"<li>{escape(u)}</li>" for u in p.raw(c, "uses")]
+        return (f'<article id="{ids[c["name"]]}" class="cap"><div><h3>{p.v(c, "name")}</h3><p>{p.v(c, "summary")}</p></div>'
+                f'{listing(p.t("Projects", "项目"), pr)}{listing(p.t("Skills", "技能"), sk)}{listing(p.t("Business uses", "业务用途"), uses)}</article>')
+    cards = "".join(project_card(p, w, " ".join(ids[c["name"]] for c in caps if w["id"] in c["projects"]), "h2") for w in d["cases"])
+    out = [intro(p.t("Projects", "项目"), p.t("Each project has its own page with the problem, the design, real output, test results and limits.", "每个项目都有独立页面，包含问题、设计、真实输出、测试结果和局限。")),
+           chips("cap-filter", "cap", p.t("Filter by capability", "按能力筛选"), [("", p.t("All projects", "全部项目"))] + [(ids[c["name"]], p.v(c, "name")) for c in caps if c["projects"]]),
+           f'<div class="bento" id="project-list">{cards}</div>']
+    tour = d["site"].get("tour")
+    if tour:
+        out.append(section(p.t("Watch the demos", "观看演示"),
+                           f'<video controls preload="none" playsinline width="1280" height="720" poster="{p.asset("media/tour.webp")}" data-event="demo/tour" aria-describedby="tour-note">'
+                           f'<source src="{p.asset("media/tour.mp4")}" type="video/mp4"></video><p id="tour-note" class="caption">{p.v(tour, "text")}</p>', "", "tour"))
+    if caps:
+        out.append(section(p.t("Capability map", "能力地图"), "".join(map(capability, caps)), "", "capabilities"))
+    planned = [r for r in d["site"].get("roadmap", []) if r["status"] == "Planned"]
+    if planned:
+        out.append(section(p.t("Planned projects", "计划中的项目"), roadmap(p, planned)))
+    return f'<div class="wrap">{"".join(out)}</div>'
+
+
+def project_page(p, d, w):
+    pr, name = w["project"], slug(w)
+    release = next((r for r in d["releases"] if pr.get("repo", "").endswith("/" + r["repo"])), None)
+    buttons = ""
+    if pr.get("demo"):
+        buttons += p.out(pr["demo"], p.t("Open the demo", "打开演示"), f"demo/{name}", "button")
+    if pr.get("repo"):
+        buttons += p.out(pr["repo"], p.t("View on GitHub", "在 GitHub 查看"), f"github/{name}", "button quiet")
+    if pr.get("demo"):
+        demo = f'<p>{p.out(pr["demo"], p.t("Open the live demo", "打开在线演示"), f"demo/{name}")}</p>'
+    else:
+        note = p.t("There is no hosted demo, because this project runs on a local computer. The public repository has a version with invented data that you can run yourself.",
+                   "没有在线演示，因为该项目在本地电脑上运行。公开仓库中有使用虚构数据的版本，可自行运行。")
+        demo = f'<p>{note} {p.out(pr["repo"], p.t("Get the code", "获取代码"), f"github/{name}")}</p>'
+    media = pr.get("media", [])
+    shots = "".join(f'<figure>{picture(p, m)}<figcaption>{p.v(m, "alt")}</figcaption></figure>' for m in media[1:])
+    layers = '<ol class="layers">' + "".join(f"<li><strong>{escape(a)}</strong><span>{escape(b)}</span></li>" for a, b in p.raw(pr, "layers")) + "</ol>"
+    facts = [(p.t("Status", "状态"), p.t(pr.get("status", "In development"))), (p.t("Built with", "使用技术"), escape(", ".join(w["dependencies"]))),
+             (p.t("Input", "输入"), p.v(w, "input")), (p.t("Output", "输出"), p.v(w, "output"))]
+    if release:
+        facts.append((p.t("Public version", "公开版本"), p.out(release["url"], f"{release['tag']} ({release['date']})", f"github/{name}")))
+    parts = [(p.t("Business problem", "业务问题"), f'<p>{p.v(pr, "problem")}</p>'), (p.t("Solution", "解决方案"), f'<p>{p.v(pr, "solution")}</p>'),
+             (p.t("Architecture", "架构"), f'<p>{p.v(pr, "architecture")}</p>{layers}'),
+             (p.t("Workflow", "工作流程"), flow(p, p.raw(pr, "workflow"), p.t("Workflow", "工作流程"))),
+             (p.t("Screenshots", "运行截图"), shots), (p.t("Demo", "演示"), demo),
+             (p.t("Test results", "测试结果"), bullets(p.raw(pr, "results")) + f'<p class="caption">{p.v(w, "test_note")}</p>'),
+             (p.t("Business impact", "业务价值"), f'<p>{p.v(pr, "impact")}</p>'), (p.t("Limitations", "局限"), bullets(p.raw(pr, "limitations"))),
+             (p.t("Next steps", "后续改进"), bullets(p.raw(pr, "future")))]
+    hero = picture(p, media[0], True, "") if media else ""
+    return (f'<div class="casehero"><div class="wrap"><p class="crumb"><a href="{p.url("projects/")}">{p.t("Projects", "项目")}</a></p>'
+            f'<div><div>{status(p, pr.get("status", "In development"))}<h1>{p.v(w, "name")}</h1><p>{p.v(w, "description")}</p><p class="actions">{buttons}</p></div>{hero}</div></div></div>'
+            f'<div class="wrap case"><aside><dl>{"".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in facts)}</dl></aside><div>'
+            + "".join(f"<section><h2>{a}</h2>{b}</section>" for a, b in parts if b) + "</div></div>")
+
+
+# Workflows, research, activity, about
+
+def workflows_page(p, d):
+    def one(w):
+        rows = ((p.t("Input", "输入"), p.v(w, "input")), (p.t("Output", "输出"), p.v(w, "output")), (p.t("Test status", "测试状态"), p.t(w["test_status"])))
+        return section(p.v(w, "name"), f'<p>{p.v(w, "description")}</p>{flow(p, p.raw(w["project"], "workflow"), p.v(w, "name"))}'
+                       f'<dl class="io">{"".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in rows)}</dl>',
+                       f'<a class="more" href="{p.url(f"projects/{slug(w)}/")}">{p.t("Project page", "项目页面")}<span class="sr"> {p.v(w, "name")}</span>{p.icon("arrow")}</a>', slug(w))
+    lead = p.t("How each system moves from input to output, and where a person decides.", "每个系统如何从输入走到输出，以及在哪一步由人决定。")
+    return f'<div class="wrap">{intro(p.t("Workflows", "工作流"), lead)}{"".join(map(one, d["cases"]))}</div>'
+
+
+def bars(rows, total):
+    def one(label, n):
+        return (f'<tr><th scope="row">{label}</th><td><svg aria-hidden="true"><rect class="track" width="100%" height="100%" rx="3"/>'
+                f'<rect class="fill" width="{n / max(total, 1) * 100:.1f}%" height="100%" rx="3"/></svg></td><td>{n}</td></tr>')
+    return '<table class="bars"><tbody>' + "".join(one(*r) for r in rows) + "</tbody></table>"
+
+
+def research_page(p, d):
+    tests = {e["id"]: e for e in d["evaluations"]}
+    skills = [a for a in d["skills"] if a["asset_type"] == "Skill"]
+    rows = sorted((a for a in d["skills"] if a["quality"]["score"] is not None or a["id"] in tests), key=lambda a: (-(a["quality"]["score"] or 0), a["name"]))
+
+    def line(a):
+        e = tests.get(a["id"])
+        passed = f"{e['passed']}/{e['tests']}" if e else "-"
+        return (f'<tr><th scope="row"><a href="{p.url("skills/")}#{a["id"]}">{escape(a["name"])}</a></th><td>{tested(p, a)}</td><td>{score_text(p, a)}</td>'
+                f'<td>{passed}</td><td>{p.v(a, "test_note") or "-"}</td></tr>')
+    head = "".join(f'<th scope="col">{h}</th>' for h in (p.t("Skill", "技能"), p.t("Status", "状态"), p.t("Score", "评分"), p.t("Automated tests", "自动测试"), p.t("What was run", "运行内容")))
+    table = (f'<div class="scroll" tabindex="0" role="region" aria-label="{p.t("Test evidence", "测试证据")}"><table><thead><tr>{head}</tr></thead>'
+             f'<tbody>{"".join(map(line, rows))}</tbody></table></div>')
+    method = "".join(f"<li>{p.t(en, zh)}</li>" for en, zh in (
+        ("Verified means a real run passed. The note says what it covered.", "“已验证”表示实际运行通过，说明中写明覆盖范围。"),
+        ("A score needs written evidence in all six areas. Without it, an item stays unrated.", "六个方面都有书面依据才会评分，否则保持未评级。"),
+        ("Official skills are tools I use, not my own work.", "官方技能是我使用的工具，不是我的原创作品。"),
+        ("Results that were not measured are marked as not measured.", "没有测量的结果会注明尚未测量。")))
+    by_cat = sorted(((p.v(c, "name"), sum(a["category"] == c["id"] for a in skills)) for c in d["categories"]), key=lambda r: -r[1])
+    by_status = [(p.t(s), sum(a["test_status"] == s for a in skills)) for s in ("Verified", "Partially Tested", "Untested")]
+    note = f'<p class="caption">{p.t(f"Out of {len(skills)} skills", f"共 {len(skills)} 个技能")}</p>'
+    lead = p.t("Sourced notes, repeatable experiments and the evidence behind every label on this site.", "附来源的笔记、可重复的实验，以及本站每个标签背后的证据。")
+    return (f'<div class="wrap">{intro(p.t("Research", "研究"), lead)}' + section(p.t("Notes and experiments", "笔记与实验"), knowledge(p, d["site"].get("knowledge", [])))
+            + section(p.t("Test evidence", "测试证据"), f'{table}<ul class="method">{method}</ul>', "", "evaluation")
+            + section(p.t("What the library covers", "技能库构成"), f'<div class="pair"><div><h3>{p.t("By category", "按分类")}</h3>{note}{bars([r for r in by_cat if r[1]], len(skills))}</div>'
+                      f'<div><h3>{p.t("By test status", "按测试状态")}</h3>{note}{bars(by_status, len(skills))}</div></div>') + "</div>")
+
+
+def activity_page(p, d):
+    items = activity(d)
+    kinds = [k for k in ("Release", "New skill", "Milestone", "Research", "Test result") if any(a["kind"] == k for a in items)]
+    log = "".join(f'<details{" open" if i == 0 else ""}><summary>{c["version"]} <span>{c["date"]}</span></summary>{bullets(c["changes"])}</details>' for i, c in enumerate(d["changelog"]))
+    lead = p.t("Releases, tests, skills, research and milestones. Every entry comes from a published release or a dated record.", "版本、测试、技能、研究和里程碑。每一条都来自已发布的版本或有日期的记录。")
+    return (f'<div class="wrap">{intro(p.t("Activity", "动态"), lead)}'
+            + chips("kind-filter", "kind", p.t("Filter by type", "按类型筛选"), [("", p.t("Everything", "全部"))] + [(k, p.t(k)) for k in kinds]) + feed(p, items, "h2")
+            + section(p.t("Roadmap", "路线图"), f'<p>{p.t("None of these are finished.", "以下内容均未完成。")}</p>{roadmap(p, d["site"].get("roadmap", []))}', "", "roadmap")
+            + section(p.t("Changelog of this site", "本站更新日志"), f'<div class="log" lang="en">{log}</div>', "", "changelog") + "</div>")
+
+
+def about_page(p, d):
+    contact = "".join(f'<li>{p.out(x["url"], p.v(x, "name"), "contact-out")}</li>' for x in d["site"].get("links", []))
+    rules = "".join(f"<li>{p.t(en, zh)}</li>" for en, zh in (
+        ("Private and public data are stored apart. Only reviewed files reach this site.", "私有数据与公开数据分开存放，只有审核过的文件才会进入本站。"),
+        ("Every public record is approved by its exact wording. An edit needs a new approval.", "每条公开记录都按准确文字批准，修改后需要重新批准。"),
+        ("Secrets, personal paths and private terms are blocked automatically before publishing.", "发布前自动拦截密钥、个人路径和隐私词。"),
+        ("Demos use invented data. Work for real clients or employers is not shown.", "演示使用虚构数据，不展示真实客户或雇主的工作。")))
+    bio = p.t("This is where I, Isaac Wang, build AI workflows with Claude and Python, then test what they can and cannot do. Most of them run on a local computer, so private material stays there.",
+              "我是 Isaac Wang，在这里用 Claude 和 Python 搭建 AI 工作流，并测试它们能做什么、不能做什么。大多数工作流在本地电脑上运行，私密资料不必离开电脑。")
+    built = p.t("The projects, the skills and this site were built together with Claude. I set the goals, decide what is published and am responsible for it.",
+                "这些项目、技能和本站都是与 Claude 共同完成的。目标和发布内容由我决定并负责。")
+    privacy = p.t("This site counts page views and clicks without cookies or visitor IDs, and not at all when your browser asks not to be tracked.", "本站不使用 Cookie 或访客标识，只统计页面浏览和点击次数；浏览器开启“请勿跟踪”时完全不统计。") if d["counting"] else \
+        p.t("This site sets no cookies and does not count your visits. Your browser keeps only your theme and list view.", "本站不使用 Cookie，也不统计访问。浏览器只保存你选择的主题和列表视图。")
+    return (f'<div class="wrap">{intro(p.t("About Isaac AI Lab", "关于 Isaac AI Lab"), p.t(*POSITION))}<div class="prose"><p>{bio}</p>'
+            f'<h2>{p.t("How it is reviewed", "如何审核")}</h2><ul>{rules}</ul><h2>{p.t("Built with AI", "使用 AI 开发")}</h2><p>{built}</p>'
+            f'<h2>{p.t("Privacy", "隐私")}</h2><p>{privacy}</p><h2>{p.t("Contact", "联系方式")}</h2><ul class="links">{contact}</ul></div></div>')
+
+
+# The document around every page
+
+def page_list(d):
+    """(path, titles, descriptions, body renderer, share image) for every page."""
+    def titles(en, zh):
+        return f"{en} | {LAB}", f"{zh} | {LAB}"
+    out = [("", (f"{LAB}: Turning Ideas Into Intelligent Systems", f"{LAB}：AI 项目、工作流与技能"),
+            ("AI projects, workflows and Claude skills by Isaac Wang, with real output, test results and limits.", "Isaac Wang 的 AI 项目、工作流和 Claude 技能，附真实输出、测试结果和局限。"), overview, "home"),
+           ("skills/", titles("Skills library", "技能库"), ("Search original Claude skills and the official skills in use, with licenses, sources and test evidence.", "搜索原创 Claude 技能和在用的官方技能，附许可、来源和测试证据。"), skills_page, "home"),
+           ("projects/", titles("Projects", "项目"), ("AI projects for meetings, publishing, video and skill management, each with its design, real output and limits.", "面向会议、出版、视频和技能管理的 AI 项目，附设计、真实输出和局限。"), projects_page, "home"),
+           ("workflows/", titles("Workflows", "工作流"), ("Step-by-step diagrams of AI workflows, from input to output, with the points where a person decides.", "AI 工作流从输入到输出的分步图解，以及由人决定的环节。"), workflows_page, "home"),
+           ("research/", titles("Research", "研究"), ("Sourced research notes, repeatable AI experiments and the test evidence behind each skill.", "附来源的研究笔记、可重复的 AI 实验，以及每个技能的测试证据。"), research_page, "home"),
+           ("activity/", titles("Activity", "动态"), ("Dated releases, test results, skills, research notes and milestones, plus the roadmap.", "带日期的版本、测试结果、技能、研究笔记和里程碑，以及路线图。"), activity_page, "home"),
+           ("about/", titles("About", "关于"), ("Who runs Isaac AI Lab, how the work is reviewed and how to get in touch.", "Isaac AI Lab 由谁运营、如何审核内容，以及联系方式。"), about_page, "home")]
+    for w in d["cases"]:
+        out.append((f"projects/{slug(w)}/", titles(w["name"], w.get("name_zh") or w["name"]), (w["description"], w.get("description_zh") or w["description"]),
+                    lambda p, d, w=w: project_page(p, d, w), slug(w)))
+    return out
+
+
+def structured(p, path, desc, d):
+    person = {"@type": "Person", "name": "Isaac Wang", "url": "https://wxl0304.github.io/", "sameAs": ["https://github.com/WXL0304"]}
+    w = next((w for w in d["cases"] if path == f"projects/{slug(w)}/"), None)
+    if w:
+        data = {"@type": "SoftwareSourceCode", "name": w["name"], "description": w["description"], "codeRepository": w["project"].get("repo"), "programmingLanguage": "Python", "author": person}
+    elif not path:
+        data = {"@type": "WebSite", "name": LAB, "url": p.base + "/", "description": desc, "publisher": person}
+    else:
+        return ""
+    return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", **data}, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
+
+
+def render(d, page, lang, base, version, analytics=""):
+    path, title, desc, body, image = page
+    p = Page(lang, path, base, version)
+    i = int(p.zh)
+    t, s = escape(title[i]), escape(desc[i])
+    other = p.root + path if p.zh else p.home + "zh/" + path
+    nav = "".join(f'<a href="{p.url(u)}"{attr("aria-current", "page" if path == u else "true" if u and path.startswith(u) else "")}>{p.t(en, zh)}</a>' for u, en, zh in NAV)
+    csp = "default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'" + (f"; connect-src 'self' {analytics}" if analytics else "")
+    preview = f'<p class="notice wrap">{p.t("Private preview. This content has not been approved for publication.", "私有预览：以下内容尚未批准公开。")}</p>' if d["preview"] else ""
+    return f"""<!DOCTYPE html>
+<html lang="{'zh-CN' if p.zh else 'en'}"{attr('data-count', escape(analytics))}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{t}</title>
+<meta name="description" content="{s}">
+<meta http-equiv="Content-Security-Policy" content="{csp}">
+<link rel="canonical" href="{base}/{'zh/' if p.zh else ''}{path}">
+<link rel="alternate" hreflang="en" href="{base}/{path}">
+<link rel="alternate" hreflang="zh" href="{base}/zh/{path}">
+<link rel="alternate" hreflang="x-default" href="{base}/{path}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{LAB}">
+<meta property="og:title" content="{t}">
+<meta property="og:description" content="{s}">
+<meta property="og:url" content="{base}/{'zh/' if p.zh else ''}{path}">
+<meta property="og:image" content="{base}/assets/og/{image}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0D1726">
+<link rel="icon" href="{p.asset('icon.svg')}" type="image/svg+xml">
+<link rel="preload" href="{p.root}assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{p.root}assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{p.asset('tokens.css')}">
+<link rel="stylesheet" href="{p.asset('styles.css')}">
+<script src="{p.asset('theme.js')}"></script>
+<script src="{p.asset('app.js')}" defer></script>
+{structured(p, path, desc[0], d)}
+</head>
+<body>
+<a class="skip" href="#main">{p.t('Skip to content', '跳到正文')}</a>
+<header><div class="wrap"><a class="brand" href="{p.url('')}">{p.icon('mark')}{LAB}</a><nav aria-label="{p.t('Main', '主导航')}">{nav}</nav>
+<div class="tools"><a href="{other}" hreflang="{'en' if p.zh else 'zh'}" lang="{'en' if p.zh else 'zh'}">{'English' if p.zh else '中文'}</a><button id="theme" type="button">{p.icon('theme')}<span class="sr">{p.t('Switch light or dark theme', '切换浅色或深色主题')}</span></button></div></div></header>
+<main id="main">{preview}{body(p, d)}</main>
+<footer><div class="wrap"><p>{LAB}</p><p>{p.t('Updated', '更新于')} <time datetime="{d['updated']}">{d['updated']}</time></p><p>{p.out(REPO_URL, p.t('Source on GitHub', 'GitHub 源代码'), 'github/footer')}</p></div></footer>
+</body>
+</html>
+"""
+
+
+def sitemap(base, paths, updated):
+    urls = "".join(f"<url><loc>{base}/{z}{x}</loc><lastmod>{updated}</lastmod></url>\n" for x in paths for z in ("", "zh/"))
+    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n'

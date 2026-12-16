@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "preview": false,
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "assets": [
     {
       "id": "cmd-init",
@@ -1329,7 +1329,7 @@
         "Python 3.10+",
         "Git"
       ],
-      "version": "2.0.0",
+      "version": "3.0.0",
       "license": "MIT",
       "quality": {
         "score": 85,
@@ -1344,9 +1344,9 @@
         }
       },
       "test_status": "Partially Tested",
-      "test_note": "2026-12-15: scan, test, audit, portfolio scoring, preview and publish ran on real data. The release command has not been run yet.",
-      "test_note_zh": "2026-12-15：扫描、测试、审计、作品集评分、预览和发布均已在真实数据上运行。正式版本发布命令尚未运行。",
-      "last_updated": "2026-12-15",
+      "test_note": "2026-12-15: scan, test, audit, portfolio scoring, preview and publish ran on real data. Version 2.0.0 was published with the release command.",
+      "test_note_zh": "2026-12-15：扫描、测试、审计、作品集评分、预览和发布均已在真实数据上运行。2.0.0 版已用发布命令正式发布。",
+      "last_updated": "2026-12-16",
       "documentation": "Unknown",
       "source_url": "Unknown"
     },

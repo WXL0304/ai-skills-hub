@@ -1,0 +1,118 @@
+"use strict";
+// Adds filters, copy buttons, the theme switch and optional click counting to pages that already work without it.
+const $ = (id) => document.getElementById(id);
+const zh = document.documentElement.lang === "zh-CN";
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch { /* storage can be blocked */ } },
+};
+
+// Click counting is off until site.config.json names an endpoint. It sends the page or event name only:
+// no cookie, no visitor id, and nothing at all when the browser asks not to be tracked.
+const endpoint = document.documentElement.dataset.count;
+const mayCount = endpoint && navigator.doNotTrack !== "1" && !navigator.globalPrivacyControl;
+function count(path, event) {
+  if (!mayCount) return;
+  const q = new URLSearchParams({ p: path, t: event ? path : document.title, ...(event ? { e: "true" } : { r: document.referrer.split("?")[0] }) });
+  fetch(`${endpoint}?${q}`, { mode: "no-cors", keepalive: true, credentials: "omit", referrerPolicy: "no-referrer" }).catch(() => {});
+}
+count(location.pathname);
+document.addEventListener("click", (e) => {
+  const hit = e.target.closest("a[data-event], button[data-event]");
+  if (hit) count(hit.dataset.event, true);
+});
+document.addEventListener("play", (e) => e.target.dataset?.event && count(e.target.dataset.event, true), true);
+document.addEventListener("toggle", (e) => e.target.open && e.target.dataset?.event && count(e.target.dataset.event, true), true);
+
+$("theme").addEventListener("click", () => {
+  const root = document.documentElement;
+  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+  store.set("hub-theme", root.dataset.theme);
+});
+
+document.addEventListener("click", async (e) => {
+  const button = e.target.closest("[data-copy]");
+  if (!button) return;
+  const label = button.querySelector("span"), before = label.dataset.label ||= label.textContent;
+  try {
+    await navigator.clipboard.writeText(button.dataset.copy);
+    label.textContent = zh ? "已复制" : "Copied";
+  } catch {
+    getSelection().selectAllChildren(button.previousElementSibling);
+    label.textContent = zh ? "请按 Ctrl+C" : "Press Ctrl+C";
+  }
+  setTimeout(() => { label.textContent = before; }, 2000);
+});
+
+function chips(id, items, matches, after) {
+  $(id)?.addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    for (const x of $(id).children) x.setAttribute("aria-pressed", String(x === b));
+    const value = b.dataset.cap ?? b.dataset.kind;
+    for (const i of items) i.hidden = Boolean(value) && !matches(i.dataset, value);
+    after?.(Boolean(value));
+  });
+}
+chips("cap-filter", document.querySelectorAll("#project-list .project"), (d, v) => (d.caps || "").split(" ").includes(v),
+  (on) => $("project-list").classList.toggle("filtered", on));
+chips("kind-filter", document.querySelectorAll(".feed li"), (d, v) => d.kind === v);
+
+if ($("skills")) {
+  const list = $("skills"), items = [...list.children], fields = ["category", "source", "status"];
+  const name = (a, b) => a.dataset.name.localeCompare(b.dataset.name);
+  const sorts = {
+    name,
+    score: (a, b) => b.dataset.score - a.dataset.score || name(a, b),
+    updated: (a, b) => b.dataset.updated.localeCompare(a.dataset.updated) || name(a, b),
+  };
+  const apply = () => {
+    const words = $("q").value.toLowerCase().split(/\s+/).filter(Boolean);
+    let n = 0;
+    for (const i of items) {
+      i.hidden = !words.every((w) => i.dataset.text.includes(w)) || fields.some((f) => $("f-" + f).value && $("f-" + f).value !== i.dataset[f]);
+      n += !i.hidden;
+    }
+    $("count").textContent = $("count").dataset.text.replace("{n}", n).replace("{all}", items.length);
+    $("reset").hidden = n === items.length;
+    $("none").hidden = n > 0;
+  };
+  const view = (v) => {
+    list.dataset.view = v;
+    for (const b of document.querySelectorAll(".views button")) b.setAttribute("aria-pressed", String(b.dataset.view === v));
+  };
+  const clear = () => {
+    $("q").value = "";
+    for (const f of fields) $("f-" + f).value = "";
+    apply();
+  };
+  $("q").addEventListener("input", apply);
+  for (const f of fields) $("f-" + f).addEventListener("change", apply);
+  $("sort").addEventListener("change", () => list.append(...(sorts[$("sort").value] ? [...items].sort(sorts[$("sort").value]) : items)));
+  $("reset").addEventListener("click", () => { clear(); $("q").focus(); });
+  document.querySelector(".views").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (b) { view(b.dataset.view); store.set("hub-view", b.dataset.view); }
+  });
+  if (store.get("hub-view") === "list") view("list");
+  apply(); // the browser may have restored earlier filter values
+  const open = () => {
+    const i = items.find((x) => x.id === location.hash.slice(1));
+    if (!i) return;
+    if (i.hidden) clear();
+    i.querySelector("details").open = true;
+    i.scrollIntoView();
+  };
+  addEventListener("hashchange", open);
+  open();
+}
+
+// Links published before version 3 pointed at sections of one long page.
+const old = location.hash.slice(1);
+if (document.querySelector(".hero") && old && !$(old)) {
+  const pages = { workflows: "workflows/", evaluation: "research/#evaluation", knowledge: "research/", roadmap: "activity/#roadmap", changelog: "activity/#changelog" };
+  if (old.startsWith("wf-")) location.replace(`projects/${old.slice(3)}/`);
+  else if (/^(skill|cmd)-/.test(old)) location.replace(`skills/#${old}`);
+  else if (pages[old]) location.replace(pages[old]);
+}

@@ -1,0 +1,106 @@
+// Browser checks on the built site, using the installed Chrome. No packages are needed for the first part.
+//   node tests/browser/quality.mjs [site folder]               layout, errors, links, filters, keyboard, no JavaScript
+//   node tests/browser/quality.mjs [site folder] --lighthouse  the same, then Lighthouse (LIGHTHOUSE=path to its cli, or npx)
+import http from "node:http";
+import { spawn } from "node:child_process";
+import { readFile } from "node:fs/promises";
+import { readFileSync, writeFileSync, mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { extname, join } from "node:path";
+import { gzipSync } from "node:zlib";
+import { launch } from "./browser.mjs";
+
+const args = process.argv.slice(2), root = args.find((a) => !a.startsWith("--")) || "dist", BASE = "/ai-skills-hub/";
+const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".webp": "image/webp", ".png": "image/png", ".woff2": "font/woff2", ".mp4": "video/mp4", ".json": "application/json", ".xml": "text/xml" };
+
+const server = http.createServer(async (req, res) => {
+  let path = decodeURIComponent(req.url.split("?")[0]);
+  if (path.endsWith("/")) path += "index.html";
+  try {
+    if (!path.startsWith(BASE)) throw new Error("outside the site");
+    let body = await readFile(join(root, path.slice(BASE.length)));
+    const head = { "content-type": TYPES[extname(path)] || "text/plain", "cache-control": "max-age=600" };
+    if (/\.(html|css|js|svg|json|xml)$/.test(path)) { body = gzipSync(body); head["content-encoding"] = "gzip"; } // as GitHub Pages does
+    res.writeHead(200, head).end(body);
+  } catch { res.writeHead(404, { "content-type": "text/html" }).end("not found"); }
+}).listen(0);
+await new Promise((r) => server.on("listening", r));
+const site = `http://127.0.0.1:${server.address().port}${BASE}`;
+const pages = [...readFileSync(join(root, "sitemap.xml"), "utf8").matchAll(/<loc>.*?\/ai-skills-hub\/(.*?)<\/loc>/g)].map((m) => m[1]);
+const failures = [], ok = (test, name) => { if (!test) { failures.push(name); console.log("FAIL", name); } };
+const browser = await launch();
+const on = async (options, path, work, settle = 250) => { const p = await browser.page(options); try { await p.goto(site + path, settle); await work(p); } finally { await p.close(); } };
+
+let views = 0;
+for (const path of pages) for (const [width, dark] of [[1280, false], [1280, true], [768, false], [375, false], [320, true]]) {
+  await on({ width, height: 800, mobile: width < 700, dark }, path, async (p) => {
+    const name = `${path || "home"} ${width}${dark ? " dark" : ""}`;
+    ok(await p.eval("document.documentElement.scrollWidth <= innerWidth"), `${name}: sideways overflow`);
+    ok(!p.errors.length, `${name}: console errors ${p.errors.join(" | ")}`);
+    ok(!p.bad.length, `${name}: failed requests ${p.bad.join(" | ")}`);
+    views++;
+  });
+}
+console.log(`${views} page views checked (${pages.length} pages, 5 settings)`);
+
+await on({}, "skills/", async (p) => {
+  const shown = () => p.eval("[...document.querySelectorAll('.skill')].filter(x => !x.hidden).length");
+  const all = await shown();
+  await p.eval("q.value='print rules'; q.dispatchEvent(new Event('input'))"); ok(await shown() >= 1 && await shown() < all, "search narrows the list");
+  await p.eval("q.value='zzzz'; q.dispatchEvent(new Event('input'))"); ok(await shown() === 0 && await p.eval("!none.hidden"), "empty result has a message");
+  await p.eval("reset.click()"); ok(await shown() === all, "clear shows everything");
+  for (const [f, v] of [["f-source", "Custom"], ["f-status", "Verified"], ["f-category", "G"]]) {
+    await p.eval(`document.getElementById('${f}').value='${v}'; document.getElementById('${f}').dispatchEvent(new Event('change'))`);
+    ok(await shown() > 0 && await shown() < all, `${f} filters`);
+  }
+  await p.eval("reset.click(); sort.value='score'; sort.dispatchEvent(new Event('change'))");
+  ok(await p.eval("(() => { const s = [...document.querySelectorAll('.skill')].map(x => +x.dataset.score); return s.every((v, i) => !i || s[i - 1] >= v); })()"), "sort by score");
+  await p.eval("document.querySelector('[data-view=list]').click()"); ok(await p.eval("skills.dataset.view === 'list'"), "list view");
+  ok(await p.eval("document.querySelectorAll('[data-copy]').length") === await p.eval("document.querySelectorAll('.command').length"), "install commands have a copy button");
+});
+await on({}, "skills/#skill-kdp-quality-control", async (p) => ok(await p.eval("document.querySelector('#skill-kdp-quality-control details').open"), "a link to a skill opens it"));
+await on({}, "#wf-local-meeting-copilot", async (p) => ok((await p.eval("location.pathname")).endsWith("/projects/local-meeting-copilot/"), "version 2 project links still work"), 900);
+await on({}, "projects/", async (p) => {
+  await p.eval("document.querySelector('[data-cap=cap-2]').click()");
+  ok(await p.eval("[...document.querySelectorAll('.project')].filter(x => !x.hidden).length") === 1, "capability filter");
+});
+await on({}, "activity/", async (p) => {
+  await p.eval("document.querySelector('[data-kind=Release]').click()");
+  ok(await p.eval("[...document.querySelectorAll('.feed li')].every(x => x.hidden === (x.dataset.kind !== 'Release'))"), "activity filter");
+});
+await on({}, "", async (p) => {
+  await p.send("Input.dispatchKeyEvent", { type: "keyDown", key: "Tab", code: "Tab", windowsVirtualKeyCode: 9 });
+  ok(await p.eval("document.activeElement.className") === "skip", "the first Tab stop is the skip link");
+  const before = await p.eval("getComputedStyle(document.body).backgroundColor");
+  await p.eval("theme.click()"); ok(before !== await p.eval("getComputedStyle(document.body).backgroundColor"), "theme switch");
+});
+await on({ reduced: true }, "", async (p) => ok(await p.eval("parseFloat(getComputedStyle(document.querySelector('.shot img')).transitionDuration) === 0"), "reduced motion stops the picture effect"));
+{ // With scripts off, the page can only be judged from its source and its picture, so read the DOM through the protocol.
+  const p = await browser.page({ js: false });
+  await p.goto(site + "skills/", 300);
+  const { root: doc } = await p.send("DOM.getDocument", { depth: 1 });
+  const { nodeIds } = await p.send("DOM.querySelectorAll", { nodeId: doc.nodeId, selector: ".skill h2" });
+  ok(nodeIds.length > 30, "skills are readable without JavaScript");
+  await p.close();
+}
+await browser.close();
+
+if (args.includes("--lighthouse")) {
+  const goal = { performance: 90, accessibility: 95, "best-practices": 90, seo: 90 }, rows = [];
+  const cli = process.env.LIGHTHOUSE ? [process.execPath, process.env.LIGHTHOUSE] : ["npx", "-y", "lighthouse@13.8.0"];
+  for (const path of ["", "skills/", "projects/", "projects/local-meeting-copilot/", "research/", "activity/", "zh/"]) for (const form of ["mobile", "desktop"]) {
+    const out = join(mkdtempSync(join(tmpdir(), "lh-")), "r.json");
+    await new Promise((done) => spawn(cli[0], [...cli.slice(1), site + path, "--quiet", "--output=json", `--output-path=${out}`, "--chrome-flags=--headless=new --no-sandbox", ...(form === "desktop" ? ["--preset=desktop"] : [])], { stdio: "ignore", shell: cli[0] === "npx" && process.platform === "win32" }).on("close", done));
+    let r;
+    try { r = JSON.parse(readFileSync(out, "utf8")); } catch { ok(false, `Lighthouse gave no result for ${path || "home"} ${form}`); continue; }
+    const score = Object.fromEntries(Object.keys(goal).map((k) => [k, Math.round(r.categories[k].score * 100)]));
+    for (const k in goal) if (score[k] < goal[k]) ok(false, `${path || "home"} ${form} ${k} ${score[k]}, goal ${goal[k]}`);
+    const weak = Object.values(r.audits).filter((a) => a.score !== null && a.score < 0.9 && !["metric", "informative"].includes(a.scoreDisplayMode)).map((a) => a.id);
+    rows.push({ page: path || "home", form, ...score, lcp_ms: Math.round(r.audits["largest-contentful-paint"].numericValue), cls: +r.audits["cumulative-layout-shift"].numericValue.toFixed(3), kb: Math.round(r.audits["total-byte-weight"].numericValue / 1024), weak: weak.join(" ") });
+  }
+  console.table(rows);
+  if (process.env.RESULTS) writeFileSync(process.env.RESULTS, JSON.stringify(rows, null, 1));
+}
+server.close();
+console.log(failures.length ? `${failures.length} failure(s)` : "All browser checks passed.");
+process.exit(failures.length ? 1 : 0);

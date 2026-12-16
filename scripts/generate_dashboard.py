@@ -1,20 +1,17 @@
-"""Assemble the static site: dashboard/ plus the public data files.
+"""Assemble the static site: pages from site_pages.py, files from dashboard/, plus the public data files.
 
-The build writes the main content into the HTML, so search engines and readers without JavaScript see it,
-and adds a content fingerprint to every asset address, so a browser never mixes two releases.
+The build adds a content fingerprint to every asset address, so a browser never mixes two releases.
 
 Usage: python scripts/generate_dashboard.py [--data FOLDER] [--out FOLDER]
 """
 import argparse
 import re
 import shutil
-from html import escape
 from pathlib import Path
 
+import site_pages
 from classify_skills import stats
 from common import DATA, REPO, dumps, load, sha, utf8_stdout
-
-ASSETS = ["styles.css", "theme.js", "app.js", "icon.svg"]
 
 
 def changelog(text):
@@ -27,29 +24,9 @@ def changelog(text):
     return out
 
 
-def tag(name, text, cls=""):
-    return f"<{name}{f' class={chr(34)}{cls}{chr(34)}' if cls else ''}>{escape(str(text))}</{name}>"
-
-
-def prerender(skills, workflows, site, log):
-    """Plain first-paint content; app.js replaces it with the interactive version."""
-    s = stats(skills + workflows)
-    tiles = {"Total skills": s["total_skills"], "Custom skills": s["custom_skills"], "Verified skills": s["verified_skills"],
-             "Active workflows": s["active_workflows"]}
-    def item(name, title, *texts, cls="card"):
-        return f'<{name} class="{cls}">' + tag("h3", title) + "".join(tag("p", t) for t in texts if t) + f"</{name}>"
-    cases = [w for w in workflows if w.get("project")]
-    return {
-        "tiles": "".join(f"<div>{tag('dt', k)}{tag('dd', v)}</div>" for k, v in tiles.items()),
-        "project-list": "".join(item("article", w["name"], w["description"], w["project"]["problem"], w["project"]["solution"],
-                                     *w["project"]["results"], cls="project") for w in cases),
-        "capability-list": "".join(item("article", c["name"], c["summary"]) for c in site.get("capabilities", [])),
-        "cards": "".join(item("li", a["name"], a["description"], f"{a['source']}. {a['test_status']}.") for a in skills),
-        "knowledge-list": "".join(f'<li class="card"><h3><a href="{escape(k["url"])}">{escape(k["name"])}</a></h3>{tag("p", k["summary"])}</li>'
-                                  for k in site.get("knowledge", [])),
-        "roadmap-list": "".join(item("li", r["name"], r["status"], r["summary"]) for r in site.get("roadmap", [])),
-        "changelog-list": "".join(item("li", f"{c['version']} ({c['date']})", *c["changes"]) for c in log),
-    }
+def write(path, text):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8", newline="\n")
 
 
 def build(data, out):
@@ -58,28 +35,29 @@ def build(data, out):
         if any(out.iterdir()) and not (out / "index.html").exists():
             raise SystemExit(f"{out} is not a previous build; choose an empty folder.")
         shutil.rmtree(out)
-    (out / "data").mkdir(parents=True)
-    log = changelog((REPO / "CHANGELOG.md").read_text(encoding="utf-8"))
+    config = load(REPO / "dashboard" / "site.config.json")
     skills, workflows = load(data / "skills.public.json"), load(data / "workflows.public.json")
     public = {"skills.public.json": skills, "workflows.public.json": workflows, "history.json": load(data / "history.json"),
               "categories.json": load(DATA / "categories.json"), "site.json": load(data / "site.json", {}),
-              "evaluations.json": load(DATA / "evaluations.json", {"results": []}), "changelog.json": log}
+              "evaluations.json": load(DATA / "evaluations.json", {"results": []}), "releases.json": load(DATA / "releases.json", []),
+              "changelog.json": changelog((REPO / "CHANGELOG.md").read_text(encoding="utf-8"))}
     for name, value in public.items():
-        (out / "data" / name).write_text(dumps(value), encoding="utf-8", newline="\n")
-    for f in (REPO / "dashboard").iterdir():
-        shutil.copyfile(f, out / f.name)
-    version = sha("".join(sha(f.read_bytes()) for f in sorted(out.rglob("*")) if f.is_file()))[:10]
-    page = (out / "index.html").read_text(encoding="utf-8")
-    for name in ASSETS:
-        page, n = re.subn(rf'(["=]){re.escape(name)}"', rf'\g<1>{name}?v={version}"', page)
-        if n != 1:
-            raise SystemExit(f"index.html should use {name} once, found {n}")
-    page = page.replace('<html lang="en">', f'<html lang="en" data-version="{version}">')
-    for name, content in prerender(skills["assets"], workflows["assets"], public["site.json"], log).items():
-        page, n = re.subn(rf'(<(\w+) id="{name}"[^>]*>)(</\2>)', lambda m: m.group(1) + content + m.group(3), page)
-        if n != 1:
-            raise SystemExit(f"index.html has no empty element with id {name}")
-    (out / "index.html").write_text(page, encoding="utf-8", newline="\n")
+        write(out / "data" / name, dumps(value))
+    shutil.copytree(REPO / "dashboard" / "assets", out / "assets")
+    version = sha("".join(sha(f.read_bytes()) for f in sorted((out / "assets").rglob("*")) if f.is_file()))[:10]
+    releases, site = public["releases.json"], public["site.json"]
+    order = site.get("featured", [])
+    cases = sorted((w for w in workflows["assets"] if w.get("project")), key=lambda w: order.index(w["id"]) if w["id"] in order else len(order))
+    d = {"skills": skills["assets"], "workflows": workflows["assets"], "cases": cases, "site": site, "releases": releases, "counting": bool(config["analytics_endpoint"]),
+         "evaluations": public["evaluations.json"]["results"], "changelog": public["changelog.json"], "categories": public["categories.json"]["categories"],
+         "preview": skills["preview"] or workflows["preview"], "stats": stats(skills["assets"] + workflows["assets"]),
+         "updated": max([skills["updated"], workflows["updated"]] + [r["date"] for r in releases])}
+    pages = site_pages.page_list(d)
+    for page in pages:
+        for lang, folder in (("en", out), ("zh", out / "zh")):
+            write(folder / page[0] / "index.html", site_pages.render(d, page, lang, config["base_url"], version, config["analytics_endpoint"]))
+    write(out / "sitemap.xml", site_pages.sitemap(config["base_url"], [p[0] for p in pages], d["updated"]))
+    shutil.copyfile(REPO / "dashboard" / "404.html", out / "404.html")
     return out
 
 

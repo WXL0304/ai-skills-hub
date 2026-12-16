@@ -1,0 +1,21 @@
+name: Quality
+# Lighthouse scores for the built site. Run it by hand after a design change; it also runs once a month.
+on:
+  schedule:
+    - cron: "40 6 1 * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - run: python scripts/generate_dashboard.py
+      - run: node tests/browser/quality.mjs dist --lighthouse

@@ -2,7 +2,7 @@
 name: skills-hub
 description: Maintain the AI Skills Hub and GitHub portfolio - scan Claude skills, run skill tests, audit quality and privacy, score repositories, preview the dashboard, write reports, and publish or release after approval. Use when the user runs /skills-hub or asks to refresh, check, preview or publish their skills inventory, dashboard or portfolio. Not for creating new skills.
 metadata:
-  version: "2.0.0"
+  version: "3.0.0"
 ---
 
 # Skills Hub
@@ -21,6 +21,8 @@ The request is: `$ARGUMENTS`. With no argument, run `scan` and summarize what ch
 | `cases` | `python scripts/hub.py cases` writes a page in `docs/projects` for each approved project |
 | `preview` | `python scripts/hub.py preview`, then open the address it prints |
 | `report` | `python scripts/hub.py report`, then summarize the file it names |
+| `traffic` | `python scripts/hub.py traffic`, then summarize the private report. Never call stars or clones views |
+| `releases` | `python scripts/hub.py releases` refreshes the release list for the activity page |
 | `publish` | Follow "Publish" below |
 | `release` | After a publish: `python scripts/hub.py release`, show the notes, and add `--confirm` only after a yes |
 
@@ -38,7 +40,7 @@ The report scores each registered repository, lists gaps on GitHub, and names pr
 For a new project, write its case in `private/curation.json`: problem, solution, architecture, workflow, results, impact, limitations and future improvements. Use only measured results. Write "Not measured yet" where there is no measurement.
 
 ## Publish
-1. Run `update`, `audit` and `preview`. Stop if the audit fails.
+1. Run `update`, `audit` and `preview`, then `node tests/browser/quality.mjs ../private/preview-site` if pages or styles changed. Stop if a check fails.
 2. Run `python scripts/hub.py approve` and show the user every waiting record with its exact wording.
 3. After the user says yes to named records, run `python scripts/hub.py approve --ids <those ids>`. Use `--all` only if they approved everything shown.
 4. Run `python scripts/hub.py publish` and show the file summary.

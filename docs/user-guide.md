@@ -2,7 +2,7 @@
 
 ## Everyday use
 
-In Claude Code, run `/skills-hub` with one of: `scan`, `update`, `test`, `audit`, `portfolio`, `preview`, `report`, `publish`, `release`. Without Claude, use the scripts directly:
+In Claude Code, run `/skills-hub` with one of: `scan`, `update`, `test`, `audit`, `portfolio`, `preview`, `report`, `traffic`, `publish`, `release`. Without Claude, use the scripts directly:
 
 ```
 python scripts/hub.py scan
@@ -39,6 +39,8 @@ Create `private/portfolio.json`. `portfolio` reads these folders and writes a pr
 ```
 
 ## Maintenance routine
+
+The [maintenance guide](maintenance.md) has the full steps, including what to do when something goes wrong.
 
 | When | Do |
 |---|---|

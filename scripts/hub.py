@@ -6,6 +6,8 @@
   python scripts/hub.py test       run every skill's tests and record the results
   python scripts/hub.py portfolio  score the registered repositories and list unregistered projects
   python scripts/hub.py cases      write a case study page for each approved project
+  python scripts/hub.py releases   record the published GitHub releases for the activity page
+  python scripts/hub.py traffic    save private GitHub traffic numbers and write the report
   python scripts/hub.py preview    build the private preview (every candidate) and serve it locally
   python scripts/hub.py report     write the private inventory report
   python scripts/hub.py approve    show what is waiting; add --ids a,b or --all to approve it
@@ -23,9 +25,12 @@ import unittest
 import classify_skills
 import generate_dashboard
 import portfolio
+import releases
 import run_evaluations
 import scan_skills
 import security_check
+import site_check
+import traffic
 import validate_inventory
 from common import DATA, REPO, load, private_dir, save_if_changed, sha, utf8_stdout
 
@@ -52,6 +57,7 @@ def audit():
     print("- tests")
     suite = unittest.defaultTestLoader.discover(str(REPO / "tests"))
     bad |= not unittest.TextTestRunner(verbosity=1).run(suite).wasSuccessful()
+    print("- site");     bad |= site_check.main([generate_dashboard.build(DATA, REPO / "dist")])
     print("Audit passed." if not bad else "Audit FAILED.")
     return int(bad)
 
@@ -61,7 +67,9 @@ def build_preview():
     classify_skills.main(["--preview"])
     if validate_inventory.main([private / "preview-data"]) or security_check.main([private / "preview-data"]):
         sys.exit("The preview data has problems; fix them before showing it.")
-    return generate_dashboard.build(private / "preview-data", private / "preview-site")
+    folder = generate_dashboard.build(private / "preview-data", private / "preview-site")
+    site_check.main([folder])
+    return folder
 
 
 def serve(folder, port):
@@ -158,7 +166,8 @@ def release(confirm):
     subprocess.run([portfolio.gh(), "release", "create", tag, "--title", tag, "--notes", notes, "--verify-tag"], cwd=REPO, check=True)
 
 
-def publish(confirm):
+def publish(confirm, message=None):
+    releases.main()
     update()
     cases()
     if audit():
@@ -176,7 +185,7 @@ def publish(confirm):
     if not git("remote"):
         sys.exit("No remote is configured yet; see docs/user-guide.md.")
     total = classify_skills.stats(load(DATA / "skills.public.json")["assets"])["total_skills"]
-    git("commit", "-m", f"Update public skills data ({total} skills)")
+    git("commit", "-m", message or f"Update public skills data ({total} skills)")
     git("push", "-u", "origin", "HEAD")
     print("Pushed. GitHub Actions validates the data and deploys the site.")
 
@@ -184,10 +193,11 @@ def publish(confirm):
 def main():
     utf8_stdout()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["scan", "update", "audit", "test", "portfolio", "cases", "preview", "report", "approve", "publish", "release"])
+    ap.add_argument("command", choices=["scan", "update", "audit", "test", "portfolio", "cases", "releases", "traffic", "preview", "report", "approve", "publish", "release"])
     ap.add_argument("--ids", default="")
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--confirm", action="store_true")
+    ap.add_argument("--message", help="publish: commit message")
     ap.add_argument("--port", type=int, default=8787)
     ap.add_argument("--build-only", action="store_true", help="preview: build without serving")
     a = ap.parse_args()
@@ -203,6 +213,10 @@ def main():
         portfolio.main()
     elif a.command == "cases":
         cases()
+    elif a.command == "releases":
+        releases.main()
+    elif a.command == "traffic":
+        sys.exit(traffic.main([]))
     elif a.command == "release":
         release(a.confirm)
     elif a.command == "preview":
@@ -215,7 +229,7 @@ def main():
     elif a.command == "approve":
         approve([i for i in a.ids.split(",") if i], a.all)
     elif a.command == "publish":
-        publish(a.confirm)
+        publish(a.confirm, a.message)
 
 
 if __name__ == "__main__":

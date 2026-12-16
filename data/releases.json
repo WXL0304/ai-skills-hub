@@ -1,0 +1,32 @@
+[
+  {
+    "repo": "local-meeting-copilot",
+    "tag": "v1.0.0",
+    "date": "2026-12-15",
+    "url": "https://github.com/WXL0304/local-meeting-copilot/releases/tag/v1.0.0"
+  },
+  {
+    "repo": "applied-ai-research",
+    "tag": "v1.0.0",
+    "date": "2026-12-15",
+    "url": "https://github.com/WXL0304/applied-ai-research/releases/tag/v1.0.0"
+  },
+  {
+    "repo": "ai-skills-hub",
+    "tag": "v2.0.0",
+    "date": "2026-12-15",
+    "url": "https://github.com/WXL0304/ai-skills-hub/releases/tag/v2.0.0"
+  },
+  {
+    "repo": "ai-publishing-pipeline",
+    "tag": "v1.0.0",
+    "date": "2026-12-15",
+    "url": "https://github.com/WXL0304/ai-publishing-pipeline/releases/tag/v1.0.0"
+  },
+  {
+    "repo": "ai-explainer-studio",
+    "tag": "v1.0.0",
+    "date": "2026-12-15",
+    "url": "https://github.com/WXL0304/ai-explainer-studio/releases/tag/v1.0.0"
+  }
+]

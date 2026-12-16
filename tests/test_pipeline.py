@@ -2,6 +2,7 @@
 import contextlib
 import io
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -15,6 +16,9 @@ import generate_dashboard as ge  # noqa: E402
 import portfolio as po  # noqa: E402
 import scan_skills as sc  # noqa: E402
 import security_check as se  # noqa: E402
+import site_check  # noqa: E402
+import site_pages  # noqa: E402
+import traffic as tr  # noqa: E402
 import validate_inventory as va  # noqa: E402
 from common import DATA, WEIGHTS, frontmatter, load, sha  # noqa: E402
 
@@ -151,9 +155,25 @@ class Site(unittest.TestCase):
 
     def test_assets_carry_the_build_fingerprint(self):
         out, page = self.build()
-        self.assertEqual(page.count("?v="), 4)
-        self.assertNotEqual(page, self.build(preview=True)[1])
+        for tag in re.findall(r'(?:href|src)="(assets/[^"]+)"', page):
+            self.assertTrue("?v=" in tag or tag.endswith(".woff2"), tag)
         self.assertTrue((out / "404.html").exists())
+        self.assertIn("Private preview", self.build(preview=True)[1])
+
+    def test_published_site_passes_the_static_checks(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(site_check.check(ge.build(DATA, Path(d) / "out")), [])
+
+    def test_install_command_only_for_published_mit_skills(self):
+        skills = {a["name"]: a for a in load(DATA / "skills.public.json")["assets"]}
+        self.assertIn("skills/kdp-quality-control", site_pages.install_command(skills["kdp-quality-control"]))
+        self.assertIsNone(site_pages.install_command(skills["pdf"]))
+        self.assertIsNone(site_pages.install_command(skills["animation-studio"]))
+
+    def test_activity_uses_only_dated_records(self):
+        d = {"skills": [], "workflows": [], "releases": [{"repo": "r", "tag": "v1", "date": "2026-01-02", "url": "https://x"}], "evaluations": [],
+             "site": {"knowledge": [{"name": "undated", "summary": "", "url": "https://y"}], "milestones": []}}
+        self.assertEqual([a["name"] for a in site_pages.activity(d)], ["r v1"])
 
     def test_build_refuses_to_clear_other_folders(self):
         with tempfile.TemporaryDirectory() as d:
@@ -175,6 +195,21 @@ class Site(unittest.TestCase):
             scores, missing = po.audit(d, {"points": 20, "evidence": ""})
         self.assertEqual(scores["Business value"], 0)
         self.assertIn("README", missing)
+
+
+class Traffic(unittest.TestCase):
+    def test_daily_numbers_survive_the_14_day_window(self):
+        old = {"days": {"2026-01-01": {"views": 5, "view_visitors": 2, "clones": 0, "cloners": 0}}}
+        new = tr.merge(old, {"2026-01-20": {"views": 1, "view_visitors": 1, "clones": 0, "cloners": 0}})
+        self.assertEqual(list(new["days"]), ["2026-01-01", "2026-01-20"])
+
+    def test_partial_days_never_lower_a_saved_number(self):
+        old = {"days": {"2026-01-01": {"views": 5, "view_visitors": 2, "clones": 1, "cloners": 1}}}
+        self.assertEqual(tr.merge(old, {"2026-01-01": {"views": 3, "view_visitors": 2, "clones": 1, "cloners": 1}})["days"]["2026-01-01"]["views"], 5)
+
+    def test_click_through_rate_needs_views(self):
+        self.assertIsNone(tr.rate(3, 0))
+        self.assertEqual(tr.rate(1, 4), 25.0)
 
 
 class Security(unittest.TestCase):

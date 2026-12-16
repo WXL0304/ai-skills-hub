@@ -24,7 +24,10 @@ PATTERNS = {
     "email address": r"\b[\w.+-]+@(?!users\.noreply\.github\.com)[\w-]+\.[a-z]{2,}\b",
 }
 SKIP_DIRS = {".git", "dist", "__pycache__", "node_modules"}
-TEXT = {".py", ".js", ".json", ".md", ".html", ".css", ".yml", ".yaml", ".txt", ".csv", ".srt", ".svg", ""}
+# Pictures, fonts and video are allowed only in an assets or docs folder. Their bytes are searched for paths and
+# terms, such as those an editor may leave in metadata; what a picture shows must still be reviewed by a person.
+MEDIA = {".png", ".webp", ".woff2", ".mp4"}
+TEXT = {".py", ".js", ".mjs", ".json", ".md", ".html", ".css", ".yml", ".yaml", ".txt", ".csv", ".srt", ".svg", ".xml", ""}
 
 
 def files(paths):
@@ -40,6 +43,13 @@ def files(paths):
 def check(paths, terms=()):
     findings, count = [], 0
     for f in files(paths):
+        if f.suffix.lower() in MEDIA and {"assets", "docs"} & set(f.parts):
+            count += 1
+            raw = f.read_bytes().lower()
+            if re.search(rb"[a-z]:[\\/]users[\\/]|/users/|/home/", raw):
+                findings.append((f, 0, "personal path"))
+            findings += [(f, 0, "private term") for t in terms if len(t.encode()) > 4 and t.lower().encode() in raw]
+            continue
         if f.suffix.lower() not in TEXT and f.name != ".gitignore":
             findings.append((f, 0, "unexpected file type"))
             continue

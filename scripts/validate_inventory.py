@@ -5,10 +5,11 @@ Usage: python scripts/validate_inventory.py [data_folder]
 import sys
 from pathlib import Path
 
-from common import (ASSET_TYPES, DATA, GRADES, PUBLIC_FIELDS, SOURCES, TEST_STATUSES, WEIGHTS,
+from common import (ASSET_TYPES, DATA, GRADES, PUBLIC_FIELDS, REPO, SOURCES, TEST_STATUSES, WEIGHTS,
                     grade, load, utf8_stdout)
 
 ROADMAP = ["Next", "Planned", "On hold"]
+PROJECT_STATUSES = ["Released", "Working prototype", "In development", "Planned", "Archived"]
 REQUIRED = ["id", "name", "asset_type", "description", "category", "tags", "source", "author", "scope",
             "command", "use_cases", "input", "output", "dependencies", "version", "license", "quality",
             "test_status", "last_updated", "documentation", "source_url"]
@@ -48,7 +49,21 @@ def validate(folder):
                 errors.append(f"{who}: {a['test_status']} needs a test note")
             if a["source_url"] != "Unknown" and not a["source_url"].startswith("https://"):
                 errors.append(f"{who}: source_url must be https")
+            errors += validate_project(who, a["project"]) if a.get("project") else []
     return errors + validate_site(load(folder / "site.json", {}), seen)
+
+
+def validate_project(who, p):
+    """A public project page needs a true status, a problem, results, limits and described pictures."""
+    errors = [f"{who}: project needs {k}" for k in ("problem", "solution", "results", "limitations", "impact", "headline", "workflow", "layers", "media") if not p.get(k)]
+    if p.get("status") not in PROJECT_STATUSES:
+        errors.append(f"{who}: project status {p.get('status')!r} is not allowed")
+    for m in p.get("media", []):
+        if not (REPO / "dashboard" / "assets" / "media" / m["src"]).is_file():
+            errors.append(f"{who}: picture {m['src']} is missing")
+        if not m.get("alt"):
+            errors.append(f"{who}: picture {m['src']} needs a description")
+    return errors
 
 
 def links(value):
@@ -68,6 +83,7 @@ def validate_site(site, known):
     for c in site.get("capabilities", []):
         errors += [f"site.json: {c['name']} points to {i}, which is not public"
                    for i in c["projects"] + c["skills"] if i not in known]
+    errors += [f"site.json: milestone {m['name']} points to {m['project']}, which is not public" for m in site.get("milestones", []) if m["project"] not in known]
     errors += [f"site.json: roadmap item {r['name']} has status {r['status']!r}"
                for r in site.get("roadmap", []) if r["status"] not in ROADMAP]
     return errors
