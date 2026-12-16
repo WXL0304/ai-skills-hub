@@ -7,8 +7,11 @@ export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 export async function launch(port = 9333) {
   const dir = mkdtempSync(join(tmpdir(), "cdp-"));
   const chrome = process.env.CHROME_PATH || { win32: "C:/Program Files/Google/Chrome/Application/chrome.exe", darwin: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" }[process.platform] || "google-chrome";
-  const p = spawn(chrome, ["--headless=new", `--remote-debugging-port=${port}`, `--user-data-dir=${dir}`, "--no-first-run", "--disable-extensions", "--hide-scrollbars", "--no-sandbox", "about:blank"], { stdio: "ignore" });
-  for (let i = 0; i < 60; i++) { try { await fetch(`http://127.0.0.1:${port}/json/version`); break; } catch { await sleep(250); } }
+  const start = () => spawn(chrome, ["--headless=new", `--remote-debugging-port=${port}`, `--user-data-dir=${dir}`, "--no-first-run", "--disable-extensions", "--hide-scrollbars", "--no-sandbox", "about:blank"], { stdio: "ignore" });
+  const answers = async (seconds) => { for (const end = Date.now() + seconds * 1000; Date.now() < end; await sleep(250)) if (await fetch(`http://127.0.0.1:${port}/json/version`).catch(() => null)) return true; return false; };
+  // The first start on a fresh CI machine can take longer than 15 seconds.
+  let p = start();
+  if (!await answers(60)) { p.kill(); p = start(); if (!await answers(60)) { p.kill(); throw new Error(`Chrome did not start: ${chrome}`); } }
   return {
     async page({ width = 1280, height = 800, scale = 1, mobile = false, dark = false, reduced = false, js = true } = {}) {
       const t = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: "PUT" })).json();
