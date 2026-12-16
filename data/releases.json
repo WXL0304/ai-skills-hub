@@ -1,5 +1,11 @@
 [
   {
+    "repo": "ai-skills-hub",
+    "tag": "v3.0.0",
+    "date": "2026-12-16",
+    "url": "https://github.com/WXL0304/ai-skills-hub/releases/tag/v3.0.0"
+  },
+  {
     "repo": "local-meeting-copilot",
     "tag": "v1.0.0",
     "date": "2026-12-15",
