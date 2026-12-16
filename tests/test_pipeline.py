@@ -197,6 +197,31 @@ class Site(unittest.TestCase):
         self.assertIn("README", missing)
 
 
+class Story(unittest.TestCase):
+    def test_renders_safely_and_numbers_steps_across_pictures(self):
+        step = {"type": "steps", "items": [["<b>A", "do", "why"]], "items_zh": [["甲", "做", "因"]]}
+        pr = {"story": [{"id": "how", "title": "How", "title_zh": "怎样", "blocks": [step, {"type": "text", "text": "x", "text_zh": "y"}, dict(step)]}]}
+        page = site_pages.Page("en", "projects/x/", "https://example.org", "1")
+        contents, body = site_pages.story(page, pr, "x")
+        self.assertIn('href="#how"', contents)
+        self.assertIn('<ol class="howto" start="2">', body)
+        self.assertNotIn("<b>A", body)
+
+    def test_comments_need_a_category_and_load_only_on_request(self):
+        page = site_pages.Page("en", "projects/x/", "https://example.org", "1")
+        c = {"repo": "a/b", "repo_id": "R", "category": "Announcements", "category_id": ""}
+        self.assertEqual(site_pages.comments(page, {"preview": False, "comments": c}, "x"), "")
+        html = site_pages.comments(page, {"preview": False, "comments": {**c, "category_id": "C"}}, "x")
+        self.assertIn('data-category-id="C"', html)
+        self.assertNotIn("<script", html)
+
+    def test_missing_chinese_picture_and_unsafe_link_are_reported(self):
+        blocks = [{"type": "text", "text": "x"}, {"type": "list", "items": ["a", "b"], "items_zh": ["甲"]},
+                  {"type": "image", "src": "none.webp"}, {"type": "link", "url": "http://example.org", "label": "x", "label_zh": "y"}]
+        errors = va.validate_story("w", {"story": [{"id": "a", "title": "T", "title_zh": "题", "blocks": blocks}]})
+        self.assertEqual(len(errors), 4, errors)
+
+
 class Traffic(unittest.TestCase):
     def test_daily_numbers_survive_the_14_day_window(self):
         old = {"days": {"2026-01-01": {"views": 5, "view_visitors": 2, "clones": 0, "cloners": 0}}}

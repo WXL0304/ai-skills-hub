@@ -124,6 +124,26 @@ video { width: 100%; background: var(--ink); border-radius: var(--r3); margin-bo
 .flow li::before { content: counter(step); display: block; font: 500 .9rem var(--font-code); color: var(--muted); }
 .flow li:not(:last-child)::after { content: ""; position: absolute; right: -1.35rem; top: 50%; width: .55rem; height: .55rem; border: solid var(--accent); border-width: 2px 2px 0 0; transform: translateY(-50%) rotate(45deg); }
 @media (min-width: 46.01rem) { .flow li:nth-child(3n)::after { display: none; } }
+/* Long case study */
+.contents { display: block; margin: 0; overflow: visible; border-top: 1px solid var(--line); padding-top: var(--s4); }
+.contents ol { margin-top: var(--s2); }
+.contents a { display: block; padding: .3rem 0; white-space: normal; }
+.case aside:has(.contents) dl { position: static; }
+.case .contents { position: sticky; top: 5.5rem; }
+.story section > * + * { margin-top: var(--s4); }
+.story section > h2 + * { margin-top: 0; }
+.story section > figure, .story section > .fit { margin-block: var(--s5); }
+.story .button { background: none; color: var(--link); box-shadow: inset 0 0 0 1px var(--control); }
+.story .button:hover { background: var(--hover); }
+.giscus-frame { width: 100%; border: 0; }
+.plain:disabled { opacity: .6; cursor: default; }
+.fit { overflow-x: auto; }
+.fit td { vertical-align: top; }
+.howto { counter-reset: none; display: grid; gap: var(--s5); }
+.case .howto li { display: list-item; list-style: decimal; margin: 0 0 0 1.6rem; padding-left: var(--s2); }
+.howto li::marker { font: 600 1.1rem var(--font-head); color: var(--link); }
+.howto p { margin-top: var(--s1); }
+.howto .tip { color: var(--muted); }
 .io { display: flex; flex-wrap: wrap; gap: var(--s4) var(--s7); margin-top: var(--s5); }
 .io div { flex: 1 1 13rem; }
 .flow + .io, section > p + .flow { margin-top: var(--s4); }

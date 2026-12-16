@@ -63,6 +63,28 @@ def validate_project(who, p):
             errors.append(f"{who}: picture {m['src']} is missing")
         if not m.get("alt"):
             errors.append(f"{who}: picture {m['src']} needs a description")
+    return errors + validate_story(who, p)
+
+
+def validate_story(who, p):
+    """A long case study is written in both languages, its pictures exist and its links use https."""
+    errors, seen = [], set()
+    if p.get("shop") and not p["shop"].startswith("https://"):
+        errors.append(f"{who}: shop must be https")
+    for s in p.get("story", []):
+        where = f"{who}: story section {s['id']}"
+        if s["id"] in seen:
+            errors.append(f"{where} is used twice")
+        seen.add(s["id"])
+        for b in [s, *s["blocks"]]:
+            for k in ("title", "text", "alt", "caption", "label", "head", "rows", "items"):
+                if k in b and b.get("type") != "links" and (not b.get(k + "_zh") or (isinstance(b[k], list) and len(b[k]) != len(b[k + "_zh"]))):
+                    errors.append(f"{where}: {k} has no matching Chinese text")
+            if b.get("src") and not (REPO / "dashboard" / "assets" / "media" / b["src"]).is_file():
+                errors.append(f"{where}: picture {b['src']} is missing")
+            for url in [b["url"]] if b.get("url") else [i[0] for i in b["items"]] if b.get("type") == "links" else []:
+                if not url.startswith("https://"):
+                    errors.append(f"{where}: {url} must be https")
     return errors
 
 

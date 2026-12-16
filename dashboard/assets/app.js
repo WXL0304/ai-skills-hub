@@ -45,6 +45,24 @@ document.addEventListener("click", async (e) => {
   setTimeout(() => { label.textContent = before; }, 2000);
 });
 
+// Comments come from giscus.app, which stores them in GitHub Discussions. The reader starts it, or returns from the GitHub sign-in.
+const comments = $("load-comments");
+if (comments) {
+  const load = () => {
+    const s = document.createElement("script"), d = comments.dataset, theme = document.documentElement.dataset.theme;
+    s.src = "https://giscus.app/client.js";
+    s.crossOrigin = "anonymous";
+    Object.assign(s.dataset, { repo: d.repo, repoId: d.repoId, category: d.category, categoryId: d.categoryId, mapping: "specific", term: d.term, strict: "1",
+      reactionsEnabled: "1", inputPosition: "top", theme: theme || "preferred_color_scheme", lang: zh ? "zh-CN" : "en" });
+    s.onerror = () => { comments.hidden = false; comments.textContent = zh ? "评论加载失败，点击重试" : "Comments did not load. Try again"; };
+    comments.hidden = true;
+    comments.parentElement.after(s);
+  };
+  if (!comments.dataset.categoryId) comments.disabled = true;
+  comments.addEventListener("click", load);
+  if (comments.dataset.categoryId && new URLSearchParams(location.search).has("giscus")) load();
+}
+
 function chips(id, items, matches, after) {
   $(id)?.addEventListener("click", (e) => {
     const b = e.target.closest("button");

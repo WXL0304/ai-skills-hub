@@ -25,13 +25,13 @@ Structured puzzle data, image prompts, line-art vectorization, a ReportLab layou
 
 ## Test results
 
-- Three 64-page interiors with covers produced in December 2026
-- 15 December 2026: all three interiors passed the print-rule checks, with 50 images flagged under 300 DPI
+- Little Bear's Sweet Surprise was on sale on Amazon.com at $9.99 on 16 December 2026
+- Its 64-page interior passed the print-rule check, with 12 images flagged under 300 DPI
 - The public demo builds a 26-page book that passes the same checks
 
 ## Business impact
 
-Not measured yet. No sales or time-saving figures are claimed.
+Estimated royalty is $3.15 per copy.
 
 ## Limitations
 

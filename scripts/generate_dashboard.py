@@ -48,7 +48,7 @@ def build(data, out):
     releases, site = public["releases.json"], public["site.json"]
     order = site.get("featured", [])
     cases = sorted((w for w in workflows["assets"] if w.get("project")), key=lambda w: order.index(w["id"]) if w["id"] in order else len(order))
-    d = {"skills": skills["assets"], "workflows": workflows["assets"], "cases": cases, "site": site, "releases": releases, "counting": bool(config["analytics_endpoint"]),
+    d = {"skills": skills["assets"], "workflows": workflows["assets"], "cases": cases, "site": site, "releases": releases, "comments": config.get("comments"), "counting": bool(config["analytics_endpoint"]),
          "evaluations": public["evaluations.json"]["results"], "changelog": public["changelog.json"], "categories": public["categories.json"]["categories"],
          "preview": skills["preview"] or workflows["preview"], "stats": stats(skills["assets"] + workflows["assets"]),
          "updated": max([skills["updated"], workflows["updated"]] + [r["date"] for r in releases])}

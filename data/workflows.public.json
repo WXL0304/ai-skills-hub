@@ -54,8 +54,8 @@
         "solution_zh": "以谜题数据为唯一来源，图标和答案圈直接取自最终插图，保证一致。",
         "architecture": "Structured puzzle data, image prompts, line-art vectorization, a ReportLab layout engine, then a human approval gate for each book.",
         "results": [
-          "Three 64-page interiors with covers produced in December 2026",
-          "15 December 2026: all three interiors passed the print-rule checks, with 50 images flagged under 300 DPI",
+          "Little Bear's Sweet Surprise was on sale on Amazon.com at $9.99 on 16 December 2026",
+          "Its 64-page interior passed the print-rule check, with 12 images flagged under 300 DPI",
           "The public demo builds a 26-page book that passes the same checks"
         ],
         "architecture_zh": "结构化谜题数据、图像提示词、线稿矢量化、ReportLab 排版引擎，每本书最后由人工审批。",
@@ -76,12 +76,12 @@
           "准备上传文件包"
         ],
         "results_zh": [
-          "2026 年 12 月完成三本 64 页图书的内页与封面",
-          "2026-12-15：三本内页均通过印刷规则检查，另提示 50 张图片低于 300 DPI",
+          "2026 年 12 月 16 日，Little Bear's Sweet Surprise 在 Amazon.com 有售，售价 $9.99",
+          "该书 64 页内页通过印刷规则检查，另提示 12 张图片低于 300 DPI",
           "公开演示可生成一本通过相同检查的 26 页图书"
         ],
-        "impact": "Not measured yet. No sales or time-saving figures are claimed.",
-        "impact_zh": "待测试。目前不声称任何销量或节省时间的数据。",
+        "impact": "Estimated royalty is $3.15 per copy.",
+        "impact_zh": "预计每本版税 $3.15。",
         "limitations": [
           "Art needs a person to check every page",
           "Some art is enlarged and prints below 300 DPI",
@@ -101,9 +101,9 @@
           "将图书设置与脚本分离"
         ],
         "repo": "https://github.com/WXL0304/ai-publishing-pipeline",
-        "status": "Working prototype",
-        "headline": "Three 64-page interiors passed the print-rule checks",
-        "headline_zh": "三本 64 页内页通过印刷规则检查",
+        "status": "Released",
+        "headline": "One 64-page book is on sale on Amazon at $9.99",
+        "headline_zh": "一本 64 页图书已在 Amazon 上架，售价 $9.99",
         "layers": [
           [
             "Plan",
@@ -150,14 +150,710 @@
         ],
         "media": [
           {
+            "src": "book-cover.webp",
+            "alt": "The cover of Little Bear's Sweet Surprise beside a puzzle page from the book",
+            "alt_zh": "Little Bear's Sweet Surprise 的封面和书中一页谜题"
+          },
+          {
             "src": "publishing-pages.webp",
             "alt": "A puzzle page and its answer page from the public sample book",
             "alt_zh": "公开示例书中的一页谜题和对应答案"
+          }
+        ],
+        "shop": "https://www.amazon.com/dp/B0HVB7R5KZ",
+        "story": [
+          {
+            "id": "overview",
+            "title": "The short version",
+            "title_zh": "先看结论",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "This is a small AI project with a real product at the end. It turns a story idea into a 64-page children's activity book: children read a short scene, find hidden objects, then color the page. One book, Little Bear's Sweet Surprise, is on sale on Amazon for $9.99.",
+                "text_zh": "这是一个做出了真实商品的小型 AI 项目。它把一个故事想法变成 64 页的儿童活动书：孩子先读一小段故事，再找出藏起来的物品，最后给画面涂色。其中一本 Little Bear's Sweet Surprise 已在 Amazon 上架，售价 $9.99。"
+              },
+              {
+                "type": "list",
+                "items": [
+                  "24 story scenes, 144 things to find, and answer pages at the back",
+                  "About $3.15 estimated royalty for each copy sold on Amazon.com"
+                ],
+                "items_zh": [
+                  "24 个故事场景、144 个要找的物品，书后附答案",
+                  "在 Amazon.com 每卖出一本，预计版税约 $3.15"
+                ]
+              },
+              {
+                "type": "image",
+                "src": "book-play.webp",
+                "alt": "Three pictures: the list of objects, a piggy bank found in the scene, and a partly colored garden page",
+                "alt_zh": "三张图：物品清单、在画面中找到的存钱罐、涂了一部分颜色的花园页",
+                "caption": "How a child uses the book: look at the clues, find them, then color. The coloring is an example.",
+                "caption_zh": "孩子怎样使用这本书：看线索、找物品、再涂色。图中的颜色是示例。"
+              }
+            ]
           },
           {
-            "src": "publishing-check.webp",
-            "alt": "Terminal output: the sample book is built and passes the print check",
-            "alt_zh": "终端输出：生成示例书并通过印刷检查"
+            "id": "why",
+            "title": "Why I made it",
+            "title_zh": "为什么做这个项目",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "I wanted to test whether one person with AI tools could take a product all the way from an idea to a store page, instead of stopping at a demo. A children's activity book was a good test. It is small enough to finish, it has a clear buyer, and a mistake is easy to see.",
+                "text_zh": "我想验证一件事：一个人借助 AI 工具，能否把想法一直做到商品上架，而不是停在演示阶段。儿童活动书很适合做这个测试：规模小，做得完；买家明确；出了错也容易看出来。"
+              },
+              {
+                "type": "text",
+                "text": "The hard part is not drawing one nice picture. It is keeping 24 scenes consistent. Every object in the checklist must really be in the picture, appear only once, and be circled in the right place on the answer page. If one picture changes, the checklist and the answer must change with it.",
+                "text_zh": "难点不在于画出一张好看的图，而在于让 24 个场景保持一致。清单上的每件物品都必须真的出现在画面里，而且只能有一个，答案页也要圈对位置。只要改动一张图，清单和答案就要跟着改。"
+              },
+              {
+                "type": "text",
+                "text": "The story is simple: Little Bear bakes a cake to thank Mama Bear, drops it on the way home, and friends help to make another. The story gives each page a reason to exist and makes the book more than a set of unrelated puzzles.",
+                "text_zh": "故事很简单：小熊想做蛋糕感谢妈妈，回家路上把蛋糕摔了，朋友们一起帮忙重做。有了故事，每一页都有存在的理由，整本书也不再是一堆互不相关的谜题。"
+              }
+            ]
+          },
+          {
+            "id": "feasible",
+            "title": "Why AI makes it possible",
+            "title_zh": "为什么 AI 让它变得可行",
+            "blocks": [
+              {
+                "type": "image",
+                "src": "book-studio.webp",
+                "alt": "Illustration: a person plans a story beside a laptop with a bear drawing, blank page layouts and a finished book",
+                "alt_zh": "插画：一个人在规划故事，旁边是显示小熊线稿的电脑、空白版式和完成的书",
+                "caption": "AI-generated illustration of the idea, not a photo of the real workspace.",
+                "caption_zh": "AI 生成的示意插画，并非真实工作场景。"
+              },
+              {
+                "type": "text",
+                "text": "A book like this normally needs a writer, an illustrator, a layout designer and a proofreader. Here AI does the first draft of the writing and the art, ordinary code does the exact work, and a person makes the decisions.",
+                "text_zh": "这样一本书通常需要作者、插画师、排版设计和校对。在这个项目里，AI 起草文字和插图，普通程序负责必须精确的部分，决定由人来做。"
+              },
+              {
+                "type": "table",
+                "head": [
+                  "Who",
+                  "What they do",
+                  "Why"
+                ],
+                "head_zh": [
+                  "由谁做",
+                  "做什么",
+                  "原因"
+                ],
+                "rows": [
+                  [
+                    "Claude",
+                    "Drafts the story, puzzles, store text and scripts",
+                    "Fast first drafts that are easy to edit"
+                  ],
+                  [
+                    "ChatGPT",
+                    "Draws the line art and the cover picture",
+                    "One style across many scenes"
+                  ],
+                  [
+                    "Python scripts",
+                    "Clean the lines, lay out 64 pages, cut icons and draw answer circles",
+                    "The same input always gives the same page"
+                  ],
+                  [
+                    "A person",
+                    "Chooses the title and price, approves the book and publishes it",
+                    "Responsibility cannot be handed to a tool"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "Claude",
+                    "起草故事、谜题、商品文案和脚本",
+                    "初稿快，容易修改"
+                  ],
+                  [
+                    "ChatGPT",
+                    "绘制线稿和封面图",
+                    "多个场景可以保持同一画风"
+                  ],
+                  [
+                    "Python 脚本",
+                    "清理线条、排出 64 页、裁出图标、画答案圈",
+                    "相同的输入总是得到相同的页面"
+                  ],
+                  [
+                    "人",
+                    "决定书名和价格、验收并发布",
+                    "责任不能交给工具"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "The project log shows about 2 hours and 15 minutes from a finished story plan to the first complete set of files: 24 pictures, the 64-page interior and the cover. That excludes planning, later corrections and the store setup.",
+                "text_zh": "项目记录显示，从故事设计完成到第一套完整文件（24 张插图、64 页内页和封面），大约用了 2 小时 15 分钟。这不包括前期规划、后续修改和上架操作。"
+              }
+            ]
+          },
+          {
+            "id": "profit",
+            "title": "Where the profit could come from",
+            "title_zh": "盈利点在哪里",
+            "blocks": [
+              {
+                "type": "image",
+                "src": "book-print-on-demand.webp",
+                "alt": "Illustration: a family picks a book on a tablet, a machine prints one copy, and a parcel arrives at a door",
+                "alt_zh": "插画：一家人在平板上选书，机器只印一本，包裹送到门口",
+                "caption": "Print on demand: a copy is printed after it is ordered. AI-generated illustration.",
+                "caption_zh": "按需印刷：有人下单后才印一本。AI 生成的示意插画。"
+              },
+              {
+                "type": "text",
+                "text": "Amazon's self-publishing service, KDP, prints each copy after a customer orders it. There is no stock to buy, store or ship. The printing cost is taken from each sale, so the money at risk is mainly tools, advertising and time.",
+                "text_zh": "Amazon 的自助出版服务 KDP 会在顾客下单后才印刷，不需要进货、仓储和发货。印刷费从每笔销售中扣除，所以主要的投入是工具费、广告费和时间。"
+              },
+              {
+                "type": "text",
+                "text": "Royalty per copy = list price × royalty rate − printing cost. This book has 64 black-and-white pages at 8.5 × 11 inches, so printing costs $2.84 on Amazon.com.",
+                "text_zh": "每本版税 = 定价 × 版税率 − 印刷费。这本书为 8.5 × 11 英寸、64 页黑白内页，在 Amazon.com 的印刷费是 $2.84。"
+              },
+              {
+                "type": "table",
+                "head": [
+                  "List price",
+                  "Royalty rate",
+                  "Printing",
+                  "Royalty per copy"
+                ],
+                "head_zh": [
+                  "定价",
+                  "版税率",
+                  "印刷费",
+                  "每本版税"
+                ],
+                "rows": [
+                  [
+                    "$8.99",
+                    "50%",
+                    "$2.84",
+                    "$1.66"
+                  ],
+                  [
+                    "$9.99 (chosen)",
+                    "60%",
+                    "$2.84",
+                    "$3.15"
+                  ],
+                  [
+                    "$10.99",
+                    "60%",
+                    "$2.84",
+                    "$3.75"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "$8.99",
+                    "50%",
+                    "$2.84",
+                    "$1.66"
+                  ],
+                  [
+                    "$9.99（实际定价）",
+                    "60%",
+                    "$2.84",
+                    "$3.15"
+                  ],
+                  [
+                    "$10.99",
+                    "60%",
+                    "$2.84",
+                    "$3.75"
+                  ]
+                ]
+              },
+              {
+                "type": "list",
+                "items": [
+                  "Price: $9.99 is the lowest price that gets the 60% rate. One dollar more than $8.99 almost doubles the royalty.",
+                  "Market: on 16 December 2026, five similar children's books advertised on this book's Amazon page cost between $6.95 and $11.99, so $9.99 is not unusual.",
+                  "Reuse: the scripts, page design and characters already exist, so the next book should cost less to make."
+                ],
+                "items_zh": [
+                  "定价：$9.99 是能拿到 60% 版税率的最低价。比 $8.99 只贵 1 美元，版税却接近翻倍。",
+                  "市场：2026 年 12 月 16 日，这本书的 Amazon 页面上有五本同类童书广告，价格在 $6.95 到 $11.99 之间，$9.99 属于正常水平。",
+                  "复用：脚本、版式和角色已经做好，下一本书的制作成本应该更低。"
+                ]
+              },
+              {
+                "type": "table",
+                "head": [
+                  "If tools and ads cost",
+                  "Copies needed to cover it"
+                ],
+                "head_zh": [
+                  "如果工具和广告花费",
+                  "需要卖出"
+                ],
+                "rows": [
+                  [
+                    "$20",
+                    "7 copies"
+                  ],
+                  [
+                    "$100",
+                    "32 copies"
+                  ],
+                  [
+                    "$300",
+                    "96 copies"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "$20",
+                    "7 本"
+                  ],
+                  [
+                    "$100",
+                    "32 本"
+                  ],
+                  [
+                    "$300",
+                    "96 本"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "These are estimates at $3.15 per copy, before tax, returns and the value of my time.",
+                "text_zh": "以上按每本 $3.15 估算，未计税费、退货和我的时间成本。"
+              }
+            ]
+          },
+          {
+            "id": "making",
+            "title": "How the book was made",
+            "title_zh": "这本书是怎样做出来的",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  [
+                    "Write the puzzles as data",
+                    "Each scene has a place, characters, a short text and a list of 5 to 7 objects. This list is the single source for everything that follows.",
+                    "A change is made once, not in three places."
+                  ]
+                ],
+                "items_zh": [
+                  [
+                    "先把谜题写成数据",
+                    "每个场景都有地点、角色、一小段文字，以及 5 到 7 件物品的清单。后面的所有内容都以这份清单为准。",
+                    "只需改一处，不用改三处。"
+                  ]
+                ]
+              },
+              {
+                "type": "image",
+                "src": "book-data.webp",
+                "alt": "The data of puzzle 17 beside the printed page made from it",
+                "alt_zh": "第 17 题的数据，以及由它生成的书页",
+                "caption": "Puzzle 17: part of its real data, and the page built from it.",
+                "caption_zh": "第 17 题：部分真实数据，以及由此生成的页面。"
+              },
+              {
+                "type": "steps",
+                "items": [
+                  [
+                    "Draw the art, and reject what does not work",
+                    "The first picture of puzzle 17 had rough fur outlines and too many small details for a young child. It was drawn again with fewer objects and cleaner lines.",
+                    "A pretty picture can still be a bad puzzle."
+                  ]
+                ],
+                "items_zh": [
+                  [
+                    "绘制插图，不合格就重画",
+                    "第 17 题的第一版毛边多、细节太密，不适合小孩子。重画后物品更少，线条更干净。",
+                    "好看的图，不一定是好的谜题。"
+                  ]
+                ]
+              },
+              {
+                "type": "image",
+                "src": "book-redraw.webp",
+                "alt": "Two drawings of the same scene: a crowded first version and a simpler second version",
+                "alt_zh": "同一场景的两张图：较拥挤的第一版和更简洁的第二版",
+                "caption": "Left: the rejected first version. Right: the version in the book.",
+                "caption_zh": "左：被否决的第一版。右：书中使用的版本。"
+              },
+              {
+                "type": "steps",
+                "items": [
+                  [
+                    "Clean the lines and mark every object",
+                    "A script turns the art into sharp black-and-white lines. Then the position of each of the 144 objects is marked and checked by eye.",
+                    "Objects that appeared twice were renamed. One \"daisy\" became \"big daisy\"."
+                  ],
+                  [
+                    "Build the pages and the answers from the same picture",
+                    "The small icons and the answer circles are cut from the final picture. They are never drawn again.",
+                    "The answer page cannot disagree with the puzzle."
+                  ]
+                ],
+                "items_zh": [
+                  [
+                    "清理线稿，标出每件物品",
+                    "脚本把插图转成清晰的黑白线条，再逐一标出 144 件物品的位置并目视核对。",
+                    "重复出现的物品会改名，例如 daisy 改成了 big daisy。"
+                  ],
+                  [
+                    "用同一张图生成书页和答案",
+                    "小图标和答案圈都取自最终插图，不再另外绘制。",
+                    "这样答案页不会和谜题对不上。"
+                  ]
+                ]
+              },
+              {
+                "type": "image",
+                "src": "book-answer.webp",
+                "alt": "Puzzle 17 beside its answer, where seven objects are circled",
+                "alt_zh": "第 17 题和它的答案，七件物品已圈出",
+                "caption": "The puzzle and its answer use the same picture.",
+                "caption_zh": "谜题和答案使用同一张图。"
+              },
+              {
+                "type": "steps",
+                "items": [
+                  [
+                    "Check the print file",
+                    "A script reads the finished PDF. This interior has 64 pages and no rule failures. It also warned about 12 images below 300 DPI, the lowest at 123 DPI.",
+                    "Passing the rules does not mean that every picture prints sharply."
+                  ]
+                ],
+                "items_zh": [
+                  [
+                    "检查印刷文件",
+                    "脚本会读取成品 PDF。这本书的内页共 64 页，没有违反规则的地方，但有 12 张图片低于 300 DPI，最低为 123 DPI。",
+                    "通过规则检查，不等于每张图都印得清晰。"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "kdp",
+            "title": "How to publish it on Amazon KDP",
+            "title_zh": "在 Amazon KDP 上架的步骤",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "KDP asks for the book on three pages: details, content, and rights and pricing. These are the steps and the real choices for this book. The KDP rules were checked on 16 December 2026 and can change.",
+                "text_zh": "KDP 分三个页面填写：图书信息、图书内容、版权与定价。下面是具体步骤和这本书的真实选择。KDP 规则核对于 2026 年 12 月 16 日，之后可能变化。"
+              },
+              {
+                "type": "steps",
+                "items": [
+                  [
+                    "Open an account",
+                    "Sign in at kdp.amazon.com, then enter your identity, tax and bank details yourself.",
+                    "Never give these details to an AI tool."
+                  ],
+                  [
+                    "Create a paperback",
+                    "On the Bookshelf page, choose Create, then Paperback.",
+                    "A Kindle e-book is a separate product. Coloring pages need paper."
+                  ],
+                  [
+                    "Fill in the details",
+                    "Enter the language, title, subtitle, series, author, description and reading age. Here the reading age is 4 to 8.",
+                    "Search Amazon for the title first. A very similar title confuses buyers."
+                  ],
+                  [
+                    "Choose keywords and categories",
+                    "Use up to seven keyword phrases that a parent would type, such as \"hidden pictures activity book ages 4-8\".",
+                    "Do not use another company's brand name, such as I Spy."
+                  ],
+                  [
+                    "Get an ISBN",
+                    "Choose the free KDP ISBN.",
+                    "Check the title and author first. They are tied to the ISBN."
+                  ],
+                  [
+                    "Choose the print options",
+                    "Black-and-white interior, white paper, 8.5 × 11 inches, no bleed, glossy cover.",
+                    "These choices set the printing cost and the size of the cover file."
+                  ],
+                  [
+                    "Upload the two PDF files",
+                    "One file is the interior. The other is a single sheet with the back cover, spine and front cover. For 64 pages it is 17.394 × 11.25 inches.",
+                    "Keep the spine empty on a book this thin, and leave space for the barcode."
+                  ]
+                ],
+                "items_zh": [
+                  [
+                    "开通账户",
+                    "登录 kdp.amazon.com，自己填写身份、税务和收款信息。",
+                    "不要把这些信息交给 AI 工具。"
+                  ],
+                  [
+                    "新建平装书",
+                    "在 Bookshelf 页面点 Create，选择 Paperback。",
+                    "Kindle 电子书是另一种商品，涂色书需要纸质版。"
+                  ],
+                  [
+                    "填写图书信息",
+                    "填写语言、书名、副标题、系列、作者、简介和适读年龄。这本书的适读年龄是 4 到 8 岁。",
+                    "先在 Amazon 搜索书名，太相似的书名会让买家混淆。"
+                  ],
+                  [
+                    "选择关键词和分类",
+                    "最多填七组家长会搜索的词，例如 hidden pictures activity book ages 4-8。",
+                    "不要使用其他公司的品牌名，例如 I Spy。"
+                  ],
+                  [
+                    "获取 ISBN",
+                    "选择 KDP 提供的免费 ISBN。",
+                    "先核对书名和作者，它们会与 ISBN 绑定。"
+                  ],
+                  [
+                    "选择印刷选项",
+                    "黑白内页、白纸、8.5 × 11 英寸、无出血、亮面封面。",
+                    "这些选项决定印刷费和封面文件的尺寸。"
+                  ],
+                  [
+                    "上传两个 PDF 文件",
+                    "一个是内页，另一个是封底、书脊和封面连在一起的整张封面。64 页对应的尺寸是 17.394 × 11.25 英寸。",
+                    "这么薄的书，书脊不能放字，封底还要留出条码位置。"
+                  ]
+                ]
+              },
+              {
+                "type": "image",
+                "src": "book-cover-file.webp",
+                "alt": "The full cover sheet with back cover, narrow spine, front cover and a blank barcode box",
+                "alt_zh": "整张封面文件：封底、窄书脊、封面和留白的条码框",
+                "caption": "The cover file before the author name was added. Blue lines show the trim and the red box is for the barcode.",
+                "caption_zh": "加入作者名之前的封面文件。蓝线为裁切位置，红框留给条码。"
+              },
+              {
+                "type": "steps",
+                "items": [
+                  [
+                    "Declare AI content",
+                    "Answer Yes when KDP asks about AI-generated content. This book declares both text and images.",
+                    "Editing AI output by hand does not remove the duty to declare it."
+                  ],
+                  [
+                    "Check the online preview",
+                    "Open the previewer, look at every page, and fix errors before you approve it.",
+                    "A printed proof copy is the safest check. It was skipped for this book."
+                  ],
+                  [
+                    "Set the price",
+                    "Choose the territories and enter $9.99. Compare the royalty on screen with your own calculation.",
+                    "At $9.98 the royalty rate falls from 60% to 50%."
+                  ],
+                  [
+                    "Submit, wait, then check the store page",
+                    "KDP says a paperback can take up to 72 hours, and activity books can take 3 to 4 weeks. This book was submitted on 6 December 2026 and was on sale by 16 December.",
+                    "After it is live, add the extra pictures and text that Amazon calls A+ Content."
+                  ]
+                ],
+                "items_zh": [
+                  [
+                    "申报 AI 内容",
+                    "KDP 询问是否含 AI 生成内容时选 Yes。这本书的文字和图片都需要申报。",
+                    "即使手工修改过 AI 的输出，仍然需要申报。"
+                  ],
+                  [
+                    "检查在线预览",
+                    "打开预览器逐页查看，修正问题后再确认。",
+                    "订一本实体样书最稳妥，这本书跳过了这一步。"
+                  ],
+                  [
+                    "设置价格",
+                    "选择销售地区，填入 $9.99，并把页面显示的版税和自己的计算对照。",
+                    "定价 $9.98 时，版税率会从 60% 降到 50%。"
+                  ],
+                  [
+                    "提交、等待，再检查商品页",
+                    "KDP 说明平装书最多约需 72 小时，活动书可能需要 3 到 4 周。这本书于 2026 年 12 月 6 日提交，12 月 16 日确认已在售。",
+                    "上架后再添加 Amazon 称为 A+ Content 的图文介绍。"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "result",
+            "title": "The result on Amazon",
+            "title_zh": "Amazon 上的成品",
+            "blocks": [
+              {
+                "type": "image",
+                "src": "book-listing.webp",
+                "alt": "The Amazon page of Little Bear's Sweet Surprise, in stock at 9.99 dollars",
+                "alt_zh": "Little Bear's Sweet Surprise 的 Amazon 页面，有货，售价 9.99 美元",
+                "caption": "The store page on 16 December 2026. The author name and delivery address are covered.",
+                "caption_zh": "2026 年 12 月 16 日的商品页。作者名和收货地址已遮盖。"
+              },
+              {
+                "type": "table",
+                "head": [
+                  "What was checked",
+                  "Result"
+                ],
+                "head_zh": [
+                  "检查项目",
+                  "结果"
+                ],
+                "rows": [
+                  [
+                    "Store page, 16 December 2026",
+                    "In stock at $9.99"
+                  ],
+                  [
+                    "Objects inside the picture frame",
+                    "144 of 144"
+                  ],
+                  [
+                    "Print-rule check of the 64-page interior",
+                    "No failures, 12 low-resolution warnings"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "商品页，2026 年 12 月 16 日",
+                    "有货，售价 $9.99"
+                  ],
+                  [
+                    "物品在画框内",
+                    "144 / 144"
+                  ],
+                  [
+                    "64 页内页的印刷规则检查",
+                    "没有不合格项，12 条低分辨率提示"
+                  ]
+                ]
+              },
+              {
+                "type": "link",
+                "url": "https://www.amazon.com/dp/B0HVB7R5KZ",
+                "label": "See the book on Amazon",
+                "label_zh": "在 Amazon 查看这本书"
+              }
+            ]
+          },
+          {
+            "id": "lessons",
+            "title": "What is not good enough yet",
+            "title_zh": "还不够好的地方",
+            "blocks": [
+              {
+                "type": "list",
+                "items": [
+                  "The cover art was small and had to be enlarged, so fine details look soft.",
+                  "The book was published without checking a printed copy first.",
+                  "Characters change slightly between pages, such as the stripes on the cat.",
+                  "AI tools can give other people similar pictures. A good story and careful checking matter more than the art alone."
+                ],
+                "items_zh": [
+                  "封面原图偏小，经过放大，细节显得较软。",
+                  "上架前没有先检查实体样书。",
+                  "角色在不同页面略有差异，例如小猫身上的条纹。",
+                  "AI 工具也可能给别人生成相似的图片。好的故事和仔细检查，比单靠画面更重要。"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "title": "What comes next",
+            "title_zh": "下一步",
+            "blocks": [
+              {
+                "type": "list",
+                "items": [
+                  "Order a printed copy and check it by hand.",
+                  "Make the cover art again at full print resolution."
+                ],
+                "items_zh": [
+                  "订一本实体书，亲手检查。",
+                  "按印刷分辨率重新制作封面图。"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "try",
+            "title": "Try the method",
+            "title_zh": "自己试一试",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "The real book's art, text and code stay private. A public version uses simple shapes, builds a 26-page sample book and runs the same print check. It needs only Python.",
+                "text_zh": "真实图书的插图、文字和代码不公开。公开版本使用简单图形，可以生成一本 26 页的示例书，并运行同样的印刷检查，只需要安装 Python。"
+              },
+              {
+                "type": "image",
+                "src": "publishing-check.webp",
+                "alt": "Terminal output: the sample book is built and passes the print check",
+                "alt_zh": "终端输出：生成示例书并通过印刷检查",
+                "caption": "Output of the public sample, not of the book on sale.",
+                "caption_zh": "这是公开示例的输出，不是在售图书的。"
+              },
+              {
+                "type": "link",
+                "url": "https://github.com/WXL0304/ai-publishing-pipeline",
+                "label": "Get the public version",
+                "label_zh": "获取公开版本"
+              }
+            ]
+          },
+          {
+            "id": "sources",
+            "title": "Sources",
+            "title_zh": "来源",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  [
+                    "https://kdp.amazon.com/en_US/help/topic/G201834340",
+                    "KDP printing cost",
+                    "KDP 印刷费"
+                  ],
+                  [
+                    "https://kdp.amazon.com/en_US/help/topic/G201834330",
+                    "KDP paperback royalty",
+                    "KDP 平装书版税"
+                  ],
+                  [
+                    "https://kdp.amazon.com/en_US/help/topic/G200672390",
+                    "KDP content rules and AI declaration",
+                    "KDP 内容规则与 AI 申报"
+                  ],
+                  [
+                    "https://kdp.amazon.com/en_US/help/topic/G202173620",
+                    "KDP review times",
+                    "KDP 审核时间"
+                  ],
+                  [
+                    "https://kdp.amazon.com/en_US/help/topic/G73MVSZ5P69VVCN6",
+                    "KDP book setup",
+                    "KDP 建书流程"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Production facts come from the project log. Store facts come from the Amazon page as saved on 16 December 2026.",
+                "text_zh": "制作过程来自项目记录，商品信息来自 2026 年 12 月 16 日保存的 Amazon 页面。"
+              }
+            ]
           }
         ]
       }

@@ -321,10 +321,69 @@ def projects_page(p, d):
     return f'<div class="wrap">{"".join(out)}</div>'
 
 
+def story_block(p, b, name):
+    """One block of a long case study. All text is escaped here."""
+    kind, items = b["type"], p.raw(b, "items")
+    if kind == "text":
+        return f'<p>{p.v(b, "text")}</p>'
+    if kind == "list":
+        return bullets(items)
+    if kind == "image":
+        return f'<figure>{picture(p, b)}<figcaption>{p.v(b, "caption")}</figcaption></figure>'
+    if kind == "steps":
+        start = b.get("start", 1)
+        return f'<ol class="howto"{attr("start", str(start) if start > 1 else "")}>' + "".join(
+            f'<li><h3>{escape(title)}</h3><p>{escape(do)}</p><p class="tip">{escape(tip)}</p></li>' for title, do, tip in items) + "</ol>"
+    if kind == "table":
+        head = "".join(f'<th scope="col">{escape(c)}</th>' for c in p.raw(b, "head"))
+        rows = "".join("<tr>" + "".join(f"<td>{escape(c)}</td>" for c in row) + "</tr>" for row in p.raw(b, "rows"))
+        return f'<div class="fit"><table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
+    if kind == "link":
+        return f'<p>{p.out(b["url"], p.v(b, "label"), f"story/{name}", "button quiet")}</p>'
+    if kind == "links":
+        return '<ul class="links">' + "".join(f"<li>{p.out(url, p.t(en, zh))}</li>" for url, en, zh in b["items"]) + "</ul>"
+    raise ValueError(f"unknown story block: {kind}")
+
+
+def number_steps(sections):
+    """Give each list of steps in a section the number that follows the list before it."""
+    for s in sections:
+        n = 1
+        for b in s["blocks"]:
+            if b["type"] == "steps":
+                yield id(b), n
+                n += len(b["items"])
+
+
+def story(p, pr, name):
+    """The long case study: (contents list, sections)."""
+    starts = dict(number_steps(pr["story"]))
+    contents = "".join(f'<li><a href="#{s["id"]}">{p.v(s, "title")}</a></li>' for s in pr["story"])
+    body = "".join(f'<section id="{s["id"]}"><h2>{p.v(s, "title")}</h2>' + "".join(story_block(p, {**b, "start": starts.get(id(b), 1)}, name) for b in s["blocks"]) + "</section>" for s in pr["story"])
+    return f'<nav class="contents" aria-label="{p.t("On this page", "本页内容")}"><strong>{p.t("On this page", "本页内容")}</strong><ol>{contents}</ol></nav>', body
+
+
+COMMENTS_HOST = "https://giscus.app"
+
+
+def comments(p, d, name):
+    """Comments kept in GitHub Discussions, so only people signed in to GitHub can post. Nothing loads until the reader asks."""
+    c = d.get("comments") or {}
+    if not (c.get("category_id") or d["preview"]):
+        return ""
+    note = p.t("Sign in with GitHub to comment. Comments are public and stored in GitHub Discussions.", "登录 GitHub 账户后即可评论。评论公开显示，保存在 GitHub Discussions。")
+    data = "".join(attr(f"data-{k.replace('_', '-')}", c.get(k, "")) for k in ("repo", "repo_id", "category", "category_id"))
+    return (f'<section id="comments"><h2>{p.t("Comments", "评论")}</h2><p>{note}</p>'
+            f'<p><button class="plain" type="button" id="load-comments" data-event="comments/{name}" data-term="{name}"{data}>{p.t("Show comments", "显示评论")}</button></p>'
+            f'<noscript><p>{p.out("https://github.com/" + c.get("repo", "") + "/discussions", p.t("Comment on GitHub", "在 GitHub 评论"))}</p></noscript></section>')
+
+
 def project_page(p, d, w):
     pr, name = w["project"], slug(w)
     release = next((r for r in d["releases"] if pr.get("repo", "").endswith("/" + r["repo"])), None)
     buttons = ""
+    if pr.get("shop"):
+        buttons += p.out(pr["shop"], p.t("See it on Amazon", "在 Amazon 查看"), f"shop/{name}", "button")
     if pr.get("demo"):
         buttons += p.out(pr["demo"], p.t("Open the demo", "打开演示"), f"demo/{name}", "button")
     if pr.get("repo"):
@@ -350,10 +409,10 @@ def project_page(p, d, w):
              (p.t("Business impact", "业务价值"), f'<p>{p.v(pr, "impact")}</p>'), (p.t("Limitations", "局限"), bullets(p.raw(pr, "limitations"))),
              (p.t("Next steps", "后续改进"), bullets(p.raw(pr, "future")))]
     hero = picture(p, media[0], True, "") if media else ""
+    contents, body = story(p, pr, name) if pr.get("story") else ("", "".join(f"<section><h2>{a}</h2>{b}</section>" for a, b in parts if b))
     return (f'<div class="casehero"><div class="wrap"><p class="crumb"><a href="{p.url("projects/")}">{p.t("Projects", "项目")}</a></p>'
             f'<div><div>{status(p, pr.get("status", "In development"))}<h1>{p.v(w, "name")}</h1><p>{p.v(w, "description")}</p><p class="actions">{buttons}</p></div>{hero}</div></div></div>'
-            f'<div class="wrap case"><aside><dl>{"".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in facts)}</dl></aside><div>'
-            + "".join(f"<section><h2>{a}</h2>{b}</section>" for a, b in parts if b) + "</div></div>")
+            f'<div class="wrap case"><aside><dl>{"".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in facts)}</dl>{contents}</aside><div{attr("class", "story" if contents else "")}>{body}{comments(p, d, name) if contents else ""}</div></div>')
 
 
 # Workflows, research, activity, about
@@ -427,9 +486,10 @@ def about_page(p, d):
                 "这些项目、技能和本站都是与 Claude 共同完成的。目标和发布内容由我决定并负责。")
     privacy = p.t("This site counts page views and clicks without cookies or visitor IDs, and not at all when your browser asks not to be tracked.", "本站不使用 Cookie 或访客标识，只统计页面浏览和点击次数；浏览器开启“请勿跟踪”时完全不统计。") if d["counting"] else \
         p.t("This site sets no cookies and does not count your visits. Your browser keeps only your theme and list view.", "本站不使用 Cookie，也不统计访问。浏览器只保存你选择的主题和列表视图。")
+    commenting = p.t(" Comments load from giscus.app and GitHub only after you choose to show them.", "只有在你点击显示评论后，页面才会连接 giscus.app 和 GitHub。") if (d.get("comments") or {}).get("category_id") or d["preview"] else ""
     return (f'<div class="wrap">{intro(p.t("About Isaac AI Lab", "关于 Isaac AI Lab"), p.t(*POSITION))}<div class="prose"><p>{bio}</p>'
             f'<h2>{p.t("How it is reviewed", "如何审核")}</h2><ul>{rules}</ul><h2>{p.t("Built with AI", "使用 AI 开发")}</h2><p>{built}</p>'
-            f'<h2>{p.t("Privacy", "隐私")}</h2><p>{privacy}</p><h2>{p.t("Contact", "联系方式")}</h2><ul class="links">{contact}</ul></div></div>')
+            f'<h2>{p.t("Privacy", "隐私")}</h2><p>{privacy}{commenting}</p><h2>{p.t("Contact", "联系方式")}</h2><ul class="links">{contact}</ul></div></div>')
 
 
 # The document around every page
@@ -471,7 +531,10 @@ def render(d, page, lang, base, version, analytics=""):
     t, s = escape(title[i]), escape(desc[i])
     other = p.root + path if p.zh else p.home + "zh/" + path
     nav = "".join(f'<a href="{p.url(u)}"{attr("aria-current", "page" if path == u else "true" if u and path.startswith(u) else "")}>{p.t(en, zh)}</a>' for u, en, zh in NAV)
+    content = body(p, d)
     csp = "default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'" + (f"; connect-src 'self' {analytics}" if analytics else "")
+    if 'id="load-comments"' in content:
+        csp = csp.replace("style-src 'self'; script-src 'self'", f"style-src 'self' {COMMENTS_HOST}; script-src 'self' {COMMENTS_HOST}; frame-src {COMMENTS_HOST}")
     preview = f'<p class="notice wrap">{p.t("Private preview. This content has not been approved for publication.", "私有预览：以下内容尚未批准公开。")}</p>' if d["preview"] else ""
     return f"""<!DOCTYPE html>
 <html lang="{'zh-CN' if p.zh else 'en'}"{attr('data-count', escape(analytics))}>
@@ -508,7 +571,7 @@ def render(d, page, lang, base, version, analytics=""):
 <a class="skip" href="#main">{p.t('Skip to content', '跳到正文')}</a>
 <header><div class="wrap"><a class="brand" href="{p.url('')}">{p.icon('mark')}{LAB}</a><nav aria-label="{p.t('Main', '主导航')}">{nav}</nav>
 <div class="tools"><a href="{other}" hreflang="{'en' if p.zh else 'zh'}" lang="{'en' if p.zh else 'zh'}">{'English' if p.zh else '中文'}</a><button id="theme" type="button">{p.icon('theme')}<span class="sr">{p.t('Switch light or dark theme', '切换浅色或深色主题')}</span></button></div></div></header>
-<main id="main">{preview}{body(p, d)}</main>
+<main id="main">{preview}{content}</main>
 <footer><div class="wrap"><p>{LAB}</p><p>{p.t('Updated', '更新于')} <time datetime="{d['updated']}">{d['updated']}</time></p><p>{p.out(REPO_URL, p.t('Source on GitHub', 'GitHub 源代码'), 'github/footer')}</p></div></footer>
 </body>
 </html>
