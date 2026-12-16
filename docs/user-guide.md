@@ -2,7 +2,7 @@
 
 ## Everyday use
 
-In Claude Code, run `/skills-hub` with one of: `scan`, `update`, `audit`, `preview`, `report`, `publish`. Without Claude, use the scripts directly:
+In Claude Code, run `/skills-hub` with one of: `scan`, `update`, `test`, `audit`, `portfolio`, `preview`, `report`, `publish`, `release`. Without Claude, use the scripts directly:
 
 ```
 python scripts/hub.py scan
@@ -23,12 +23,29 @@ On Windows, set `PYTHONUTF8=1` if non-English text looks wrong.
 3. Create `private/denylist.json` with words that must never be published: `{"terms": ["client name"]}`.
 4. Copy `skills/skills-hub` to `~/.claude/skills/skills-hub` and add `hub-path.txt` with the repository path.
 
+## Scoring several repositories
+
+Create `private/portfolio.json`. `portfolio` reads these folders and writes a private report; it changes nothing.
+
+```
+{
+  "github_user": "your-name",
+  "repositories": [
+    { "name": "my-repo", "path": "C:/path/to/my-repo", "business_value": { "points": 10, "evidence": "Why" } }
+  ],
+  "project_roots": ["C:/path/to/projects"],
+  "known_folders": ["my-repo"]
+}
+```
+
 ## Maintenance routine
 
 | When | Do |
 |---|---|
 | After adding or changing a skill | `update`, review the wording, `preview`, `publish` |
 | Monthly | `scan`, then `report` to look for duplicates and stale items |
+| Monthly | `portfolio` to score the repositories and find projects that are not registered |
+| After publishing a new version | Add it to `CHANGELOG.md`, publish, then `release` |
 | After a failed deployment | Open the Actions tab, fix the first error, run `audit`, publish again |
 
 To undo a publication, revert the commit and push. To hide one record, set its `visibility` to `private` in `private/curation.json` and publish. Git history keeps earlier versions, so treat anything once published as public.

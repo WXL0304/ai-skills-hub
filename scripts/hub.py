@@ -3,10 +3,14 @@
   python scripts/hub.py scan       read-only scan, then list what changed
   python scripts/hub.py update     scan, classify, and refresh data/ with approved records only
   python scripts/hub.py audit      validate data, check for secrets and private terms, run the tests
+  python scripts/hub.py test       run every skill's tests and record the results
+  python scripts/hub.py portfolio  score the registered repositories and list unregistered projects
+  python scripts/hub.py cases      write a case study page for each approved project
   python scripts/hub.py preview    build the private preview (every candidate) and serve it locally
   python scripts/hub.py report     write the private inventory report
   python scripts/hub.py approve    show what is waiting; add --ids a,b or --all to approve it
   python scripts/hub.py publish    show what would be published; add --confirm to commit and push
+  python scripts/hub.py release    show the next release; add --confirm to tag and publish it
 """
 import argparse
 import collections
@@ -18,13 +22,15 @@ import unittest
 
 import classify_skills
 import generate_dashboard
+import portfolio
+import run_evaluations
 import scan_skills
 import security_check
 import validate_inventory
 from common import DATA, REPO, load, private_dir, save_if_changed, sha, utf8_stdout
 
 PUBLISHED = ["README.md", "LICENSE", "CHANGELOG.md", ".gitignore", "config.example.json", "data", "skills",
-             "workflows", "docs", "scripts", "dashboard", "tests", ".github"]
+             "docs", "SECURITY.md", "scripts", "dashboard", "tests", ".github"]
 
 
 def git(*args, check=True):
@@ -42,6 +48,7 @@ def update():
 def audit():
     print("- data");     bad = validate_inventory.main([])
     print("- security"); bad |= security_check.main([])
+    print("- skills");   bad |= run_evaluations.main(["--check"])
     print("- tests")
     suite = unittest.defaultTestLoader.discover(str(REPO / "tests"))
     bad |= not unittest.TextTestRunner(verbosity=1).run(suite).wasSuccessful()
@@ -65,7 +72,7 @@ def serve(folder, port):
 
 def pending(records, approvals):
     _, waiting = classify_skills.export(records, approvals, preview=False)
-    return waiting
+    return waiting + classify_skills.export_site(load(private_dir() / "site.json"), approvals, False)[1]
 
 
 def approve(ids, everything):
@@ -77,7 +84,7 @@ def approve(ids, everything):
     for i in set(ids) - set(waiting):
         print("not waiting for approval:", i)
     for i in chosen:
-        approvals[i] = sha(classify_skills.public_record(records[i]))
+        approvals[i] = sha(load(private / "site.json") if i == classify_skills.SITE_ID else classify_skills.public_record(records[i]))
     save_if_changed(private / "approvals.json", dict(sorted(approvals.items())))
     print(f"Approved {len(chosen)}; still waiting: {len(waiting) - len(chosen)}")
     for i in waiting:
@@ -108,8 +115,52 @@ def report():
     print("Report written to", out)
 
 
+def cases():
+    """One Markdown page per approved project, so the case studies can be read on GitHub as well."""
+    folder = REPO / "docs" / "projects"
+    folder.mkdir(parents=True, exist_ok=True)
+    wanted = {}
+    for w in load(DATA / "workflows.public.json")["assets"]:
+        p = w.get("project")
+        if not p:
+            continue
+        out = [f"# {w['name']}", "", w["description"], ""]
+        for title, key in (("Business problem", "problem"), ("Solution", "solution"), ("Architecture", "architecture"), ("Workflow", "workflow"),
+                           ("Test results", "results"), ("Business impact", "impact"), ("Limitations", "limitations"), ("Future improvements", "future")):
+            if p.get(key):
+                out += [f"## {title}", "", *([f"- {x}" for x in p[key]] if isinstance(p[key], list) else [p[key]]), ""]
+        out += ["## Technology", "", ", ".join(w["dependencies"]), "", "## Test status", "", f"{w['test_status']}. {w.get('test_note', '')}", ""]
+        for label, key in (("Repository", "repo"), ("Demo", "demo")):
+            if p.get(key):
+                out += [f"{label}: <{p[key]}>", ""]
+        wanted[w["id"].removeprefix("wf-") + ".md"] = "\n".join(out)
+    for name, text in wanted.items():
+        (folder / name).write_text(text, encoding="utf-8", newline="\n")
+    print(f"{len(wanted)} case pages in docs/projects/")
+
+
+def release(confirm):
+    log = generate_dashboard.changelog((REPO / "CHANGELOG.md").read_text(encoding="utf-8"))[0]
+    tag = f"v{log['version']}"
+    if tag in git("tag").split():
+        sys.exit(f"{tag} already exists. Add a new version to CHANGELOG.md first.")
+    if git("status", "--porcelain") or git("rev-parse", "HEAD") != git("rev-parse", "@{u}"):
+        sys.exit("Publish first: the release must match what is on GitHub.")
+    if audit():
+        sys.exit("Nothing was released.")
+    notes = "\n".join(f"- {c}" for c in log["changes"])
+    print(f"{tag}\n{notes}")
+    if not confirm:
+        print("Dry run. Run again with --confirm to create the tag and the GitHub release.")
+        return
+    git("tag", "-a", tag, "-m", tag)
+    git("push", "origin", tag)
+    subprocess.run([portfolio.gh(), "release", "create", tag, "--title", tag, "--notes", notes, "--verify-tag"], cwd=REPO, check=True)
+
+
 def publish(confirm):
     update()
+    cases()
     if audit():
         sys.exit("Nothing was published.")
     git("add", "--", *[p for p in PUBLISHED if (REPO / p).exists()])
@@ -133,7 +184,7 @@ def publish(confirm):
 def main():
     utf8_stdout()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["scan", "update", "audit", "preview", "report", "approve", "publish"])
+    ap.add_argument("command", choices=["scan", "update", "audit", "test", "portfolio", "cases", "preview", "report", "approve", "publish", "release"])
     ap.add_argument("--ids", default="")
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--confirm", action="store_true")
@@ -146,6 +197,14 @@ def main():
         update()
     elif a.command == "audit":
         sys.exit(audit())
+    elif a.command == "test":
+        sys.exit(run_evaluations.main([]))
+    elif a.command == "portfolio":
+        portfolio.main()
+    elif a.command == "cases":
+        cases()
+    elif a.command == "release":
+        release(a.confirm)
     elif a.command == "preview":
         folder = build_preview()
         print("Built", folder)

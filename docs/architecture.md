@@ -4,7 +4,7 @@
 |---|---|---|---|
 | Scan | Local computer | `scan_skills.py` | Private raw inventory |
 | Classify and approve | Local computer | `classify_skills.py`, `hub.py approve` | Private inventory, `data/*.json` |
-| Validate | Local and CI | `validate_inventory.py`, `security_check.py`, `tests/` | Pass or fail |
+| Validate | Local and CI | `validate_inventory.py`, `security_check.py`, `run_evaluations.py`, `tests/` | Pass or fail |
 | Build | Local and CI | `generate_dashboard.py` | `dist/` |
 | Deploy | CI | `deploy.yml` | GitHub Pages |
 
@@ -13,6 +13,12 @@
 The private folder sits beside the repository (`../private`, or `SKILLS_HUB_PRIVATE`). The scripts refuse a private folder inside the repository. It holds paths, hashes, snapshots, wording drafts, score evidence, approvals and the private term list. Only the fields in `PUBLIC_FIELDS` (`scripts/common.py`) can be exported.
 
 Approval stores a fingerprint of the exact public record. If any public field changes, the record leaves the export until it is approved again.
+
+Roadmap, capability and knowledge text is written in `private/site.json` and follows the same rule under the name `site-content`.
+
+## The published page
+
+The build writes the main content into `index.html`, and `app.js` replaces it with the interactive version. Search engines and readers without JavaScript therefore see the same records. Every asset and data address carries a fingerprint of the build, so a cached file from an older release is never reused.
 
 ## Assets a script cannot see
 

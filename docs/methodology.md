@@ -26,6 +26,12 @@ S is 90 to 100, A is 80 to 89, B is 65 to 79, and C is below 65. A score needs w
 
 Tests use sample data in an isolated folder. Skills that delete files, send messages, pay or deploy are not run.
 
+Each skill in `skills/` has its own automated tests. `data/evaluations.json` records how many passed, and the build fails if a fresh run differs from that record. Passing tests show that the scripts work as described. They do not show that Claude's written output is good.
+
+## Repository score
+
+`hub.py portfolio` gives up to 100 points: documentation 15, reproducibility 20, testing 20, business value 20, security 15 and maintainability 10. All areas except business value are fixed checks on the files. Business value needs written evidence and is zero without it. The score is for planning and is not published.
+
 ## Duplicates
 
 Records are compared by content hash, then name, then description wording. Findings are suggestions. Nothing is merged or removed without a separate decision.

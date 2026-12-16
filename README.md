@@ -1,10 +1,24 @@
 # AI Skills Hub
 
-A maintained inventory of the Claude skills I use and the AI workflows I have built, with a searchable dashboard.
+![Project cover illustration](docs/cover.svg)
+
+The AI projects and Claude skills I build, the official skills I use, and what was tested, in one searchable dashboard.
 
 - **Dashboard:** [wxl0304.github.io/ai-skills-hub](https://wxl0304.github.io/ai-skills-hub/), built from `dashboard/`
 - **Data:** [`data/skills.public.json`](data/skills.public.json) and [`data/workflows.public.json`](data/workflows.public.json)
-- **Maintenance skill:** [`skills/skills-hub`](skills/skills-hub/SKILL.md)
+- **Case studies:** [`docs/projects`](docs/projects)
+
+## Original skills
+
+| Skill | What it does | Tests |
+|---|---|---:|
+| [kdp-quality-control](skills/kdp-quality-control/SKILL.md) | Checks a paperback PDF against Amazon KDP print rules | 6 |
+| [meeting-intelligence](skills/meeting-intelligence/SKILL.md) | Writes minutes, then checks numbers, quotes, owners and dates against the transcript | 8 |
+| [project-risk-audit](skills/project-risk-audit/SKILL.md) | Builds and checks a ranked risk register | 6 |
+| [carbon-market-research](skills/carbon-market-research/SKILL.md) | Researches carbon markets with a checked evidence list | 7 |
+| [skills-hub](skills/skills-hub/SKILL.md) | Maintains this repository | Pipeline tests |
+
+To use one, copy its folder to `~/.claude/skills/` and ask Claude for the task, or type its name after `/`. The scripts also run without Claude.
 
 ## How it works
 
@@ -23,16 +37,23 @@ GitHub Actions never reads my computer. It only sees files in this repository.
 - **Verified** means a real run passed; the test note says what it covered.
 - **Unrated** means there is not enough evidence for a score.
 
-## Run it yourself
+## Quick start
 
 Python 3.10 or later, no packages to install.
 
 ```
+python skills/project-risk-audit/scripts/check_register.py skills/project-risk-audit/examples/register.csv
 python scripts/hub.py --help
 python -m unittest discover tests
 ```
 
 See the [user guide](docs/user-guide.md), [architecture](docs/architecture.md), [method](docs/methodology.md) and [contributing notes](docs/contributing.md).
+
+## Limits
+
+- Skills that exist only inside Claude are listed by Claude, so that part of the inventory is as current as its last scan.
+- Most official skills here have no recorded test and stay unrated.
+- Quality scores are structured judgment with written evidence, not a benchmark.
 
 ## License
 

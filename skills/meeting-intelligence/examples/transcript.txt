@@ -1,0 +1,7 @@
+[00:05] Them: Thanks for joining. I'm Dana Reyes, I run partnerships at Northwind Trails.
+[00:21] You: Good to meet you. We are a team of twelve and we build booking tools for small tour operators.
+[01:10] Them: We have forty-five guides and about 3,200 bookings a year. The double bookings are what hurts.
+[01:48] You: We can run a pilot for six weeks. The price is 400 dollars a month.
+[02:30] Them: That could work. Could you send a one-page pilot plan by Friday?
+[02:41] You: Yes, I will send the pilot plan by Friday.
+[03:02] Them: I will share our booking export once the plan is agreed. No date yet.

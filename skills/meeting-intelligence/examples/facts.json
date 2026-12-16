@@ -1,0 +1,4 @@
+[
+  { "topic": "Pilot price per month (USD)", "keywords": ["price", "month"], "allowed": [450] },
+  { "topic": "Team size", "keywords": ["team of"], "allowed": [12] }
+]

@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "capabilities": [
+    {
+      "name": "AI automation and agentic workflows",
+      "name_zh": "AI 自动化与智能体工作流",
+      "summary": "The strongest area here: four working projects that combine scripts, models and human approval.",
+      "summary_zh": "目前积累最多的方向：四个可运行的项目，把脚本、模型和人工审批结合在一起。",
+      "projects": [
+        "wf-local-meeting-copilot",
+        "wf-activity-book-production",
+        "wf-animated-explainer-video",
+        "wf-skills-hub-maintenance"
+      ],
+      "skills": [
+        "skill-skills-hub",
+        "skill-animation-studio",
+        "skill-meeting-intelligence",
+        "skill-kdp-quality-control"
+      ],
+      "uses": [
+        "Content production",
+        "Meeting support",
+        "Quality control"
+      ],
+      "uses_zh": [
+        "内容生产",
+        "会议支持",
+        "质量控制"
+      ]
+    },
+    {
+      "name": "Project and product management",
+      "name_zh": "项目与产品管理",
+      "summary": "One skill for risk reviews, used so far on this hub. The projects show the delivery side.",
+      "summary_zh": "已有一个风险审查技能，目前用于本项目；各项目体现交付过程。",
+      "projects": [
+        "wf-skills-hub-maintenance"
+      ],
+      "skills": [
+        "skill-project-risk-audit",
+        "skill-meeting-intelligence"
+      ],
+      "uses": [
+        "Risk reviews",
+        "Action tracking"
+      ],
+      "uses_zh": [
+        "风险审查",
+        "行动项跟踪"
+      ]
+    },
+    {
+      "name": "Business and data analytics",
+      "name_zh": "商业与数据分析",
+      "summary": "Early stage. Test sets and measurements inside the projects, but no separate analytics project yet.",
+      "summary_zh": "处于起步阶段：各项目内有测试集和测量数据，但还没有独立的分析项目。",
+      "projects": [
+        "wf-local-meeting-copilot"
+      ],
+      "skills": [],
+      "uses": [
+        "Evaluating AI tools"
+      ],
+      "uses_zh": [
+        "评估 AI 工具"
+      ]
+    },
+    {
+      "name": "Sustainability and carbon markets",
+      "name_zh": "可持续发展与碳市场",
+      "summary": "One research skill and one published note. A larger research tool is on the roadmap.",
+      "summary_zh": "已有一个研究技能和一篇研究笔记，更大的研究工具列在路线图中。",
+      "projects": [],
+      "skills": [
+        "skill-carbon-market-research"
+      ],
+      "uses": [
+        "Market briefs",
+        "Source checking"
+      ],
+      "uses_zh": [
+        "市场简报",
+        "来源核对"
+      ]
+    }
+  ],
+  "knowledge": [
+    {
+      "name": "CORSIA unit supply, December 2026",
+      "name_zh": "CORSIA 合格单位供应（2026 年 12 月）",
+      "summary": "Why approved programmes do not mean enough usable units, with sources.",
+      "summary_zh": "为什么项目获批不等于可用单位充足，附来源。",
+      "url": "https://github.com/WXL0304/applied-ai-research/tree/main/notes/corsia-unit-supply"
+    },
+    {
+      "name": "Can a script catch errors in AI minutes?",
+      "name_zh": "脚本能发现 AI 纪要中的错误吗？",
+      "summary": "A planted-error test: 5 of 7 kinds found, and what that leaves for a person.",
+      "summary_zh": "植入错误测试：识别出 7 类中的 5 类，以及仍需人工检查的部分。",
+      "url": "https://github.com/WXL0304/applied-ai-research/tree/main/experiments/minutes-checker"
+    },
+    {
+      "name": "KDP print rules, with sources",
+      "name_zh": "KDP 印刷规则与来源",
+      "summary": "The page, font, image and blank-page limits used by the checker, and when they were read.",
+      "summary_zh": "检查工具采用的页数、字体、图片和空白页限制，以及查阅日期。",
+      "url": "https://github.com/WXL0304/ai-skills-hub/blob/main/skills/kdp-quality-control/SKILL.md"
+    },
+    {
+      "name": "How skills are scored",
+      "name_zh": "技能如何评分",
+      "summary": "The six areas, the evidence rule and what each test status means.",
+      "summary_zh": "六个评分维度、证据要求和各测试状态的含义。",
+      "url": "https://github.com/WXL0304/ai-skills-hub/blob/main/docs/methodology.md"
+    },
+    {
+      "name": "How private data stays private",
+      "name_zh": "私有数据如何保持私密",
+      "summary": "Where data is kept and why a changed record must be approved again.",
+      "summary_zh": "数据存放位置，以及为什么修改后的记录必须重新批准。",
+      "url": "https://github.com/WXL0304/ai-skills-hub/blob/main/docs/architecture.md"
+    }
+  ],
+  "roadmap": [
+    {
+      "name": "Test the official skills used most",
+      "name_zh": "测试最常用的官方技能",
+      "status": "Next",
+      "summary": "Run the five most used official skills on sample files and record what passed.",
+      "summary_zh": "用示例文件测试五个最常用的官方技能，并记录通过情况。"
+    },
+    {
+      "name": "Carbon intelligence",
+      "name_zh": "碳市场情报",
+      "status": "Planned",
+      "summary": "A research tool for carbon market supply, prices and policy. Not started. It will reuse the evidence format of the carbon market research skill.",
+      "summary_zh": "面向碳市场供应、价格与政策的研究工具，尚未开始，将沿用碳市场研究技能的证据格式。"
+    },
+    {
+      "name": "AI project manager",
+      "name_zh": "AI 项目经理",
+      "status": "Planned",
+      "summary": "Combines plans, meeting actions and risks in one place. Not started. The risk and meeting skills are its first parts.",
+      "summary_zh": "把计划、会议行动项和风险集中管理，尚未开始；风险和会议技能是最初的组成部分。"
+    },
+    {
+      "name": "Book production skill",
+      "name_zh": "图书制作技能",
+      "status": "Planned",
+      "summary": "The workflow exists but is tied to private books. It needs separate settings before it can be a reusable skill.",
+      "summary_zh": "工作流已存在，但与私有图书绑定；需先分离设置，才能成为可复用技能。"
+    },
+    {
+      "name": "Market intelligence and due diligence skills",
+      "name_zh": "市场情报与尽职调查技能",
+      "status": "On hold",
+      "summary": "An official research skill already covers most of this. Work starts if a real task shows a gap.",
+      "summary_zh": "官方研究技能已覆盖大部分需求；若真实任务显示不足再开发。"
+    },
+    {
+      "name": "Agile, pitch and LinkedIn skills",
+      "name_zh": "敏捷管理、路演与 LinkedIn 技能",
+      "status": "On hold",
+      "summary": "No recurring task to test them on yet, so they are not being built just to add to the count.",
+      "summary_zh": "目前没有可用于测试的重复任务，不会为了增加数量而开发。"
+    }
+  ]
+}

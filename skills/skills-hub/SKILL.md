@@ -1,7 +1,8 @@
 ---
 name: skills-hub
-description: Maintain the AI Skills Hub - scan Claude skills, update the private inventory, audit quality and privacy, preview the dashboard, report, and publish after approval. Use when the user runs /skills-hub or asks to refresh, check, preview or publish their skills inventory or dashboard. Not for creating new skills.
-disable-model-invocation: false
+description: Maintain the AI Skills Hub and GitHub portfolio - scan Claude skills, run skill tests, audit quality and privacy, score repositories, preview the dashboard, write reports, and publish or release after approval. Use when the user runs /skills-hub or asks to refresh, check, preview or publish their skills inventory, dashboard or portfolio. Not for creating new skills.
+metadata:
+  version: "2.0.0"
 ---
 
 # Skills Hub
@@ -14,10 +15,14 @@ The request is: `$ARGUMENTS`. With no argument, run `scan` and summarize what ch
 |---|---|
 | `scan` | Refresh the snapshots (below), then `python scripts/hub.py scan` |
 | `update` | `scan`, fill in new records (below), then `python scripts/hub.py update` |
+| `test` | `python scripts/hub.py test`, then report any failure with its cause |
 | `audit` | `python scripts/hub.py audit` |
+| `portfolio` | `python scripts/hub.py portfolio`, then summarize the report (below) |
+| `cases` | `python scripts/hub.py cases` writes a page in `docs/projects` for each approved project |
 | `preview` | `python scripts/hub.py preview`, then open the address it prints |
 | `report` | `python scripts/hub.py report`, then summarize the file it names |
 | `publish` | Follow "Publish" below |
+| `release` | After a publish: `python scripts/hub.py release`, show the notes, and add `--confirm` only after a yes |
 
 ## Refresh the snapshots
 A script cannot see skills that exist only inside Claude. Compare the skills, commands and connectors available in this session with `private/sources/*.json`. Edit `items` and `captured` only where something really changed. Record names only for connectors, never their configuration.
@@ -26,6 +31,11 @@ A script cannot see skills that exist only inside Claude. Compare the skills, co
 For each added or modified ID, read its definition and add an entry to `private/curation.json`, in the same shape as its neighbors. Write descriptions in your own words. Use `Unknown` for anything you cannot verify. Set `visibility` to `candidate` only if the record contains no client, employer, personal or third-party source content; otherwise `private`.
 
 Add scores to `private/assessments.json` only with written evidence for all six areas. `Verified` needs a real run that passed. Test with sample data in a temporary folder. Do not run skills that delete files, send messages, pay or deploy.
+
+## Portfolio review
+The report scores each registered repository, lists gaps on GitHub, and names project folders that are not registered. For each new folder, ask the user whether it may be used before opening its files. Suggest at most three improvements, highest value first. Never raise `business_value` points without new evidence from the user or a measured test.
+
+For a new project, write its case in `private/curation.json`: problem, solution, architecture, workflow, results, impact, limitations and future improvements. Use only measured results. Write "Not measured yet" where there is no measurement.
 
 ## Publish
 1. Run `update`, `audit` and `preview`. Stop if the audit fails.

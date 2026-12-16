@@ -24,7 +24,7 @@ PATTERNS = {
     "email address": r"\b[\w.+-]+@(?!users\.noreply\.github\.com)[\w-]+\.[a-z]{2,}\b",
 }
 SKIP_DIRS = {".git", "dist", "__pycache__", "node_modules"}
-TEXT = {".py", ".js", ".json", ".md", ".html", ".css", ".yml", ".yaml", ".txt", ".svg", ""}
+TEXT = {".py", ".js", ".json", ".md", ".html", ".css", ".yml", ".yaml", ".txt", ".csv", ".srt", ".svg", ""}
 
 
 def files(paths):

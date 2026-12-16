@@ -1,5 +1,6 @@
 {
   "claude_dirs": [{ "path": "~/.claude", "scope": "Personal" }],
+  "skill_dirs": [{ "path": "~/projects/ai-skills-hub/skills", "scope": "Project", "skip": ["skills-hub"] }],
   "workspaces": [{ "path": "~/projects" }],
   "script_dirs": [],
   "exclude_dirs": ["node_modules", ".venv", "venv", "vendor", "site-packages", ".git", "dist", "__pycache__"],

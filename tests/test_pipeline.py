@@ -11,6 +11,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import classify_skills as cl  # noqa: E402
+import generate_dashboard as ge  # noqa: E402
+import portfolio as po  # noqa: E402
 import scan_skills as sc  # noqa: E402
 import security_check as se  # noqa: E402
 import validate_inventory as va  # noqa: E402
@@ -58,6 +60,23 @@ class Scan(unittest.TestCase):
         ids = sc.assign_ids(self.run_scan(), {})
         self.assertEqual(len(set(ids.values())), 2)
         self.assertEqual(sc.assign_ids(self.run_scan(), dict(ids)), ids)
+
+    def test_linked_skill_is_read_once_and_not_walked(self):
+        real = self.skill("work/demo")
+        self.skill("work/demo/nested/deep")
+        (self.root / "home" / "skills").mkdir(parents=True)
+        try:
+            (self.root / "home" / "skills" / "demo").symlink_to(real.parent, target_is_directory=True)
+        except OSError:  # Windows without link rights: a junction needs none
+            import _winapi
+            _winapi.CreateJunction(str(real.parent), str(self.root / "home" / "skills" / "demo"))
+        cfg = {"claude_dirs": [{"path": str(self.root / "home"), "scope": "Personal"}]}
+        found = sc.scan(cfg, self.root)[0]
+        self.assertEqual([r["path"] for r in found], [str(real.resolve())])
+
+    def test_version_inside_metadata(self):
+        self.skill("a", '---\nname: demo\ndescription: A\nmetadata:\n  version: "1.2.0"\n---\n')
+        self.assertEqual(self.run_scan()[0]["version"], "1.2.0")
 
     def test_merge_detects_every_change(self):
         one = record()
@@ -114,6 +133,48 @@ class Classify(unittest.TestCase):
             self.assertFalse(cl.write_public(Path(d), assets, True, "2026-01-02"))
             self.assertEqual(load(Path(d) / "skills.public.json")["updated"], "2026-01-01")
             self.assertEqual(len(load(Path(d) / "history.json")), 1)
+
+
+class Site(unittest.TestCase):
+    def build(self, preview=False):
+        recs = cl.classify([record()], {"skill-x": {"visibility": "candidate", "category": "A", "description": "<b>Does x</b>"}}, {})
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        cl.write_public(Path(tmp.name) / "data", cl.export(recs, {}, True)[0], preview, "2026-01-01")
+        out = ge.build(Path(tmp.name) / "data", Path(tmp.name) / "out")
+        return out, (out / "index.html").read_text(encoding="utf-8")
+
+    def test_page_is_readable_without_javascript(self):
+        page = self.build()[1]
+        self.assertIn("&lt;b&gt;Does x&lt;/b&gt;", page)
+        self.assertNotIn("Private preview", page)
+
+    def test_assets_carry_the_build_fingerprint(self):
+        out, page = self.build()
+        self.assertEqual(page.count("?v="), 4)
+        self.assertNotEqual(page, self.build(preview=True)[1])
+        self.assertTrue((out / "404.html").exists())
+
+    def test_build_refuses_to_clear_other_folders(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "keep.txt").write_text("x", encoding="utf-8")
+            with self.assertRaises(SystemExit):
+                ge.build(DATA, d)
+
+    def test_site_text_needs_approval(self):
+        site = {"roadmap": []}
+        self.assertEqual(cl.export_site(site, {}, False), (None, ["site-content"]))
+        self.assertEqual(cl.export_site(site, {"site-content": sha(site)}, False), (site, []))
+
+    def test_site_text_is_validated(self):
+        bad = {"capabilities": [{"name": "A", "projects": ["wf-none"], "skills": []}], "roadmap": [{"name": "R", "status": "Done"}], "knowledge": [{"url": "http://x"}]}
+        self.assertEqual(len(va.validate_site(bad, set())), 3)
+
+    def test_portfolio_gives_no_points_without_evidence(self):
+        with tempfile.TemporaryDirectory() as d:
+            scores, missing = po.audit(d, {"points": 20, "evidence": ""})
+        self.assertEqual(scores["Business value"], 0)
+        self.assertIn("README", missing)
 
 
 class Security(unittest.TestCase):

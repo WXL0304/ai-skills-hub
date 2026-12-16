@@ -18,9 +18,9 @@ WEIGHTS = {"clarity": 15, "reusability": 20, "automation": 15,
            "documentation": 15, "testing": 20, "safety": 15}
 
 # The only fields that may ever leave the private inventory.
-PUBLIC_FIELDS = ["id", "name", "asset_type", "description", "description_zh", "category", "tags",
-                 "source", "author", "scope", "command", "use_cases", "input", "output",
-                 "dependencies", "version", "license", "quality", "test_status", "test_note",
+PUBLIC_FIELDS = ["id", "name", "name_zh", "asset_type", "description", "description_zh", "category", "tags",
+                 "source", "author", "scope", "command", "use_cases", "input", "input_zh", "output", "output_zh",
+                 "dependencies", "version", "license", "quality", "test_status", "test_note", "test_note_zh",
                  "last_updated", "documentation", "source_url", "project"]
 
 

@@ -6,6 +6,7 @@
     {
       "id": "wf-activity-book-production",
       "name": "Activity book production",
+      "name_zh": "活动书制作",
       "asset_type": "Workflow",
       "description": "Produces print-ready children's seek-and-find activity books, from puzzle design to cover.",
       "description_zh": "制作可付印的儿童找物活动书，从谜题设计到封面。",
@@ -24,7 +25,9 @@
         "Print layout"
       ],
       "input": "Story outline and illustrations",
+      "input_zh": "故事大纲与插图",
       "output": "64-page print PDF, cover wrap and quality report",
+      "output_zh": "64 页印刷 PDF、封面和质量报告",
       "dependencies": [
         "Python",
         "ReportLab",
@@ -39,7 +42,8 @@
         "grade": "Unrated"
       },
       "test_status": "Partially Tested",
-      "test_note": "Project records, December 2026: three complete book packages were produced. The pipeline was not re-run for this inventory.",
+      "test_note": "Project records, December 2026: three complete book packages were produced. On 2026-12-15 the finished interiors were checked again; the full pipeline was not re-run.",
+      "test_note_zh": "项目记录（2026 年 12 月）：已完成三套完整图书文件。此次盘点未重新运行整条流程，只重新检查了三本成品内页。",
       "last_updated": "2026-12-14",
       "documentation": "Unknown",
       "source_url": "Unknown",
@@ -50,13 +54,59 @@
         "solution_zh": "以谜题数据为唯一来源，图标和答案圈直接取自最终插图，保证一致。",
         "architecture": "Structured puzzle data, image prompts, line-art vectorization, a ReportLab layout engine, then a human approval gate for each book.",
         "results": [
-          "Three 64-page interiors with covers produced in December 2026"
-        ]
+          "Three 64-page interiors with covers produced in December 2026",
+          "15 December 2026: all three interiors passed the print-rule checks, with 50 images flagged under 300 DPI",
+          "The public demo builds a 26-page book that passes the same checks"
+        ],
+        "architecture_zh": "结构化谜题数据、图像提示词、线稿矢量化、ReportLab 排版引擎，每本书最后由人工审批。",
+        "workflow": [
+          "Design the puzzles as data",
+          "Generate and clean the art",
+          "Lay out pages and answers",
+          "Check the print file",
+          "Approve by hand",
+          "Prepare the upload package"
+        ],
+        "workflow_zh": [
+          "以数据形式设计谜题",
+          "生成并清理插图",
+          "排版内页与答案",
+          "检查印刷文件",
+          "人工审批",
+          "准备上传文件包"
+        ],
+        "results_zh": [
+          "2026 年 12 月完成三本 64 页图书的内页与封面",
+          "2026-12-15：三本内页均通过印刷规则检查，另提示 50 张图片低于 300 DPI",
+          "公开演示可生成一本通过相同检查的 26 页图书"
+        ],
+        "impact": "Not measured yet. No sales or time-saving figures are claimed.",
+        "impact_zh": "待测试。目前不声称任何销量或节省时间的数据。",
+        "limitations": [
+          "Art needs a person to check every page",
+          "Some art is enlarged and prints below 300 DPI",
+          "Covers one book format"
+        ],
+        "limitations_zh": [
+          "插图需要人工逐页检查",
+          "部分插图经放大，印刷时低于 300 DPI",
+          "只适用于一种图书版式"
+        ],
+        "future": [
+          "Replace low-resolution art",
+          "Separate book settings from the scripts"
+        ],
+        "future_zh": [
+          "替换低分辨率插图",
+          "将图书设置与脚本分离"
+        ],
+        "repo": "https://github.com/WXL0304/ai-publishing-pipeline"
       }
     },
     {
       "id": "wf-animated-explainer-video",
       "name": "Animated explainer video",
+      "name_zh": "动画讲解视频",
       "asset_type": "Workflow",
       "description": "Turns an article or report into an animated explainer video, rendered locally.",
       "description_zh": "把文章或报告转成动画科普视频，全程本地渲染。",
@@ -75,7 +125,9 @@
         "Business news explainers"
       ],
       "input": "Article, report or notes",
+      "input_zh": "文章、报告或笔记",
       "output": "MP4 video, subtitles and a quality report",
+      "output_zh": "MP4 视频、字幕和质量报告",
       "dependencies": [
         "Python",
         "skia-python",
@@ -90,7 +142,8 @@
         "grade": "Unrated"
       },
       "test_status": "Partially Tested",
-      "test_note": "2026-12-15: the render stage ran end to end on a 3-shot sample in English. Earlier project records show a 30-second bilingual test film.",
+      "test_note": "2026-12-15: a 3-shot vertical video rendered from script to final check, in English and in Chinese. Earlier project records show a 30-second bilingual test film.",
+      "test_note_zh": "2026-12-15：分别用英文和中文完成了 3 个镜头竖屏视频的渲染和检查。更早的项目记录中有一部 30 秒双语测试片。",
       "last_updated": "2026-12-09",
       "documentation": "Unknown",
       "source_url": "Unknown",
@@ -102,13 +155,57 @@
         "architecture": "Storyboard JSON, local text to speech, a skia-python animation engine, FFmpeg compositing, then an automatic overflow and timing report.",
         "results": [
           "Runs without paid APIs",
-          "2026-12-15 check: a 3-shot English 9:16 video rendered with no layout warnings"
-        ]
+          "15 December 2026: the same 3-shot video rendered in English and Chinese with no layout warnings",
+          "The public demo turns one storyboard into 4 animated pages and 2 subtitle files"
+        ],
+        "architecture_zh": "分镜 JSON、本地语音合成、skia-python 动画引擎、FFmpeg 合成，最后自动检查溢出与时间。",
+        "workflow": [
+          "Write the script",
+          "Build one storyboard file",
+          "Generate local voices",
+          "Render the animation",
+          "Add subtitles",
+          "Check layout and timing"
+        ],
+        "workflow_zh": [
+          "撰写脚本",
+          "生成一份分镜文件",
+          "本地生成配音",
+          "渲染动画",
+          "添加字幕",
+          "检查排版与时间"
+        ],
+        "results_zh": [
+          "不依赖付费 API",
+          "2026-12-15：同一段 3 镜头视频的中英文版本均渲染成功，无排版警告",
+          "公开演示用一份分镜生成 4 个动画页面和 2 个字幕文件"
+        ],
+        "impact": "Not measured yet. The next test is the time from article to approved video, compared with manual editing.",
+        "impact_zh": "待测试。下一步将测量从文章到成片的用时，并与手工剪辑对比。",
+        "limitations": [
+          "Chinese voice needs a GPU and several gigabytes of models",
+          "Longer videos have not been re-tested since December 2026 fixes"
+        ],
+        "limitations_zh": [
+          "中文配音需要显卡和数 GB 模型",
+          "2026 年 12 月修复后尚未重测较长视频"
+        ],
+        "future": [
+          "Time a full production",
+          "Add more visual types to the public demo"
+        ],
+        "future_zh": [
+          "测量完整制作用时",
+          "为公开演示增加更多画面类型"
+        ],
+        "repo": "https://github.com/WXL0304/ai-explainer-studio",
+        "demo": "https://wxl0304.github.io/demos/explainer.html"
       }
     },
     {
       "id": "wf-local-meeting-copilot",
       "name": "Local meeting copilot",
+      "name_zh": "本地会议助手",
       "asset_type": "Workflow",
       "description": "Suggests answers and next questions during live meetings, using models that run on the local computer.",
       "description_zh": "会议中实时给出回答和追问建议，模型全部在本机运行。",
@@ -127,7 +224,9 @@
         "Meeting minutes"
       ],
       "input": "Live meeting audio, an agenda and approved answer cards",
+      "input_zh": "实时会议音频、议程和已批准的回答",
       "output": "Suggested replies, minutes and a follow-up draft",
+      "output_zh": "建议回答、会议纪要和跟进草稿",
       "dependencies": [
         "Python",
         "Ollama",
@@ -141,6 +240,7 @@
       },
       "test_status": "Partially Tested",
       "test_note": "Project records, 10 to 11 December 2026: tested in a real Google Meet call and in local simulations. On 2026-12-15 only the retrieval script was re-run.",
+      "test_note_zh": "项目记录（2026-12-10 至 11 日）：在一次真实的 Google Meet 会议和本地模拟中测试。2026-12-15 只重新运行了检索脚本。",
       "last_updated": "2026-12-11",
       "documentation": "Unknown",
       "source_url": "Unknown",
@@ -151,18 +251,62 @@
         "solution_zh": "本机中间层判断何时作答、检索已确认的事实，并剔除没有依据的句子。",
         "architecture": "The open-source Meetingly app handles capture and transcription. A Python proxy adds BM25 retrieval, the agenda and output checks in front of a local 7B model.",
         "results": [
-          "Right answer card in the top 4 for 94% of a 200-question test set",
-          "Median response of about 2 to 3 seconds in local tests",
-          "Two 30-minute continuous runs completed without a crash, mostly with synthetic speech"
-        ]
+          "Private version: the right card was in the top 4 for 94% of a 200-question test set",
+          "Private version: median response of about 2 to 3 seconds in local tests",
+          "Public demo: the right card ranked first for 39 of 45 synthetic questions"
+        ],
+        "architecture_zh": "开源应用 Meetingly 负责录音与转写；Python 代理在本地 7B 模型前加入 BM25 检索、会议议程和输出检查。",
+        "workflow": [
+          "Transcribe the call locally",
+          "Detect a question",
+          "Retrieve approved answer cards",
+          "Draft with a local model",
+          "Remove unsupported sentences",
+          "Write the minutes"
+        ],
+        "workflow_zh": [
+          "本地转写会议",
+          "识别提问",
+          "检索已批准的回答",
+          "本地模型起草",
+          "剔除无依据的句子",
+          "生成会议纪要"
+        ],
+        "results_zh": [
+          "私有版本：200 题测试集中，94% 的问题在前 4 条结果中找到正确回答",
+          "私有版本：本地测试的响应时间中位数约为 2 至 3 秒",
+          "公开演示：45 道虚构问题中有 39 道首选正确"
+        ],
+        "impact": "Not measured yet. It has been used in one real call; the effect on meeting outcomes is unknown.",
+        "impact_zh": "待测试。已在一次真实会议中使用，对会议结果的影响尚不清楚。",
+        "limitations": [
+          "Matches words, so unusual phrasing can miss the right card",
+          "Needs a computer that can run a 7B model",
+          "Checks numbers and banned phrases, not every claim"
+        ],
+        "limitations_zh": [
+          "按词语匹配，非常规问法可能找不到正确回答",
+          "需要能运行 7B 模型的电脑",
+          "只检查数字和禁用表述，无法核对所有说法"
+        ],
+        "future": [
+          "Test embedding search against the same questions",
+          "Measure results over several real meetings"
+        ],
+        "future_zh": [
+          "用同一题库测试向量检索",
+          "在多次真实会议中测量效果"
+        ],
+        "repo": "https://github.com/WXL0304/local-meeting-copilot"
       }
     },
     {
       "id": "wf-skills-hub-maintenance",
       "name": "Skills hub maintenance",
+      "name_zh": "技能库维护",
       "asset_type": "Workflow",
-      "description": "Keeps this site current: scan, classify, review for privacy, approve, then publish.",
-      "description_zh": "维护本站：扫描、分类、隐私审查、批准，然后发布。",
+      "description": "Keeps this site current: scan, test, review for privacy, approve, then publish.",
+      "description_zh": "维护本站：扫描、测试、隐私审查、批准，然后发布。",
       "category": "A",
       "tags": [
         "Workflow Automation",
@@ -178,7 +322,9 @@
         "Portfolio upkeep"
       ],
       "input": "Local skill folders",
+      "input_zh": "本地技能文件夹",
       "output": "Reviewed public data and this website",
+      "output_zh": "经审核的公开数据和本网站",
       "dependencies": [
         "Python",
         "GitHub Actions"
@@ -190,7 +336,8 @@
         "grade": "Unrated"
       },
       "test_status": "Partially Tested",
-      "test_note": "2026-12-15: every local stage ran, and the first deployment to GitHub Pages passed.",
+      "test_note": "2026-12-15: every stage ran on real data, including two approved publications to GitHub Pages.",
+      "test_note_zh": "2026-12-15：所有阶段均在真实数据上运行，包括两次经批准的 GitHub Pages 发布。",
       "last_updated": "2026-12-15",
       "documentation": "Unknown",
       "source_url": "Unknown",
@@ -203,7 +350,48 @@
         "results": [
           "Incremental scans with no commit when nothing changed",
           "Automatic checks for secrets, personal paths and private terms"
-        ]
+        ],
+        "architecture_zh": "本地运行的 Python 标准库脚本、存放在 Git 中并经审核的 JSON，以及由 GitHub Actions 构建的静态网站。",
+        "workflow": [
+          "Scan approved folders, read-only",
+          "Classify and score from evidence",
+          "Run every skill test",
+          "Block secrets and private terms",
+          "Approve the exact wording",
+          "Build and deploy"
+        ],
+        "workflow_zh": [
+          "只读扫描已批准的目录",
+          "依据证据分类评分",
+          "运行全部技能测试",
+          "拦截密钥与隐私词",
+          "批准准确文字",
+          "构建并部署"
+        ],
+        "results_zh": [
+          "增量扫描，无变化时不产生提交",
+          "自动检查密钥、个人路径和隐私词"
+        ],
+        "impact": "Not measured yet. It replaces a manual inventory; the time saved has not been recorded.",
+        "impact_zh": "待测试。它取代了手工盘点，节省的时间尚未记录。",
+        "limitations": [
+          "Skills stored only inside Claude must be listed by Claude, not by the script",
+          "Most official skills have no recorded test"
+        ],
+        "limitations_zh": [
+          "只存在于 Claude 内部的技能需由 Claude 列出，脚本无法读取",
+          "多数官方技能尚无测试记录"
+        ],
+        "future": [
+          "Test the official skills used most",
+          "Add a monthly quality report"
+        ],
+        "future_zh": [
+          "测试最常用的官方技能",
+          "增加每月质量报告"
+        ],
+        "repo": "https://github.com/WXL0304/ai-skills-hub",
+        "demo": "https://wxl0304.github.io/ai-skills-hub/"
       }
     }
   ]

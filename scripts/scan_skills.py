@@ -9,6 +9,7 @@ import ast
 import datetime as dt
 import os
 import re
+import stat
 from pathlib import Path
 
 from common import UNKNOWN, frontmatter, load, private_dir, save_if_changed, sha, slug, utf8_stdout
@@ -21,9 +22,15 @@ def expand(p):
     return Path(os.path.expandvars(os.path.expanduser(p)))
 
 
+def is_link(path):
+    """True for symlinks and Windows junctions, which os.walk would otherwise follow."""
+    info = os.lstat(path)
+    return stat.S_ISLNK(info.st_mode) or getattr(info, "st_reparse_tag", 0) == getattr(stat, "IO_REPARSE_TAG_MOUNT_POINT", -1)
+
+
 def walk(root, excluded):
     for folder, dirs, files in os.walk(root):
-        dirs[:] = sorted(d for d in dirs if d.lower() not in excluded)
+        dirs[:] = sorted(d for d in dirs if d.lower() not in excluded and not is_link(os.path.join(folder, d)))
         for f in sorted(files):
             yield Path(folder) / f
 
@@ -42,7 +49,13 @@ def script_summary(path, text):
     return UNKNOWN
 
 
+def installed(folder):
+    """Skills sit one level down, or under synced/. A linked skill folder is read but never walked."""
+    return sorted(p for pattern in ("*/SKILL.md", "synced/*/SKILL.md") for p in folder.glob(pattern))
+
+
 def from_file(path, asset_type, scope, source):
+    path = Path(os.path.realpath(path))  # a linked skill keeps the ID of its real folder
     raw = path.read_bytes()
     text = raw.decode("utf-8-sig", errors="replace")
     meta = frontmatter(text) if path.suffix == ".md" else {}
@@ -51,9 +64,10 @@ def from_file(path, asset_type, scope, source):
     else:
         name = meta.get("name") or (path.parent.name if path.name == "SKILL.md" else path.stem)
         description = meta.get("description") or UNKNOWN
+    nested = re.search(r"\bversion:\s*[\"']?([\w.]+)", meta.get("metadata", ""))
     return {"key": "file:" + path.as_posix(), "name": name, "asset_type": asset_type,
             "description": description, "scope": scope, "source": source,
-            "version": meta.get("version") or UNKNOWN, "license": meta.get("license") or UNKNOWN,
+            "version": meta.get("version") or (nested.group(1) if nested else UNKNOWN), "license": meta.get("license") or UNKNOWN,
             "last_updated": dt.date.fromtimestamp(path.stat().st_mtime).isoformat(),
             "path": str(path), "hash": sha(raw), "evidence": "file"}
 
@@ -69,9 +83,13 @@ def scan(config, private):
                 limits.append(f"{src['path']}/{sub}: not present")
                 continue
             scope = "Plugin" if sub == "plugins" else src["scope"]
-            for p in walk(folder, excluded):
+            for p in installed(folder) if sub == "skills" else walk(folder, excluded):
                 if (p.name == "SKILL.md") if kind == "Skill" else (p.suffix == ".md"):
                     found.append(from_file(p, kind, scope, "Third-Party" if sub == "plugins" else "Custom"))
+    for src in config.get("skill_dirs", []):
+        for p in installed(expand(src["path"])):
+            if p.parent.name not in src.get("skip", []):
+                found.append(from_file(p, "Skill", src["scope"], "Custom"))
     for src in config.get("workspaces", []):
         base = expand(src["path"])
         if not base.is_dir():
@@ -109,7 +127,7 @@ def scan(config, private):
             rec["evidence"] = f"{snap['evidence']} ({snap['captured']})"
             rec["key"] = f"snapshot:{rec['asset_type']}:{rec['scope']}:{rec['name']}"
             found.append(rec)
-    return found, limits
+    return list({r["key"]: r for r in reversed(found)}.values())[::-1], limits  # first source wins
 
 
 def assign_ids(found, ids):

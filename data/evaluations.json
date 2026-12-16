@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "results": [
+    {
+      "id": "skill-carbon-market-research",
+      "tests": 7,
+      "passed": 7,
+      "date": "2026-12-15"
+    },
+    {
+      "id": "skill-kdp-quality-control",
+      "tests": 6,
+      "passed": 6,
+      "date": "2026-12-15"
+    },
+    {
+      "id": "skill-meeting-intelligence",
+      "tests": 8,
+      "passed": 8,
+      "date": "2026-12-15"
+    },
+    {
+      "id": "skill-project-risk-audit",
+      "tests": 6,
+      "passed": 6,
+      "date": "2026-12-15"
+    }
+  ]
+}

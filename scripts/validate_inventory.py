@@ -8,6 +8,7 @@ from pathlib import Path
 from common import (ASSET_TYPES, DATA, GRADES, PUBLIC_FIELDS, SOURCES, TEST_STATUSES, WEIGHTS,
                     grade, load, utf8_stdout)
 
+ROADMAP = ["Next", "Planned", "On hold"]
 REQUIRED = ["id", "name", "asset_type", "description", "category", "tags", "source", "author", "scope",
             "command", "use_cases", "input", "output", "dependencies", "version", "license", "quality",
             "test_status", "last_updated", "documentation", "source_url"]
@@ -47,6 +48,28 @@ def validate(folder):
                 errors.append(f"{who}: {a['test_status']} needs a test note")
             if a["source_url"] != "Unknown" and not a["source_url"].startswith("https://"):
                 errors.append(f"{who}: source_url must be https")
+    return errors + validate_site(load(folder / "site.json", {}), seen)
+
+
+def links(value):
+    if isinstance(value, dict):
+        for k, v in value.items():
+            if k in ("url", "demo", "repo") and v:
+                yield v
+            else:
+                yield from links(v)
+    elif isinstance(value, list):
+        for v in value:
+            yield from links(v)
+
+
+def validate_site(site, known):
+    errors = [f"site.json: {u} must be https" for u in links(site) if not u.startswith("https://")]
+    for c in site.get("capabilities", []):
+        errors += [f"site.json: {c['name']} points to {i}, which is not public"
+                   for i in c["projects"] + c["skills"] if i not in known]
+    errors += [f"site.json: roadmap item {r['name']} has status {r['status']!r}"
+               for r in site.get("roadmap", []) if r["status"] not in ROADMAP]
     return errors
 
 

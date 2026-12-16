@@ -148,7 +148,7 @@
       ],
       "source": "Custom",
       "author": "Isaac Wang, with Claude",
-      "scope": "Project",
+      "scope": "Personal",
       "command": "/animation-studio",
       "use_cases": [
         "Explainer videos",
@@ -167,19 +167,20 @@
       "version": "Unknown",
       "license": "All rights reserved",
       "quality": {
-        "score": 87,
+        "score": 88,
         "grade": "A",
         "dimensions": {
           "clarity": 14,
           "reusability": 17,
           "automation": 13,
           "documentation": 13,
-          "testing": 16,
+          "testing": 17,
           "safety": 14
         }
       },
       "test_status": "Verified",
-      "test_note": "2026-12-15: rendered a 3-shot English 9:16 video in an isolated folder. Finished without layout warnings. Chinese voice and other formats were not re-tested.",
+      "test_note": "2026-12-15: rendered a 3-shot vertical video in English and again in Chinese. Both finished without layout warnings. Other formats were not re-tested.",
+      "test_note_zh": "2026-12-15：分别用英文和中文渲染了 3 个镜头的竖屏视频，均无排版警告。其他画幅未重新测试。",
       "last_updated": "2026-12-02",
       "documentation": "Unknown",
       "source_url": "Unknown"
@@ -218,6 +219,52 @@
       "last_updated": "Unknown",
       "documentation": "Unknown",
       "source_url": "Unknown"
+    },
+    {
+      "id": "skill-carbon-market-research",
+      "name": "carbon-market-research",
+      "asset_type": "Skill",
+      "description": "Researches carbon markets from primary sources, with every figure checked against an evidence list.",
+      "description_zh": "依据一手来源研究碳市场，每个数字都与证据清单核对。",
+      "category": "F",
+      "tags": [
+        "Carbon Markets",
+        "Research",
+        "Source Checking"
+      ],
+      "source": "Custom",
+      "author": "Isaac Wang, with Claude",
+      "scope": "Project",
+      "command": "/carbon-market-research",
+      "use_cases": [
+        "Market briefs",
+        "Policy tracking"
+      ],
+      "input": "Research question",
+      "output": "Cited note and evidence list",
+      "dependencies": [
+        "Python 3.10+"
+      ],
+      "version": "1.0.0",
+      "license": "MIT",
+      "quality": {
+        "score": 82,
+        "grade": "A",
+        "dimensions": {
+          "clarity": 14,
+          "reusability": 15,
+          "automation": 11,
+          "documentation": 13,
+          "testing": 15,
+          "safety": 14
+        }
+      },
+      "test_status": "Verified",
+      "test_note": "2026-12-15: produced a note on CORSIA unit supply from ICAO and IATA documents. All 8 evidence rows matched the text. 7 automated tests pass. Other carbon markets were not tested.",
+      "test_note_zh": "2026-12-15：依据 ICAO 和 IATA 文件完成一份 CORSIA 供应研究，8 条证据全部与正文一致。7 项自动测试通过。尚未测试其他碳市场。",
+      "last_updated": "2026-12-15",
+      "documentation": "https://github.com/WXL0304/ai-skills-hub/blob/main/skills/carbon-market-research/SKILL.md",
+      "source_url": "https://github.com/WXL0304/ai-skills-hub/tree/main/skills/carbon-market-research"
     },
     {
       "id": "skill-chrome-browser",
@@ -760,6 +807,52 @@
       "source_url": "Unknown"
     },
     {
+      "id": "skill-kdp-quality-control",
+      "name": "kdp-quality-control",
+      "asset_type": "Skill",
+      "description": "Checks a paperback interior PDF against Amazon KDP print rules before upload.",
+      "description_zh": "上传前按 Amazon KDP 印刷规则检查平装书内页 PDF。",
+      "category": "G",
+      "tags": [
+        "Publishing",
+        "Quality Control",
+        "PDF"
+      ],
+      "source": "Custom",
+      "author": "Isaac Wang, with Claude",
+      "scope": "Project",
+      "command": "/kdp-quality-control",
+      "use_cases": [
+        "Self-publishing",
+        "Print checks"
+      ],
+      "input": "Interior PDF and trim size",
+      "output": "Pass or fail result with page numbers and fixes",
+      "dependencies": [
+        "Python 3.10+"
+      ],
+      "version": "1.0.0",
+      "license": "MIT",
+      "quality": {
+        "score": 87,
+        "grade": "A",
+        "dimensions": {
+          "clarity": 14,
+          "reusability": 16,
+          "automation": 13,
+          "documentation": 13,
+          "testing": 17,
+          "safety": 14
+        }
+      },
+      "test_status": "Verified",
+      "test_note": "2026-12-15: run on three finished 64-page book interiors. No print-rule failures, and 50 images under 300 DPI were flagged. 6 automated tests pass. Bleed books were not tested.",
+      "test_note_zh": "2026-12-15：在三本已完成的 64 页内页上运行，没有印刷规则错误，并提示了 50 张低于 300 DPI 的图片。6 项自动测试通过。尚未测试出血版图书。",
+      "last_updated": "2026-12-15",
+      "documentation": "https://github.com/WXL0304/ai-skills-hub/blob/main/skills/kdp-quality-control/SKILL.md",
+      "source_url": "https://github.com/WXL0304/ai-skills-hub/tree/main/skills/kdp-quality-control"
+    },
+    {
       "id": "skill-keybindings-help",
       "name": "keybindings-help",
       "asset_type": "Skill",
@@ -821,6 +914,51 @@
       "last_updated": "Unknown",
       "documentation": "https://code.claude.com/docs/en/commands",
       "source_url": "https://code.claude.com/docs/en/commands"
+    },
+    {
+      "id": "skill-meeting-intelligence",
+      "name": "meeting-intelligence",
+      "asset_type": "Skill",
+      "description": "Turns a meeting transcript into minutes, then checks every number, quote, owner and due date against it.",
+      "description_zh": "把会议记录稿整理成纪要，并逐项核对数字、引文、负责人和日期。",
+      "category": "H",
+      "tags": [
+        "Meetings",
+        "Fact Checking"
+      ],
+      "source": "Custom",
+      "author": "Isaac Wang, with Claude",
+      "scope": "Project",
+      "command": "/meeting-intelligence",
+      "use_cases": [
+        "Meeting minutes",
+        "Action tracking"
+      ],
+      "input": "Transcript and optional approved facts",
+      "output": "Minutes, action table and points to check",
+      "dependencies": [
+        "Python 3.10+"
+      ],
+      "version": "1.0.0",
+      "license": "MIT",
+      "quality": {
+        "score": 82,
+        "grade": "A",
+        "dimensions": {
+          "clarity": 14,
+          "reusability": 16,
+          "automation": 11,
+          "documentation": 13,
+          "testing": 14,
+          "safety": 14
+        }
+      },
+      "test_status": "Partially Tested",
+      "test_note": "2026-12-15: checked one synthetic meeting and found the planned price conflict. In 1,400 synthetic minutes with planted errors it found 5 of 7 kinds. 8 automated tests pass. Not yet used on a real transcript.",
+      "test_note_zh": "2026-12-15：检查了一份虚构会议并找出预设的价格冲突；在 1,400 份植入错误的虚构纪要中识别出 7 类错误中的 5 类。8 项自动测试通过。尚未用于真实会议。",
+      "last_updated": "2026-12-15",
+      "documentation": "https://github.com/WXL0304/ai-skills-hub/blob/main/skills/meeting-intelligence/SKILL.md",
+      "source_url": "https://github.com/WXL0304/ai-skills-hub/tree/main/skills/meeting-intelligence"
     },
     {
       "id": "skill-morning",
@@ -953,6 +1091,51 @@
       "last_updated": "Unknown",
       "documentation": "https://github.com/anthropics/skills/tree/main/skills/pptx",
       "source_url": "https://github.com/anthropics/skills/tree/main/skills/pptx"
+    },
+    {
+      "id": "skill-project-risk-audit",
+      "name": "project-risk-audit",
+      "asset_type": "Skill",
+      "description": "Reviews a project and produces a ranked risk register with owners, actions and due dates.",
+      "description_zh": "审查项目并生成按优先级排序的风险登记表，包含负责人、措施和期限。",
+      "category": "E",
+      "tags": [
+        "Risk Management",
+        "Project Management"
+      ],
+      "source": "Custom",
+      "author": "Isaac Wang, with Claude",
+      "scope": "Project",
+      "command": "/project-risk-audit",
+      "use_cases": [
+        "Project reviews",
+        "Launch checks"
+      ],
+      "input": "Project documents or plan",
+      "output": "Checked risk register and a short summary",
+      "dependencies": [
+        "Python 3.10+"
+      ],
+      "version": "1.0.0",
+      "license": "MIT",
+      "quality": {
+        "score": 83,
+        "grade": "A",
+        "dimensions": {
+          "clarity": 14,
+          "reusability": 17,
+          "automation": 10,
+          "documentation": 13,
+          "testing": 15,
+          "safety": 14
+        }
+      },
+      "test_status": "Verified",
+      "test_note": "2026-12-15: used on this hub. It produced a register of 5 risks that passed every check. 6 automated tests pass. Not yet used on a project run by someone else.",
+      "test_note_zh": "2026-12-15：用于本项目，生成了包含 5 项风险的登记表并通过全部检查。6 项自动测试通过。尚未用于他人的项目。",
+      "last_updated": "2026-12-15",
+      "documentation": "https://github.com/WXL0304/ai-skills-hub/blob/main/skills/project-risk-audit/SKILL.md",
+      "source_url": "https://github.com/WXL0304/ai-skills-hub/tree/main/skills/project-risk-audit"
     },
     {
       "id": "skill-run",
@@ -1123,8 +1306,8 @@
       "id": "skill-skills-hub",
       "name": "skills-hub",
       "asset_type": "Skill",
-      "description": "Maintains this hub: scans skills, checks quality and privacy, previews the site and publishes after approval.",
-      "description_zh": "维护本技能库：扫描技能、检查质量与隐私、预览网站，经批准后发布。",
+      "description": "Maintains this hub: scans skills, runs tests, audits repositories, previews the site and publishes after approval.",
+      "description_zh": "维护本技能库：扫描技能、运行测试、审计仓库、预览网站，经批准后发布。",
       "category": "A",
       "tags": [
         "Workflow Automation",
@@ -1137,30 +1320,32 @@
       "command": "/skills-hub",
       "use_cases": [
         "Skill inventory",
-        "Dashboard updates"
+        "Dashboard updates",
+        "Portfolio audits"
       ],
-      "input": "scan, update, audit, preview, report or publish",
-      "output": "Updated inventory, report or website",
+      "input": "scan, test, audit, portfolio, preview, report, publish or release",
+      "output": "Updated inventory, reports or website",
       "dependencies": [
         "Python 3.10+",
         "Git"
       ],
-      "version": "Unknown",
+      "version": "2.0.0",
       "license": "MIT",
       "quality": {
-        "score": 83,
+        "score": 85,
         "grade": "A",
         "dimensions": {
           "clarity": 14,
           "reusability": 15,
           "automation": 13,
           "documentation": 14,
-          "testing": 13,
+          "testing": 15,
           "safety": 14
         }
       },
       "test_status": "Partially Tested",
-      "test_note": "2026-12-15: scan, update, audit, preview and report ran on real data, and a repeat scan found no changes. The publish command has not been run yet.",
+      "test_note": "2026-12-15: scan, test, audit, portfolio scoring, preview and publish ran on real data. The release command has not been run yet.",
+      "test_note_zh": "2026-12-15：扫描、测试、审计、作品集评分、预览和发布均已在真实数据上运行。正式版本发布命令尚未运行。",
       "last_updated": "2026-12-15",
       "documentation": "Unknown",
       "source_url": "Unknown"

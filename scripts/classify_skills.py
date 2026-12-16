@@ -27,6 +27,9 @@ KEYWORDS = [
 ]
 
 
+SITE_ID = "site-content"
+
+
 def guess_category(record):
     text = f"{record['name']} {record['description']}".lower()
     scored = [(len(re.findall(rx, text)), c) for c, rx in KEYWORDS]
@@ -108,6 +111,13 @@ def export(records, approvals, preview):
     return assets, withheld
 
 
+def export_site(site, approvals, preview):
+    """Roadmap, capability and knowledge text follows the same rule as records: approved wording only."""
+    if not site or preview:
+        return site, []
+    return (site, []) if approvals.get(SITE_ID) == sha(site) else (None, [SITE_ID])
+
+
 def stats(assets):
     skills = [a for a in assets if a["asset_type"] == "Skill"]
     return {"total_skills": len(skills),
@@ -150,8 +160,13 @@ def main(argv=None):
     records = classify(raw, load(private / "curation.json", {}), load(private / "assessments.json", {}))
     save_if_changed(private / "inventory.json", records)
     save_if_changed(private / "duplicates.json", duplicates(records))
-    assets, withheld = export(records, load(private / "approvals.json", {}), args.preview)
+    approvals = load(private / "approvals.json", {})
+    assets, withheld = export(records, approvals, args.preview)
     folder = private / "preview-data" if args.preview else DATA
+    site, site_withheld = export_site(load(private / "site.json"), approvals, args.preview)
+    withheld += site_withheld
+    if site:
+        save_if_changed(folder / "site.json", site)
     changed = write_public(folder, assets, args.preview, dt.date.today().isoformat())
     print(f"{len(records)} records classified; {len(assets)} exported to "
           f"{'the private preview' if args.preview else 'data/'}; {len(withheld)} waiting for approval.")
