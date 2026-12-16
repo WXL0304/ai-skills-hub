@@ -25,13 +25,13 @@ The open-source Meetingly app handles capture and transcription. A Python proxy 
 
 ## Test results
 
-- Private version: the right card was in the top 4 for 94% of a 200-question test set
-- Private version: median response of about 2 to 3 seconds in local tests
+- Private version: 59 answers in the last simulation, with no invented facts and 4 that needed care
+- Private version: typically 2 to 2.4 seconds to the first sentence, with synthetic speech
 - Public demo: the right card ranked first for 39 of 45 synthetic questions
 
 ## Business impact
 
-Not measured yet. It has been used in one real call; the effect on meeting outcomes is unknown.
+Gives an approved answer during the call, with no fee for each question.
 
 ## Limitations
 
@@ -41,8 +41,8 @@ Not measured yet. It has been used in one real call; the effect on meeting outco
 
 ## Future improvements
 
-- Test embedding search against the same questions
-- Measure results over several real meetings
+- Test search by meaning against the same questions
+- Add more ways of asking to the missed cards
 
 ## Technology
 

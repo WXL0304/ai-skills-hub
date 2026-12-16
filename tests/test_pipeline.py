@@ -219,7 +219,25 @@ class Story(unittest.TestCase):
         blocks = [{"type": "text", "text": "x"}, {"type": "list", "items": ["a", "b"], "items_zh": ["甲"]},
                   {"type": "image", "src": "none.webp"}, {"type": "link", "url": "http://example.org", "label": "x", "label_zh": "y"}]
         errors = va.validate_story("w", {"story": [{"id": "a", "title": "T", "title_zh": "题", "blocks": blocks}]})
-        self.assertEqual(len(errors), 4, errors)
+        self.assertEqual(len(errors), 5, errors)
+
+    def test_clips_and_pickers_work_without_javascript(self):
+        page = site_pages.Page("zh", "projects/x/", "https://example.com", "1")
+        film = {"src": "a-en.mp4", "src_zh": "a-zh.mp4", "alt": "<x>", "size": [960, 540]}
+        loop, sound = site_pages.clip(page, film), site_pages.clip(page, film, True)
+        self.assertIn("media/a-zh.mp4", loop)
+        self.assertIn(" muted loop data-loop controls", loop)
+        self.assertNotIn("muted", sound)
+        self.assertNotIn("autoplay", loop + sound)
+        self.assertIn("&lt;x&gt;", loop)
+        box = site_pages.picker(page, {"label": "L", "caption": "C", "items": [{"label": "1", "text": "first"}, {"label": "2", "text": "second"}]})
+        self.assertNotIn("hidden", box)
+        self.assertEqual(box.count('aria-pressed="true"'), 1)
+
+    def test_picker_choices_need_both_languages_and_files(self):
+        block = {"type": "picker", "label": "L", "label_zh": "标", "caption": "C", "caption_zh": "题", "items": [{"label": "one", "src": "none.mp4", "alt": "x", "alt_zh": "图"}]}
+        errors = va.validate_story("w", {"story": [{"id": "a", "title": "T", "title_zh": "题", "blocks": [block]}]})
+        self.assertEqual(len(errors), 3, errors)  # no Chinese label, no film, no still picture
 
 
 class Traffic(unittest.TestCase):

@@ -4,6 +4,1560 @@
   "updated": "2026-12-16",
   "assets": [
     {
+      "id": "wf-3d-character-creation",
+      "name": "3D character creation",
+      "name_zh": "3D 角色创立",
+      "asset_type": "Workflow",
+      "description": "Turns AI concept pictures into a 3D owl with fur, expressions and movements.",
+      "description_zh": "把 AI 概念图变成有毛发、表情和动作的 3D 猫头鹰。",
+      "category": "G",
+      "tags": [
+        "Video",
+        "3D",
+        "Automation"
+      ],
+      "source": "Custom",
+      "author": "Isaac Wang, with Claude",
+      "scope": "Project",
+      "command": "Project scripts",
+      "use_cases": [
+        "Video hosts",
+        "Mascots"
+      ],
+      "input": "A written idea and concept pictures",
+      "input_zh": "文字想法和概念图",
+      "output": "A 3D character with faces and movements",
+      "output_zh": "带表情和动作的 3D 角色",
+      "dependencies": [
+        "Python",
+        "Blender",
+        "Stable Diffusion XL"
+      ],
+      "version": "Unknown",
+      "license": "All rights reserved",
+      "quality": {
+        "score": null,
+        "grade": "Unrated"
+      },
+      "test_status": "Partially Tested",
+      "test_note": "2026-12-16: the model script was run again and rendered 24 views. Expressions and movements come from the renders of 2026-12-03.",
+      "test_note_zh": "2026-12-16：重新运行模型脚本，渲染了 24 个角度。表情和动作来自 2026-12-03 的渲染。",
+      "last_updated": "2026-12-16",
+      "documentation": "Unknown",
+      "source_url": "Unknown",
+      "project": {
+        "status": "Working prototype",
+        "headline": "From first sketch to first speaking test in one day",
+        "headline_zh": "从第一批草图到第一次说话测试，只用一天",
+        "problem": "AI pictures of one character never match exactly, so they cannot be used for a film.",
+        "problem_zh": "AI 画的同一角色每张都有差别，无法直接用于视频。",
+        "solution": "Use AI pictures to choose a design, then build it once as a 3D model in code.",
+        "solution_zh": "先用 AI 图片选定设计，再用代码制作一个 3D 模型。",
+        "architecture": "A Python script builds the body, fur, glasses and wings in Blender. Expressions are pictures placed on the head, and movements are numbers that change over time.",
+        "architecture_zh": "Python 脚本在 Blender 中生成身体、毛发、眼镜和翅膀；表情是贴在头部的图片，动作是随时间变化的数值。",
+        "workflow": [
+          "Draw concept pictures",
+          "Choose one design",
+          "Build the 3D model",
+          "Add fur",
+          "Add faces and movements",
+          "Test it speaking"
+        ],
+        "workflow_zh": [
+          "绘制概念图",
+          "选定设计",
+          "制作 3D 模型",
+          "添加毛发",
+          "加入表情和动作",
+          "测试说话"
+        ],
+        "results": [
+          "3 December 2026: first concept pictures at 1:01 PM and first speaking test at 6:49 PM",
+          "16 December 2026: 24 views rendered in 4 minutes 14 seconds"
+        ],
+        "results_zh": [
+          "2026-12-03：13:01 出第一批概念图，18:49 完成第一次说话测试",
+          "2026-12-16：24 个角度渲染用时 4 分 14 秒"
+        ],
+        "impact": "One character can host every new video without being drawn again.",
+        "impact_zh": "一个角色可以主持每部新视频，不用重新画。",
+        "limitations": [
+          "From the side, the bow tie floats in front of the fur",
+          "The owl cannot walk"
+        ],
+        "limitations_zh": [
+          "从侧面看，领结悬在毛发前面",
+          "猫头鹰不能走路"
+        ],
+        "future": [
+          "Attach the bow tie to the body",
+          "Draw side views of the faces"
+        ],
+        "future_zh": [
+          "把领结贴合到身体上",
+          "为表情补画侧面图"
+        ],
+        "layers": [
+          [
+            "Design",
+            "204 AI pictures, one choice"
+          ],
+          [
+            "Model",
+            "Simple shapes made by a script"
+          ],
+          [
+            "Fur",
+            "Length and color for each part"
+          ],
+          [
+            "Face",
+            "16 drawn faces"
+          ],
+          [
+            "Motion",
+            "9 short movements"
+          ]
+        ],
+        "layers_zh": [
+          [
+            "设计",
+            "204 张 AI 图，选定一个"
+          ],
+          [
+            "模型",
+            "由脚本生成的简单形状"
+          ],
+          [
+            "毛发",
+            "各部位的长度和颜色"
+          ],
+          [
+            "表情",
+            "16 张画好的脸"
+          ],
+          [
+            "动作",
+            "9 段短动作"
+          ]
+        ],
+        "media": [
+          {
+            "src": "character-card.webp",
+            "clip": "character-wave.mp4",
+            "size": [
+              600,
+              600
+            ],
+            "alt": "The 3D owl waves",
+            "alt_zh": "挥手的 3D 猫头鹰"
+          }
+        ],
+        "story": [
+          {
+            "id": "overview",
+            "title": "The short version",
+            "title_zh": "先看结论",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "This project created an owl host from nothing: first as AI pictures, then as a real 3D model with fur, changing faces and movements. The first speaking test was ready on the same day as the first sketches.",
+                "text_zh": "这个项目从零创造了一只猫头鹰主持人：先用 AI 画出概念图，再做成有毛发、能换表情、会动的真正 3D 模型。从第一批草图到第一段说话测试，当天就完成了。"
+              },
+              {
+                "type": "spin",
+                "src": "character-turn.webp",
+                "size": [
+                  2640,
+                  1760
+                ],
+                "cols": 6,
+                "frames": 24,
+                "label": "Turn the owl",
+                "label_zh": "转动猫头鹰",
+                "alt": "The owl seen from all sides: brown fur, round gold glasses and a green bow tie",
+                "alt_zh": "从各个方向看到的猫头鹰：棕色毛发、金边圆眼镜和绿色领结",
+                "caption": "Drag the owl or move the slider to see all 24 views.",
+                "caption_zh": "拖动猫头鹰或滑块，可以查看 24 个角度。"
+              },
+              {
+                "type": "list",
+                "items": [
+                  "16 expressions and mouth positions, and 9 movements",
+                  "Made with free tools on one desktop computer"
+                ],
+                "items_zh": [
+                  "16 种表情和口型，9 段动作",
+                  "全部使用免费工具，在一台台式电脑上完成"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "play",
+            "title": "Play with the character",
+            "title_zh": "和角色玩一玩",
+            "blocks": [
+              {
+                "type": "picker",
+                "label": "Choose an expression",
+                "label_zh": "选择表情",
+                "caption": "Each expression is a separate picture on the same 3D head.",
+                "caption_zh": "每种表情都是贴在同一个 3D 头部上的一张图。",
+                "small": true,
+                "sound": false,
+                "items": [
+                  {
+                    "label": "Neutral",
+                    "label_zh": "平静",
+                    "src": "character-face-neutral.webp",
+                    "alt": "The owl's face: neutral",
+                    "alt_zh": "猫头鹰的表情：平静",
+                    "size": [
+                      600,
+                      600
+                    ]
+                  },
+                  {
+                    "label": "Happy",
+                    "label_zh": "开心",
+                    "src": "character-face-happy.webp",
+                    "alt": "The owl's face: happy",
+                    "alt_zh": "猫头鹰的表情：开心",
+                    "size": [
+                      600,
+                      600
+                    ]
+                  },
+                  {
+                    "label": "Laughing",
+                    "label_zh": "大笑",
+                    "src": "character-face-laugh.webp",
+                    "alt": "The owl's face: laughing",
+                    "alt_zh": "猫头鹰的表情：大笑",
+                    "size": [
+                      600,
+                      600
+                    ]
+                  },
+                  {
+                    "label": "Thinking",
+                    "label_zh": "思考",
+                    "src": "character-face-thinking.webp",
+                    "alt": "The owl's face: thinking",
+                    "alt_zh": "猫头鹰的表情：思考",
+                    "size": [
+                      600,
+                      600
+                    ]
+                  },
+                  {
+                    "label": "Surprised",
+                    "label_zh": "惊讶",
+                    "src": "character-face-surprised.webp",
+                    "alt": "The owl's face: surprised",
+                    "alt_zh": "猫头鹰的表情：惊讶",
+                    "size": [
+                      600,
+                      600
+                    ]
+                  },
+                  {
+                    "label": "Excited",
+                    "label_zh": "兴奋",
+                    "src": "character-face-excited.webp",
+                    "alt": "The owl's face: excited",
+                    "alt_zh": "猫头鹰的表情：兴奋",
+                    "size": [
+                      600,
+                      600
+                    ]
+                  },
+                  {
+                    "label": "Angry",
+                    "label_zh": "生气",
+                    "src": "character-face-angry.webp",
+                    "alt": "The owl's face: angry",
+                    "alt_zh": "猫头鹰的表情：生气",
+                    "size": [
+                      600,
+                      600
+                    ]
+                  },
+                  {
+                    "label": "Winking",
+                    "label_zh": "眨单眼",
+                    "src": "character-face-wink.webp",
+                    "alt": "The owl's face: winking",
+                    "alt_zh": "猫头鹰的表情：眨单眼",
+                    "size": [
+                      600,
+                      600
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "picker",
+                "label": "Choose a movement",
+                "label_zh": "选择动作",
+                "caption": "Short movements, rendered from the 3D model.",
+                "caption_zh": "由 3D 模型渲染的短动作。",
+                "small": true,
+                "sound": false,
+                "items": [
+                  {
+                    "label": "Wave",
+                    "label_zh": "挥手",
+                    "src": "character-wave.mp4",
+                    "alt": "The owl's movement: wave",
+                    "alt_zh": "猫头鹰的动作：挥手",
+                    "size": [
+                      600,
+                      600
+                    ]
+                  },
+                  {
+                    "label": "Talk",
+                    "label_zh": "说话",
+                    "src": "character-talk.mp4",
+                    "alt": "The owl's movement: talk",
+                    "alt_zh": "猫头鹰的动作：说话",
+                    "size": [
+                      600,
+                      600
+                    ]
+                  },
+                  {
+                    "label": "Point",
+                    "label_zh": "指向",
+                    "src": "character-point.mp4",
+                    "alt": "The owl's movement: point",
+                    "alt_zh": "猫头鹰的动作：指向",
+                    "size": [
+                      600,
+                      600
+                    ]
+                  },
+                  {
+                    "label": "Think",
+                    "label_zh": "思考",
+                    "src": "character-thinking.mp4",
+                    "alt": "The owl's movement: think",
+                    "alt_zh": "猫头鹰的动作：思考",
+                    "size": [
+                      600,
+                      600
+                    ]
+                  },
+                  {
+                    "label": "Surprise",
+                    "label_zh": "惊讶",
+                    "src": "character-surprised.mp4",
+                    "alt": "The owl's movement: surprise",
+                    "alt_zh": "猫头鹰的动作：惊讶",
+                    "size": [
+                      600,
+                      600
+                    ]
+                  },
+                  {
+                    "label": "Bounce",
+                    "label_zh": "弹跳",
+                    "src": "character-bounce.mp4",
+                    "alt": "The owl's movement: bounce",
+                    "alt_zh": "猫头鹰的动作：弹跳",
+                    "size": [
+                      600,
+                      600
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "why",
+            "title": "Why I made it",
+            "title_zh": "为什么做这个项目",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "AI can draw a lovely character in seconds, but the next picture never matches exactly. The glasses change, the colors shift, and a film needs thousands of matching frames.",
+                "text_zh": "AI 几秒钟就能画出可爱的角色，但下一张总会有些不同：眼镜变了，颜色也变了。而一部视频需要几千帧完全一致的画面。"
+              },
+              {
+                "type": "text",
+                "text": "A 3D model solves this. It is built once, so the owl looks the same from every side, in every light and in every film.",
+                "text_zh": "3D 模型解决了这个问题。模型只做一次，猫头鹰从任何角度、在任何灯光和任何一部视频里都是同一个样子。"
+              }
+            ]
+          },
+          {
+            "id": "feasible",
+            "title": "Why AI makes it possible",
+            "title_zh": "为什么 AI 让它变得可行",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Building a 3D character usually takes years of practice with complex software. Here Claude wrote the model as a Python script of about 800 lines, and I judged the result by looking at pictures.",
+                "text_zh": "制作 3D 角色通常需要多年的软件经验。在这里，Claude 用约 800 行 Python 脚本写出了模型，我通过看图来判断效果。"
+              },
+              {
+                "type": "table",
+                "head": [
+                  "Who",
+                  "What they do",
+                  "Why"
+                ],
+                "head_zh": [
+                  "由谁做",
+                  "做什么",
+                  "原因"
+                ],
+                "rows": [
+                  [
+                    "Stable Diffusion XL, on this computer",
+                    "Draws concept pictures",
+                    "Many ideas can be compared quickly"
+                  ],
+                  [
+                    "Claude",
+                    "Writes the script that builds the body, fur, faces and movements",
+                    "Every change is one edited line"
+                  ],
+                  [
+                    "Blender, a free 3D program",
+                    "Runs the script and renders the pictures",
+                    "The same script always gives the same owl"
+                  ],
+                  [
+                    "A person",
+                    "Chooses the design and says what feels wrong",
+                    "Charm cannot be measured by a program"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "本机运行的 Stable Diffusion XL",
+                    "绘制概念图",
+                    "可以快速比较很多想法"
+                  ],
+                  [
+                    "Claude",
+                    "编写脚本，生成身体、毛发、表情和动作",
+                    "每次修改只要改一行代码"
+                  ],
+                  [
+                    "免费 3D 软件 Blender",
+                    "运行脚本并渲染画面",
+                    "相同的脚本总是得到相同的猫头鹰"
+                  ],
+                  [
+                    "人",
+                    "选择设计，指出不对劲的地方",
+                    "可爱与否，程序无法衡量"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "value",
+            "title": "Project value",
+            "title_zh": "项目价值",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "A character is something you can keep using. Once the owl exists, every new video, cover or sticker can use it without drawing it again.",
+                "text_zh": "角色是可以长期使用的资产。猫头鹰做好之后，新的视频、封面或贴纸都能直接使用，不用重新画。"
+              },
+              {
+                "type": "table",
+                "head": [
+                  "Possible use",
+                  "Who it helps",
+                  "What this project provides"
+                ],
+                "head_zh": [
+                  "可能的用途",
+                  "适合谁",
+                  "这个项目能提供什么"
+                ],
+                "rows": [
+                  [
+                    "A video host",
+                    "Educational channels",
+                    "Expressions and movements ready to use"
+                  ],
+                  [
+                    "A brand mascot",
+                    "Small businesses",
+                    "The same look in every picture"
+                  ],
+                  [
+                    "Characters for books and games",
+                    "Independent creators",
+                    "A method to repeat with another animal"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "视频主持人",
+                    "科普频道",
+                    "现成的表情和动作"
+                  ],
+                  [
+                    "品牌吉祥物",
+                    "小企业",
+                    "每张图都保持同样的形象"
+                  ],
+                  [
+                    "图书和游戏角色",
+                    "独立创作者",
+                    "可以换成其他动物的制作方法"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "The owl is already the host of my 3D explainer videos.",
+                "text_zh": "这只猫头鹰已经是我的 3D 科普视频主持人。"
+              },
+              {
+                "type": "projects",
+                "items": [
+                  [
+                    "3d-host-explainer-video",
+                    "3D host explainer video",
+                    "See the owl present a topic"
+                  ]
+                ],
+                "items_zh": [
+                  [
+                    "3d-host-explainer-video",
+                    "3D 主持人科普视频",
+                    "看猫头鹰讲解一个主题"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "making",
+            "title": "How the owl was made",
+            "title_zh": "猫头鹰是怎样做出来的",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  [
+                    "Draw many ideas",
+                    "A local AI model made 204 test pictures in 5 rounds, in three directions: soft toy, white owl and classic owl.",
+                    "Describe the parts that must stay: glasses, bow tie, round body."
+                  ]
+                ],
+                "items_zh": [
+                  [
+                    "多画一些想法",
+                    "本地 AI 模型分 5 轮画了 204 张测试图，有三个方向：毛绒玩具、白色猫头鹰和经典猫头鹰。",
+                    "写清楚必须保留的特征：眼镜、领结、圆身体。"
+                  ]
+                ]
+              },
+              {
+                "type": "image",
+                "src": "character-concepts.webp",
+                "alt": "Three AI concept pictures: a soft brown owl, a white owl and a classic owl, all with glasses",
+                "alt_zh": "三张 AI 概念图：棕色毛绒猫头鹰、白色猫头鹰和经典猫头鹰，都戴着眼镜",
+                "caption": "AI-generated concept pictures. The soft toy on the left became the model.",
+                "caption_zh": "AI 生成的概念图，左边的毛绒造型最终做成了模型。",
+                "size": [
+                  1200,
+                  420
+                ]
+              },
+              {
+                "type": "steps",
+                "items": [
+                  [
+                    "Build the body from simple shapes",
+                    "The script starts with a ball, then adds wings, feet, glasses and a bow tie.",
+                    "Simple shapes are easy to correct."
+                  ],
+                  [
+                    "Grow the fur",
+                    "The script sets the length, color and direction of the fur for each part of the body.",
+                    "Short fur on the face keeps the eyes clear."
+                  ],
+                  [
+                    "Give it a face that can change",
+                    "The first owl had solid glass eyes. They looked real but could not smile. The second has drawn faces on the 3D head.",
+                    "Test emotions early. They matter more than details."
+                  ]
+                ],
+                "items_zh": [
+                  [
+                    "用简单形状搭出身体",
+                    "脚本先做一个球，再加上翅膀、脚、眼镜和领结。",
+                    "形状越简单，越容易修改。"
+                  ],
+                  [
+                    "长出毛发",
+                    "脚本为身体各个部位设定毛发的长度、颜色和方向。",
+                    "脸部毛发要短，才不会挡住眼睛。"
+                  ],
+                  [
+                    "做出会变化的脸",
+                    "第一版是立体的玻璃眼睛，看起来真实，却不会笑。第二版改为把画好的表情贴在 3D 头部上。",
+                    "尽早测试情绪表达，它比细节更重要。"
+                  ]
+                ]
+              },
+              {
+                "type": "image",
+                "src": "character-eyes.webp",
+                "alt": "Two owls: the first with glass eyes, the second with drawn eyes and eyebrows",
+                "alt_zh": "两只猫头鹰：第一版是玻璃眼睛，第二版是画出来的眼睛和眉毛",
+                "caption": "Left: the first model. Right: the version used now.",
+                "caption_zh": "左：第一版模型。右：现在使用的版本。",
+                "size": [
+                  1200,
+                  615
+                ]
+              },
+              {
+                "type": "steps",
+                "items": [
+                  [
+                    "Make it move",
+                    "Wings, beak, head and body each have a few numbers to change. A movement is a list of those numbers over time.",
+                    "Small, slow movements look more natural."
+                  ],
+                  [
+                    "Let it speak",
+                    "The loudness of the voice opens the beak. This was the first full test of the character.",
+                    "Add blinking, or the stare feels strange."
+                  ]
+                ],
+                "items_zh": [
+                  [
+                    "让它动起来",
+                    "翅膀、嘴巴、头和身体各有几个可以调整的数值，动作就是这些数值随时间的变化。",
+                    "幅度小、速度慢的动作更自然。"
+                  ],
+                  [
+                    "让它开口说话",
+                    "声音的大小控制嘴巴开合，这是角色的第一次完整测试。",
+                    "记得加上眨眼，否则一直盯着人会很奇怪。"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "failures",
+            "title": "What went wrong on the way",
+            "title_zh": "过程中出过的问题",
+            "blocks": [
+              {
+                "type": "table",
+                "head": [
+                  "Problem",
+                  "Cause",
+                  "Fix"
+                ],
+                "head_zh": [
+                  "问题",
+                  "原因",
+                  "解决办法"
+                ],
+                "rows": [
+                  [
+                    "AI pictures lost the glasses or changed the eyes",
+                    "Each picture is drawn again from zero",
+                    "Use the pictures only as a guide, then build a 3D model"
+                  ],
+                  [
+                    "The first owl could not show feelings",
+                    "Its eyes were solid glass balls",
+                    "Replaced them with 16 drawn faces"
+                  ],
+                  [
+                    "The fur looked patchy with the fast engine",
+                    "That engine simplifies fur",
+                    "Use the slower engine"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "AI 图片会丢掉眼镜或改变眼睛",
+                    "每张图都是从零重新画的",
+                    "图片只作参考，再制作 3D 模型"
+                  ],
+                  [
+                    "第一版猫头鹰没有情绪",
+                    "眼睛是固定的玻璃球",
+                    "换成 16 张画好的脸"
+                  ],
+                  [
+                    "用快速引擎渲染时毛发斑驳",
+                    "该引擎会简化毛发",
+                    "改用较慢的引擎"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "result",
+            "title": "Measured results",
+            "title_zh": "实测结果",
+            "blocks": [
+              {
+                "type": "table",
+                "head": [
+                  "3 December 2026",
+                  "Time of day"
+                ],
+                "head_zh": [
+                  "2026 年 12 月 3 日",
+                  "时间"
+                ],
+                "rows": [
+                  [
+                    "First concept pictures",
+                    "1:01 PM"
+                  ],
+                  [
+                    "First 3D model, four sides",
+                    "3:12 PM"
+                  ],
+                  [
+                    "Movements with the new face",
+                    "5:55 PM"
+                  ],
+                  [
+                    "First speaking test",
+                    "6:49 PM"
+                  ],
+                  [
+                    "First shot in the studio",
+                    "10:31 PM"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "第一批概念图",
+                    "1:01 PM"
+                  ],
+                  [
+                    "第一版 3D 模型，四个角度",
+                    "3:12 PM"
+                  ],
+                  [
+                    "换上新表情后的动作",
+                    "5:55 PM"
+                  ],
+                  [
+                    "第一次说话测试",
+                    "6:49 PM"
+                  ],
+                  [
+                    "第一个演播室镜头",
+                    "10:31 PM"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Times come from the saved files. On 16 December 2026 the 24 views at the top of this page were rendered in 4 minutes 14 seconds.",
+                "text_zh": "时间来自保存的文件。2026 年 12 月 16 日，本页顶部的 24 个角度用 4 分 14 秒渲染完成。"
+              }
+            ]
+          },
+          {
+            "id": "lessons",
+            "title": "What is not good enough yet",
+            "title_zh": "还不够好的地方",
+            "blocks": [
+              {
+                "type": "list",
+                "items": [
+                  "From the side, the bow tie floats in front of the fur. Turn the owl above to see it.",
+                  "The feet are fixed, so the owl cannot walk.",
+                  "The faces are drawn for a front view and look flat from the side."
+                ],
+                "items_zh": [
+                  "从侧面看，领结悬在毛发前面。转动上面的猫头鹰就能看到。",
+                  "脚是固定的，所以猫头鹰不能走路。",
+                  "表情是按正面绘制的，从侧面看会显得平。"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "title": "What comes next",
+            "title_zh": "下一步",
+            "blocks": [
+              {
+                "type": "list",
+                "items": [
+                  "Attach the bow tie to the body.",
+                  "Draw side views of the faces."
+                ],
+                "items_zh": [
+                  "把领结贴合到身体上。",
+                  "为表情补画侧面图。"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "try",
+            "title": "Make your own",
+            "title_zh": "自己试一试",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  [
+                    "Choose three features",
+                    "Pick features that people can draw from memory, such as glasses, a bow tie and a round body.",
+                    "Avoid characters that belong to someone else."
+                  ],
+                  [
+                    "Ask Claude for a Blender script",
+                    "Describe the body as simple shapes and ask for one picture from each side.",
+                    "Change one thing at a time."
+                  ],
+                  [
+                    "Test feelings before details",
+                    "Make happy, sad and surprised faces first. Then improve the fur and the light.",
+                    "Show them to someone and ask what they feel."
+                  ]
+                ],
+                "items_zh": [
+                  [
+                    "选定三个特征",
+                    "选择别人凭记忆就能画出来的特征，例如眼镜、领结和圆身体。",
+                    "不要使用别人的角色。"
+                  ],
+                  [
+                    "请 Claude 编写 Blender 脚本",
+                    "用简单形状描述身体，并要求从每个方向各渲染一张图。",
+                    "一次只改一处。"
+                  ],
+                  [
+                    "先测试情绪，再做细节",
+                    "先做开心、难过和惊讶三种表情，再改进毛发和灯光。",
+                    "给别人看，问问他们感受到了什么。"
+                  ]
+                ]
+              },
+              {
+                "type": "link",
+                "url": "https://www.blender.org/download/",
+                "label": "Download Blender",
+                "label_zh": "下载 Blender"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "wf-3d-host-explainer-video",
+      "name": "3D host explainer video",
+      "name_zh": "3D 主持人科普视频",
+      "asset_type": "Workflow",
+      "description": "A 3D owl presents a topic from a news desk, with animated charts beside it.",
+      "description_zh": "由 3D 猫头鹰坐在新闻台后讲解主题，旁边配动画图表。",
+      "category": "G",
+      "tags": [
+        "Video",
+        "3D",
+        "Automation"
+      ],
+      "source": "Custom",
+      "author": "Isaac Wang, with Claude",
+      "scope": "Project",
+      "command": "Project scripts",
+      "use_cases": [
+        "Educational videos",
+        "News explainers"
+      ],
+      "input": "Script, charts and a 3D character",
+      "input_zh": "脚本、图表和 3D 角色",
+      "output": "MP4 video with voice",
+      "output_zh": "带配音的 MP4 视频",
+      "dependencies": [
+        "Python",
+        "Blender",
+        "Kokoro",
+        "FFmpeg"
+      ],
+      "version": "Unknown",
+      "license": "All rights reserved",
+      "quality": {
+        "score": null,
+        "grade": "Unrated"
+      },
+      "test_status": "Partially Tested",
+      "test_note": "2026-12-16: three shots, 386 frames, rendered from a public heat pump example and joined with a voice and 2D charts into a 13-second sample.",
+      "test_note_zh": "2026-12-16：用公开的热泵例子渲染了 3 个镜头、386 帧画面，并合成了带配音和 2D 图表的 13 秒示例。",
+      "last_updated": "2026-12-16",
+      "documentation": "Unknown",
+      "source_url": "Unknown",
+      "project": {
+        "status": "Working prototype",
+        "headline": "A 13-second sample, rendered in about 40 minutes",
+        "headline_zh": "13 秒示例，渲染约 40 分钟",
+        "problem": "Graphics alone can feel cold in a longer film, and filming a person again for every change is slow.",
+        "problem_zh": "较长的视频只有图形会显得冷淡，而真人拍摄每次修改都要重拍。",
+        "solution": "A reusable 3D host speaks the script, while 2D charts show the numbers.",
+        "solution_zh": "用可以反复使用的 3D 主持人讲解，由 2D 图表展示数字。",
+        "architecture": "A local voice sets the timing. Its loudness drives the beak, a script adds expressions and cameras, Blender renders each shot, and FFmpeg adds charts and sound.",
+        "architecture_zh": "本地配音决定时间，音量控制嘴巴，脚本加入表情和镜头，Blender 逐镜头渲染，FFmpeg 加入图表和声音。",
+        "workflow": [
+          "Write the script",
+          "Generate the voice",
+          "Plan the performance",
+          "Render the host",
+          "Add the 2D charts",
+          "Watch and approve"
+        ],
+        "workflow_zh": [
+          "撰写脚本",
+          "生成配音",
+          "设计表演",
+          "渲染主持人",
+          "加入 2D 图表",
+          "看片并批准"
+        ],
+        "results": [
+          "16 December 2026: 386 frames of the host rendered in about 40 minutes",
+          "8 December 2026: 31 shots for a film of 5 minutes 46 seconds rendered in about 8 hours"
+        ],
+        "results_zh": [
+          "2026-12-16：386 帧主持人画面渲染约 40 分钟",
+          "2026-12-08：为一部 5 分 46 秒的视频渲染 31 个镜头，约 8 小时"
+        ],
+        "impact": "The host and studio are built once and used again in every film.",
+        "impact_zh": "主持人和演播室只做一次，每部视频都能重复使用。",
+        "limitations": [
+          "One second of the host takes about 3 minutes to render",
+          "The beak follows loudness, not exact sounds"
+        ],
+        "limitations_zh": [
+          "主持人每秒画面需要约 3 分钟渲染",
+          "嘴巴跟随音量，不对应准确发音"
+        ],
+        "future": [
+          "Make the sample in Chinese",
+          "Reduce the rendering time"
+        ],
+        "future_zh": [
+          "制作中文示例",
+          "缩短渲染时间"
+        ],
+        "layers": [
+          [
+            "Voice",
+            "Sets the length of each shot"
+          ],
+          [
+            "Performance",
+            "Beak, face, wings and camera"
+          ],
+          [
+            "Render",
+            "Blender calculates every frame"
+          ],
+          [
+            "Combine",
+            "Host, 2D charts and sound"
+          ]
+        ],
+        "layers_zh": [
+          [
+            "配音",
+            "决定每个镜头的长度"
+          ],
+          [
+            "表演",
+            "嘴巴、表情、翅膀和镜头"
+          ],
+          [
+            "渲染",
+            "Blender 计算每一帧"
+          ],
+          [
+            "合成",
+            "主持人、2D 图表和声音"
+          ]
+        ],
+        "media": [
+          {
+            "src": "host-sample.webp",
+            "clip": "host-loop.mp4",
+            "size": [
+              960,
+              600
+            ],
+            "alt": "The 3D owl at a news desk",
+            "alt_zh": "新闻台后的 3D 猫头鹰"
+          }
+        ],
+        "story": [
+          {
+            "id": "overview",
+            "title": "The short version",
+            "title_zh": "先看结论",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "In this kind of video, a 3D owl sits at a news desk and explains a topic. It speaks, blinks, waves and points at animated charts. The picture is computed on my own desktop computer.",
+                "text_zh": "在这种视频里，一只 3D 猫头鹰坐在新闻台后讲解主题。它会说话、眨眼、挥手，还会指向旁边的动画图表。所有画面都在我自己的台式电脑上计算。"
+              },
+              {
+                "type": "clip",
+                "src": "host-sample.mp4",
+                "size": [
+                  1280,
+                  720
+                ],
+                "sound": true,
+                "alt": "A 3D owl at a news desk explains how a heat pump works",
+                "alt_zh": "3D 猫头鹰在新闻台后讲解热泵的原理",
+                "caption": "A 13-second sample made for this page. Press play for sound.",
+                "caption_zh": "专门为本页制作的 13 秒示例，点播放可以听到声音。"
+              },
+              {
+                "type": "list",
+                "items": [
+                  "The 13-second sample took about 40 minutes to render",
+                  "A finished film of 5 minutes 46 seconds used 31 shots of the host and about 8 hours of rendering",
+                  "No paid API is called"
+                ],
+                "items_zh": [
+                  "这段 13 秒的示例渲染了约 40 分钟",
+                  "一部 5 分 46 秒的成片用了 31 个主持人镜头，渲染约 8 小时",
+                  "不调用付费 API"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "parts",
+            "title": "Built from two other projects",
+            "title_zh": "由另外两个项目组成",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "This project joins two earlier ones. The character project supplies the host. The 2D project supplies the charts, the voice method and the subtitles.",
+                "text_zh": "这个项目把之前的两个项目组合起来：3D 角色项目提供主持人，2D 动画项目提供图表、配音方法和字幕。"
+              },
+              {
+                "type": "projects",
+                "items": [
+                  [
+                    "3d-character-creation",
+                    "3D character creation",
+                    "The owl: its body, faces and movements"
+                  ],
+                  [
+                    "animated-explainer-video",
+                    "2D animated explainer video",
+                    "The moving charts shown beside the host"
+                  ]
+                ],
+                "items_zh": [
+                  [
+                    "3d-character-creation",
+                    "3D 角色创立",
+                    "猫头鹰的外形、表情和动作"
+                  ],
+                  [
+                    "animated-explainer-video",
+                    "2D 动画科普视频",
+                    "主持人旁边的动画图表"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "why",
+            "title": "Why I made it",
+            "title_zh": "为什么做这个项目",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Flat graphics explain numbers well, but a longer film made only of graphics can feel cold. I wanted a host who could react: look surprised at a big number, or think about a hard question.",
+                "text_zh": "平面图形很适合讲数字，但较长的视频如果只有图形，会显得冷冰冰。我想要一个会作出反应的主持人：看到很大的数字会惊讶，遇到难题会思考。"
+              },
+              {
+                "type": "text",
+                "text": "Filming a person needs a camera, a studio and a new session for every change. A 3D host can repeat a line at any time, in the same light and the same clothes.",
+                "text_zh": "真人拍摄需要摄像机和场地，每次修改都要重拍。3D 主持人随时可以重说一句，灯光和服装始终一样。"
+              }
+            ]
+          },
+          {
+            "id": "feasible",
+            "title": "Why AI makes it possible",
+            "title_zh": "为什么 AI 让它变得可行",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Animating a character by hand means setting the mouth, eyes and wings for thousands of frames. Here the voice drives the mouth, and a short script chooses the expression, gesture and camera for each sentence.",
+                "text_zh": "手工制作角色动画，要为几千帧画面逐一设置嘴巴、眼睛和翅膀。在这里，嘴巴由声音带动，每句话的表情、手势和镜头由一小段脚本决定。"
+              },
+              {
+                "type": "table",
+                "head": [
+                  "Who",
+                  "What they do",
+                  "Why"
+                ],
+                "head_zh": [
+                  "由谁做",
+                  "做什么",
+                  "原因"
+                ],
+                "rows": [
+                  [
+                    "Claude",
+                    "Drafts the script and writes the performance code",
+                    "Gestures can be described in words"
+                  ],
+                  [
+                    "A local voice model",
+                    "Speaks the lines",
+                    "A changed line takes seconds"
+                  ],
+                  [
+                    "Blender, a free 3D program",
+                    "Calculates every frame on the graphics card",
+                    "Real fur, light and shadow"
+                  ],
+                  [
+                    "A person",
+                    "Checks the facts, watches the film and decides to publish",
+                    "A charming host can still say something wrong"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "Claude",
+                    "起草脚本，编写表演代码",
+                    "手势可以用文字描述"
+                  ],
+                  [
+                    "本地配音模型",
+                    "朗读台词",
+                    "改一句台词只要几秒"
+                  ],
+                  [
+                    "免费 3D 软件 Blender",
+                    "用显卡计算每一帧",
+                    "毛发、光线和阴影更真实"
+                  ],
+                  [
+                    "人",
+                    "核对事实、看片并决定是否发布",
+                    "主持人再可爱，也可能说错"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "value",
+            "title": "Project value",
+            "title_zh": "项目价值",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "The studio and the host are built once. Each new film needs only a new script, new charts and computer time, usually overnight.",
+                "text_zh": "演播室和主持人只需要做一次。之后每部新片只要写新脚本、做新图表，再让电脑运行，通常放在夜里渲染。"
+              },
+              {
+                "type": "table",
+                "head": [
+                  "Possible use",
+                  "Who it helps",
+                  "What this project provides"
+                ],
+                "head_zh": [
+                  "可能的用途",
+                  "适合谁",
+                  "这个项目能提供什么"
+                ],
+                "rows": [
+                  [
+                    "A series with one host",
+                    "Educational channels",
+                    "A face that viewers can recognize"
+                  ],
+                  [
+                    "Product or service guides",
+                    "Teams that prefer not to appear on camera",
+                    "A host who is always available"
+                  ],
+                  [
+                    "Training for staff",
+                    "Teams with changing rules",
+                    "Replace one shot without filming again"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "同一主持人的系列节目",
+                    "科普频道",
+                    "观众能认出的固定形象"
+                  ],
+                  [
+                    "产品或服务讲解",
+                    "不想真人出镜的团队",
+                    "随时可以出镜的主持人"
+                  ],
+                  [
+                    "员工培训",
+                    "规则经常变化的团队",
+                    "只换一个镜头，不用重拍"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "making",
+            "title": "How a film is made",
+            "title_zh": "一部视频是怎样做出来的",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  [
+                    "Write the script and divide it into shots",
+                    "Each line says whether the viewer sees the host, the host with a chart, or a full-screen chart.",
+                    "Use the host for opinions and questions, and charts for numbers."
+                  ],
+                  [
+                    "Make the voice first",
+                    "The exact length of every sentence sets the length of its shot.",
+                    "Changing the voice later means rendering the host again."
+                  ],
+                  [
+                    "Turn the voice into a performance",
+                    "The loudness opens and closes the beak. The script adds expressions, wing movements and the camera.",
+                    "Blinking every three seconds makes the host feel alive."
+                  ]
+                ],
+                "items_zh": [
+                  [
+                    "写脚本并划分镜头",
+                    "每句台词都标明画面：主持人、主持人加图表，或全屏图表。",
+                    "观点和提问交给主持人，数字交给图表。"
+                  ],
+                  [
+                    "先生成配音",
+                    "每句话的准确时长决定镜头的长度。",
+                    "之后再改配音，主持人就要重新渲染。"
+                  ],
+                  [
+                    "把声音变成表演",
+                    "声音的大小控制嘴巴开合，脚本再加上表情、翅膀动作和镜头。",
+                    "每三秒眨一次眼，角色会更生动。"
+                  ]
+                ]
+              },
+              {
+                "type": "picker",
+                "label": "Choose a render engine",
+                "label_zh": "选择渲染引擎",
+                "caption": "The same pose from two engines in Blender. I chose Cycles because the fur looks right.",
+                "caption_zh": "同一个姿势，用 Blender 的两种引擎渲染。因为毛发效果更好，我选择了 Cycles。",
+                "small": false,
+                "sound": false,
+                "items": [
+                  {
+                    "label": "Cycles, slower",
+                    "label_zh": "Cycles，较慢",
+                    "src": "host-cycles.webp",
+                    "alt": "The owl at the desk with soft, even fur",
+                    "alt_zh": "新闻台后的猫头鹰，毛发柔软均匀",
+                    "size": [
+                      1200,
+                      675
+                    ]
+                  },
+                  {
+                    "label": "Eevee, faster",
+                    "label_zh": "Eevee，较快",
+                    "src": "host-eevee.webp",
+                    "alt": "The same owl with patchy fur on its forehead",
+                    "alt_zh": "同一只猫头鹰，额头的毛发斑驳不均",
+                    "size": [
+                      1200,
+                      675
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "steps",
+                "items": [
+                  [
+                    "Render shot by shot",
+                    "Each shot starts a fresh Blender run. If the computer stops, finished frames are kept.",
+                    "Render a few small test frames before a long night."
+                  ],
+                  [
+                    "Combine and check",
+                    "A script joins the host, charts, voice and subtitles. A person watches the whole film before it is published.",
+                    "Look at props as well as the host: a cup once turned black."
+                  ]
+                ],
+                "items_zh": [
+                  [
+                    "逐个镜头渲染",
+                    "每个镜头都重新启动一次 Blender。电脑中途停下时，已完成的画面会保留。",
+                    "长时间渲染之前，先试渲几帧小图。"
+                  ],
+                  [
+                    "合成并检查",
+                    "脚本把主持人、图表、配音和字幕合在一起，由人看完全片后再发布。",
+                    "除了主持人，也要看道具：有一次杯子变成了黑色。"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "failures",
+            "title": "What went wrong on the way",
+            "title_zh": "过程中出过的问题",
+            "blocks": [
+              {
+                "type": "table",
+                "head": [
+                  "Problem",
+                  "Cause",
+                  "Fix"
+                ],
+                "head_zh": [
+                  "问题",
+                  "原因",
+                  "解决办法"
+                ],
+                "rows": [
+                  [
+                    "A white cup turned black in 4 shots",
+                    "The graphics card rendered too long in one run",
+                    "Start Blender again for every shot and repeat those 4"
+                  ],
+                  [
+                    "The host looked sleepy when it should look serious",
+                    "The eyelids in that expression were too low",
+                    "Test frames showed it, so another expression was used"
+                  ],
+                  [
+                    "The end buttons sat outside the safe area of the video site",
+                    "The layout was made before checking the limits",
+                    "Moved the buttons and exported the film again"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "4 个镜头里的白杯子变成黑色",
+                    "显卡在一次运行中连续渲染太久",
+                    "每个镜头重新启动 Blender，并重拍这 4 个镜头"
+                  ],
+                  [
+                    "主持人本该严肃，却显得困倦",
+                    "那个表情的眼皮太低",
+                    "试渲时发现，换成了其他表情"
+                  ],
+                  [
+                    "片尾按钮超出了视频网站的安全区域",
+                    "排版之前没有核对限制",
+                    "移动按钮位置后重新导出"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "result",
+            "title": "Measured results",
+            "title_zh": "实测结果",
+            "blocks": [
+              {
+                "type": "table",
+                "head": [
+                  "",
+                  "Sample, 16 December 2026",
+                  "Finished film, 8 December 2026"
+                ],
+                "head_zh": [
+                  "",
+                  "示例，2026 年 12 月 16 日",
+                  "成片，2026 年 12 月 8 日"
+                ],
+                "rows": [
+                  [
+                    "Film length",
+                    "13 seconds",
+                    "5 min 46 s"
+                  ],
+                  [
+                    "Shots with the host",
+                    "3",
+                    "31"
+                  ],
+                  [
+                    "Frames with the host",
+                    "386",
+                    "About 5,300"
+                  ],
+                  [
+                    "Rendering time",
+                    "About 40 minutes",
+                    "About 8 hours, overnight"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "片长",
+                    "13 秒",
+                    "5 分 46 秒"
+                  ],
+                  [
+                    "主持人镜头",
+                    "3",
+                    "31"
+                  ],
+                  [
+                    "主持人画面",
+                    "386",
+                    "约 5,300 帧"
+                  ],
+                  [
+                    "渲染时间",
+                    "约 40 分钟",
+                    "约 8 小时，夜间完成"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Both were rendered at 1920 × 1080 on an NVIDIA RTX 4070 Ti. The times cover the host only, without writing, charts and checking.",
+                "text_zh": "两者都以 1920 × 1080 在 NVIDIA RTX 4070 Ti 上渲染。时间只计算主持人画面，不包括写稿、图表和检查。"
+              }
+            ]
+          },
+          {
+            "id": "lessons",
+            "title": "What is not good enough yet",
+            "title_zh": "还不够好的地方",
+            "blocks": [
+              {
+                "type": "list",
+                "items": [
+                  "Rendering is slow. One second of the host takes about 3 minutes.",
+                  "The beak follows loudness, so it does not form exact sounds.",
+                  "The host sits behind a desk and cannot walk."
+                ],
+                "items_zh": [
+                  "渲染很慢，主持人的每一秒画面需要约 3 分钟。",
+                  "嘴巴只跟随音量开合，不能对应准确的发音。",
+                  "主持人坐在桌后，还不能走动。"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "title": "What comes next",
+            "title_zh": "下一步",
+            "blocks": [
+              {
+                "type": "list",
+                "items": [
+                  "Make the same sample in Chinese.",
+                  "Try fewer light samples per frame to save time."
+                ],
+                "items_zh": [
+                  "制作同一示例的中文版。",
+                  "尝试降低每帧的采样数以节省时间。"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "try",
+            "title": "Make your own",
+            "title_zh": "自己试一试",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  [
+                    "Start with a 2D video",
+                    "Use the public 2D version to write a storyboard and test the timing.",
+                    "It is free and needs only Python."
+                  ],
+                  [
+                    "Create a simple character",
+                    "Follow the steps on the 3D character page with Blender, which is free.",
+                    "A round body is the easiest to animate."
+                  ],
+                  [
+                    "Join both",
+                    "Render the character in front of a simple background, then place the 2D video beside it.",
+                    "Begin with one sentence, not a whole film."
+                  ]
+                ],
+                "items_zh": [
+                  [
+                    "先做一部 2D 视频",
+                    "用公开的 2D 版本写分镜，并测试时间。",
+                    "免费，只需要安装 Python。"
+                  ],
+                  [
+                    "制作一个简单角色",
+                    "用免费软件 Blender，按照 3D 角色页面的步骤制作。",
+                    "圆滚滚的身体最容易做动画。"
+                  ],
+                  [
+                    "把两者合在一起",
+                    "在简单背景前渲染角色，再把 2D 视频放在旁边。",
+                    "先做一句话，不要一开始就做整部片。"
+                  ]
+                ]
+              },
+              {
+                "type": "link",
+                "url": "https://github.com/WXL0304/ai-explainer-studio",
+                "label": "Get the public 2D version",
+                "label_zh": "获取公开的 2D 版本"
+              },
+              {
+                "type": "link",
+                "url": "https://www.blender.org/download/",
+                "label": "Download Blender",
+                "label_zh": "下载 Blender"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "wf-activity-book-production",
       "name": "Activity book production",
       "name_zh": "活动书制作",
@@ -194,6 +1748,51 @@
             ]
           },
           {
+            "id": "play",
+            "title": "Try one puzzle",
+            "title_zh": "玩一题",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Puzzle 17 hides seven things: a squirrel, an acorn, a bird nest, a mushroom, a butterfly, a park bench and a fallen wheel. Find them, then press the second button.",
+                "text_zh": "第 17 题藏了七样东西：松鼠、橡果、鸟巢、蘑菇、蝴蝶、公园长椅和掉落的车轮。先找一找，再点第二个按钮看答案。"
+              },
+              {
+                "type": "picker",
+                "label": "Puzzle or answer",
+                "label_zh": "谜题或答案",
+                "caption": "A real scene from the book.",
+                "caption_zh": "书中的真实场景。",
+                "small": true,
+                "sound": false,
+                "items": [
+                  {
+                    "label": "Find them",
+                    "label_zh": "找一找",
+                    "src": "book-find.webp",
+                    "alt": "Line art: Little Bear sits beside a dropped cake while a duckling looks on",
+                    "alt_zh": "线稿：小熊坐在掉落的蛋糕旁，小鸭在一旁看着",
+                    "size": [
+                      800,
+                      800
+                    ]
+                  },
+                  {
+                    "label": "Show the answer",
+                    "label_zh": "看答案",
+                    "src": "book-found.webp",
+                    "alt": "The same scene with the seven objects circled",
+                    "alt_zh": "同一场景，七件物品已圈出",
+                    "size": [
+                      800,
+                      800
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "id": "why",
             "title": "Why I made it",
             "title_zh": "为什么做这个项目",
@@ -299,8 +1898,8 @@
           },
           {
             "id": "profit",
-            "title": "Where the profit could come from",
-            "title_zh": "盈利点在哪里",
+            "title": "Project value",
+            "title_zh": "项目价值",
             "blocks": [
               {
                 "type": "image",
@@ -439,6 +2038,20 @@
             "title": "How the book was made",
             "title_zh": "这本书是怎样做出来的",
             "blocks": [
+              {
+                "type": "clip",
+                "src": "flow-book-en.mp4",
+                "src_zh": "flow-book-zh.mp4",
+                "size": [
+                  960,
+                  540
+                ],
+                "sound": false,
+                "alt": "Animation: story, pictures, pages and store appear one after another",
+                "alt_zh": "动画：故事、插图、版式、上架依次出现",
+                "caption": "The whole process in five seconds.",
+                "caption_zh": "五秒看完整个过程。"
+              },
               {
                 "type": "steps",
                 "items": [
@@ -860,11 +2473,11 @@
     },
     {
       "id": "wf-animated-explainer-video",
-      "name": "Animated explainer video",
-      "name_zh": "动画讲解视频",
+      "name": "2D animated explainer video",
+      "name_zh": "2D 动画科普视频",
       "asset_type": "Workflow",
-      "description": "Turns an article or report into an animated explainer video, rendered locally.",
-      "description_zh": "把文章或报告转成动画科普视频，全程本地渲染。",
+      "description": "Turns one storyboard into animated explainer videos with moving titles, diagrams and numbers.",
+      "description_zh": "把一份分镜变成 2D 动画科普视频，标题、图解和数字都会动。",
       "category": "G",
       "tags": [
         "Video",
@@ -909,8 +2522,8 @@
         "solution_zh": "用一份分镜文件统一驱动脚本、配音、动画、字幕和质检，覆盖所有语言与画幅。",
         "architecture": "Storyboard JSON, local text to speech, a skia-python animation engine, FFmpeg compositing, then an automatic overflow and timing report.",
         "results": [
-          "Runs without paid APIs",
-          "15 December 2026: the same 3-shot video rendered in English and Chinese with no layout warnings",
+          "16 December 2026: one storyboard became 4 MP4 videos in 1 minute 49 seconds, with no layout warnings",
+          "No paid API is called",
           "The public demo turns one storyboard into 4 animated pages and 2 subtitle files"
         ],
         "architecture_zh": "分镜 JSON、本地语音合成、skia-python 动画引擎、FFmpeg 合成，最后自动检查溢出与时间。",
@@ -931,33 +2544,33 @@
           "检查排版与时间"
         ],
         "results_zh": [
-          "不依赖付费 API",
-          "2026-12-15：同一段 3 镜头视频的中英文版本均渲染成功，无排版警告",
+          "2026-12-16：一份分镜用 1 分 49 秒生成 4 个 MP4 视频，无排版警告",
+          "不调用付费 API",
           "公开演示用一份分镜生成 4 个动画页面和 2 个字幕文件"
         ],
-        "impact": "Not measured yet. The next test is the time from article to approved video, compared with manual editing.",
-        "impact_zh": "待测试。下一步将测量从文章到成片的用时，并与手工剪辑对比。",
+        "impact": "A correction takes one edit and one render instead of four separate edits.",
+        "impact_zh": "修改时只需改一处再渲染一次，不用剪辑四遍。",
         "limitations": [
-          "Chinese voice needs a GPU and several gigabytes of models",
-          "Longer videos have not been re-tested since December 2026 fixes"
+          "Chinese voice needs an NVIDIA graphics card and several gigabytes of models",
+          "No character on screen; the 3D host project covers that"
         ],
         "limitations_zh": [
-          "中文配音需要显卡和数 GB 模型",
-          "2026 年 12 月修复后尚未重测较长视频"
+          "中文配音需要 NVIDIA 显卡和数 GB 模型",
+          "画面中没有角色，由 3D 主持人项目补充"
         ],
         "future": [
-          "Time a full production",
+          "Add maps and timelines",
           "Add more visual types to the public demo"
         ],
         "future_zh": [
-          "测量完整制作用时",
+          "增加地图和时间线",
           "为公开演示增加更多画面类型"
         ],
         "repo": "https://github.com/WXL0304/ai-explainer-studio",
         "demo": "https://wxl0304.github.io/demos/explainer.html",
         "status": "Working prototype",
-        "headline": "One storyboard becomes 4 animated pages and 2 subtitle files",
-        "headline_zh": "一份分镜生成 4 个动画页面和 2 个字幕文件",
+        "headline": "One storyboard becomes 4 videos in 1 minute 49 seconds",
+        "headline_zh": "一份分镜 1 分 49 秒生成 4 个视频",
         "layers": [
           [
             "Storyboard",
@@ -1004,14 +2617,666 @@
         ],
         "media": [
           {
-            "src": "explainer-scenes.webp",
-            "alt": "The same storyboard as a wide English page and a tall Chinese page",
-            "alt_zh": "同一份分镜生成的英文横屏页面和中文竖屏页面"
+            "clip": "video2d-en-wide.mp4",
+            "size": [
+              960,
+              540
+            ],
+            "src": "explainer-video.webp",
+            "alt": "Four frames from the rendered 2D videos",
+            "alt_zh": "2D 视频的四个画面"
           },
           {
-            "src": "explainer-check.webp",
-            "alt": "Terminal output: both languages pass the layout and timing checks",
-            "alt_zh": "终端输出：两种语言都通过排版和时间检查"
+            "src": "explainer-shapes.webp",
+            "alt": "The same scene as a wide English frame and a tall Chinese frame",
+            "alt_zh": "同一个场景的英文横屏画面和中文竖屏画面"
+          }
+        ],
+        "story": [
+          {
+            "id": "overview",
+            "title": "The short version",
+            "title_zh": "先看结论",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "This project makes flat, animated graphics: titles, diagrams and numbers that move while a voice explains them. One written storyboard is enough. The same file makes an English and a Chinese version, each in a wide shape for computers and a tall shape for phones, with voice, animation and subtitles.",
+                "text_zh": "这个项目制作 2D 图文动画：标题、图解和数字随着配音动起来。只需要一份文字分镜，同一份文件可以生成英文版和中文版，每种语言都有适合电脑的横屏和适合手机的竖屏，并带配音、动画和字幕。"
+              },
+              {
+                "type": "list",
+                "items": [
+                  "One storyboard, 4 videos, rendered in 1 minute 49 seconds on 16 December 2026",
+                  "Voice, animation and editing all run on one desktop computer",
+                  "No paid API is called"
+                ],
+                "items_zh": [
+                  "一份分镜、4 个视频，2026 年 12 月 16 日实测共用 1 分 49 秒",
+                  "配音、动画和合成都在一台台式电脑上完成",
+                  "不调用付费 API"
+                ]
+              },
+              {
+                "type": "picker",
+                "label": "Choose a version",
+                "label_zh": "选择版本",
+                "caption": "Press play for sound. All four videos come from one storyboard. The heat pump topic is a simple teaching example.",
+                "caption_zh": "点播放可以听到声音。四个视频来自同一份分镜，热泵主题是一个简单的教学示例。",
+                "small": false,
+                "sound": true,
+                "items": [
+                  {
+                    "label": "English, wide",
+                    "label_zh": "英文横屏",
+                    "src": "video2d-en-wide.mp4",
+                    "alt": "Heat pump explainer, English, wide",
+                    "alt_zh": "热泵科普视频，英文横屏",
+                    "size": [
+                      960,
+                      540
+                    ]
+                  },
+                  {
+                    "label": "Chinese, wide",
+                    "label_zh": "中文横屏",
+                    "src": "video2d-zh-wide.mp4",
+                    "alt": "Heat pump explainer, Chinese, wide",
+                    "alt_zh": "热泵科普视频，中文横屏",
+                    "size": [
+                      960,
+                      540
+                    ]
+                  },
+                  {
+                    "label": "English, tall",
+                    "label_zh": "英文竖屏",
+                    "src": "video2d-en-tall.mp4",
+                    "alt": "Heat pump explainer, English, tall",
+                    "alt_zh": "热泵科普视频，英文竖屏",
+                    "size": [
+                      960,
+                      960
+                    ]
+                  },
+                  {
+                    "label": "Chinese, tall",
+                    "label_zh": "中文竖屏",
+                    "src": "video2d-zh-tall.mp4",
+                    "alt": "Heat pump explainer, Chinese, tall",
+                    "alt_zh": "热泵科普视频，中文竖屏",
+                    "size": [
+                      960,
+                      960
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "kinds",
+            "title": "Two kinds of explainer video",
+            "title_zh": "两种科普视频",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "I make two kinds of video. They share the storyboard, the voice and the final editing, but the picture is made in different ways.",
+                "text_zh": "我做两种科普视频。它们共用分镜、配音和最后的合成，但画面的制作方法不同。"
+              },
+              {
+                "type": "table",
+                "head": [
+                  "",
+                  "2D animated video",
+                  "3D host video"
+                ],
+                "head_zh": [
+                  "",
+                  "2D 图文动画",
+                  "3D 主持人视频"
+                ],
+                "rows": [
+                  [
+                    "What you see",
+                    "Moving titles, diagrams and numbers",
+                    "A furry owl host in a studio, with 2D charts beside it"
+                  ],
+                  [
+                    "Best for",
+                    "Short, clear explanations in many versions",
+                    "Longer stories that need a friendly face"
+                  ],
+                  [
+                    "Measured on 16 December 2026",
+                    "4 videos of 16 to 17 seconds in 1 min 49 s",
+                    "One 13-second video in about 40 minutes"
+                  ],
+                  [
+                    "How each frame is made",
+                    "Drawn as flat shapes",
+                    "Light, fur and shadows are calculated"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "画面",
+                    "会动的标题、图解和数字",
+                    "演播室里的毛绒猫头鹰主持人，旁边配 2D 图表"
+                  ],
+                  [
+                    "适合",
+                    "简短清楚、需要多个版本的讲解",
+                    "需要亲切形象的较长内容"
+                  ],
+                  [
+                    "2026 年 12 月 16 日实测",
+                    "4 个 16 到 17 秒的视频，共 1 分 49 秒",
+                    "1 个 13 秒的视频，约 40 分钟"
+                  ],
+                  [
+                    "每一帧怎样制作",
+                    "绘制平面图形",
+                    "计算光线、毛发和阴影"
+                  ]
+                ]
+              },
+              {
+                "type": "projects",
+                "items": [
+                  [
+                    "3d-host-explainer-video",
+                    "3D host explainer video",
+                    "The second kind, with a character who speaks to the viewer"
+                  ]
+                ],
+                "items_zh": [
+                  [
+                    "3d-host-explainer-video",
+                    "3D 主持人科普视频",
+                    "第二种：由 3D 角色对着观众讲解"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "why",
+            "title": "Why I made it",
+            "title_zh": "为什么做这个项目",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "One explainer in two languages and two screen shapes normally means four separate edits. Change one sentence, and the voice, timing, subtitles and layout must be fixed four times.",
+                "text_zh": "同一部科普视频要做两种语言、两种画幅，通常意味着剪辑四次。只要改一句话，配音、时间、字幕和排版就要修四遍。"
+              },
+              {
+                "type": "text",
+                "text": "I wanted to write the content once and let the computer produce every version. A correction should take one edit and one new render.",
+                "text_zh": "我希望内容只写一次，各个版本都由电脑生成。要修改时，改一处，再重新渲染一次就行。"
+              }
+            ]
+          },
+          {
+            "id": "feasible",
+            "title": "Why AI makes it possible",
+            "title_zh": "为什么 AI 让它变得可行",
+            "blocks": [
+              {
+                "type": "image",
+                "src": "explainer-idea.webp",
+                "alt": "Illustration: one storyboard sheet connects to a wide screen, a phone, a speaker and a subtitle bar",
+                "alt_zh": "插画：一张分镜连接到宽屏、手机、音箱和字幕条",
+                "caption": "AI-generated illustration of the idea.",
+                "caption_zh": "AI 生成的示意插画。"
+              },
+              {
+                "type": "text",
+                "text": "The slow parts of a small video are writing, recording and moving things by hand. AI now covers the first two, and code can do the third in the same way every time.",
+                "text_zh": "小型视频最费时间的是写稿、录音和手工做动画。现在前两项可以交给 AI，第三项可以由程序完成，而且每次结果一致。"
+              },
+              {
+                "type": "table",
+                "head": [
+                  "Who",
+                  "What they do",
+                  "Why"
+                ],
+                "head_zh": [
+                  "由谁做",
+                  "做什么",
+                  "原因"
+                ],
+                "rows": [
+                  [
+                    "Claude",
+                    "Drafts the script and the storyboard from a source text",
+                    "Both languages are written together"
+                  ],
+                  [
+                    "Local voice models",
+                    "Read the lines aloud: Kokoro for English, IndexTTS for Chinese",
+                    "No recording session, and no text leaves the computer"
+                  ],
+                  [
+                    "Python scripts",
+                    "Draw each frame, join the sound and check the layout",
+                    "The same storyboard always gives the same layout"
+                  ],
+                  [
+                    "A person",
+                    "Checks the facts, listens to the voice and decides to publish",
+                    "A smooth video can still be wrong"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "Claude",
+                    "根据原文起草脚本和分镜",
+                    "两种语言可以一起写"
+                  ],
+                  [
+                    "本地配音模型",
+                    "朗读台词：英文用 Kokoro，中文用 IndexTTS",
+                    "不用录音，文字也不离开电脑"
+                  ],
+                  [
+                    "Python 脚本",
+                    "绘制每一帧、合成声音并检查排版",
+                    "相同的分镜总是得到相同的排版"
+                  ],
+                  [
+                    "人",
+                    "核对事实、试听配音并决定是否发布",
+                    "视频再流畅，内容也可能是错的"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "profit",
+            "title": "Project value",
+            "title_zh": "项目价值",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "The value is in reuse. After the storyboard is written, another language or screen shape costs computer time and no new editing.",
+                "text_zh": "价值来自复用。分镜写好之后，增加一种语言或画幅只需要电脑多运行一会儿，不用重新剪辑。"
+              },
+              {
+                "type": "table",
+                "head": [
+                  "Possible use",
+                  "Who it helps",
+                  "What this project provides"
+                ],
+                "head_zh": [
+                  "可能的用途",
+                  "适合谁",
+                  "这个项目能提供什么"
+                ],
+                "rows": [
+                  [
+                    "Explainers for a company",
+                    "Teams with customers in two languages",
+                    "Four versions from one approved script"
+                  ],
+                  [
+                    "Training clips",
+                    "Teams whose rules change often",
+                    "A correction is one edit and one render"
+                  ],
+                  [
+                    "An educational channel",
+                    "Advertisers or sponsors",
+                    "Regular videos in one visual style"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "为企业制作科普视频",
+                    "面向两种语言客户的团队",
+                    "一份定稿脚本生成四个版本"
+                  ],
+                  [
+                    "培训短片",
+                    "规则经常变化的团队",
+                    "改一处，再渲染一次"
+                  ],
+                  [
+                    "科普频道",
+                    "广告主或赞助商",
+                    "风格统一、持续更新的视频"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Check the license of every voice, font and model before commercial use.",
+                "text_zh": "商用之前，要核对每个声音、字体和模型的许可。"
+              }
+            ]
+          },
+          {
+            "id": "making",
+            "title": "How a video is made",
+            "title_zh": "一部视频是怎样做出来的",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  [
+                    "Write one storyboard",
+                    "Each scene has a type, the spoken line and the text on screen, in both languages. Facts must come from the source text.",
+                    "If a chart has no source data, leave it out."
+                  ]
+                ],
+                "items_zh": [
+                  [
+                    "写一份分镜",
+                    "每个场景写明类型、台词和屏幕文字，两种语言写在一起。事实必须来自原文。",
+                    "没有数据来源的图表就不画。"
+                  ]
+                ]
+              },
+              {
+                "type": "image",
+                "src": "explainer-storyboard.webp",
+                "alt": "One scene of the storyboard file with its English and Chinese lines",
+                "alt_zh": "分镜文件中的一个场景，包含中英文台词",
+                "caption": "Part of the real storyboard used for the pictures on this page.",
+                "caption_zh": "本页画面所用的真实分镜的一部分。"
+              },
+              {
+                "type": "steps",
+                "items": [
+                  [
+                    "Check it before rendering",
+                    "The public version looks for missing text, long titles, fast subtitles and numbers that do not match the chart.",
+                    "Finding a mistake here takes seconds."
+                  ]
+                ],
+                "items_zh": [
+                  [
+                    "渲染之前先检查",
+                    "公开版本会检查缺少的文字、过长的标题、太快的字幕，以及和图表对不上的数字。",
+                    "在这一步发现错误只要几秒。"
+                  ]
+                ]
+              },
+              {
+                "type": "image",
+                "src": "explainer-errors.webp",
+                "alt": "Terminal output: five problems are listed for a broken storyboard, then the correct one builds",
+                "alt_zh": "终端输出：有错的分镜列出五个问题，正确的分镜生成成功",
+                "caption": "Mistakes were planted to test the check. The second command is the correct file.",
+                "caption_zh": "为了测试检查功能，故意放入了错误。第二条命令使用的是正确文件。"
+              },
+              {
+                "type": "steps",
+                "items": [
+                  [
+                    "Make the voices",
+                    "Local models read each line. The length of the voice sets the length of the scene.",
+                    "Listen to names and numbers. Models can misread them."
+                  ],
+                  [
+                    "Draw and join every version",
+                    "A script draws the frames, adds subtitles and joins the sound for each language and shape.",
+                    "The layout is recalculated for the tall shape, so it is never just cropped."
+                  ]
+                ],
+                "items_zh": [
+                  [
+                    "生成配音",
+                    "本地模型朗读每句台词，配音的长度决定场景的长度。",
+                    "要试听人名和数字，模型可能读错。"
+                  ],
+                  [
+                    "绘制并合成每个版本",
+                    "脚本为每种语言和画幅绘制画面、加上字幕并合成声音。",
+                    "竖屏会重新排版，不是简单裁切横屏。"
+                  ]
+                ]
+              },
+              {
+                "type": "image",
+                "src": "explainer-shapes.webp",
+                "alt": "The same scene as a wide English frame and a tall Chinese frame",
+                "alt_zh": "同一个场景的英文横屏画面和中文竖屏画面",
+                "caption": "The same scene in two languages and two shapes.",
+                "caption_zh": "同一个场景的两种语言和两种画幅。"
+              },
+              {
+                "type": "steps",
+                "items": [
+                  [
+                    "Watch it, then publish",
+                    "A report lists the length and layout warnings. A person watches each version before it goes out.",
+                    "The report cannot tell whether a sentence is true."
+                  ]
+                ],
+                "items_zh": [
+                  [
+                    "看完再发布",
+                    "报告会列出时长和排版警告，每个版本都由人看过后再发布。",
+                    "报告无法判断一句话是否属实。"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "failures",
+            "title": "What went wrong on the way",
+            "title_zh": "过程中出过的问题",
+            "blocks": [
+              {
+                "type": "table",
+                "head": [
+                  "Problem",
+                  "Cause",
+                  "Fix"
+                ],
+                "head_zh": [
+                  "问题",
+                  "原因",
+                  "解决办法"
+                ],
+                "rows": [
+                  [
+                    "The Chinese voice sounded unnatural",
+                    "The first voice model was weak in Chinese",
+                    "Changed to IndexTTS after comparing both"
+                  ],
+                  [
+                    "The voice tools could not start on Windows",
+                    "Some libraries cannot read Chinese folder names",
+                    "Run everything through a folder link with an English name"
+                  ],
+                  [
+                    "The first voice tool could not open its data folder",
+                    "The folder path had Chinese characters",
+                    "Pass a short path without them"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "中文配音不自然",
+                    "第一个配音模型的中文效果不好",
+                    "对比试听后换成 IndexTTS"
+                  ],
+                  [
+                    "配音工具在 Windows 上无法启动",
+                    "部分程序库读不了中文文件夹名",
+                    "通过英文名的文件夹链接运行"
+                  ],
+                  [
+                    "第一个配音工具打不开数据文件夹",
+                    "文件夹路径里有中文",
+                    "改用不含中文的短路径"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "result",
+            "title": "Measured results",
+            "title_zh": "实测结果",
+            "blocks": [
+              {
+                "type": "table",
+                "head": [
+                  "What was checked on 16 December 2026",
+                  "Result"
+                ],
+                "head_zh": [
+                  "2026 年 12 月 16 日检查的项目",
+                  "结果"
+                ],
+                "rows": [
+                  [
+                    "Videos from one storyboard of 4 scenes",
+                    "4 MP4 files: 2 languages × 2 shapes"
+                  ],
+                  [
+                    "Length",
+                    "17.2 s in English, 15.7 s in Chinese"
+                  ],
+                  [
+                    "Total time for voices, animation and subtitles",
+                    "1 min 49 s, with an NVIDIA RTX 4070 Ti"
+                  ],
+                  [
+                    "Layout warnings",
+                    "None in all 4 versions"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "一份 4 个场景的分镜生成的视频",
+                    "4 个 MP4：2 种语言 × 2 种画幅"
+                  ],
+                  [
+                    "时长",
+                    "英文 17.2 秒，中文 15.7 秒"
+                  ],
+                  [
+                    "配音、动画和字幕的总用时",
+                    "1 分 49 秒，显卡为 NVIDIA RTX 4070 Ti"
+                  ],
+                  [
+                    "排版警告",
+                    "4 个版本均无"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "The time starts with a finished storyboard. It excludes research, writing and the final viewing.",
+                "text_zh": "用时从分镜写好之后算起，不包括查资料、写稿和最后看片。"
+              }
+            ]
+          },
+          {
+            "id": "lessons",
+            "title": "What is not good enough yet",
+            "title_zh": "还不够好的地方",
+            "blocks": [
+              {
+                "type": "list",
+                "items": [
+                  "The Chinese voice needs an NVIDIA graphics card and several gigabytes of models.",
+                  "The visual types are simple: titles, statements, steps, numbers and an end card.",
+                  "There is no character on screen, so the film feels less personal than one with a host."
+                ],
+                "items_zh": [
+                  "中文配音需要 NVIDIA 显卡和数 GB 的模型。",
+                  "画面类型比较简单：标题、陈述、步骤、数字和片尾。",
+                  "画面里没有角色，不如有主持人的视频亲切。"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "title": "What comes next",
+            "title_zh": "下一步",
+            "blocks": [
+              {
+                "type": "list",
+                "items": [
+                  "Add more kinds of picture, such as maps and timelines.",
+                  "Bring the new kinds to the public version."
+                ],
+                "items_zh": [
+                  "增加地图、时间线等画面类型。",
+                  "把新的画面类型加入公开版本。"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "try",
+            "title": "Try the method",
+            "title_zh": "自己试一试",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "The public version makes animated web pages and subtitles from the same kind of storyboard. It has no sound and does not export MP4. It needs only Python.",
+                "text_zh": "公开版本用同类分镜生成动画网页和字幕，没有声音，也不导出 MP4，只需要安装 Python。"
+              },
+              {
+                "type": "steps",
+                "items": [
+                  [
+                    "Download the project",
+                    "Open the GitHub page, choose Code, then Download ZIP, and unpack it.",
+                    "Python 3.10 or later is required."
+                  ],
+                  [
+                    "Build the sample",
+                    "In that folder, run: python studio.py examples/storyboard.json out",
+                    "It writes 4 web pages and 2 subtitle files."
+                  ],
+                  [
+                    "Change the text and build again",
+                    "Edit examples/storyboard.json, then run the same command.",
+                    "If something does not fit, the program says which scene to fix."
+                  ]
+                ],
+                "items_zh": [
+                  [
+                    "下载项目",
+                    "打开 GitHub 页面，点 Code，再点 Download ZIP，然后解压。",
+                    "需要 Python 3.10 或更高版本。"
+                  ],
+                  [
+                    "生成示例",
+                    "在该文件夹中运行：python studio.py examples/storyboard.json out",
+                    "会生成 4 个网页和 2 个字幕文件。"
+                  ],
+                  [
+                    "修改文字后再次生成",
+                    "编辑 examples/storyboard.json，再运行同一条命令。",
+                    "如果内容放不下，程序会指出要改哪个场景。"
+                  ]
+                ]
+              },
+              {
+                "type": "link",
+                "url": "https://wxl0304.github.io/demos/explainer.html",
+                "label": "Open the live demo",
+                "label_zh": "打开在线演示"
+              },
+              {
+                "type": "link",
+                "url": "https://github.com/WXL0304/ai-explainer-studio",
+                "label": "Get the public version",
+                "label_zh": "获取公开版本"
+              }
+            ]
           }
         ]
       }
@@ -1065,8 +3330,8 @@
         "solution_zh": "本机中间层判断何时作答、检索已确认的事实，并剔除没有依据的句子。",
         "architecture": "The open-source Meetingly app handles capture and transcription. A Python proxy adds BM25 retrieval, the agenda and output checks in front of a local 7B model.",
         "results": [
-          "Private version: the right card was in the top 4 for 94% of a 200-question test set",
-          "Private version: median response of about 2 to 3 seconds in local tests",
+          "Private version: 59 answers in the last simulation, with no invented facts and 4 that needed care",
+          "Private version: typically 2 to 2.4 seconds to the first sentence, with synthetic speech",
           "Public demo: the right card ranked first for 39 of 45 synthetic questions"
         ],
         "architecture_zh": "开源应用 Meetingly 负责录音与转写；Python 代理在本地 7B 模型前加入 BM25 检索、会议议程和输出检查。",
@@ -1087,12 +3352,12 @@
           "生成会议纪要"
         ],
         "results_zh": [
-          "私有版本：200 题测试集中，94% 的问题在前 4 条结果中找到正确回答",
-          "私有版本：本地测试的响应时间中位数约为 2 至 3 秒",
+          "私有版本：最后一轮模拟作答 59 次，没有编造，4 次需要注意",
+          "私有版本：合成语音测试中，到第一句出现的中位时间约 2 到 2.4 秒",
           "公开演示：45 道虚构问题中有 39 道首选正确"
         ],
-        "impact": "Not measured yet. It has been used in one real call; the effect on meeting outcomes is unknown.",
-        "impact_zh": "待测试。已在一次真实会议中使用，对会议结果的影响尚不清楚。",
+        "impact": "Gives an approved answer during the call, with no fee for each question.",
+        "impact_zh": "会议中随时给出已批准的回答，没有按次费用。",
         "limitations": [
           "Matches words, so unusual phrasing can miss the right card",
           "Needs a computer that can run a 7B model",
@@ -1104,12 +3369,12 @@
           "只检查数字和禁用表述，无法核对所有说法"
         ],
         "future": [
-          "Test embedding search against the same questions",
-          "Measure results over several real meetings"
+          "Test search by meaning against the same questions",
+          "Add more ways of asking to the missed cards"
         ],
         "future_zh": [
-          "用同一题库测试向量检索",
-          "在多次真实会议中测量效果"
+          "用同一题库测试按语义检索",
+          "为答错的卡片补充更多问法"
         ],
         "repo": "https://github.com/WXL0304/local-meeting-copilot",
         "status": "Working prototype",
@@ -1166,9 +3431,617 @@
             "alt_zh": "终端输出：一个问题得到已批准的回答，另一个得到礼貌的缓答"
           },
           {
-            "src": "meeting-evaluation.webp",
-            "alt": "Terminal output of the 45-question evaluation, with the six misses listed",
-            "alt_zh": "45 题评估的终端输出，列出六个答错的问题"
+            "src": "meeting-idea.webp",
+            "alt": "Illustration: a person in a video call receives one approved card, made with AI",
+            "alt_zh": "插画：视频会议中收到一张已批准的卡片，由 AI 生成"
+          }
+        ],
+        "story": [
+          {
+            "id": "overview",
+            "title": "The short version",
+            "title_zh": "先看结论",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "This tool listens to a meeting on your own computer. When someone asks a question, it suggests an answer from cards you approved earlier. If no card fits, it suggests a polite \"let me check\" instead of guessing.",
+                "text_zh": "这个工具在你自己的电脑上听会议。有人提问时，它从你事先批准的回答卡片里给出建议回答。没有合适的卡片时，它会建议先说“我确认后再答复”，而不是乱猜。"
+              },
+              {
+                "type": "list",
+                "items": [
+                  "About 2 to 2.4 seconds from the end of a question to the first suggested sentence",
+                  "59 answers in the last long simulation, with no invented facts and 4 that needed care",
+                  "The language model runs locally, with no paid API"
+                ],
+                "items_zh": [
+                  "从对方问完到第一句建议出现，约 2 到 2.4 秒",
+                  "最后一轮长时间模拟共作答 59 次，没有编造，4 次需要注意",
+                  "语言模型在本机运行，不用付费 API"
+                ]
+              },
+              {
+                "type": "image",
+                "src": "meeting-local-model.webp",
+                "alt": "Terminal output: a price question gets an approved answer and an unknown question gets a polite reply",
+                "alt_zh": "终端输出：价格问题得到已批准的回答，未知问题得到礼貌的缓答",
+                "caption": "The public version with a local 7B model. All data here is invented.",
+                "caption_zh": "公开版本配合本地 7B 模型运行。这里的数据都是虚构的。"
+              }
+            ]
+          },
+          {
+            "id": "why",
+            "title": "Why I made it",
+            "title_zh": "为什么做这个项目",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "In a live call, often in a second language, a detailed question needs a correct answer within seconds. Searching through files takes too long, and answering from memory risks a wrong number.",
+                "text_zh": "在实时会议中，往往还要用第二语言，细节问题需要几秒内给出正确回答。翻文件来不及，凭记忆回答又可能说错数字。"
+              },
+              {
+                "type": "text",
+                "text": "A general AI chat tool is fast, but it can make up a price or a promise. Many cloud tools also send the conversation to another company. I wanted quick help that uses only approved facts and stays on my computer.",
+                "text_zh": "通用 AI 聊天工具很快，但可能编造价格或承诺，很多云端工具还会把对话传给其他公司。我想要的是反应快、只用已批准的事实，并且留在自己电脑上的工具。"
+              }
+            ]
+          },
+          {
+            "id": "feasible",
+            "title": "Why AI makes it possible",
+            "title_zh": "为什么 AI 让它变得可行",
+            "blocks": [
+              {
+                "type": "image",
+                "src": "meeting-idea.webp",
+                "alt": "Illustration: a person in a video call receives one card from a box, with a padlock beside the laptop",
+                "alt_zh": "插画：一个人在视频会议中收到卡片盒里的一张卡片，电脑旁有一把锁",
+                "caption": "AI-generated illustration of the idea.",
+                "caption_zh": "AI 生成的示意插画。"
+              },
+              {
+                "type": "text",
+                "text": "Two things changed. Speech can now be turned into text on an ordinary desktop computer, and a small language model can word an answer in under a second. The important decisions are still made by simple rules.",
+                "text_zh": "有两件事变了：普通台式电脑已经能把语音转成文字，小型语言模型不到一秒就能组织好一句回答。重要的判断仍然由简单的规则完成。"
+              },
+              {
+                "type": "table",
+                "head": [
+                  "Who",
+                  "What they do",
+                  "Why"
+                ],
+                "head_zh": [
+                  "由谁做",
+                  "做什么",
+                  "原因"
+                ],
+                "rows": [
+                  [
+                    "Meetingly, an open-source app",
+                    "Records and transcribes both sides of the call",
+                    "It already keeps the two sides apart"
+                  ],
+                  [
+                    "Python rules",
+                    "Decide whether to answer, find the card and check the result",
+                    "A small model is not reliable at these decisions"
+                  ],
+                  [
+                    "A local 7B model",
+                    "Words the answer from the chosen cards",
+                    "It sounds natural and runs offline"
+                  ],
+                  [
+                    "A person",
+                    "Approves the cards and decides what to say",
+                    "The tool never speaks for you"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "开源应用 Meetingly",
+                    "录制并转写会议双方的声音",
+                    "它本来就能分开双方的声音"
+                  ],
+                  [
+                    "Python 规则",
+                    "判断要不要回答、找到卡片并检查结果",
+                    "小模型做这些判断不可靠"
+                  ],
+                  [
+                    "本地 7B 模型",
+                    "根据选中的卡片组织语言",
+                    "表达自然，而且可以离线运行"
+                  ],
+                  [
+                    "人",
+                    "批准卡片，并决定说什么",
+                    "工具不会替你发言"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "profit",
+            "title": "Project value",
+            "title_zh": "项目价值",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "The value is a correct answer at the right moment, with no fee for each question because the model runs locally. The same cards can be used in every meeting.",
+                "text_zh": "价值在于及时给出正确回答。模型在本机运行，没有按次收费，同一套卡片每次会议都能用。"
+              },
+              {
+                "type": "table",
+                "head": [
+                  "Possible use",
+                  "Who it helps",
+                  "What this project provides"
+                ],
+                "head_zh": [
+                  "可能的用途",
+                  "适合谁",
+                  "这个项目能提供什么"
+                ],
+                "rows": [
+                  [
+                    "Sales and partner calls",
+                    "Small teams with detailed products",
+                    "Approved prices and facts during the call"
+                  ],
+                  [
+                    "Private conversations",
+                    "Teams that cannot use cloud assistants",
+                    "Everything runs on one computer"
+                  ],
+                  [
+                    "Setup service",
+                    "Teams without technical staff",
+                    "Cards, tests and training for their own topics"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "销售和合作会议",
+                    "产品细节多的小团队",
+                    "会议中随时给出已批准的价格和事实"
+                  ],
+                  [
+                    "保密要求高的会议",
+                    "不能使用云端助手的团队",
+                    "全部在一台电脑上运行"
+                  ],
+                  [
+                    "安装配置服务",
+                    "没有技术人员的团队",
+                    "为其业务整理卡片、做测试和培训"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "These are possible uses of the method.",
+                "text_zh": "以上是这个方法的可能用途。"
+              }
+            ]
+          },
+          {
+            "id": "ask",
+            "title": "Ask it something",
+            "title_zh": "问它一个问题",
+            "blocks": [
+              {
+                "type": "picker",
+                "label": "Choose a question",
+                "label_zh": "选择一个问题",
+                "caption": "Recorded answers from the public version with a local 7B model. All data is invented.",
+                "caption_zh": "公开版本配合本地 7B 模型的真实回答记录，数据都是虚构的。",
+                "small": false,
+                "sound": false,
+                "items": [
+                  {
+                    "label": "How much is the pilot?",
+                    "label_zh": "试用多少钱？",
+                    "text": "It answers: “The pilot costs 450 dollars a month with no setup fee.” The fact comes from an approved card.",
+                    "text_zh": "它回答：“The pilot costs 450 dollars a month with no setup fee.”（试用每月 450 美元，没有安装费。）内容来自已批准的卡片。"
+                  },
+                  {
+                    "label": "Do you have an office in Germany?",
+                    "label_zh": "你们在德国有办公室吗？",
+                    "text": "No card covers this, so it suggests: “I want to give you the right answer, so let me check and come back to you today.”",
+                    "text_zh": "没有对应的卡片，所以它建议说：“I want to give you the right answer, so let me check and come back to you today.”（我想给您准确的答案，请让我确认后今天回复您。）"
+                  },
+                  {
+                    "label": "Thanks, that sounds good.",
+                    "label_zh": "谢谢，听起来不错。",
+                    "text": "It stays silent, because this is not a question.",
+                    "text_zh": "它保持安静，因为这不是提问。"
+                  },
+                  {
+                    "label": "Is the pilot free?",
+                    "label_zh": "试用免费吗？",
+                    "text": "It answers: “No, the pilot does not cost free; it costs 450 dollars a month with no setup fee.” The fact is right, but the wording is clumsy.",
+                    "text_zh": "它回答：“No, the pilot does not cost free; it costs 450 dollars a month with no setup fee.” 事实正确，但英文说法不太通顺。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "making",
+            "title": "How it was built",
+            "title_zh": "这个工具是怎样做出来的",
+            "blocks": [
+              {
+                "type": "clip",
+                "src": "flow-meeting-en.mp4",
+                "src_zh": "flow-meeting-zh.mp4",
+                "size": [
+                  960,
+                  540
+                ],
+                "sound": false,
+                "alt": "Animation: question, card, check and suggestion appear one after another",
+                "alt_zh": "动画：提问、卡片、检查、建议依次出现",
+                "caption": "What happens after each question.",
+                "caption_zh": "每次提问之后发生的事。"
+              },
+              {
+                "type": "steps",
+                "items": [
+                  [
+                    "Write the answer cards",
+                    "Each card holds one approved answer and the words people may use to ask for it. A short list bans risky phrases.",
+                    "Only approved facts belong on a card."
+                  ]
+                ],
+                "items_zh": [
+                  [
+                    "编写回答卡片",
+                    "每张卡片包含一条已批准的回答，以及别人提问时可能用的词。另有一份简短的禁用语清单。",
+                    "卡片上只能写已批准的事实。"
+                  ]
+                ]
+              },
+              {
+                "type": "image",
+                "src": "meeting-cards.webp",
+                "alt": "Two invented answer cards, the banned phrases and the polite fallback sentence",
+                "alt_zh": "两张虚构的回答卡片、禁用语和礼貌的缓答句",
+                "caption": "Cards from the public version, written for an invented product.",
+                "caption_zh": "公开版本中的卡片，为虚构产品编写。"
+              },
+              {
+                "type": "steps",
+                "items": [
+                  [
+                    "Choose the model by testing",
+                    "A 1B model answered in 0.12 seconds but invented too much. A 7B model took about 0.25 seconds and stayed closer to the cards.",
+                    "The faster model was rejected."
+                  ],
+                  [
+                    "Decide when to stay quiet",
+                    "Rules look for a question. Statements such as \"thanks, that sounds good\" get no reply.",
+                    "A suggestion at the wrong time is a distraction."
+                  ],
+                  [
+                    "Check every sentence",
+                    "A sentence is removed if it has a number that is not on the cards or uses a banned phrase.",
+                    "This catches wrong numbers, but not every wrong statement."
+                  ]
+                ],
+                "items_zh": [
+                  [
+                    "用测试选择模型",
+                    "1B 模型只需 0.12 秒，但编造太多。7B 模型约需 0.25 秒，更忠于卡片。",
+                    "更快的模型被放弃了。"
+                  ],
+                  [
+                    "判断什么时候不说话",
+                    "由规则识别问题。“谢谢，听起来不错”这样的陈述不会触发回答。",
+                    "时机不对的建议只会让人分心。"
+                  ],
+                  [
+                    "检查每一句话",
+                    "句子里有卡片上没有的数字，或者用了禁用语，就会被删掉。",
+                    "这能拦住错误的数字，但不能发现所有错误说法。"
+                  ]
+                ]
+              },
+              {
+                "type": "image",
+                "src": "meeting-silent.webp",
+                "alt": "Terminal output: a statement gets no reply, and a trick question gets a correct but awkward answer",
+                "alt_zh": "终端输出：陈述句没有回答，陷阱问题得到正确但不太通顺的回答",
+                "caption": "Silence for a statement. The second answer is correct but clumsy, which is a limit of a small model.",
+                "caption_zh": "陈述句不作回答。第二个回答正确，但不太通顺，这是小模型的局限。"
+              },
+              {
+                "type": "steps",
+                "items": [
+                  [
+                    "Score the search",
+                    "45 invented questions are run against the cards. The result lists every miss, so the cards can be improved.",
+                    "Test with questions that are worded differently from the cards."
+                  ]
+                ],
+                "items_zh": [
+                  [
+                    "给检索打分",
+                    "用 45 道虚构问题测试卡片，结果会列出每一道答错的题，方便改进。",
+                    "测试题的说法要和卡片不一样。"
+                  ]
+                ]
+              },
+              {
+                "type": "image",
+                "src": "meeting-evaluation.webp",
+                "alt": "Terminal output of the 45-question evaluation, with the six misses listed",
+                "alt_zh": "45 题评估的终端输出，列出六个答错的问题",
+                "caption": "Real output of the public test, including its six misses.",
+                "caption_zh": "公开测试的真实输出，包括六道答错的题。"
+              }
+            ]
+          },
+          {
+            "id": "failures",
+            "title": "What went wrong on the way",
+            "title_zh": "过程中出过的问题",
+            "blocks": [
+              {
+                "type": "table",
+                "head": [
+                  "Problem",
+                  "Cause",
+                  "Fix"
+                ],
+                "head_zh": [
+                  "问题",
+                  "原因",
+                  "解决办法"
+                ],
+                "rows": [
+                  [
+                    "The app gave empty answers with the local model",
+                    "The small model could not follow the app's answer format",
+                    "A Python layer now makes the decision"
+                  ],
+                  [
+                    "The other side's text stopped in the middle of a test",
+                    "A background task in the app crashed",
+                    "Found the line, corrected it and repeated the test"
+                  ],
+                  [
+                    "One of 9 answers was invented in an early simulation",
+                    "The model added a fact when no card fitted well",
+                    "Weak matches now get a fixed, polite reply"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "应用配合本地模型时给出空答案",
+                    "小模型守不住应用要求的回答格式",
+                    "改由 Python 中间层来判断"
+                  ],
+                  [
+                    "测试中途，对方的文字停住了",
+                    "应用里的一个后台任务崩溃了",
+                    "找到出错的代码，修正后重新测试"
+                  ],
+                  [
+                    "早期模拟的 9 次回答中有 1 次是编造的",
+                    "没有合适卡片时，模型自己补了内容",
+                    "匹配度低时改用固定的礼貌回复"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "result",
+            "title": "Measured results",
+            "title_zh": "实测结果",
+            "blocks": [
+              {
+                "type": "table",
+                "head": [
+                  "Private version, simulations with synthetic speech, 11 December 2026",
+                  "Result"
+                ],
+                "head_zh": [
+                  "私有版本，合成语音模拟，2026 年 12 月 11 日",
+                  "结果"
+                ],
+                "rows": [
+                  [
+                    "Spoken lines turned into text, two runs of about 30 minutes",
+                    "75 of 75 in each run, no crash"
+                  ],
+                  [
+                    "Decisions to answer or stay quiet",
+                    "All correct in both runs"
+                  ],
+                  [
+                    "Answers in the final run",
+                    "59 answers: 0 invented, 4 needed care"
+                  ],
+                  [
+                    "Time to the first sentence",
+                    "Typically 2 to 2.4 seconds"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "语音转成文字，两轮各约 30 分钟",
+                    "每轮 75 / 75，没有崩溃"
+                  ],
+                  [
+                    "判断该回答还是不回答",
+                    "两轮全部正确"
+                  ],
+                  [
+                    "最后一轮的回答",
+                    "59 次：0 次编造，4 次需要注意"
+                  ],
+                  [
+                    "到第一句出现的时间",
+                    "中位数约 2 到 2.4 秒"
+                  ]
+                ]
+              },
+              {
+                "type": "table",
+                "head": [
+                  "Public version, invented data, 15 December 2026",
+                  "Result"
+                ],
+                "head_zh": [
+                  "公开版本，虚构数据，2026 年 12 月 15 日",
+                  "结果"
+                ],
+                "rows": [
+                  [
+                    "Right card ranked first",
+                    "39 of 45 questions"
+                  ],
+                  [
+                    "Stayed quiet on statements",
+                    "5 / 5"
+                  ],
+                  [
+                    "Declined questions with no card",
+                    "4 / 5"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "正确卡片排在第一",
+                    "39 / 45 题"
+                  ],
+                  [
+                    "陈述句不作回答",
+                    "5 / 5"
+                  ],
+                  [
+                    "没有卡片的问题不硬答",
+                    "4 / 5"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "lessons",
+            "title": "What is not good enough yet",
+            "title_zh": "还不够好的地方",
+            "blocks": [
+              {
+                "type": "list",
+                "items": [
+                  "The search matches words, so an unusual question can miss the right card.",
+                  "The check covers numbers and banned phrases. A person must judge everything else.",
+                  "Synthetic speech is clearer than a real call with accents and noise.",
+                  "It needs a computer that can run a 7B model."
+                ],
+                "items_zh": [
+                  "检索按词语匹配，问法特别时可能找不到正确卡片。",
+                  "检查只覆盖数字和禁用语，其余内容要由人判断。",
+                  "合成语音比有口音和噪声的真实会议更清楚。",
+                  "需要一台能运行 7B 模型的电脑。"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "title": "What comes next",
+            "title_zh": "下一步",
+            "blocks": [
+              {
+                "type": "list",
+                "items": [
+                  "Test search by meaning against the same 45 questions.",
+                  "Add more ways of asking to the cards that were missed."
+                ],
+                "items_zh": [
+                  "用同样的 45 道题测试按语义检索。",
+                  "为答错的卡片补充更多问法。"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "try",
+            "title": "Try the method",
+            "title_zh": "自己试一试",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "The public version works with typed questions and invented data. Recording and transcription are not included. It needs only Python.",
+                "text_zh": "公开版本使用打字输入的问题和虚构数据，不包含录音和转写，只需要安装 Python。"
+              },
+              {
+                "type": "steps",
+                "items": [
+                  [
+                    "Download the project",
+                    "Open the GitHub page, choose Code, then Download ZIP, and unpack it.",
+                    "Python 3.10 or later is required."
+                  ],
+                  [
+                    "Ask a question",
+                    "In that folder, run: python copilot.py \"How much is the pilot?\"",
+                    "Try a statement as well, and see that it stays silent."
+                  ],
+                  [
+                    "Write your own cards",
+                    "Edit examples/cards.json, then run python evaluate.py to see the score.",
+                    "Update examples/questions.json too, or the score will not match your cards."
+                  ],
+                  [
+                    "Add a local model",
+                    "Install Ollama, download qwen2.5:7b, and add --model qwen2.5:7b to the first command.",
+                    "This step is optional."
+                  ]
+                ],
+                "items_zh": [
+                  [
+                    "下载项目",
+                    "打开 GitHub 页面，点 Code，再点 Download ZIP，然后解压。",
+                    "需要 Python 3.10 或更高版本。"
+                  ],
+                  [
+                    "提一个问题",
+                    "在该文件夹中运行：python copilot.py \"How much is the pilot?\"",
+                    "也试试陈述句，它不会回答。"
+                  ],
+                  [
+                    "写自己的卡片",
+                    "编辑 examples/cards.json，再运行 python evaluate.py 查看得分。",
+                    "examples/questions.json 也要一起改，否则得分和卡片对不上。"
+                  ],
+                  [
+                    "加上本地模型",
+                    "安装 Ollama，下载 qwen2.5:7b，再在第一条命令后加上 --model qwen2.5:7b。",
+                    "这一步可以不做。"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Tell people and follow local law before you record or transcribe a real call.",
+                "text_zh": "录制或转写真实会议之前，要告知对方并遵守当地法律。"
+              },
+              {
+                "type": "link",
+                "url": "https://github.com/WXL0304/local-meeting-copilot",
+                "label": "Get the public version",
+                "label_zh": "获取公开版本"
+              }
+            ]
           }
         ]
       }
@@ -1245,8 +4118,8 @@
           "增量扫描，无变化时不产生提交",
           "自动检查密钥、个人路径和隐私词"
         ],
-        "impact": "Not measured yet. It replaces a manual inventory; the time saved has not been recorded.",
-        "impact_zh": "待测试。它取代了手工盘点，节省的时间尚未记录。",
+        "impact": "One approved list replaces a manual inventory and feeds the whole website.",
+        "impact_zh": "用一份经批准的清单取代手工盘点，并生成整个网站。",
         "limitations": [
           "Skills stored only inside Claude must be listed by Claude, not by the script",
           "Most official skills have no recorded test"
@@ -1314,9 +4187,543 @@
         ],
         "media": [
           {
+            "src": "hub-site.webp",
+            "alt": "The skills library page with search, filters and skill cards",
+            "alt_zh": "技能库页面，包含搜索、筛选和技能卡片"
+          },
+          {
             "src": "hub-checks.webp",
             "alt": "Terminal output of the data, privacy and skill checks",
             "alt_zh": "数据、隐私和技能检查的终端输出"
+          }
+        ],
+        "story": [
+          {
+            "id": "overview",
+            "title": "The short version",
+            "title_zh": "先看结论",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "This project keeps the website you are reading up to date. It finds the AI skills on my computer, checks and tests them, and publishes only the records I have approved.",
+                "text_zh": "这个项目负责更新你正在看的网站。它找出我电脑里的 AI 技能，检查并测试它们，只发布我批准过的内容。"
+              },
+              {
+                "type": "list",
+                "items": [
+                  "88 records on the private list, 45 of them public on 16 December 2026",
+                  "Every public record is approved by its exact wording",
+                  "No server, no database and no paid service"
+                ],
+                "items_zh": [
+                  "2026 年 12 月 16 日，私有清单有 88 条记录，其中 45 条公开",
+                  "每条公开记录都按准确文字批准",
+                  "不用服务器、数据库或付费服务"
+                ]
+              },
+              {
+                "type": "image",
+                "src": "hub-site.webp",
+                "alt": "The skills library page with search, filters and skill cards",
+                "alt_zh": "技能库页面，包含搜索、筛选和技能卡片",
+                "caption": "The skills library that this project builds.",
+                "caption_zh": "由这个项目生成的技能库页面。"
+              }
+            ]
+          },
+          {
+            "id": "why",
+            "title": "Why I made it",
+            "title_zh": "为什么做这个项目",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "AI skills are small instruction packages that teach an assistant a task. Mine were spread over personal folders, projects and plugins. I could not say how many there were, which ones worked, or which were copies.",
+                "text_zh": "AI 技能是教助手完成某项任务的小型说明包。我的技能分散在个人目录、各个项目和插件里，说不清一共有多少、哪些能用、哪些是重复的。"
+              },
+              {
+                "type": "text",
+                "text": "I also wanted to show the work in public. That is risky, because a simple file list can reveal a client name, an email address or a folder path. The project had to solve both problems together.",
+                "text_zh": "我还想公开展示这些工作。这有风险，因为一份普通的文件清单就可能暴露客户名称、邮箱或文件夹路径。这个项目需要同时解决这两个问题。"
+              }
+            ]
+          },
+          {
+            "id": "feasible",
+            "title": "Why AI makes it possible",
+            "title_zh": "为什么 AI 让它变得可行",
+            "blocks": [
+              {
+                "type": "image",
+                "src": "hub-idea.webp",
+                "alt": "Illustration: a person checks one card with a magnifying glass at a gate between a pile of cards and a tidy display",
+                "alt_zh": "插画：一个人在闸门处用放大镜检查卡片，左边是一堆卡片，右边是整齐的展示板",
+                "caption": "AI-generated illustration of the idea.",
+                "caption_zh": "AI 生成的示意插画。"
+              },
+              {
+                "type": "text",
+                "text": "Keeping a catalog, a tested code base and a website in two languages is a lot of work for one person. Claude writes the drafts and the code. Scripts do the checks, and I approve what becomes public.",
+                "text_zh": "一个人要同时维护清单、经过测试的代码和双语网站，工作量很大。这里由 Claude 起草文字和代码，脚本负责检查，公开哪些内容由我批准。"
+              },
+              {
+                "type": "table",
+                "head": [
+                  "Who",
+                  "What they do",
+                  "Why"
+                ],
+                "head_zh": [
+                  "由谁做",
+                  "做什么",
+                  "原因"
+                ],
+                "rows": [
+                  [
+                    "Claude",
+                    "Writes descriptions, code and tests",
+                    "Both languages stay in step"
+                  ],
+                  [
+                    "Python scripts",
+                    "Scan folders, find copies, score records and block private words",
+                    "A rule does not get tired or forget"
+                  ],
+                  [
+                    "GitHub Actions",
+                    "Repeats the tests, then builds the site",
+                    "A failed test stops the update"
+                  ],
+                  [
+                    "A person",
+                    "Reads the preview and approves the exact words",
+                    "What becomes public is a personal decision"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "Claude",
+                    "编写说明、代码和测试",
+                    "两种语言可以同步更新"
+                  ],
+                  [
+                    "Python 脚本",
+                    "扫描目录、找出重复、评分并拦截隐私词",
+                    "规则不会疲倦，也不会忘记"
+                  ],
+                  [
+                    "GitHub Actions",
+                    "再跑一遍测试，然后构建网站",
+                    "测试不通过，更新就会停止"
+                  ],
+                  [
+                    "人",
+                    "阅读预览并批准准确文字",
+                    "公开什么必须由本人决定"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "profit",
+            "title": "Project value",
+            "title_zh": "项目价值",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "This site is not a product for sale. Its value is trust: a visitor can see what was built, how it was tested and where it fails.",
+                "text_zh": "这个网站本身不是用来卖的商品，它的价值在于信任：访客可以看到做了什么、怎样测试，以及哪里还不行。"
+              },
+              {
+                "type": "table",
+                "head": [
+                  "Possible use",
+                  "Who it helps",
+                  "What this project provides"
+                ],
+                "head_zh": [
+                  "可能的用途",
+                  "适合谁",
+                  "这个项目能提供什么"
+                ],
+                "rows": [
+                  [
+                    "A portfolio",
+                    "Employers and clients who want proof",
+                    "Real output, dates and limits for each project"
+                  ],
+                  [
+                    "A catalog inside a team",
+                    "Teams that share many AI skills",
+                    "One list of what exists and what was tested"
+                  ],
+                  [
+                    "A safe way to publish",
+                    "Anyone with private material",
+                    "A check and an approval before each release"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "个人作品集",
+                    "需要证据的雇主和客户",
+                    "每个项目的真实输出、日期和局限"
+                  ],
+                  [
+                    "团队内部清单",
+                    "共用很多 AI 技能的团队",
+                    "一份清单，写明有哪些技能、哪些测试过"
+                  ],
+                  [
+                    "安全发布流程",
+                    "手上有私密资料的人",
+                    "每次发布前都有检查和批准"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "making",
+            "title": "How an update works",
+            "title_zh": "一次更新怎样进行",
+            "blocks": [
+              {
+                "type": "clip",
+                "src": "flow-hub-en.mp4",
+                "src_zh": "flow-hub-zh.mp4",
+                "size": [
+                  960,
+                  540
+                ],
+                "sound": false,
+                "alt": "Animation: scan, test, approve and publish appear one after another",
+                "alt_zh": "动画：扫描、测试、批准、发布依次出现",
+                "caption": "One update from start to finish.",
+                "caption_zh": "一次更新的完整过程。"
+              },
+              {
+                "type": "steps",
+                "items": [
+                  [
+                    "Scan chosen folders",
+                    "The script reads only the folders on its list and changes nothing in them. The result stays on the computer.",
+                    "Folders that are not on the list are never opened."
+                  ],
+                  [
+                    "Review and test",
+                    "Each skill gets a category, a license and a score based on evidence. Skills with tests are run again.",
+                    "A skill without evidence gets no score."
+                  ],
+                  [
+                    "Look for private details",
+                    "Every public file is searched for keys, email addresses, folder paths and words from a private list.",
+                    "The list itself is never published."
+                  ]
+                ],
+                "items_zh": [
+                  [
+                    "扫描指定目录",
+                    "脚本只读取清单上的目录，不改动其中任何内容，结果只保存在电脑上。",
+                    "清单之外的目录不会被打开。"
+                  ],
+                  [
+                    "审核和测试",
+                    "每个技能都有分类、许可和依据证据的评分，有测试的技能会重新运行。",
+                    "没有证据的技能不评分。"
+                  ],
+                  [
+                    "检查隐私信息",
+                    "每个公开文件都会检查密钥、邮箱、文件夹路径和私有清单上的词。",
+                    "这份清单本身不会公开。"
+                  ]
+                ]
+              },
+              {
+                "type": "picker",
+                "label": "Choose a line to check",
+                "label_zh": "选择一行文字来检查",
+                "caption": "Real results of the privacy check. The private details are invented.",
+                "caption_zh": "隐私检查的真实结果，其中的隐私信息是虚构的。",
+                "small": false,
+                "sound": false,
+                "items": [
+                  {
+                    "label": "An email address",
+                    "label_zh": "一个邮箱",
+                    "text": "Blocked: “email address”. The report names the line, but does not repeat the address.",
+                    "text_zh": "被拦截，原因是“email address”。报告会指出是哪一行，但不会重复显示邮箱。"
+                  },
+                  {
+                    "label": "A folder path",
+                    "label_zh": "一个文件夹路径",
+                    "text": "Blocked: “personal path”, because a folder path can show a person's name.",
+                    "text_zh": "被拦截，原因是“personal path”，因为文件夹路径可能带有人名。"
+                  },
+                  {
+                    "label": "A normal sentence",
+                    "label_zh": "一句普通的话",
+                    "text": "“The sample book has 24 puzzles.” passes with 0 findings.",
+                    "text_zh": "“The sample book has 24 puzzles.” 通过检查，没有发现问题。"
+                  }
+                ]
+              },
+              {
+                "type": "image",
+                "src": "hub-blocked.webp",
+                "alt": "Terminal output: a test file with an email address, a token and a folder path is blocked three times",
+                "alt_zh": "终端输出：测试文件中的邮箱、令牌和文件夹路径被拦截三次",
+                "caption": "A test file with invented details. The check reports all three and does not repeat the private text.",
+                "caption_zh": "内含虚构信息的测试文件。检查报告了全部三处，并且不会重复显示隐私内容。"
+              },
+              {
+                "type": "steps",
+                "items": [
+                  [
+                    "Approve the exact words",
+                    "The preview shows the page as it will appear. Approval is tied to that text, so one changed word needs a new approval.",
+                    "Nothing becomes public by default."
+                  ],
+                  [
+                    "Publish",
+                    "The update goes to GitHub, which repeats the checks and builds the website.",
+                    "If nothing changed, nothing is published."
+                  ]
+                ],
+                "items_zh": [
+                  [
+                    "批准准确文字",
+                    "预览显示页面发布后的样子。批准只对这段文字有效，改一个词就要重新批准。",
+                    "任何内容都不会默认公开。"
+                  ],
+                  [
+                    "发布",
+                    "更新上传到 GitHub，由它再次检查并构建网站。",
+                    "没有变化时，不会产生新的发布。"
+                  ]
+                ]
+              },
+              {
+                "type": "image",
+                "src": "hub-checks.webp",
+                "alt": "Terminal output of the data, privacy and skill checks",
+                "alt_zh": "数据、隐私和技能检查的终端输出",
+                "caption": "The checks that run on the public files.",
+                "caption_zh": "对公开文件运行的各项检查。"
+              }
+            ]
+          },
+          {
+            "id": "failures",
+            "title": "What went wrong on the way",
+            "title_zh": "过程中出过的问题",
+            "blocks": [
+              {
+                "type": "table",
+                "head": [
+                  "Problem",
+                  "Cause",
+                  "Fix"
+                ],
+                "head_zh": [
+                  "问题",
+                  "原因",
+                  "解决办法"
+                ],
+                "rows": [
+                  [
+                    "The check blocked a new project page 9 times",
+                    "The product's name was still on the private list",
+                    "The name was released only after approval"
+                  ],
+                  [
+                    "One release failed on GitHub",
+                    "The test browser started too slowly there",
+                    "A longer waiting time, then a new run"
+                  ],
+                  [
+                    "White text on a light page in a preview",
+                    "A button style was made for dark areas only",
+                    "Found by looking at the page, then corrected"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "检查 9 次拦下了一个新项目页",
+                    "产品名称还在私有清单上",
+                    "经批准后才放行这个名称"
+                  ],
+                  [
+                    "有一次发布在 GitHub 上失败",
+                    "那里的测试浏览器启动太慢",
+                    "延长等待时间后重新运行"
+                  ],
+                  [
+                    "预览中浅色页面出现白色文字",
+                    "按钮样式只适合深色区域",
+                    "看页面时发现，随后修正"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "result",
+            "title": "Measured results",
+            "title_zh": "实测结果",
+            "blocks": [
+              {
+                "type": "table",
+                "head": [
+                  "What was checked on 16 December 2026",
+                  "Result"
+                ],
+                "head_zh": [
+                  "2026 年 12 月 16 日检查的项目",
+                  "结果"
+                ],
+                "rows": [
+                  [
+                    "Public records",
+                    "38 skills, 3 commands and 4 projects"
+                  ],
+                  [
+                    "Tests of the scripts",
+                    "32 of 32 passed"
+                  ],
+                  [
+                    "Tests of the original skills",
+                    "27 of 27 passed"
+                  ],
+                  [
+                    "Page views checked in a browser",
+                    "110, on phone and desktop sizes, with no problems"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "公开记录",
+                    "38 个技能、3 个命令和 4 个项目"
+                  ],
+                  [
+                    "脚本测试",
+                    "32 / 32 通过"
+                  ],
+                  [
+                    "原创技能测试",
+                    "27 / 27 通过"
+                  ],
+                  [
+                    "浏览器页面检查",
+                    "110 次，包含手机和电脑尺寸，没有问题"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "lessons",
+            "title": "What is not good enough yet",
+            "title_zh": "还不够好的地方",
+            "blocks": [
+              {
+                "type": "list",
+                "items": [
+                  "Most official skills on the list have no recorded test yet.",
+                  "Skills that exist only inside Claude cannot be read by the script. Claude has to list them.",
+                  "A word filter cannot understand a picture. A person checks every image."
+                ],
+                "items_zh": [
+                  "清单上的多数官方技能还没有测试记录。",
+                  "只存在于 Claude 内部的技能，脚本读不到，需要由 Claude 列出。",
+                  "词语过滤看不懂图片，每张图片都要由人检查。"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "title": "What comes next",
+            "title_zh": "下一步",
+            "blocks": [
+              {
+                "type": "list",
+                "items": [
+                  "Test the official skills that are used most.",
+                  "Add a monthly quality report."
+                ],
+                "items_zh": [
+                  "测试最常用的官方技能。",
+                  "增加每月质量报告。"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "try",
+            "title": "Try the method",
+            "title_zh": "自己试一试",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "The code is public under the MIT license. It needs only Python, and your own list stays on your computer.",
+                "text_zh": "代码以 MIT 许可公开，只需要安装 Python，你自己的清单留在自己的电脑上。"
+              },
+              {
+                "type": "steps",
+                "items": [
+                  [
+                    "Download the project",
+                    "Open the GitHub page, choose Code, then Download ZIP, and unpack it.",
+                    "Create a folder named private beside it."
+                  ],
+                  [
+                    "Choose what to scan",
+                    "Copy config.example.json to private/config.json and list your folders.",
+                    "Put words that must stay private in private/denylist.json."
+                  ],
+                  [
+                    "Scan and look",
+                    "Run python scripts/hub.py scan, then python scripts/hub.py preview.",
+                    "The preview is local. Nothing is uploaded."
+                  ],
+                  [
+                    "Approve and publish",
+                    "Run python scripts/hub.py approve to see what is waiting, then python scripts/hub.py publish.",
+                    "Publish only shows a plan until you add --confirm."
+                  ]
+                ],
+                "items_zh": [
+                  [
+                    "下载项目",
+                    "打开 GitHub 页面，点 Code，再点 Download ZIP，然后解压。",
+                    "在它旁边新建一个名为 private 的文件夹。"
+                  ],
+                  [
+                    "选择扫描范围",
+                    "把 config.example.json 复制为 private/config.json，并列出你的目录。",
+                    "把不能公开的词写进 private/denylist.json。"
+                  ],
+                  [
+                    "扫描并查看",
+                    "运行 python scripts/hub.py scan，再运行 python scripts/hub.py preview。",
+                    "预览只在本机，不会上传。"
+                  ],
+                  [
+                    "批准并发布",
+                    "运行 python scripts/hub.py approve 查看待批准内容，再运行 python scripts/hub.py publish。",
+                    "不加 --confirm 时，publish 只显示计划。"
+                  ]
+                ]
+              },
+              {
+                "type": "link",
+                "url": "https://github.com/WXL0304/ai-skills-hub/blob/main/docs/user-guide.md",
+                "label": "Read the user guide",
+                "label_zh": "阅读使用指南"
+              }
+            ]
           }
         ]
       }

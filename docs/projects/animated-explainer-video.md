@@ -1,6 +1,6 @@
-# Animated explainer video
+# 2D animated explainer video
 
-Turns an article or report into an animated explainer video, rendered locally.
+Turns one storyboard into animated explainer videos with moving titles, diagrams and numbers.
 
 ## Business problem
 
@@ -25,22 +25,22 @@ Storyboard JSON, local text to speech, a skia-python animation engine, FFmpeg co
 
 ## Test results
 
-- Runs without paid APIs
-- 15 December 2026: the same 3-shot video rendered in English and Chinese with no layout warnings
+- 16 December 2026: one storyboard became 4 MP4 videos in 1 minute 49 seconds, with no layout warnings
+- No paid API is called
 - The public demo turns one storyboard into 4 animated pages and 2 subtitle files
 
 ## Business impact
 
-Not measured yet. The next test is the time from article to approved video, compared with manual editing.
+A correction takes one edit and one render instead of four separate edits.
 
 ## Limitations
 
-- Chinese voice needs a GPU and several gigabytes of models
-- Longer videos have not been re-tested since December 2026 fixes
+- Chinese voice needs an NVIDIA graphics card and several gigabytes of models
+- No character on screen; the 3D host project covers that
 
 ## Future improvements
 
-- Time a full production
+- Add maps and timelines
 - Add more visual types to the public demo
 
 ## Technology

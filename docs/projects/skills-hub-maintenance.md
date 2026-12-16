@@ -30,7 +30,7 @@ Standard-library Python on the local computer, reviewed JSON in Git, and a stati
 
 ## Business impact
 
-Not measured yet. It replaces a manual inventory; the time saved has not been recorded.
+One approved list replaces a manual inventory and feeds the whole website.
 
 ## Limitations
 

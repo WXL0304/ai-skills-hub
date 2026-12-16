@@ -101,8 +101,17 @@ def more(p, path, en, zh):
 
 def picture(p, media, first=False, alt=None):
     text = p.v(media, "alt") if alt is None else alt
-    return (f'<img src="{p.asset("media/" + media["src"])}" alt="{text}" width="1200" height="750" '
+    w, h = media.get("size", (1200, 750))
+    return (f'<img src="{p.asset("media/" + p.raw(media, "src"))}" alt="{text}" width="{w}" height="{h}" '
             f'{"fetchpriority" if first else "loading"}="{"high" if first else "lazy"}" decoding="async">')
+
+
+def clip(p, b, sound=False):
+    """A short film beside a still picture of the same name. Silent clips loop on their own unless the reader prefers less motion, and can be paused."""
+    src, (w, h) = p.raw(b, "src"), b.get("size", (1200, 750))
+    film = (f'<video{"" if sound else " muted loop data-loop"} controls playsinline preload="none" width="{w}" height="{h}" '
+            f'poster="{p.asset("media/" + src.replace(".mp4", ".webp"))}" aria-label="{p.v(b, "alt")}"><source src="{p.asset("media/" + src)}" type="video/mp4"></video>')
+    return film if sound else f'<div class="loop">{film}<button type="button" data-play="{p.t("Play", "播放")}" data-pause="{p.t("Pause", "暂停")}">{p.t("Play", "播放")}</button></div>'
 
 
 def count_en(n, word):
@@ -321,6 +330,23 @@ def projects_page(p, d):
     return f'<div class="wrap">{"".join(out)}</div>'
 
 
+def picker(p, b):
+    """Buttons that switch between pictures, clips or short texts. Without JavaScript everything is shown in order."""
+    def pane(i):
+        media = "" if not i.get("src") else clip(p, i, b.get("sound")) if i["src"].endswith(".mp4") else picture(p, i)
+        return f'<div class="pane">{media}' + (f'<p>{p.v(i, "text")}</p>' if i.get("text") else "") + "</div>"
+    buttons = "".join(f'<button type="button" aria-pressed="{"false" if n else "true"}">{p.v(i, "label")}</button>' for n, i in enumerate(b["items"]))
+    return (f'<figure class="picker{" small" if b.get("small") else ""}"><div class="chips" role="group" aria-label="{p.v(b, "label")}">{buttons}</div>'
+            f'<div aria-live="polite">{"".join(map(pane, b["items"]))}</div><figcaption>{p.v(b, "caption")}</figcaption></figure>')
+
+
+def spin(p, b):
+    """One picture holding every view of a turntable. Dragging or the slider shows the matching view."""
+    w, h = b["size"]
+    return (f'<figure class="spin" data-cols="{b["cols"]}" data-frames="{b["frames"]}"><div class="view"><img src="{p.asset("media/" + b["src"])}" alt="{p.v(b, "alt")}" width="{w}" height="{h}" loading="lazy" decoding="async" draggable="false"></div>'
+            f'<label><span>{p.v(b, "label")}</span><input type="range" min="0" max="{b["frames"] - 1}" value="0"></label><figcaption>{p.v(b, "caption")}</figcaption></figure>')
+
+
 def story_block(p, b, name):
     """One block of a long case study. All text is escaped here."""
     kind, items = b["type"], p.raw(b, "items")
@@ -330,6 +356,14 @@ def story_block(p, b, name):
         return bullets(items)
     if kind == "image":
         return f'<figure>{picture(p, b)}<figcaption>{p.v(b, "caption")}</figcaption></figure>'
+    if kind == "clip":
+        return f'<figure>{clip(p, b, b.get("sound"))}<figcaption>{p.v(b, "caption")}</figcaption></figure>'
+    if kind == "picker":
+        return picker(p, b)
+    if kind == "spin":
+        return spin(p, b)
+    if kind == "projects":
+        return '<ul class="parts">' + "".join(f'<li><a href="{p.url("projects/" + i + "/")}"><strong>{escape(title)}</strong><span>{escape(does)}</span></a></li>' for i, title, does in items) + "</ul>"
     if kind == "steps":
         start = b.get("start", 1)
         return f'<ol class="howto"{attr("start", str(start) if start > 1 else "")}>' + "".join(
@@ -388,8 +422,12 @@ def project_page(p, d, w):
         buttons += p.out(pr["demo"], p.t("Open the demo", "打开演示"), f"demo/{name}", "button")
     if pr.get("repo"):
         buttons += p.out(pr["repo"], p.t("View on GitHub", "在 GitHub 查看"), f"github/{name}", "button quiet")
+    if buttons:
+        buttons = f'<p class="actions">{buttons}</p>'
     if pr.get("demo"):
         demo = f'<p>{p.out(pr["demo"], p.t("Open the live demo", "打开在线演示"), f"demo/{name}")}</p>'
+    elif not pr.get("repo"):
+        demo = ""
     else:
         note = p.t("There is no hosted demo, because this project runs on a local computer. The public repository has a version with invented data that you can run yourself.",
                    "没有在线演示，因为该项目在本地电脑上运行。公开仓库中有使用虚构数据的版本，可自行运行。")
@@ -408,10 +446,10 @@ def project_page(p, d, w):
              (p.t("Test results", "测试结果"), bullets(p.raw(pr, "results")) + f'<p class="caption">{p.v(w, "test_note")}</p>'),
              (p.t("Business impact", "业务价值"), f'<p>{p.v(pr, "impact")}</p>'), (p.t("Limitations", "局限"), bullets(p.raw(pr, "limitations"))),
              (p.t("Next steps", "后续改进"), bullets(p.raw(pr, "future")))]
-    hero = picture(p, media[0], True, "") if media else ""
+    hero = clip(p, {**media[0], "src": media[0]["clip"], "src_zh": ""}) if media and media[0].get("clip") else picture(p, media[0], True, "") if media else ""
     contents, body = story(p, pr, name) if pr.get("story") else ("", "".join(f"<section><h2>{a}</h2>{b}</section>" for a, b in parts if b))
     return (f'<div class="casehero"><div class="wrap"><p class="crumb"><a href="{p.url("projects/")}">{p.t("Projects", "项目")}</a></p>'
-            f'<div><div>{status(p, pr.get("status", "In development"))}<h1>{p.v(w, "name")}</h1><p>{p.v(w, "description")}</p><p class="actions">{buttons}</p></div>{hero}</div></div></div>'
+            f'<div><div>{status(p, pr.get("status", "In development"))}<h1>{p.v(w, "name")}</h1><p>{p.v(w, "description")}</p>{buttons}</div>{hero}</div></div></div>'
             f'<div class="wrap case"><aside><dl>{"".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in facts)}</dl>{contents}</aside><div{attr("class", "story" if contents else "")}>{body}{comments(p, d, name) if contents else ""}</div></div>')
 
 
@@ -516,7 +554,9 @@ def structured(p, path, desc, d):
     person = {"@type": "Person", "name": "Isaac Wang", "url": "https://wxl0304.github.io/", "sameAs": ["https://github.com/WXL0304"]}
     w = next((w for w in d["cases"] if path == f"projects/{slug(w)}/"), None)
     if w:
-        data = {"@type": "SoftwareSourceCode", "name": w["name"], "description": w["description"], "codeRepository": w["project"].get("repo"), "programmingLanguage": "Python", "author": person}
+        data = {"@type": "SoftwareSourceCode", "name": w["name"], "description": w["description"], "programmingLanguage": "Python", "author": person}
+        if w["project"].get("repo"):
+            data["codeRepository"] = w["project"]["repo"]
     elif not path:
         data = {"@type": "WebSite", "name": LAB, "url": p.base + "/", "description": desc, "publisher": person}
     else:

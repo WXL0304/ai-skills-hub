@@ -76,12 +76,16 @@ def validate_story(who, p):
         if s["id"] in seen:
             errors.append(f"{where} is used twice")
         seen.add(s["id"])
-        for b in [s, *s["blocks"]]:
+        for b in [s, *s["blocks"], *(i for b in s["blocks"] if b["type"] == "picker" for i in b["items"])]:
             for k in ("title", "text", "alt", "caption", "label", "head", "rows", "items"):
-                if k in b and b.get("type") != "links" and (not b.get(k + "_zh") or (isinstance(b[k], list) and len(b[k]) != len(b[k + "_zh"]))):
+                if k in b and not (k == "items" and b["type"] in ("links", "picker")) and (not b.get(k + "_zh") or (isinstance(b[k], list) and len(b[k]) != len(b[k + "_zh"]))):
                     errors.append(f"{where}: {k} has no matching Chinese text")
-            if b.get("src") and not (REPO / "dashboard" / "assets" / "media" / b["src"]).is_file():
-                errors.append(f"{where}: picture {b['src']} is missing")
+            for src in filter(None, (b.get("src"), b.get("src_zh"))):
+                for name in {src, src.replace(".mp4", ".webp")}:
+                    if not (REPO / "dashboard" / "assets" / "media" / name).is_file():
+                        errors.append(f"{where}: picture {name} is missing")
+            if b.get("src") and not b.get("alt"):
+                errors.append(f"{where}: {b['src']} needs a description")
             for url in [b["url"]] if b.get("url") else [i[0] for i in b["items"]] if b.get("type") == "links" else []:
                 if not url.startswith("https://"):
                     errors.append(f"{where}: {url} must be https")

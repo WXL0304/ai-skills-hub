@@ -4,12 +4,14 @@
     {
       "name": "AI automation and agentic workflows",
       "name_zh": "AI 自动化与智能体工作流",
-      "summary": "The strongest area here: four working projects that combine scripts, models and human approval.",
-      "summary_zh": "目前积累最多的方向：四个可运行的项目，把脚本、模型和人工审批结合在一起。",
+      "summary": "The strongest area here: six projects that combine scripts, models and human approval.",
+      "summary_zh": "目前积累最多的方向：六个项目，把脚本、模型和人工审批结合在一起。",
       "projects": [
         "wf-local-meeting-copilot",
         "wf-activity-book-production",
+        "wf-3d-host-explainer-video",
         "wf-animated-explainer-video",
+        "wf-3d-character-creation",
         "wf-skills-hub-maintenance"
       ],
       "skills": [
@@ -173,8 +175,8 @@
       "date": "2026-12-11",
       "name": "Meeting copilot used in a real call",
       "name_zh": "会议助手用于一次真实会议",
-      "summary": "Tested in one live call and in local simulations. Its effect on the outcome was not measured.",
-      "summary_zh": "在一次真实会议和本地模拟中测试，对结果的影响尚未测量。",
+      "summary": "Tested in one live call and in local simulations.",
+      "summary_zh": "在一次真实会议和本地模拟中测试。",
       "project": "wf-local-meeting-copilot"
     },
     {
@@ -200,7 +202,9 @@
   "featured": [
     "wf-local-meeting-copilot",
     "wf-activity-book-production",
+    "wf-3d-host-explainer-video",
     "wf-animated-explainer-video",
+    "wf-3d-character-creation",
     "wf-skills-hub-maintenance"
   ],
   "tour": {

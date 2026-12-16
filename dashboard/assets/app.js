@@ -63,6 +63,51 @@ if (comments) {
   if (comments.dataset.categoryId && new URLSearchParams(location.search).has("giscus")) load();
 }
 
+// Silent clips play while they are on screen. Readers who prefer less motion start them with the button.
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const seen = new IntersectionObserver((entries) => {
+  for (const { target: v, isIntersecting } of entries) isIntersecting && !v.dataset.stopped ? v.play().catch(() => {}) : v.pause();
+}, { threshold: .25 });
+for (const v of document.querySelectorAll("video[data-loop]")) {
+  const b = v.nextElementSibling, label = () => { b.textContent = v.paused ? b.dataset.play : b.dataset.pause; };
+  v.controls = false;
+  if (still) v.dataset.stopped = "1";
+  v.addEventListener("play", label);
+  v.addEventListener("pause", label);
+  b.addEventListener("click", () => {
+    if (v.paused) { delete v.dataset.stopped; v.play().catch(() => {}); } else { v.dataset.stopped = "1"; v.pause(); }
+  });
+  seen.observe(v);
+}
+
+for (const box of document.querySelectorAll(".picker")) {
+  const buttons = [...box.querySelectorAll(".chips button")], panes = [...box.querySelectorAll(".pane")];
+  const show = (n) => panes.forEach((x, i) => {
+    x.hidden = i !== n;
+    buttons[i].setAttribute("aria-pressed", String(i === n));
+    if (i !== n) x.querySelector("video")?.pause();
+  });
+  buttons.forEach((b, n) => b.addEventListener("click", () => show(n)));
+  show(0);
+}
+
+for (const box of document.querySelectorAll(".spin")) {
+  const view = box.querySelector(".view"), img = view.firstElementChild, slider = box.querySelector("input");
+  const cols = +box.dataset.cols, frames = +box.dataset.frames, rows = Math.ceil(frames / cols);
+  const draw = () => { img.style.transform = `translate(${-(slider.value % cols) * 100 / cols}%, ${-Math.floor(slider.value / cols) * 100 / rows}%)`; };
+  let from = null;
+  slider.addEventListener("input", draw);
+  view.addEventListener("pointerdown", (e) => { from = { x: e.clientX, n: +slider.value }; view.setPointerCapture(e.pointerId); });
+  view.addEventListener("pointermove", (e) => {
+    if (!from) return;
+    const n = from.n + Math.round((e.clientX - from.x) / view.clientWidth * frames);
+    slider.value = ((n % frames) + frames) % frames;
+    draw();
+  });
+  for (const end of ["pointerup", "pointercancel"]) view.addEventListener(end, () => { from = null; });
+  draw(); // the browser may have restored an earlier position
+}
+
 function chips(id, items, matches, after) {
   $(id)?.addEventListener("click", (e) => {
     const b = e.target.closest("button");
