@@ -1,4 +1,4 @@
-"""Page templates for Isaac AI Lab. Pure functions: public data in, HTML out (standard library only).
+"""Page templates for XLWave Labs. Pure functions: public data in, HTML out (standard library only).
 
 Every page exists in English at / and in Chinese at /zh/. Text comes from the approved data files and is
 escaped on the way in. The pages work without JavaScript; app.js adds filters, copy buttons and the theme.
@@ -9,7 +9,7 @@ from html import escape
 from common import REPO
 
 REPO_URL = "https://github.com/WXL0304/ai-skills-hub"
-LAB = "Isaac AI Lab"
+LAB = "XLWave Labs"
 NAV = [("", "Overview", "概览"), ("skills/", "Skills", "技能"), ("projects/", "Projects", "项目"), ("workflows/", "Workflows", "工作流"),
        ("research/", "Research", "研究"), ("activity/", "Activity", "动态"), ("about/", "About", "关于")]
 POSITION = ("AI Automation, Business Intelligence, Project Management, and Applied AI Research.", "AI 自动化、商业智能、项目管理与应用型 AI 研究。")
@@ -181,8 +181,8 @@ def flow(p, steps, label):
 # Overview
 
 def stats_strip(p, s):
-    items = [(s["total_skills"], "skills tracked", "个技能已收录"), (s["custom_skills"], "built here", "个原创技能"),
-             (s["verified_skills"], "verified by a real run", "个经实际运行验证"), (s["active_workflows"], "active workflows", "个在用工作流")]
+    items = [(s["active_workflows"], "projects", "个项目"), (s["custom_skills"], "original skills", "个原创技能"),
+             (s["verified_skills"], "skills verified by a real run", "个技能经实际运行验证"), (s["total_skills"], "total, with official skills", "个技能总数，含官方技能")]
     return '<dl class="stats">' + "".join(f"<div><dt>{p.t(en, zh)}</dt><dd>{n}</dd></div>" for n, en, zh in items) + "</dl>"
 
 
@@ -199,7 +199,7 @@ def overview(p, d):
     caption = p.t("Real output from the local meeting copilot, with invented data.", "本地会议助手的真实输出，使用虚构数据。")
     figure = f"<figure>{picture(p, media, True)}<figcaption>{caption}</figcaption></figure>" if media else ""
     out = [f'<div class="hero"><div class="wrap"><div><h1 lang="en">Turning Ideas Into Intelligent Systems.</h1>'
-           f'<p>{p.t(*POSITION)} {p.t("Every project shows what was tested and what was not.", "每个项目都写明测试了什么、哪些还没有测试。")}</p>'
+           f'<p>{p.t(*POSITION)} {p.t("Every project shows what was tested.", "每个项目都写明测试了什么。")}</p>'
            f'<p class="actions"><a class="button" href="{p.url("projects/")}">{p.t("See the projects", "查看项目")}</a>'
            f'<a class="button quiet" href="{p.url("skills/")}">{p.t("Browse the skills", "浏览技能")}</a></p></div>{figure}</div></div>',
            f'<div class="wrap">{stats_strip(p, d["stats"])}']
@@ -488,8 +488,7 @@ def research_page(p, d):
     method = "".join(f"<li>{p.t(en, zh)}</li>" for en, zh in (
         ("Verified means a real run passed. The note says what it covered.", "“已验证”表示实际运行通过，说明中写明覆盖范围。"),
         ("A score needs written evidence in all six areas. Without it, an item stays unrated.", "六个方面都有书面依据才会评分，否则保持未评级。"),
-        ("Official skills are tools I use, not my own work.", "官方技能是我使用的工具，不是我的原创作品。"),
-        ("Results that were not measured are marked as not measured.", "没有测量的结果会注明尚未测量。")))
+        ("Official skills are tools I use, not my own work.", "官方技能是我使用的工具，不是我的原创作品。")))
     by_cat = sorted(((p.v(c, "name"), sum(a["category"] == c["id"] for a in skills)) for c in d["categories"]), key=lambda r: -r[1])
     by_status = [(p.t(s), sum(a["test_status"] == s for a in skills)) for s in ("Verified", "Partially Tested", "Untested")]
     note = f'<p class="caption">{p.t(f"Out of {len(skills)} skills", f"共 {len(skills)} 个技能")}</p>'
@@ -518,14 +517,14 @@ def about_page(p, d):
         ("Every public record is approved by its exact wording. An edit needs a new approval.", "每条公开记录都按准确文字批准，修改后需要重新批准。"),
         ("Secrets, personal paths and private terms are blocked automatically before publishing.", "发布前自动拦截密钥、个人路径和隐私词。"),
         ("Demos use invented data. Work for real clients or employers is not shown.", "演示使用虚构数据，不展示真实客户或雇主的工作。")))
-    bio = p.t("This is where I, Isaac Wang, build AI workflows with Claude and Python, then test what they can and cannot do. Most of them run on a local computer, so private material stays there.",
-              "我是 Isaac Wang，在这里用 Claude 和 Python 搭建 AI 工作流，并测试它们能做什么、不能做什么。大多数工作流在本地电脑上运行，私密资料不必离开电脑。")
+    bio = p.t("XLWave Labs is a one-person lab. I am Isaac Wang, and I build AI workflows here with Claude and Python, then test what they can and cannot do. Most of them run on a local computer, so private material stays there.",
+              "XLWave Labs 是一个人运营的实验室。我是 Isaac Wang，在这里用 Claude 和 Python 搭建 AI 工作流，并测试它们能做什么、不能做什么。大多数工作流在本地电脑上运行，私密资料不必离开电脑。")
     built = p.t("The projects, the skills and this site were built together with Claude. I set the goals, decide what is published and am responsible for it.",
                 "这些项目、技能和本站都是与 Claude 共同完成的。目标和发布内容由我决定并负责。")
     privacy = p.t("This site counts page views and clicks without cookies or visitor IDs, and not at all when your browser asks not to be tracked.", "本站不使用 Cookie 或访客标识，只统计页面浏览和点击次数；浏览器开启“请勿跟踪”时完全不统计。") if d["counting"] else \
         p.t("This site sets no cookies and does not count your visits. Your browser keeps only your theme and list view.", "本站不使用 Cookie，也不统计访问。浏览器只保存你选择的主题和列表视图。")
     commenting = p.t(" Comments load from giscus.app and GitHub only after you choose to show them.", "只有在你点击显示评论后，页面才会连接 giscus.app 和 GitHub。") if (d.get("comments") or {}).get("category_id") or d["preview"] else ""
-    return (f'<div class="wrap">{intro(p.t("About Isaac AI Lab", "关于 Isaac AI Lab"), p.t(*POSITION))}<div class="prose"><p>{bio}</p>'
+    return (f'<div class="wrap">{intro(p.t("About XLWave Labs", "关于 XLWave Labs"), p.t(*POSITION))}<div class="prose"><p>{bio}</p>'
             f'<h2>{p.t("How it is reviewed", "如何审核")}</h2><ul>{rules}</ul><h2>{p.t("Built with AI", "使用 AI 开发")}</h2><p>{built}</p>'
             f'<h2>{p.t("Privacy", "隐私")}</h2><p>{privacy}{commenting}</p><h2>{p.t("Contact", "联系方式")}</h2><ul class="links">{contact}</ul></div></div>')
 
@@ -537,13 +536,13 @@ def page_list(d):
     def titles(en, zh):
         return f"{en} | {LAB}", f"{zh} | {LAB}"
     out = [("", (f"{LAB}: Turning Ideas Into Intelligent Systems", f"{LAB}：AI 项目、工作流与技能"),
-            ("AI projects, workflows and Claude skills by Isaac Wang, with real output, test results and limits.", "Isaac Wang 的 AI 项目、工作流和 Claude 技能，附真实输出、测试结果和局限。"), overview, "home"),
+            ("AI projects, workflows and Claude skills by XLWave Labs, with real output, test results and limits.", "XLWave Labs 的 AI 项目、工作流和 Claude 技能，附真实输出、测试结果和局限。"), overview, "home"),
            ("skills/", titles("Skills library", "技能库"), ("Search original Claude skills and the official skills in use, with licenses, sources and test evidence.", "搜索原创 Claude 技能和在用的官方技能，附许可、来源和测试证据。"), skills_page, "home"),
            ("projects/", titles("Projects", "项目"), ("AI projects for meetings, publishing, video and skill management, each with its design, real output and limits.", "面向会议、出版、视频和技能管理的 AI 项目，附设计、真实输出和局限。"), projects_page, "home"),
            ("workflows/", titles("Workflows", "工作流"), ("Step-by-step diagrams of AI workflows, from input to output, with the points where a person decides.", "AI 工作流从输入到输出的分步图解，以及由人决定的环节。"), workflows_page, "home"),
            ("research/", titles("Research", "研究"), ("Sourced research notes, repeatable AI experiments and the test evidence behind each skill.", "附来源的研究笔记、可重复的 AI 实验，以及每个技能的测试证据。"), research_page, "home"),
            ("activity/", titles("Activity", "动态"), ("Dated releases, test results, skills, research notes and milestones, plus the roadmap.", "带日期的版本、测试结果、技能、研究笔记和里程碑，以及路线图。"), activity_page, "home"),
-           ("about/", titles("About", "关于"), ("Who runs Isaac AI Lab, how the work is reviewed and how to get in touch.", "Isaac AI Lab 由谁运营、如何审核内容，以及联系方式。"), about_page, "home")]
+           ("about/", titles("About", "关于"), ("Who runs XLWave Labs, how the work is reviewed and how to get in touch.", "XLWave Labs 由谁运营、如何审核内容，以及联系方式。"), about_page, "home")]
     for w in d["cases"]:
         out.append((f"projects/{slug(w)}/", titles(w["name"], w.get("name_zh") or w["name"]), (w["description"], w.get("description_zh") or w["description"]),
                     lambda p, d, w=w: project_page(p, d, w), slug(w)))
@@ -551,7 +550,7 @@ def page_list(d):
 
 
 def structured(p, path, desc, d):
-    person = {"@type": "Person", "name": "Isaac Wang", "url": "https://wxl0304.github.io/", "sameAs": ["https://github.com/WXL0304"]}
+    person = {"@type": "Organization", "name": "XLWave Labs", "url": "https://wxl0304.github.io/", "sameAs": ["https://github.com/WXL0304"]}
     w = next((w for w in d["cases"] if path == f"projects/{slug(w)}/"), None)
     if w:
         data = {"@type": "SoftwareSourceCode", "name": w["name"], "description": w["description"], "programmingLanguage": "Python", "author": person}
@@ -609,7 +608,7 @@ def render(d, page, lang, base, version, analytics=""):
 </head>
 <body>
 <a class="skip" href="#main">{p.t('Skip to content', '跳到正文')}</a>
-<header><div class="wrap"><a class="brand" href="{p.url('')}">{p.icon('mark')}{LAB}</a><nav aria-label="{p.t('Main', '主导航')}">{nav}</nav>
+<header><div class="wrap"><a class="brand" href="{p.url('')}">{p.icon('mark')}{LAB}</a><nav aria-label="{p.t('Main', '主导航')}">{nav}<a href="https://wxl0304.github.io/{'zh/' if p.zh else ''}">{p.t('Website', '个人网站')}</a></nav>
 <div class="tools"><a href="{other}" hreflang="{'en' if p.zh else 'zh'}" lang="{'en' if p.zh else 'zh'}">{'English' if p.zh else '中文'}</a><button id="theme" type="button">{p.icon('theme')}<span class="sr">{p.t('Switch light or dark theme', '切换浅色或深色主题')}</span></button></div></div></header>
 <main id="main">{preview}{content}</main>
 <footer><div class="wrap"><p>{LAB}</p><p>{p.t('Updated', '更新于')} <time datetime="{d['updated']}">{d['updated']}</time></p><p>{p.out(REPO_URL, p.t('Source on GitHub', 'GitHub 源代码'), 'github/footer')}</p></div></footer>

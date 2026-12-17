@@ -181,10 +181,10 @@
     },
     {
       "date": "2026-12-14",
-      "name": "Three activity books completed",
-      "name_zh": "完成三本活动书",
-      "summary": "Three 64-page interiors with covers. The finished files were checked against print rules the next day.",
-      "summary_zh": "三本 64 页图书的内页与封面，次日用印刷规则检查了成品文件。",
+      "name": "Activity book files completed",
+      "name_zh": "活动书文件制作完成",
+      "summary": "64-page interiors with covers. The finished files were checked against print rules the next day.",
+      "summary_zh": "64 页图书的内页与封面，次日用印刷规则检查了成品文件。",
       "project": "wf-activity-book-production"
     }
   ],
@@ -197,6 +197,10 @@
       "name": "Website",
       "name_zh": "个人网站",
       "url": "https://wxl0304.github.io/"
+    },
+    {
+      "name": "LinkedIn",
+      "url": "https://www.linkedin.com/in/xuanliangwang/"
     }
   ],
   "featured": [

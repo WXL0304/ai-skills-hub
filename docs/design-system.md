@@ -4,7 +4,7 @@ Values live in [`dashboard/assets/tokens.css`](../dashboard/assets/tokens.css). 
 
 ## Brand
 
-Isaac AI Lab. Tagline: "Turning Ideas Into Intelligent Systems." Positioning: AI Automation, Business Intelligence, Project Management, and Applied AI Research.
+XLWave Labs. Tagline: "Turning Ideas Into Intelligent Systems." Positioning: AI Automation, Business Intelligence, Project Management, and Applied AI Research.
 
 Write short, factual sentences. State what was tested and what was not. Use the same status words everywhere: Released, Working prototype, In development, Planned, Archived.
 

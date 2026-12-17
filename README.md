@@ -1,6 +1,6 @@
 # AI Skills Hub
 
-[![Isaac AI Lab. Turning Ideas Into Intelligent Systems.](dashboard/assets/og/home.png)](https://wxl0304.github.io/ai-skills-hub/)
+[![XLWave Labs. Turning Ideas Into Intelligent Systems.](dashboard/assets/og/home.png)](https://wxl0304.github.io/ai-skills-hub/)
 
 The AI projects and Claude skills I build, the official skills I use, and what was tested, in one searchable dashboard.
 
@@ -18,6 +18,8 @@ The AI projects and Claude skills I build, the official skills I use, and what w
 | [project-risk-audit](skills/project-risk-audit/SKILL.md) | Builds and checks a ranked risk register | 6 |
 | [carbon-market-research](skills/carbon-market-research/SKILL.md) | Researches carbon markets with a checked evidence list | 7 |
 | [skills-hub](skills/skills-hub/SKILL.md) | Maintains this repository | Pipeline tests |
+
+The dashboard also counts animation-studio, a private video skill whose source is not in this repository.
 
 To use one, copy its folder to `~/.claude/skills/` and ask Claude for the task, or type its name after `/`. The scripts also run without Claude.
 
@@ -43,6 +45,8 @@ GitHub Actions never reads my computer. It only sees files in this repository.
 Python 3.10 or later, no packages to install.
 
 ```
+git clone https://github.com/WXL0304/ai-skills-hub.git
+cd ai-skills-hub
 python skills/project-risk-audit/scripts/check_register.py skills/project-risk-audit/examples/register.csv
 python scripts/hub.py --help
 python -m unittest discover tests

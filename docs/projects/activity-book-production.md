@@ -50,6 +50,6 @@ Python, ReportLab, Pillow, potrace, AI image generation
 
 ## Test status
 
-Partially Tested. Project records, December 2026: three complete book packages were produced. On 2026-12-15 the finished interiors were checked again; the full pipeline was not re-run.
+Partially Tested. Project records, December 2026: complete book packages were produced. On 2026-12-15 the finished interiors were checked again; the full pipeline was not re-run.
 
 Repository: <https://github.com/WXL0304/ai-publishing-pipeline>

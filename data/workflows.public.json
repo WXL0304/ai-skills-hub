@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "preview": false,
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "assets": [
     {
       "id": "wf-3d-character-creation",
@@ -17,7 +17,7 @@
         "Automation"
       ],
       "source": "Custom",
-      "author": "Isaac Wang, with Claude",
+      "author": "XLWave Labs, with Claude",
       "scope": "Project",
       "command": "Project scripts",
       "use_cases": [
@@ -881,7 +881,7 @@
         "Automation"
       ],
       "source": "Custom",
-      "author": "Isaac Wang, with Claude",
+      "author": "XLWave Labs, with Claude",
       "scope": "Project",
       "command": "Project scripts",
       "use_cases": [
@@ -1571,7 +1571,7 @@
         "Layout"
       ],
       "source": "Custom",
-      "author": "Isaac Wang, with Claude",
+      "author": "XLWave Labs, with Claude",
       "scope": "Project",
       "command": "Project scripts",
       "use_cases": [
@@ -1596,8 +1596,8 @@
         "grade": "Unrated"
       },
       "test_status": "Partially Tested",
-      "test_note": "Project records, December 2026: three complete book packages were produced. On 2026-12-15 the finished interiors were checked again; the full pipeline was not re-run.",
-      "test_note_zh": "项目记录（2026 年 12 月）：已完成三套完整图书文件。此次盘点未重新运行整条流程，只重新检查了三本成品内页。",
+      "test_note": "Project records, December 2026: complete book packages were produced. On 2026-12-15 the finished interiors were checked again; the full pipeline was not re-run.",
+      "test_note_zh": "项目记录（2026 年 12 月）：已制作完整图书文件。此次盘点未重新运行整条流程，只重新检查了成品内页。",
       "last_updated": "2026-12-14",
       "documentation": "Unknown",
       "source_url": "Unknown",
@@ -1656,8 +1656,8 @@
         ],
         "repo": "https://github.com/WXL0304/ai-publishing-pipeline",
         "status": "Released",
-        "headline": "One 64-page book is on sale on Amazon at $9.99",
-        "headline_zh": "一本 64 页图书已在 Amazon 上架，售价 $9.99",
+        "headline": "Little Bear's Sweet Surprise, 64 pages, is on sale on Amazon at $9.99",
+        "headline_zh": "64 页的 Little Bear's Sweet Surprise 已在 Amazon 上架，售价 $9.99",
         "layers": [
           [
             "Plan",
@@ -1723,8 +1723,8 @@
             "blocks": [
               {
                 "type": "text",
-                "text": "This is a small AI project with a real product at the end. It turns a story idea into a 64-page children's activity book: children read a short scene, find hidden objects, then color the page. One book, Little Bear's Sweet Surprise, is on sale on Amazon for $9.99.",
-                "text_zh": "这是一个做出了真实商品的小型 AI 项目。它把一个故事想法变成 64 页的儿童活动书：孩子先读一小段故事，再找出藏起来的物品，最后给画面涂色。其中一本 Little Bear's Sweet Surprise 已在 Amazon 上架，售价 $9.99。"
+                "text": "This is a small AI project with a real product at the end. It turns a story idea into a 64-page children's activity book: children read a short scene, find hidden objects, then color the page. The example here, Little Bear's Sweet Surprise, is on sale on Amazon for $9.99.",
+                "text_zh": "这是一个做出了真实商品的小型 AI 项目。它把一个故事想法变成 64 页的儿童活动书：孩子先读一小段故事，再找出藏起来的物品，最后给画面涂色。本页的例子 Little Bear's Sweet Surprise 已在 Amazon 上架，售价 $9.99。"
               },
               {
                 "type": "list",
@@ -1744,6 +1744,53 @@
                 "alt_zh": "三张图：物品清单、在画面中找到的存钱罐、涂了一部分颜色的花园页",
                 "caption": "How a child uses the book: look at the clues, find them, then color. The coloring is an example.",
                 "caption_zh": "孩子怎样使用这本书：看线索、找物品、再涂色。图中的颜色是示例。"
+              },
+              {
+                "type": "table",
+                "head": [
+                  "What it can do",
+                  "Public code",
+                  "Private version"
+                ],
+                "head_zh": [
+                  "功能",
+                  "公开代码",
+                  "私有版本"
+                ],
+                "rows": [
+                  [
+                    "Build puzzle and answer pages from one data file",
+                    "Yes",
+                    "Yes"
+                  ],
+                  [
+                    "Check the PDF against print rules",
+                    "Yes",
+                    "Yes"
+                  ],
+                  [
+                    "AI-drawn scenes and a cover",
+                    "No",
+                    "Yes"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "用一份数据生成谜题页和答案页",
+                    "是",
+                    "是"
+                  ],
+                  [
+                    "按印刷规则检查 PDF",
+                    "是",
+                    "是"
+                  ],
+                  [
+                    "AI 绘制的场景和封面",
+                    "否",
+                    "是"
+                  ]
+                ]
               }
             ]
           },
@@ -2485,7 +2532,7 @@
         "Bilingual"
       ],
       "source": "Custom",
-      "author": "Isaac Wang, with Claude",
+      "author": "XLWave Labs, with Claude",
       "scope": "Project",
       "command": "Project scripts",
       "use_cases": [
@@ -2709,6 +2756,53 @@
                       960
                     ]
                   }
+                ]
+              },
+              {
+                "type": "table",
+                "head": [
+                  "What it can do",
+                  "Public code",
+                  "Private version"
+                ],
+                "head_zh": [
+                  "功能",
+                  "公开代码",
+                  "私有版本"
+                ],
+                "rows": [
+                  [
+                    "Two languages and two screen shapes from one storyboard",
+                    "Yes",
+                    "Yes"
+                  ],
+                  [
+                    "Subtitles and layout checks",
+                    "Yes",
+                    "Yes"
+                  ],
+                  [
+                    "Voice and MP4 video",
+                    "No",
+                    "Yes"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "一份分镜生成两种语言、两种画幅",
+                    "是",
+                    "是"
+                  ],
+                  [
+                    "字幕和排版检查",
+                    "是",
+                    "是"
+                  ],
+                  [
+                    "配音和 MP4 视频",
+                    "否",
+                    "是"
+                  ]
                 ]
               }
             ]
@@ -3295,7 +3389,7 @@
         "Local LLM"
       ],
       "source": "Custom",
-      "author": "Isaac Wang, with Claude",
+      "author": "XLWave Labs, with Claude",
       "scope": "Project",
       "command": "Project scripts",
       "use_cases": [
@@ -3467,6 +3561,53 @@
                 "alt_zh": "终端输出：价格问题得到已批准的回答，未知问题得到礼貌的缓答",
                 "caption": "The public version with a local 7B model. All data here is invented.",
                 "caption_zh": "公开版本配合本地 7B 模型运行。这里的数据都是虚构的。"
+              },
+              {
+                "type": "table",
+                "head": [
+                  "What it can do",
+                  "Public code",
+                  "Private version"
+                ],
+                "head_zh": [
+                  "功能",
+                  "公开代码",
+                  "私有版本"
+                ],
+                "rows": [
+                  [
+                    "Answer a typed question from approved cards",
+                    "Yes",
+                    "Yes"
+                  ],
+                  [
+                    "Word the answer with a local model",
+                    "Yes",
+                    "Yes"
+                  ],
+                  [
+                    "Listen to a live meeting and transcribe it",
+                    "No",
+                    "Yes"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "用已批准的卡片回答文字提问",
+                    "是",
+                    "是"
+                  ],
+                  [
+                    "用本地模型组织语句",
+                    "是",
+                    "是"
+                  ],
+                  [
+                    "听取实时会议并转写",
+                    "否",
+                    "是"
+                  ]
+                ]
               }
             ]
           },
@@ -4060,7 +4201,7 @@
         "Privacy"
       ],
       "source": "Custom",
-      "author": "Isaac Wang, with Claude",
+      "author": "XLWave Labs, with Claude",
       "scope": "Project",
       "command": "/skills-hub",
       "use_cases": [

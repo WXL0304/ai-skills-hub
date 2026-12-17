@@ -2,7 +2,7 @@
 
 ## 3.0.0 (2026-12-16)
 
-- New name and look: Isaac AI Lab, with shared colours, fonts, spacing and icons
+- New look, with shared colours, fonts, spacing and icons
 - The single long page is now 11 pages in English and 11 in Chinese, including one page for each project; old links still work
 - Project pages show real program output, architecture, test results, business impact and limits
 - Skills page with filters for category, source and verification, a list view, and install commands for the skills in this repository
