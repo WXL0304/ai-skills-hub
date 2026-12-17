@@ -50,7 +50,22 @@ The content is at most 74 rem wide. Columns collapse to one below 50 rem, and th
 
 ## Motion
 
-Only a slight zoom on project pictures. It stops when the reader asks for reduced motion.
+On tool pages, only a slight zoom on project pictures. It stops when the reader asks for reduced motion.
+
+## Two modes
+
+The overview is the only **showcase** page (`body.showcase`, `showcase.css`, `showcase.js`). Every other page is a **workbench** page and loads neither file.
+
+| | Showcase (overview) | Workbench (all other pages) |
+|---|---|---|
+| Purpose | Show what XLWave Labs is, in one scroll | Find, filter, read and copy |
+| Theme | Always dark; the theme switch is hidden | Light or dark, as the reader chooses |
+| Background | A WebGL sky that re-tiles between sections: mosaic (hero, end), prism (projects), silk (evidence). A painted CSS grid without WebGL | Flat role colours |
+| Display type | The 5 × 7 pixel face from `scripts/pixel.py`, English words only. Built as SVG at build time | Space Grotesk |
+| Surfaces | Glass cards: blur, a 1 px light edge, a pointer spotlight and a slight tilt. Shadows allowed here only | No shadows |
+| Motion | Pixels assemble, step aside from the pointer and scatter on scroll; cards rise in; the task box types examples. All of it stops with reduced motion, and the sky is drawn once | Hover and focus states only |
+
+The task box on the overview is a GET form to `skills/?q=…`; the skills page reads `q` into its search. An empty box sends the example on screen.
 
 ## Share images
 

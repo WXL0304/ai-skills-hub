@@ -68,11 +68,13 @@ await on({}, "activity/", async (p) => {
   await p.eval("document.querySelector('[data-kind=Release]').click()");
   ok(await p.eval("[...document.querySelectorAll('.feed li')].every(x => x.hidden === (x.dataset.kind !== 'Release'))"), "activity filter");
 });
+await on({}, "skills/", async (p) => {   // the overview is always dark, so the switch lives on the tool pages
+  const before = await p.eval("getComputedStyle(document.body).backgroundColor");
+  await p.eval("theme.click()"); ok(before !== await p.eval("getComputedStyle(document.body).backgroundColor"), "theme switch");
+});
 await on({}, "", async (p) => {
   await p.send("Input.dispatchKeyEvent", { type: "keyDown", key: "Tab", code: "Tab", windowsVirtualKeyCode: 9 });
   ok(await p.eval("document.activeElement.className") === "skip", "the first Tab stop is the skip link");
-  const before = await p.eval("getComputedStyle(document.body).backgroundColor");
-  await p.eval("theme.click()"); ok(before !== await p.eval("getComputedStyle(document.body).backgroundColor"), "theme switch");
 });
 await on({ reduced: true }, "", async (p) => ok(await p.eval("parseFloat(getComputedStyle(document.querySelector('.shot img')).transitionDuration) === 0"), "reduced motion stops the picture effect"));
 { // With scripts off, the page can only be judged from its source and its picture, so read the DOM through the protocol.

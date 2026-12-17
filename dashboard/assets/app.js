@@ -159,6 +159,8 @@ if ($("skills")) {
     if (b) { view(b.dataset.view); store.set("hub-view", b.dataset.view); }
   });
   if (store.get("hub-view") === "list") view("list");
+  const asked = new URLSearchParams(location.search).get("q"); // from the task box on the overview
+  if (asked) $("q").value = asked;
   apply(); // the browser may have restored earlier filter values
   const open = () => {
     const i = items.find((x) => x.id === location.hash.slice(1));
@@ -173,7 +175,7 @@ if ($("skills")) {
 
 // Links published before version 3 pointed at sections of one long page.
 const old = location.hash.slice(1);
-if (document.querySelector(".hero") && old && !$(old)) {
+if (document.querySelector(".sx-hero") && old && !$(old)) {
   const pages = { workflows: "workflows/", evaluation: "research/#evaluation", knowledge: "research/", roadmap: "activity/#roadmap", changelog: "activity/#changelog" };
   if (old.startsWith("wf-")) location.replace(`projects/${old.slice(3)}/`);
   else if (/^(skill|cmd)-/.test(old)) location.replace(`skills/#${old}`);

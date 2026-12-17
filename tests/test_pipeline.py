@@ -149,8 +149,10 @@ class Site(unittest.TestCase):
         return out, (out / "index.html").read_text(encoding="utf-8")
 
     def test_page_is_readable_without_javascript(self):
-        page = self.build()[1]
-        self.assertIn("&lt;b&gt;Does x&lt;/b&gt;", page)
+        out, page = self.build()
+        skills = (out / "skills" / "index.html").read_text(encoding="utf-8")   # the overview no longer lists skills
+        self.assertIn("&lt;b&gt;Does x&lt;/b&gt;", skills)
+        self.assertIn("<form class=\"composer\"", page)
         self.assertNotIn("Private preview", page)
 
     def test_assets_carry_the_build_fingerprint(self):

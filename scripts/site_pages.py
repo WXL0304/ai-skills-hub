@@ -6,6 +6,7 @@ escaped on the way in. The pages work without JavaScript; app.js adds filters, c
 import json
 from html import escape
 
+import pixel
 from common import REPO
 
 REPO_URL = "https://github.com/WXL0304/ai-skills-hub"
@@ -193,39 +194,68 @@ def project_card(p, w, caps="", level="h3", shot_no=0):
             f'<{level}><a href="{link}" data-event="project/{slug(w)}">{p.v(w, "name")}</a></{level}><p>{p.v(w, "description")}</p><p class="proof">{p.v(pr, "headline")}</p></div></article>')
 
 
+# Overview: the one showcase page. A living sky behind it (showcase.js), pixel display type and glass cards.
+# Everything below is plain HTML first; the script only adds motion, the typing placeholder and the sky.
+
+TASKS = [("Turn a meeting transcript into minutes, with every number checked", "把会议记录整理成纪要，并核对每个数字", "meeting"),
+         ("Check a paperback interior PDF before it goes to print", "付印前检查平装书内页 PDF", "kdp"),
+         ("Rank a project's risks, with owners and due dates", "列出项目风险，排好优先级并指定负责人和期限", "risk"),
+         ("Research a carbon market with every figure sourced", "研究碳市场，每个数字都有来源", "carbon"),
+         ("Turn a report into an animated explainer video", "把一份报告做成动画科普视频", "animation")]
+
+
+def composer(p):
+    prompts = json.dumps([{"text": zh if p.zh else en, "q": q} for en, zh, q in TASKS], ensure_ascii=False)
+    chips = "".join(f'<li><a href="{p.url("skills/")}?q={q}">{p.t(en, zh)}</a></li>' for en, zh, q in TASKS[:3])
+    return (f'<form class="composer" action="{p.url("skills/")}" method="get" role="search">'
+            f'<label class="sr" for="task">{p.t("Describe a task", "描述一个任务")}</label>'
+            f'<input id="task" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="{p.t(TASKS[0][0], TASKS[0][1])}" data-prompts="{escape(prompts)}">'
+            f'<button type="submit" class="send">{p.icon("arrow")}<span class="sr">{p.t("Search the skills", "搜索技能")}</span></button>'
+            f'<p class="hint"><kbd>Enter</kbd> {p.t("searches the skills library", "搜索技能库")}</p></form>'
+            f'<ul class="tries" aria-label="{p.t("Try a task", "试试这些任务")}">{chips}</ul>')
+
+
 def overview(p, d):
-    cases, caps, ids = d["cases"], d["site"].get("capabilities", []), capability_ids(d)
-    media = next((w["project"]["media"][0] for w in cases if w["id"] == "wf-local-meeting-copilot" and w["project"].get("media")), None)
-    caption = p.t("Real output from the local meeting copilot, with invented data.", "本地会议助手的真实输出，使用虚构数据。")
-    figure = f"<figure>{picture(p, media, True)}<figcaption>{caption}</figcaption></figure>" if media else ""
-    out = [f'<div class="hero"><div class="wrap"><div><h1 lang="en">Turning Ideas Into Intelligent Systems.</h1>'
-           f'<p>{p.t(*POSITION)} {p.t("Every project shows what was tested.", "每个项目都写明测试了什么。")}</p>'
-           f'<p class="actions"><a class="button" href="{p.url("projects/")}">{p.t("See the projects", "查看项目")}</a>'
-           f'<a class="button quiet" href="{p.url("skills/")}">{p.t("Browse the skills", "浏览技能")}</a></p></div>{figure}</div></div>',
-           f'<div class="wrap">{stats_strip(p, d["stats"])}']
+    cases, caps, ids, s = d["cases"], d["site"].get("capabilities", []), capability_ids(d), d["stats"]
+    out = [f'<section class="sx-hero" data-sky="0"><div class="wrap">'
+           f'<h1>{pixel.svg("XLWave Labs", "XLWave Labs", "pixel title")}<span class="tag" lang="en">Turning Ideas Into Intelligent Systems.</span></h1>'
+           f'<p class="lede">{p.t(*POSITION)} {p.t("Every project shows what was tested.", "每个项目都写明测试了什么。")}</p>'
+           f'{composer(p)}</div></section>']
+    nums = [(s["active_workflows"], "projects", "个项目"), (s["custom_skills"], "original skills", "个原创技能"),
+            (s["verified_skills"], "verified by a real run", "个经实际运行验证"), (s["total_skills"], "skills and commands in use", "个在用技能与命令")]
+    out.append('<section class="sx-band" data-sky="1"><div class="wrap"><dl class="sx-stats">' + "".join(
+        f'<div><dt>{p.t(en, zh)}</dt><dd>{pixel.svg(str(n), str(n), "pixel num")}</dd></div>' for n, en, zh in nums) + "</dl>")
     if cases:
-        out.append(section(p.t("Featured projects", "精选项目"), '<div class="bento">' + "".join(project_card(p, w, shot_no=int(w["project"].get("media", [None])[0] is media)) for w in cases) + "</div>",
-                           more(p, "projects/", "All projects", "全部项目"), "projects"))
-    own = [a for a in d["skills"] if install_command(a)] or d["skills"][:4]
-    rows = "".join(f'<li><h3><a href="{p.url("skills/")}#{a["id"]}">{escape(a["name"])}</a></h3><p>{p.v(a, "description")}</p>{tested(p, a)}</li>' for a in own)
-    n = d["stats"]["total_skills"]
-    out.append(section(p.t("Skills library", "技能库"), f'<ul class="rows">{rows}</ul>', more(p, "skills/", f"Search all {n} skills", f"搜索全部 {n} 个技能"), "library"))
+        out.append(f'<div class="sx-head"><h2>{pixel.svg("Projects", p.t("Featured projects", "精选项目"), "pixel sub")}</h2>'
+                   f'<p>{p.t("Real output, a measured result and the limits for each one.", "每个项目都有真实输出、实测结果和局限说明。")}</p>{more(p, "projects/", "All projects", "全部项目")}</div>'
+                   '<div class="bento glassy">' + "".join(project_card(p, w) for w in cases) + "</div>")
+    tour = d["site"].get("tour")
+    if tour:
+        out.append(f'<figure class="sx-tour"><video controls preload="none" playsinline width="1280" height="720" poster="{p.asset("media/tour.webp")}" data-event="demo/tour">'
+                   f'<source src="{p.asset("media/tour.mp4")}" type="video/mp4"></video><figcaption>{p.v(tour, "text")}</figcaption></figure>')
+    out.append("</div></section>")
     if caps:
-        out.append(section(p.t("Capability overview", "能力概览"), '<ul class="caps">' + "".join(
-            f'<li><h3><a href="{p.url("projects/")}#{ids[c["name"]]}">{p.v(c, "name")}</a></h3><p>{p.v(c, "summary")}</p>'
-            f'<p class="num">{count(p, len(c["projects"]), "project", "个项目")}{p.t(", ", "，")}{count(p, len(c["skills"]), "skill", "个技能")}</p></li>' for c in caps) + "</ul>", "", "capabilities"))
-    recent = {}
-    for a in activity(d):              # the newest entry of each kind, so the short list shows real variety
+        out.append(f'<section class="sx-caps" data-sky="1"><div class="wrap"><div class="sx-head"><h2>{pixel.svg("Focus", p.t("Capabilities", "能力方向"), "pixel sub")}</h2>'
+                   f'<p>{p.t("Where the work is, and how much of it there is.", "工作集中在哪些方向，各有多少积累。")}</p></div><ul class="sx-cards">' + "".join(
+                       f'<li class="glass"><h3><a href="{p.url("projects/")}#{ids[c["name"]]}">{p.v(c, "name")}</a></h3><p>{p.v(c, "summary")}</p>'
+                       f'<p class="num">{count(p, len(c["projects"]), "project", "个项目")} · {count(p, len(c["skills"]), "skill", "个技能")}</p></li>' for c in caps) + "</ul></div></section>")
+    every, recent = activity(d), {}
+    for a in every:                    # the newest of each kind first, so the strip shows real variety
         recent.setdefault(a["kind"], a)
-    out.append('<div class="pair">' + section(p.t("Recent activity", "最近动态"), feed(p, list(recent.values())), more(p, "activity/", "All activity", "全部动态"), "activity")
-               + section(p.t("Latest research", "最新研究"), knowledge(p, d["site"].get("knowledge", [])[:2]), more(p, "research/", "All research", "全部研究"), "research") + "</div>")
-    tiles = (("workflows/", "flow", "Workflows", "工作流", "Step by step, from input to output", "从输入到输出的每一步"),
-             ("research/#evaluation", "check", "Test evidence", "测试证据", "What was run and what passed", "运行了什么，通过了什么"),
-             ("activity/#roadmap", "clock", "Roadmap", "路线图", "What comes next and what is on hold", "接下来做什么，哪些暂缓"),
-             ("about/", "person", "About", "关于", "Who builds this and how it is reviewed", "由谁开发，如何审核"))
-    out.append(section(p.t("Explore more", "继续浏览"), '<ul class="explore">' + "".join(
-        f'<li><a href="{p.url(u)}">{p.icon(i)}<span><strong>{p.t(en, zh)}</strong>{p.t(a, b)}</span></a></li>' for u, i, en, zh, a, b in tiles) + "</ul>") + "</div>")
-    return "".join(out)
+    recent = sorted(recent.values(), key=lambda x: x["date"], reverse=True)
+    recent += [a for a in every if a not in recent][:6 - len(recent)]
+    cards = "".join(f'<li class="glass">{when(i)}<span class="kind">{p.t(i["kind"])}</span><h3>'
+                    + (p.out(i["url"], p.v(i, "name"), "activity-out") if i["url"].startswith("https://") else f'<a href="{p.url(i["url"])}">{p.v(i, "name")}</a>')
+                    + f'</h3><p>{p.v(i, "text")}</p></li>' for i in recent)
+    out.append(f'<section class="sx-proof" data-sky="2"><div class="wrap"><div class="sx-head"><h2>{pixel.svg("Proof", p.t("Evidence", "证据"), "pixel sub")}</h2>'
+               f'<p>{p.t("Dated releases, test runs and notes. Nothing here is a plan.", "带日期的版本、测试和笔记，这里没有计划中的内容。")}</p>{more(p, "activity/", "All activity", "全部动态")}</div>'
+               f'<ol class="sx-strip">{cards}</ol></div></section>')
+    out.append(f'<section class="sx-end" data-sky="0"><div class="wrap">{pixel.svg("XLWave", "XLWave", "pixel mark")}'
+               f'<p>{p.t("Ideas, built and tested in the open.", "把想法做成系统，并公开测试过程。")}</p>'
+               f'<p class="actions"><a class="button" href="{p.url("skills/")}">{p.t("Browse the skills", "浏览技能")}</a>'
+               f'<a class="button quiet" href="{p.url("projects/")}">{p.t("See the projects", "查看项目")}</a>'
+               f'{p.out(REPO_URL, "GitHub", "github/overview", "button quiet")}</p></div></section>')
+    return '<canvas class="sky" aria-hidden="true"></canvas>' + "".join(out)
 
 
 # Skills
@@ -571,7 +601,8 @@ def render(d, page, lang, base, version, analytics=""):
     other = p.root + path if p.zh else p.home + "zh/" + path
     nav = "".join(f'<a href="{p.url(u)}"{attr("aria-current", "page" if path == u else "true" if u and path.startswith(u) else "")}>{p.t(en, zh)}</a>' for u, en, zh in NAV)
     content = body(p, d)
-    csp = "default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'" + (f"; connect-src 'self' {analytics}" if analytics else "")
+    showcase = "" if path else f'<link rel="stylesheet" href="{p.asset("showcase.css")}">\n<script src="{p.asset("showcase.js")}" defer></script>\n'
+    csp = "default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'" + (f"; connect-src 'self' {analytics}" if analytics else "")
     if 'id="load-comments"' in content:
         csp = csp.replace("style-src 'self'; script-src 'self'", f"style-src 'self' {COMMENTS_HOST}; script-src 'self' {COMMENTS_HOST}; frame-src {COMMENTS_HOST}")
     preview = f'<p class="notice wrap">{p.t("Private preview. This content has not been approved for publication.", "私有预览：以下内容尚未批准公开。")}</p>' if d["preview"] else ""
@@ -604,9 +635,9 @@ def render(d, page, lang, base, version, analytics=""):
 <link rel="stylesheet" href="{p.asset('styles.css')}">
 <script src="{p.asset('theme.js')}"></script>
 <script src="{p.asset('app.js')}" defer></script>
-{structured(p, path, desc[0], d)}
+{showcase}{structured(p, path, desc[0], d)}
 </head>
-<body>
+<body{attr('class', 'showcase' if not path else 'workbench')}>
 <a class="skip" href="#main">{p.t('Skip to content', '跳到正文')}</a>
 <header><div class="wrap"><a class="brand" href="{p.url('')}">{p.icon('mark')}{LAB}</a><nav aria-label="{p.t('Main', '主导航')}">{nav}<a href="https://wxl0304.github.io/{'zh/' if p.zh else ''}">{p.t('Website', '个人网站')}</a></nav>
 <div class="tools"><a href="{other}" hreflang="{'en' if p.zh else 'zh'}" lang="{'en' if p.zh else 'zh'}">{'English' if p.zh else '中文'}</a><button id="theme" type="button">{p.icon('theme')}<span class="sr">{p.t('Switch light or dark theme', '切换浅色或深色主题')}</span></button></div></div></header>
