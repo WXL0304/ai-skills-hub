@@ -67,6 +67,8 @@ The overview is the only **showcase** page (`body.showcase`, `showcase.css`, `sh
 
 Workbench parts, used on the skills and projects pages: a sticky bar (title, live count, search with `/`, chosen filters as removable chips, sort, layout); a filter column whose counts show what each choice would leave; a compact list grouped by source; a details drawer beside the list (a sheet on a phone, closed with Escape). Filters and search are kept in the address (`?q=`, `source`, `status`, `category`, `sort`, `cap`), so a view can be shared. Projects switch between cards and a compare table.
 
+One project page has its own opening stage: the 3D character project (`STUDIO` in `site_pages.py`, `studio.css`, `studio.js`). It keeps the site colours: brand ink ground with a dot grid and a deep green glow, the project name as a tall green background word ("3D角色创立" / "3D CHARACTER") whose letters stretch upward near the pointer, two die-cut owl stickers, the real 3D owl in the middle (24 cut-out turn frames in `character-turn-cut.webp`; it turns toward the pointer and can be dragged), pill links to the story sections, and a dotted XLWave signature (`pixel.dots`). Below the stage the page is the usual case layout. Reduced motion shows a still owl, which can still be dragged.
+
 The task box on the overview is a GET form to `skills/?q=…`; the skills page reads `q` into its search. An empty box sends the example on screen.
 
 ## Share images

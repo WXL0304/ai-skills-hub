@@ -44,3 +44,10 @@ def svg(text, label=None, cls="pixel"):
     rects = "".join(f'<rect x="{x}" y="{y}" width="1" height="1" data-g="{g}"/>' for x, y, g in pixels(text))
     return (f'<svg class="{cls}" viewBox="-.5 -.5 {width + 1} 8" role="img" aria-label="{escape(label or text)}" '
             f'preserveAspectRatio="xMidYMid meet">{rects}</svg>')
+
+
+def dots(text, label=None, cls="dots"):
+    """The same face drawn as round dots, for a dot-matrix signature."""
+    width = max(len(text) * 6 - 1, 1)
+    circles = "".join(f'<circle cx="{x + .5}" cy="{y + .5}" r=".38"/>' for x, y, _ in pixels(text))
+    return f'<svg class="{cls}" viewBox="-.5 -.5 {width + 1} 8" role="img" aria-label="{escape(label or text)}">{circles}</svg>'

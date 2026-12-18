@@ -480,6 +480,29 @@ def comments(p, d, name):
             f'<noscript><p>{p.out("https://github.com/" + c.get("repo", "") + "/discussions", p.t("Comment on GitHub", "在 GitHub 评论"))}</p></noscript></section>')
 
 
+# The 3D character project opens on a studio stage: big stretchy letters, owl stickers and a turning box of expressions.
+STUDIO = {"3d-character-creation"}
+
+
+def studio_hero(p, w, buttons):
+    pr = w["project"]
+    pills = (f'<a class="pill wide" href="{p.url("projects/")}"><span>{p.t("Projects", "项目")}</span><span>{p.t("Back", "返回")}</span></a>'
+             f'<a class="pill" href="#play">{p.t("Play", "玩一玩")}</a><a class="pill" href="#making">{p.t("How it was made", "制作过程")}</a>'
+             f'<a class="pill" href="#result">{p.t("Results", "实测结果")}</a>')
+    # Background word: each glyph in its own cell, stretched tall; the script stretches it further near the pointer
+    word, base, size, tall = ("3D角色创立", 330, 200, 1.6) if p.zh else ("3D CHARACTER", 360, 132, 3.1)
+    cell = 1200 / len(word)
+    letters = "".join(f'<g class="lt" data-x="{cell * (i + .5):.0f}"><text x="{cell * (i + .5):.0f}" y="{base}" font-size="{size}" textLength="{cell * .94:.0f}" lengthAdjust="spacingAndGlyphs" '
+                      f'transform="translate(0 {base}) scale(1 {tall}) translate(0 -{base})">{escape(ch)}</text></g>' for i, ch in enumerate(word) if ch != " ")
+    return (f'<div class="stage" id="stage"><div class="pills">{pills}</div>'
+            f'<svg class="word{" zh" if p.zh else ""}" viewBox="0 -40 1200 410" data-base="{base}" preserveAspectRatio="xMidYMax meet" aria-hidden="true">{letters}</svg>'
+            f'<img class="sticker s1" src="{p.asset("media/character-sticker-happy.webp")}" alt="" width="332" height="295" decoding="async">'
+            f'<img class="sticker s2" src="{p.asset("media/character-sticker-wink.webp")}" alt="" width="332" height="318" decoding="async">'
+            f'<div class="owl"><div class="owl-shadow"></div><div class="owl-frame" id="owl" role="img" aria-label="{p.t("The 3D owl. Move the pointer or drag to turn it.", "3D 猫头鹰。移动鼠标或拖动可以转动它。")}"></div></div>'
+            f'<div class="sign">{pixel.dots("XLWave", "XLWave")}</div>'
+            f'<div class="about">{status(p, pr.get("status", "In development"))}<h1>{p.v(w, "name")}</h1><p>{p.v(w, "description")}</p>{buttons}</div></div>')
+
+
 def project_page(p, d, w):
     pr, name = w["project"], slug(w)
     release = next((r for r in d["releases"] if pr.get("repo", "").endswith("/" + r["repo"])), None)
@@ -516,8 +539,12 @@ def project_page(p, d, w):
              (p.t("Next steps", "后续改进"), bullets(p.raw(pr, "future")))]
     hero = clip(p, {**media[0], "src": media[0]["clip"], "src_zh": ""}) if media and media[0].get("clip") else picture(p, media[0], True, "") if media else ""
     contents, body = story(p, pr, name) if pr.get("story") else ("", "".join(f"<section><h2>{a}</h2>{b}</section>" for a, b in parts if b))
-    return (f'<div class="casehero"><div class="wrap"><p class="crumb"><a href="{p.url("projects/")}">{p.t("Projects", "项目")}</a></p>'
-            f'<div><div>{status(p, pr.get("status", "In development"))}<h1>{p.v(w, "name")}</h1><p>{p.v(w, "description")}</p>{buttons}</div>{hero}</div></div></div>'
+    if name in STUDIO:
+        top = studio_hero(p, w, buttons)
+    else:
+        top = (f'<div class="casehero"><div class="wrap"><p class="crumb"><a href="{p.url("projects/")}">{p.t("Projects", "项目")}</a></p>'
+               f'<div><div>{status(p, pr.get("status", "In development"))}<h1>{p.v(w, "name")}</h1><p>{p.v(w, "description")}</p>{buttons}</div>{hero}</div></div></div>')
+    return (top +
             f'<div class="wrap case"><aside><dl>{"".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in facts)}</dl>{contents}</aside><div{attr("class", "story" if contents else "")}>{body}{comments(p, d, name) if contents else ""}</div></div>')
 
 
@@ -640,6 +667,8 @@ def render(d, page, lang, base, version, analytics=""):
     nav = "".join(f'<a href="{p.url(u)}"{attr("aria-current", "page" if path == u else "true" if u and path.startswith(u) else "")}>{p.t(en, zh)}</a>' for u, en, zh in NAV)
     content = body(p, d)
     showcase = "" if path else f'<link rel="stylesheet" href="{p.asset("showcase.css")}">\n<script src="{p.asset("showcase.js")}" defer></script>\n'
+    if any(path == f"projects/{n}/" for n in STUDIO):
+        showcase = f'<link rel="stylesheet" href="{p.asset("studio.css")}">\n<script src="{p.asset("studio.js")}" defer></script>\n'
     csp = "default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'" + (f"; connect-src 'self' {analytics}" if analytics else "")
     if 'id="load-comments"' in content:
         csp = csp.replace("style-src 'self'; script-src 'self'", f"style-src 'self' {COMMENTS_HOST}; script-src 'self' {COMMENTS_HOST}; frame-src {COMMENTS_HOST}")
