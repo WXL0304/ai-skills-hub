@@ -274,50 +274,69 @@ def skill_item(p, a, cats, tests):
         rows.append((p.t("What was run", "运行内容"), p.v(a, "test_note")))
     if q.get("dimensions"):
         rows.append((p.t("Score details", "评分明细"), ", ".join(f"{p.t(k)} {v}" for k, v in q["dimensions"].items())))
+    if a["last_updated"] != "Unknown":
+        rows.append((p.t("Updated", "更新"), f'<time datetime="{a["last_updated"]}">{a["last_updated"]}</time>'))
     if a["source_url"].startswith("https://"):
         rows.append((p.t("Source", "来源"), p.out(a["source_url"], p.t("View the source", "查看来源"), f"skill-source/{a['name']}")))
     install = "" if not cmd else (
         f'<p class="label">{p.t("Install (macOS, Linux or Git Bash)", "安装（macOS、Linux 或 Git Bash）")}</p><div class="command"><code>{escape(cmd)}</code>'
         f'<button type="button" data-copy="{escape(cmd)}" data-event="copy/{a["name"]}">{p.icon("copy")}<span>{p.t("Copy", "复制")}</span></button></div>')
+    tags = "".join(f"<li>{escape(t)}</li>" for t in a["tags"])
+    quick = (f'<button type="button" class="quick" data-copy="{escape(cmd)}" data-event="copy-row/{a["name"]}">{p.icon("copy")}<span>{p.t("Copy install", "复制安装")}</span></button>' if cmd
+             else f'<code class="call">{escape(a["command"])}</code>' if a["command"].startswith("/") else "")
     words = " ".join([a["name"], a["description"], a.get("description_zh", ""), *a["tags"], *a["use_cases"]]).lower()
     updated = "" if a["last_updated"] == "Unknown" else a["last_updated"]
     return (f'<li id="{a["id"]}" class="skill" data-name="{escape(a["name"])}" data-text="{escape(words)}" data-category="{a["category"]}" data-source="{a["source"]}" '
             f'data-status="{a["test_status"]}" data-score="{-1 if q["score"] is None else q["score"]}" data-updated="{updated}">'
-            f'<h2>{escape(a["name"])}</h2><p>{p.v(a, "description")}</p>'
-            f'<p class="facts"><span class="src-{a["source"].lower()}">{p.t(a["source"])}</span>{tested(p, a)}<span>{p.v(cats[a["category"]], "name")}</span><span>{score_text(p, a)}</span></p>'
-            f'<details data-event="skill/{a["name"]}"><summary>{p.t("Details", "详情")}<span class="sr"> {escape(a["name"])}</span></summary>{install}'
-            f'<dl>{"".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in rows)}</dl></details></li>')
+            f'<div class="who"><h2>{escape(a["name"])}</h2><p>{p.v(a, "description")}</p></div>'
+            f'<p class="facts"><span class="src-{a["source"].lower()}">{p.t(a["source"])}</span>{tested(p, a)}<span class="cat">{p.v(cats[a["category"]], "name")}</span><span class="score">{score_text(p, a)}</span></p>'
+            f'<div class="act">{quick}</div>'
+            f'<details data-event="skill/{a["name"]}"><summary>{p.t("Details", "详情")}<span class="sr"> {escape(a["name"])}</span></summary>'
+            f'<div class="more-info">{f"<ul class=tags>{tags}</ul>" if tags else ""}{install}<dl>{"".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in rows)}</dl></div></details></li>')
+
+
+GROUPS = {"Custom": ("Original skills", "原创技能", "Written and tested here. Each one installs with one command.", "在这里编写和测试，每个都能一条命令安装。"),
+          "Official": ("Official skills", "官方技能", "Tools I use, credited to their authors.", "我在用的工具，注明原作者。"),
+          "Third-Party": ("Third-party skills", "第三方技能", "Credited to their authors.", "注明原作者。")}
 
 
 def skills_page(p, d):
     cats, tests = {c["id"]: c for c in d["categories"]}, {e["id"]: e for e in d["evaluations"]}
     items = sorted(d["skills"], key=lambda a: (not install_command(a), a["source"] != "Custom", a["name"]))
-    everything = ("", p.t("All", "全部"))
-
-    def select(ident, label, options):
-        return f'<label><span>{label}</span><select id="{ident}">' + "".join(f'<option value="{escape(v)}">{t}</option>' for v, t in options) + "</select></label>"
 
     def present(key, order):
         return [v for v in order if any(a[key] == v for a in items)]
 
+    def facet(name, key, title, options):
+        buttons = "".join(f'<li><button type="button" data-v="{escape(v)}" aria-pressed="false"><span>{t}</span><span class="n">{sum(a[key] == v for a in items)}</span></button></li>'
+                          for v, t in options)
+        return f'<div class="facet" data-f="{name}" role="group" aria-label="{title}"><h2>{title}</h2><ul>{buttons}</ul></div>'
+
     def view(name, pressed, label):
         return f'<button type="button" data-view="{name}" aria-pressed="{pressed}">{p.icon(name)}<span class="sr">{label}</span></button>'
-    filters = ('<div class="filters" id="filters">'
-               f'<label class="search"><span>{p.t("Search", "搜索")}</span><input id="q" type="search" autocomplete="off" placeholder="{p.t("Name, task or tag", "名称、用途或标签")}"></label>'
-               + select("f-category", p.t("Category", "分类"), [everything] + [(c, p.v(cats[c], "name")) for c in present("category", list(cats))])
-               + select("f-source", p.t("Source", "来源"), [everything] + [(s, p.t(s)) for s in present("source", ["Custom", "Official", "Third-Party"])])
-               + select("f-status", p.t("Verification", "验证状态"), [everything] + [(s, p.t(s)) for s in present("test_status", ["Verified", "Partially Tested", "Untested", "Failed", "Blocked"])])
-               + select("sort", p.t("Sort by", "排序"), [("", p.t("Original first", "原创优先")), ("name", p.t("Name", "名称")), ("score", p.t("Score", "评分")), ("updated", p.t("Last updated", "更新时间"))])
-               + f'<div class="views" role="group" aria-label="{p.t("Layout", "布局")}">{view("grid", "true", p.t("Grid view", "网格视图"))}{view("list", "false", p.t("List view", "列表视图"))}</div></div>')
     n, skills = len(items), sum(a["asset_type"] == "Skill" for a in items)
-    total = p.t(f"{count_en(skills, 'skill')} and {count_en(n - skills, 'command')}.", f"{skills} 个技能和 {n - skills} 个命令。") + " "
-    lead = total + p.t("Original skills come first. Official skills are tools I use; they are credited to their authors and link to the original source where one is public.",
-               "原创技能排在前面。官方技能是我使用的工具，均注明作者；有公开来源的会附上链接。")
-    return (f'<div class="wrap">{intro(p.t("Skills library", "技能库"), lead)}{filters}'
-            f'<p class="count"><span id="count" role="status" data-text="{p.t("Showing {n} of {all}", "显示 {n} / {all} 项")}">{p.t(f"Showing {n} of {n}", f"显示 {n} / {n} 项")}</span> '
-            f'<button id="reset" type="button" class="plain" hidden>{p.t("Clear filters", "清除筛选")}</button></p>'
-            f'<ul id="skills" class="skills" data-view="grid">{"".join(skill_item(p, a, cats, tests) for a in items)}</ul>'
-            f'<p id="none" class="none" hidden>{p.t("No skill matches. Try fewer words or clear the filters.", "没有匹配的技能。请减少关键词或清除筛选。")}</p></div>')
+    bar = (f'<div class="wb-bar"><div class="wrap"><h1>{p.t("Skills library", "技能库")}</h1>'
+           f'<span id="count" class="count" role="status" data-text="{p.t("{n} of {all}", "{n} / {all} 项")}">{p.t(f"{n} of {n}", f"{n} / {n} 项")}</span>'
+           f'<label class="search"><span class="sr">{p.t("Search", "搜索")}</span>{p.icon("search")}<input id="q" type="search" autocomplete="off" placeholder="{p.t("Name, task or tag", "名称、用途或标签")}"><kbd aria-hidden="true">/</kbd></label>'
+           f'<div id="active" class="active"></div><button id="reset" type="button" class="plain" hidden>{p.t("Clear filters", "清除筛选")}</button>'
+           f'<label class="sortby"><span class="sr">{p.t("Sort by", "排序")}</span><select id="sort">'
+           + "".join(f'<option value="{v}">{t}</option>' for v, t in [("", p.t("Original first", "原创优先")), ("name", p.t("Name", "名称")), ("score", p.t("Score", "评分")), ("updated", p.t("Last updated", "更新时间"))])
+           + f'</select></label><div class="views" role="group" aria-label="{p.t("Layout", "布局")}">{view("list", "true", p.t("List view", "列表视图"))}{view("grid", "false", p.t("Grid view", "网格视图"))}</div></div></div>')
+    side = (f'<aside class="side" aria-label="{p.t("Filters", "筛选")}"><button id="filters-toggle" type="button" class="plain" aria-expanded="false" aria-controls="facets">{p.t("Filters", "筛选")}</button>'
+            f'<div id="facets">' + facet("source", "source", p.t("Source", "来源"), [(s, p.t(s)) for s in present("source", ["Custom", "Official", "Third-Party"])])
+            + facet("status", "test_status", p.t("Verification", "验证状态"), [(s, p.t(s)) for s in present("test_status", ["Verified", "Partially Tested", "Untested", "Failed", "Blocked"])])
+            + facet("category", "category", p.t("Category", "分类"), [(c, p.v(cats[c], "name")) for c in present("category", list(cats))])
+            + '<p class="note">' + p.t(count_en(skills, "skill") + " and " + count_en(n - skills, "command") + ".", f"{skills} 个技能和 {n - skills} 个命令。") + " "
+            + p.t("Official skills link to the original source where one is public.", "官方技能有公开来源的会附上链接。") + "</p></div></aside>")
+    groups = []
+    for src in present("source", ["Custom", "Official", "Third-Party"]):
+        en, zh, a, b = GROUPS[src]
+        members = [x for x in items if x["source"] == src]
+        groups.append(f'<li class="grp" data-group="{src}"><h2>{p.t(en, zh)} <span class="n">{len(members)}</span></h2><p>{p.t(a, b)}</p></li>' + "".join(skill_item(p, x, cats, tests) for x in members))
+    drawer = (f'<aside id="drawer" class="drawer" aria-label="{p.t("Skill details", "技能详情")}" hidden><button id="drawer-close" type="button" class="close">'
+              f'<span aria-hidden="true">✕</span><span class="sr">{p.t("Close details", "关闭详情")}</span></button><div id="drawer-body"></div></aside>')
+    return (f'{bar}<div class="wrap wb">{side}<div class="results"><ul id="skills" class="skills" data-view="list">{"".join(groups)}</ul>'
+            f'<p id="none" class="none" hidden>{p.t("No skill matches. Try fewer words or clear the filters.", "没有匹配的技能。请减少关键词或清除筛选。")}</p></div>{drawer}</div>')
 
 
 # Projects
@@ -343,21 +362,40 @@ def projects_page(p, d):
         uses = [f"<li>{escape(u)}</li>" for u in p.raw(c, "uses")]
         return (f'<article id="{ids[c["name"]]}" class="cap"><div><h3>{p.v(c, "name")}</h3><p>{p.v(c, "summary")}</p></div>'
                 f'{listing(p.t("Projects", "项目"), pr)}{listing(p.t("Skills", "技能"), sk)}{listing(p.t("Business uses", "业务用途"), uses)}</article>')
-    cards = "".join(project_card(p, w, " ".join(ids[c["name"]] for c in caps if w["id"] in c["projects"]), "h2") for w in d["cases"])
-    out = [intro(p.t("Projects", "项目"), p.t("Each project has its own page with the problem, the design, real output, test results and limits.", "每个项目都有独立页面，包含问题、设计、真实输出、测试结果和局限。")),
-           chips("cap-filter", "cap", p.t("Filter by capability", "按能力筛选"), [("", p.t("All projects", "全部项目"))] + [(ids[c["name"]], p.v(c, "name")) for c in caps if c["projects"]]),
-           f'<div class="bento" id="project-list">{cards}</div>']
-    tour = d["site"].get("tour")
-    if tour:
-        out.append(section(p.t("Watch the demos", "观看演示"),
-                           f'<video controls preload="none" playsinline width="1280" height="720" poster="{p.asset("media/tour.webp")}" data-event="demo/tour" aria-describedby="tour-note">'
-                           f'<source src="{p.asset("media/tour.mp4")}" type="video/mp4"></video><p id="tour-note" class="caption">{p.v(tour, "text")}</p>', "", "tour"))
+
+    def caps_of(w):
+        return " ".join(ids[c["name"]] for c in caps if w["id"] in c["projects"])
+
+    def row(w):
+        pr, link = w["project"], p.url(f"projects/{slug(w)}/")
+        names = ", ".join(p.v(c, "name") for c in caps if w["id"] in c["projects"]) or "—"
+        code = p.out(pr["repo"], "GitHub", f"github/{slug(w)}") if pr.get("repo") else "—"
+        return (f'<tr data-caps="{caps_of(w)}" data-status="{escape(pr.get("status", "In development"))}"><th scope="row"><a href="{link}">{p.v(w, "name")}</a></th>'
+                f'<td>{status(p, pr.get("status", "In development"))}</td><td class="proof">{p.v(pr, "headline")}</td><td>{names}</td>'
+                f'<td>{escape(", ".join(w["dependencies"])) or "—"}</td><td>{code}</td></tr>')
+    cases = d["cases"]
+    states = [s for s in ["Released", "Working prototype", "In development"] if any(w["project"].get("status", "In development") == s for w in cases)]
+    cards = "".join(f'<article class="project" data-caps="{caps_of(w)}" data-status="{escape(w["project"].get("status", "In development"))}">'
+                    + project_card(p, w, "", "h2").split(">", 1)[1] for w in cases)
+    head = [p.t(en, zh) for en, zh in (("Project", "项目"), ("Status", "状态"), ("Measured result", "实测结果"), ("Capability", "能力方向"), ("Built with", "使用技术"), ("Code", "代码"))]
+    table = (f'<div class="compare-wrap"><table class="compare"><caption class="sr">{p.t("All projects side by side", "全部项目对比")}</caption><thead><tr>'
+             + "".join(f'<th scope="col">{h}</th>' for h in head) + f'</tr></thead><tbody>{"".join(map(row, cases))}</tbody></table></div>')
+    bar = (f'<div class="wb-bar"><div class="wrap"><h1>{p.t("Projects", "项目")}</h1>'
+           f'<span id="pcount" class="count" role="status" data-text="{p.t("{n} of {all}", "{n} / {all} 个")}">{p.t(f"{len(cases)} of {len(cases)}", f"{len(cases)} / {len(cases)} 个")}</span>'
+           + chips("cap-filter", "cap", p.t("Filter by capability", "按能力筛选"), [("", p.t("All", "全部"))] + [(ids[c["name"]], p.v(c, "name")) for c in caps if c["projects"]])
+           + chips("status-filter", "status", p.t("Filter by status", "按状态筛选"), [("", p.t("Any status", "任何状态"))] + [(s, p.t(s)) for s in states])
+           + f'<div class="views" role="group" aria-label="{p.t("Layout", "布局")}">'
+           f'<button type="button" data-pview="cards" aria-pressed="true">{p.icon("grid")}<span class="sr">{p.t("Cards", "卡片")}</span></button>'
+           f'<button type="button" data-pview="table" aria-pressed="false">{p.icon("table")}<span class="sr">{p.t("Compare", "对比")}</span></button></div></div></div>')
+    out = [f'<p class="lead">{p.t("Each project has its own page with the problem, the design, real output, test results and limits.", "每个项目都有独立页面，包含问题、设计、真实输出、测试结果和局限。")}</p>',
+           f'<div id="project-views" data-view="cards"><div class="cards" id="project-list">{cards}</div>{table}</div>',
+           f'<p id="pnone" class="none" hidden>{p.t("No project matches both filters.", "没有同时符合两个筛选条件的项目。")}</p>']
     if caps:
-        out.append(section(p.t("Capability map", "能力地图"), "".join(map(capability, caps)), "", "capabilities"))
+        out.append(f'<details class="capmap"><summary>{p.t("Capability map: projects, skills and business uses for each area", "能力地图：每个方向的项目、技能和业务用途")}</summary>{"".join(map(capability, caps))}</details>')
     planned = [r for r in d["site"].get("roadmap", []) if r["status"] == "Planned"]
     if planned:
         out.append(section(p.t("Planned projects", "计划中的项目"), roadmap(p, planned)))
-    return f'<div class="wrap">{"".join(out)}</div>'
+    return bar + f'<div class="wrap wb-body">{"".join(out)}</div>'
 
 
 def picker(p, b):

@@ -118,28 +118,92 @@ function chips(id, items, matches, after) {
     after?.(Boolean(value));
   });
 }
-chips("cap-filter", document.querySelectorAll("#project-list .project"), (d, v) => (d.caps || "").split(" ").includes(v),
-  (on) => $("project-list").classList.toggle("filtered", on));
 chips("kind-filter", document.querySelectorAll(".feed li"), (d, v) => d.kind === v);
 
+// Tool pages keep their filters in the address, so a filtered view can be shared or reached from the overview.
+const params = new URLSearchParams(location.search);
+const remember = (pairs) => {
+  const u = new URL(location.href);
+  for (const [k, v] of Object.entries(pairs)) v ? u.searchParams.set(k, v) : u.searchParams.delete(k);
+  history.replaceState(null, "", u.pathname + u.search + u.hash);
+};
+// "/" jumps to the search box, as in most tools
+addEventListener("keydown", (e) => {
+  if (e.key === "/" && $("q") && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) { e.preventDefault(); $("q").focus(); }
+});
+
+if ($("project-views")) {
+  const box = $("project-views"), cards = [...document.querySelectorAll("#project-list .project")], rows = [...box.querySelectorAll("tbody tr")];
+  const picked = { cap: "", status: "" };
+  const apply = () => {
+    let n = 0;
+    for (const set of [cards, rows]) for (const i of set) {
+      i.hidden = (picked.cap && !(i.dataset.caps || "").split(" ").includes(picked.cap)) || (picked.status && i.dataset.status !== picked.status);
+      if (set === cards) n += !i.hidden;
+    }
+    $("project-list").classList.toggle("filtered", Boolean(picked.cap || picked.status));
+    $("pcount").textContent = $("pcount").dataset.text.replace("{n}", n).replace("{all}", cards.length);
+    $("pnone").hidden = n > 0;
+    for (const [id, key] of [["cap-filter", "cap"], ["status-filter", "status"]])
+      for (const b of $(id).children) b.setAttribute("aria-pressed", String((b.dataset[key] || "") === picked[key]));
+    remember({ cap: picked.cap, status: picked.status });
+  };
+  for (const [id, key] of [["cap-filter", "cap"], ["status-filter", "status"]]) $(id).addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (b) { picked[key] = b.dataset[key] || ""; apply(); }
+  });
+  const view = (v) => {
+    box.dataset.view = v;
+    for (const b of document.querySelectorAll("[data-pview]")) b.setAttribute("aria-pressed", String(b.dataset.pview === v));
+  };
+  document.querySelector("[data-pview]").parentElement.addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (b) { view(b.dataset.pview); store.set("hub-pview", b.dataset.pview); }
+  });
+  if (store.get("hub-pview") === "table") view("table");
+  picked.cap = params.get("cap") || (/^cap-\d+$/.test(location.hash.slice(1)) ? location.hash.slice(1) : "");  // the overview links to #cap-N
+  picked.status = params.get("status") || "";
+  if (picked.cap || picked.status) apply();
+}
+
 if ($("skills")) {
-  const list = $("skills"), items = [...list.children], fields = ["category", "source", "status"];
+  const list = $("skills"), items = [...list.querySelectorAll(".skill")], heads = [...list.querySelectorAll(".grp")];
+  const facets = [...document.querySelectorAll(".facet")], picked = Object.fromEntries(facets.map((f) => [f.dataset.f, ""]));
   const name = (a, b) => a.dataset.name.localeCompare(b.dataset.name);
   const sorts = {
     name,
     score: (a, b) => b.dataset.score - a.dataset.score || name(a, b),
     updated: (a, b) => b.dataset.updated.localeCompare(a.dataset.updated) || name(a, b),
   };
+  const original = [...list.children];
+  const fits = (i, words, skip) => words.every((w) => i.dataset.text.includes(w)) && Object.entries(picked).every(([f, v]) => f === skip || !v || i.dataset[f] === v);
   const apply = () => {
     const words = $("q").value.toLowerCase().split(/\s+/).filter(Boolean);
     let n = 0;
-    for (const i of items) {
-      i.hidden = !words.every((w) => i.dataset.text.includes(w)) || fields.some((f) => $("f-" + f).value && $("f-" + f).value !== i.dataset[f]);
-      n += !i.hidden;
+    for (const i of items) { i.hidden = !fits(i, words); n += !i.hidden; }
+    for (const h of heads) {
+      const k = items.filter((i) => !i.hidden && i.dataset.source === h.dataset.group).length;
+      h.querySelector(".n").textContent = k;
+      h.hidden = !k || Boolean($("sort").value);
     }
+    // Each count says how many would show if that choice were made, given everything else
+    for (const f of facets) for (const b of f.querySelectorAll("button")) {
+      const k = items.filter((i) => fits(i, words, f.dataset.f) && i.dataset[f.dataset.f] === b.dataset.v).length;
+      b.querySelector(".n").textContent = k;
+      b.setAttribute("aria-pressed", String(picked[f.dataset.f] === b.dataset.v));
+      b.disabled = !k && picked[f.dataset.f] !== b.dataset.v;
+    }
+    $("active").replaceChildren(...facets.filter((f) => picked[f.dataset.f]).map((f) => {
+      const x = document.createElement("button"), label = f.querySelector(`[data-v="${CSS.escape(picked[f.dataset.f])}"] span`).textContent;
+      x.type = "button";
+      x.textContent = `${f.querySelector("h2").textContent}: ${label} ✕`;
+      x.addEventListener("click", () => { picked[f.dataset.f] = ""; apply(); });
+      return x;
+    }));
     $("count").textContent = $("count").dataset.text.replace("{n}", n).replace("{all}", items.length);
     $("reset").hidden = n === items.length;
     $("none").hidden = n > 0;
+    remember({ q: $("q").value.trim(), ...picked, sort: $("sort").value });
   };
   const view = (v) => {
     list.dataset.view = v;
@@ -147,27 +211,72 @@ if ($("skills")) {
   };
   const clear = () => {
     $("q").value = "";
-    for (const f of fields) $("f-" + f).value = "";
+    for (const f in picked) picked[f] = "";
     apply();
   };
+  const order = () => list.append(...(sorts[$("sort").value] ? [...items].sort(sorts[$("sort").value]) : original));
+  for (const f of facets) f.addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    picked[f.dataset.f] = picked[f.dataset.f] === b.dataset.v ? "" : b.dataset.v;
+    apply();
+  });
+  $("filters-toggle").addEventListener("click", (e) => {
+    const open = e.currentTarget.getAttribute("aria-expanded") !== "true";
+    e.currentTarget.setAttribute("aria-expanded", String(open));
+  });
   $("q").addEventListener("input", apply);
-  for (const f of fields) $("f-" + f).addEventListener("change", apply);
-  $("sort").addEventListener("change", () => list.append(...(sorts[$("sort").value] ? [...items].sort(sorts[$("sort").value]) : items)));
+  $("sort").addEventListener("change", () => { order(); apply(); });
   $("reset").addEventListener("click", () => { clear(); $("q").focus(); });
   document.querySelector(".views").addEventListener("click", (e) => {
     const b = e.target.closest("button");
     if (b) { view(b.dataset.view); store.set("hub-view", b.dataset.view); }
   });
-  if (store.get("hub-view") === "list") view("list");
-  const asked = new URLSearchParams(location.search).get("q"); // from the task box on the overview
-  if (asked) $("q").value = asked;
-  apply(); // the browser may have restored earlier filter values
+  if (store.get("hub-view") === "grid") view("grid");
+  $("q").value = params.get("q") || $("q").value;   // the task box on the overview sends ?q=
+  for (const f in picked) picked[f] = params.get(f) || "";
+  if (sorts[params.get("sort")]) { $("sort").value = params.get("sort"); order(); }
+  apply();
+
+  // Details open in a drawer beside the list (a sheet on a phone); the list stays as it is.
+  const drawer = $("drawer");
+  let current = null;
+  const show = (i, focus) => {
+    if (current) current.classList.remove("sel");
+    current = i;
+    i.classList.add("sel");
+    i.querySelector("details").open = true;
+    const body = document.createElement("div");
+    body.append(i.querySelector(".who").cloneNode(true), i.querySelector(".facts").cloneNode(true), i.querySelector(".more-info").cloneNode(true));
+    body.querySelector("h2").id = "drawer-title";
+    $("drawer-body").replaceChildren(...body.children);
+    drawer.setAttribute("aria-labelledby", "drawer-title");
+    drawer.hidden = false;
+    document.body.classList.add("drawer-open");
+    history.replaceState(null, "", location.pathname + location.search + "#" + i.id);
+    if (focus) $("drawer-close").focus();
+  };
+  const hide = () => {
+    drawer.hidden = true;
+    document.body.classList.remove("drawer-open");
+    if (current) { current.classList.remove("sel"); current.querySelector("details").open = false; current.querySelector("summary").focus(); }
+    current = null;
+    history.replaceState(null, "", location.pathname + location.search);
+  };
+  list.addEventListener("click", (e) => {
+    const i = e.target.closest(".skill");
+    if (!i || e.target.closest("a, .quick")) return;
+    e.preventDefault();               // a click on the summary would also toggle the details in place
+    show(i, e.detail === 0);
+  });
+  $("drawer-close").addEventListener("click", hide);
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && !drawer.hidden) hide(); });
   const open = () => {
     const i = items.find((x) => x.id === location.hash.slice(1));
     if (!i) return;
     if (i.hidden) clear();
-    i.querySelector("details").open = true;
-    i.scrollIntoView();
+    show(i);
+    i.scrollIntoView({ block: "center" });
   };
   addEventListener("hashchange", open);
   open();

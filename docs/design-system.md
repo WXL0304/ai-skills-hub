@@ -65,6 +65,8 @@ The overview is the only **showcase** page (`body.showcase`, `showcase.css`, `sh
 | Surfaces | Glass cards: blur, a 1 px light edge, a pointer spotlight and a slight tilt. Shadows allowed here only | No shadows |
 | Motion | Pixels assemble, step aside from the pointer and scatter on scroll; cards rise in; the task box types examples. All of it stops with reduced motion, and the sky is drawn once | Hover and focus states only |
 
+Workbench parts, used on the skills and projects pages: a sticky bar (title, live count, search with `/`, chosen filters as removable chips, sort, layout); a filter column whose counts show what each choice would leave; a compact list grouped by source; a details drawer beside the list (a sheet on a phone, closed with Escape). Filters and search are kept in the address (`?q=`, `source`, `status`, `category`, `sort`, `cap`), so a view can be shared. Projects switch between cards and a compare table.
+
 The task box on the overview is a GET form to `skills/?q=…`; the skills page reads `q` into its search. An empty box sends the example on screen.
 
 ## Share images

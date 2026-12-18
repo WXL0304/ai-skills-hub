@@ -44,26 +44,37 @@ for (const path of pages) for (const [width, dark] of [[1280, false], [1280, tru
 console.log(`${views} page views checked (${pages.length} pages, 5 settings)`);
 
 await on({}, "skills/", async (p) => {
-  const shown = () => p.eval("[...document.querySelectorAll('.skill')].filter(x => !x.hidden).length");
+  const shown = () => p.eval("[...document.querySelectorAll('.skill')].filter(x => x.offsetParent).length");   // what is on screen, not only the property
   const all = await shown();
   await p.eval("q.value='print rules'; q.dispatchEvent(new Event('input'))"); ok(await shown() >= 1 && await shown() < all, "search narrows the list");
   await p.eval("q.value='zzzz'; q.dispatchEvent(new Event('input'))"); ok(await shown() === 0 && await p.eval("!none.hidden"), "empty result has a message");
   await p.eval("reset.click()"); ok(await shown() === all, "clear shows everything");
-  for (const [f, v] of [["f-source", "Custom"], ["f-status", "Verified"], ["f-category", "G"]]) {
-    await p.eval(`document.getElementById('${f}').value='${v}'; document.getElementById('${f}').dispatchEvent(new Event('change'))`);
-    ok(await shown() > 0 && await shown() < all, `${f} filters`);
+  for (const [f, v] of [["source", "Custom"], ["status", "Verified"], ["category", "G"]]) {
+    await p.eval(`document.querySelector('[data-f=${f}] [data-v=${v}]').click()`);
+    ok(await shown() > 0 && await shown() < all, `${f} filter`);
   }
+  ok(await p.eval("location.search.includes('source=Custom')"), "filters are kept in the address");
+  ok(await p.eval("document.querySelectorAll('#active button').length") === 3, "chosen filters are listed");
   await p.eval("reset.click(); sort.value='score'; sort.dispatchEvent(new Event('change'))");
   ok(await p.eval("(() => { const s = [...document.querySelectorAll('.skill')].map(x => +x.dataset.score); return s.every((v, i) => !i || s[i - 1] >= v); })()"), "sort by score");
   await p.eval("document.querySelector('[data-view=list]').click()"); ok(await p.eval("skills.dataset.view === 'list'"), "list view");
-  ok(await p.eval("document.querySelectorAll('[data-copy]').length") === await p.eval("document.querySelectorAll('.command').length"), "install commands have a copy button");
+  ok(await p.eval("document.querySelectorAll('.command [data-copy]').length") === await p.eval("document.querySelectorAll('.command').length"), "install commands have a copy button");
+  ok(await p.eval("document.querySelectorAll('.quick[data-copy]').length") === await p.eval("document.querySelectorAll('.skill .command').length"), "each original skill can be copied from its row");
+  await p.eval("reset.click(); document.querySelector('#skill-project-risk-audit').click()");
+  ok(await p.eval("!drawer.hidden && document.querySelector('#drawer h2').textContent === 'project-risk-audit'"), "a row opens the details drawer");
+  await p.send("Input.dispatchKeyEvent", { type: "keyDown", key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 });
+  ok(await p.eval("drawer.hidden"), "Escape closes the drawer");
 });
-await on({}, "skills/#skill-kdp-quality-control", async (p) => ok(await p.eval("document.querySelector('#skill-kdp-quality-control details').open"), "a link to a skill opens it"));
+await on({}, "skills/?q=risk", async (p) => ok(await p.eval("q.value === 'risk' && [...document.querySelectorAll('.skill')].filter(x => !x.hidden).length >= 1"), "the overview task box fills the search"));
+await on({}, "skills/#skill-kdp-quality-control", async (p) => ok(await p.eval("document.querySelector('#skill-kdp-quality-control details').open && !drawer.hidden"), "a link to a skill opens it"));
 await on({}, "#wf-local-meeting-copilot", async (p) => ok((await p.eval("location.pathname")).endsWith("/projects/local-meeting-copilot/"), "version 2 project links still work"), 900);
 await on({}, "projects/", async (p) => {
   await p.eval("document.querySelector('[data-cap=cap-2]').click()");
-  ok(await p.eval("[...document.querySelectorAll('.project')].filter(x => !x.hidden).length") === 1, "capability filter");
+  ok(await p.eval("[...document.querySelectorAll('.project')].filter(x => x.offsetParent).length") === 1, "capability filter");
+  await p.eval("document.querySelector('[data-pview=table]').click()");
+  ok(await p.eval("[...document.querySelectorAll('.compare tbody tr')].filter(x => x.offsetParent).length") === 1, "the compare table follows the filter");
 });
+await on({}, "projects/#cap-1", async (p) => ok(await p.eval("document.querySelector('[data-cap=cap-1]').getAttribute('aria-pressed')") === "true", "a capability link from the overview filters the projects"));
 await on({}, "activity/", async (p) => {
   await p.eval("document.querySelector('[data-kind=Release]').click()");
   ok(await p.eval("[...document.querySelectorAll('.feed li')].every(x => x.hidden === (x.dataset.kind !== 'Release'))"), "activity filter");
