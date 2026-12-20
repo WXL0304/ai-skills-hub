@@ -210,7 +210,8 @@ html:not(.js) :is(.loop button, .spin label) { display: none; }
 html:not(.js) :is(.chips, .filters, [data-copy]) { display: none; }
 .chips button, .plain, .views button, .command button { font: inherit; cursor: pointer; border-radius: var(--r1); border: 1px solid var(--control); background: var(--surface); color: var(--text); min-height: 2.5rem; padding: 0 .9rem; }
 .chips button:hover, .plain:hover, .views button:hover { background: var(--hover); }
-.chips [aria-pressed=true], .views [aria-pressed=true] { background: var(--deep); border-color: var(--deep); color: #fff; }
+/* The pressed state wins over hover, so its white text never lands on the pale hover colour */
+.chips [aria-pressed=true], .views [aria-pressed=true], .chips [aria-pressed=true]:hover, .views [aria-pressed=true]:hover { background: var(--deep); border-color: var(--deep); color: #fff; }
 
 /* Skills */
 .filters { display: grid; grid-template-columns: 2fr repeat(4, 1fr) auto; gap: var(--s3); align-items: end; }

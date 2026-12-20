@@ -7,7 +7,7 @@ The AI projects and Claude skills I build, the official skills I use, and what w
 - **Dashboard:** [wxl0304.github.io/ai-skills-hub](https://wxl0304.github.io/ai-skills-hub/), built from `dashboard/`
 - **Data:** [`data/skills.public.json`](data/skills.public.json) and [`data/workflows.public.json`](data/workflows.public.json)
 - **Case studies:** [on the site](https://wxl0304.github.io/ai-skills-hub/projects/), or as text in [`docs/projects`](docs/projects)
-- **Demo:** [39 seconds, no sound](https://wxl0304.github.io/ai-skills-hub/projects/#tour)
+- **Demo:** [34 seconds, no sound](https://wxl0304.github.io/ai-skills-hub/#tour)
 
 ## Original skills
 

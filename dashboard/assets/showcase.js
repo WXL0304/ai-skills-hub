@@ -234,4 +234,11 @@ void main(){
     for (const c of cards) { c.classList.add("rise"); rise.observe(c); }
   }
   pick();
+
+  // Tour: one big button over the poster; the player's own controls take over once it runs
+  for (const b of $$(".bigplay")) {
+    const v = b.parentElement.querySelector("video");
+    b.addEventListener("click", () => { v.play(); v.focus(); });
+    v.addEventListener("play", () => { b.hidden = true; });
+  }
 })();

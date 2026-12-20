@@ -78,7 +78,14 @@ kbd { font: .78rem var(--font-code); padding: .05rem .35rem; border: 1px solid v
 .js .rise { opacity: 0; translate: 0 2.5rem; }
 .rise.in { opacity: 1; translate: 0 0; transition: opacity .8s ease, translate .9s cubic-bezier(.2, .8, .2, 1), transform .35s ease, border-color .3s; }
 
-.sx-tour { margin-top: var(--s7); }
+.sx-tour { margin: 0 0 var(--s7); }
+.sx-tour .film { position: relative; }
+.sx-tour figcaption { color: var(--muted); margin-top: var(--s3); }
+.bigplay { position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: .6rem; min-height: 4rem; padding: 0 1.6rem;
+  border: 0; border-radius: 999px; background: var(--link); color: #06211B; font: 600 1.1rem var(--font-head); cursor: pointer; box-shadow: 0 10px 30px rgba(0, 0, 0, .45); }
+.bigplay .icon { width: 1.4rem; height: 1.4rem; }
+.bigplay:hover { background: #7FD6BB; }
+html:not(.js) .bigplay { display: none; }
 .sx-tour video { border-radius: 18px; border: 1px solid var(--glass-line); }
 .sx-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s4); }
 .sx-cards li, .sx-strip li { padding: var(--s5); }

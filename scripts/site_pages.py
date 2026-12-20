@@ -215,10 +215,17 @@ def overview(p, d):
            f'<h1>{pixel.svg("XLWave Labs", "XLWave Labs", "pixel title")}<span class="tag" lang="en">Turning Ideas Into Intelligent Systems.</span></h1>'
            f'<p class="lede">{p.t(*POSITION)} {p.t("Every project shows what was tested.", "每个项目都写明测试了什么。")}</p>'
            f'{composer(p)}</div></section>']
+    tour = d["site"].get("tour")
+    if tour:   # first thing after the hero: the quickest way to see real output
+        out.append(f'<section class="sx-band" id="tour" data-sky="1"><div class="wrap"><figure class="sx-tour"><div class="film">'
+                   f'<video controls preload="none" playsinline width="1280" height="720" poster="{p.asset("media/tour.webp")}" data-event="demo/tour">'
+                   f'<source src="{p.asset("media/tour.mp4")}" type="video/mp4"></video>'
+                   f'<button type="button" class="bigplay"><span aria-hidden="true">▶</span><span>{p.t("Play the tour", "播放演示")}</span></button></div>'
+                   f'<figcaption>{p.v(tour, "text")}</figcaption></figure></div></section>')
     # Original and official skills are counted apart, so the official tools in use are never read as my own work.
     nums = [(s["active_workflows"], "projects", "个项目"), (s["custom_skills"], "original skills", "个原创技能"),
             (sum(a["source"] == "Custom" and a["test_status"] == "Verified" for a in d["skills"]), "of them verified by a real run", "个原创技能经实际运行验证"),
-            (s["total_skills"] - s["custom_skills"], "official skills and commands in use", "个在用的官方技能与命令")]
+            (s["total_skills"] - s["custom_skills"], "official skills in use", "个在用的官方技能")]
     out.append('<section class="sx-band" data-sky="1"><div class="wrap"><ul class="sx-stats">' + "".join(
         f'<li><span class="n">{pixel.svg(str(n), cls="pixel num", hidden=True)}<span class="sr">{n} </span></span><span class="l">{p.t(en, zh)}</span></li>' for n, en, zh in nums)
         + f'</ul><p class="sx-note">{p.t("Verified means a real run passed, not only automated tests.", "“经实际运行验证”指真实运行通过，而不只是自动测试。")} '
@@ -227,10 +234,6 @@ def overview(p, d):
         out.append(f'<div class="sx-head"><h2>{pixel.svg("Projects", p.t("Featured projects", "精选项目"), "pixel sub")}</h2>'
                    f'<p>{p.t("Real output, a measured result and the limits for each one.", "每个项目都有真实输出、实测结果和局限说明。")}</p>{more(p, "projects/", "All projects", "全部项目")}</div>'
                    '<div class="bento glassy">' + "".join(project_card(p, w) for w in cases) + "</div>")
-    tour = d["site"].get("tour")
-    if tour:
-        out.append(f'<figure class="sx-tour"><video controls preload="none" playsinline width="1280" height="720" poster="{p.asset("media/tour.webp")}" data-event="demo/tour">'
-                   f'<source src="{p.asset("media/tour.mp4")}" type="video/mp4"></video><figcaption>{p.v(tour, "text")}</figcaption></figure>')
     out.append("</div></section>")
     if caps:
         out.append(f'<section class="sx-caps" data-sky="1"><div class="wrap"><div class="sx-head"><h2>{pixel.svg("Focus", p.t("Capabilities", "能力方向"), "pixel sub")}</h2>'
