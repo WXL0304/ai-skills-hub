@@ -1,13 +1,13 @@
 # AI Skills Hub
 
-[![XLWave Labs. Turning Ideas Into Intelligent Systems.](dashboard/assets/og/home.png)](https://wxl0304.github.io/ai-skills-hub/)
+[![XLWave Labs. Turning Ideas Into Intelligent Systems.](dashboard/assets/og/home.png)](https://wxl0304.github.io/)
 
 The AI projects and Claude skills I build, the official skills I use, and what was tested, in one searchable dashboard.
 
-- **Dashboard:** [wxl0304.github.io/ai-skills-hub](https://wxl0304.github.io/ai-skills-hub/), built from `dashboard/`
+- **Dashboard:** [wxl0304.github.io](https://wxl0304.github.io/), built from `dashboard/`
 - **Data:** [`data/skills.public.json`](data/skills.public.json) and [`data/workflows.public.json`](data/workflows.public.json)
-- **Case studies:** [on the site](https://wxl0304.github.io/ai-skills-hub/projects/), or as text in [`docs/projects`](docs/projects)
-- **Demo:** [34 seconds, no sound](https://wxl0304.github.io/ai-skills-hub/#tour)
+- **Case studies:** [on the site](https://wxl0304.github.io/projects/), or as text in [`docs/projects`](docs/projects)
+- **Demo:** [34 seconds, no sound](https://wxl0304.github.io/#tour)
 
 ## Original skills
 

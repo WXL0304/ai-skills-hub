@@ -3,13 +3,17 @@
 Every page exists in English at / and in Chinese at /zh/. Text comes from the approved data files and is
 escaped on the way in. The pages work without JavaScript; app.js adds filters, copy buttons and the theme.
 """
+import csv
 import json
+import re
+from datetime import date
 from html import escape
 
 import pixel
 from common import REPO
 
 REPO_URL = "https://github.com/WXL0304/ai-skills-hub"
+SITE = "https://wxl0304.github.io/"   # this site; old links to it are written as links inside the site
 LAB = "XLWave Labs"
 NAV = [("", "Overview", "概览"), ("skills/", "Skills", "技能"), ("projects/", "Projects", "项目"), ("workflows/", "Workflows", "工作流"),
        ("research/", "Research", "研究"), ("activity/", "Activity", "动态"), ("about/", "About", "关于")]
@@ -51,6 +55,12 @@ class Page:
 
     def out(self, url, text, event="", cls=""):
         return f'<a{attr("class", cls)} href="{escape(url)}" rel="noopener"{attr("data-event", event)}>{text}</a>'
+
+    def link(self, url, text, event=""):
+        """A link from the data: outside addresses open as such, addresses on this site stay inside it (and in this language)."""
+        if url.startswith(SITE):
+            url = url[len(SITE):]
+        return self.out(url, text, event) if url.startswith("https://") else f'<a href="{escape(self.url(url))}">{text}</a>'
 
 
 # Small helpers
@@ -160,7 +170,7 @@ def activity(d):
 def feed(p, items, heading="h3"):
     def row(i):
         name = p.v(i, "name")
-        link = p.out(i["url"], name, "activity-out") if i["url"].startswith("https://") else f'<a href="{p.url(i["url"])}">{name}</a>'
+        link = p.link(i["url"], name, "activity-out")
         return (f'<li data-kind="{i["kind"]}">{when(i)}<span class="kind">{p.t(i["kind"])}</span>'
                 f'<div><{heading}>{link}</{heading}><p>{p.v(i, "text")}</p></div></li>')
     return '<ol class="feed">' + "".join(map(row, items)) + "</ol>"
@@ -168,7 +178,7 @@ def feed(p, items, heading="h3"):
 
 def knowledge(p, items):
     return '<ul class="notes">' + "".join(
-        f'<li><h3>{p.out(k["url"], p.v(k, "name"), "research-out")}</h3><p>{p.v(k, "summary")}</p>{when(k)}</li>' for k in items) + "</ul>"
+        f'<li><h3>{p.link(k["url"], p.v(k, "name"), "research-out")}</h3><p>{p.v(k, "summary")}</p>{when(k)}</li>' for k in items) + "</ul>"
 
 
 def roadmap(p, items):
@@ -209,12 +219,38 @@ def composer(p):
             f'<ul class="tries" aria-label="{p.t("Try a task", "试试这些任务")}">{chips}</ul>')
 
 
+def try_card(p, d):
+    """Recorded answers of the meeting copilot. Radio buttons and CSS switch them, so it works without JavaScript."""
+    k, lang = d["lab"]["try"], "zh" if p.zh else "en"
+    picks = "".join(f'<input type="radio" name="ask" id="ask{i}"{" checked" if i == 1 else ""}><label for="ask{i}">{escape(x["q"][lang])}</label>'
+                    for i, x in enumerate(k["items"], 1))
+    kinds = {"answer": ("Approved answer", "已批准的回答"), "fallback": ("Polite delay", "礼貌延后"), "silent": ("Stays silent", "保持安静"), "flaw": ("Right fact, clumsy wording", "事实对，措辞笨拙")}
+    answers = "".join(f'<p class="ans a{i} k-{x["kind"]}"><span class="kind">{p.t(*kinds[x["kind"]])}</span>{escape(x["a"][lang])}</p>' for i, x in enumerate(k["items"], 1))
+    return (f'<section class="sx-band" id="try" data-sky="1"><div class="wrap"><div class="try glass"><h2>{escape(k["title"][lang])}</h2>'
+            f'<fieldset><legend>{escape(k["label"][lang])}</legend><div class="picks">{picks}</div></fieldset>'
+            f'<div class="answers" aria-live="polite">{answers}</div><p class="try-note">{escape(k["caption"][lang])} <a href="{p.url(k["url"])}">{escape(k["more"][lang])}</a></p></div></div></section>')
+
+
+def carbon_band(p, d):
+    k = d["lab"]["carbon"]
+    note = k["notes"][0]
+    url = p.url(f'carbon/{note["slug"]}/')
+    figs = k["figures"] if not p.zh else [{**f, **z} for f, z in zip(k["figures"], k["figures_zh"])]
+    cells = "".join(f'<div><strong>{escape(f["value"])}</strong><span>{escape(f["label"])}</span>'
+                    f'<a href="{url}#{f["source"]}">{p.t("Source", "来源")}: {escape(f["by"])} [{f["source"]}]</a></div>' for f in figs)
+    title = p.t(note["title"], note.get("title_zh"))
+    return (f'<section class="sx-carbon" id="carbon" data-sky="1"><div class="wrap"><p class="kicker">{p.t(k["name"], k["name_zh"])}</p>'
+            f'<h2><a href="{url}">{title}</a></h2><div class="figs">{cells}</div><p class="fine">{p.t(k["figures_note"], k["figures_note_zh"])}</p>'
+            f'<p class="actions"><a class="button" href="{url}">{p.t("Read the note", "阅读笔记（英文）")}</a>'
+            f'<a class="button quiet" href="{p.url("research/")}">{p.t("All research", "全部研究")}</a></p></div></section>')
+
+
 def overview(p, d):
     cases, caps, ids, s = d["cases"], d["site"].get("capabilities", []), capability_ids(d), d["stats"]
     out = [f'<section class="sx-hero" data-sky="0"><div class="wrap">'
            f'<h1>{pixel.svg("XLWave Labs", "XLWave Labs", "pixel title")}<span class="tag" lang="en">Turning Ideas Into Intelligent Systems.</span></h1>'
            f'<p class="lede">{p.t(*POSITION)} {p.t("Every project shows what was tested.", "每个项目都写明测试了什么。")}</p>'
-           f'{composer(p)}</div></section>']
+           f'{composer(p)}</div></section>', try_card(p, d)]
     tour = d["site"].get("tour")
     if tour:   # first thing after the hero: the quickest way to see real output
         out.append(f'<section class="sx-band" id="tour" data-sky="1"><div class="wrap"><figure class="sx-tour"><div class="film">'
@@ -235,6 +271,7 @@ def overview(p, d):
                    f'<p>{p.t("Real output, a measured result and the limits for each one.", "每个项目都有真实输出、实测结果和局限说明。")}</p>{more(p, "projects/", "All projects", "全部项目")}</div>'
                    '<div class="bento glassy">' + "".join(project_card(p, w) for w in cases) + "</div>")
     out.append("</div></section>")
+    out.append(carbon_band(p, d))
     if caps:
         out.append(f'<section class="sx-caps" data-sky="1"><div class="wrap"><div class="sx-head"><h2>{pixel.svg("Focus", p.t("Capabilities", "能力方向"), "pixel sub")}</h2>'
                    f'<p>{p.t("Where the work is, and how much of it there is. A project or skill can count in more than one area.", "工作集中在哪些方向，各有多少积累。同一个项目或技能可能计入多个方向。")}</p></div><ul class="sx-cards">' + "".join(
@@ -246,7 +283,7 @@ def overview(p, d):
     recent = sorted(recent.values(), key=lambda x: x["date"], reverse=True)
     recent += [a for a in every if a not in recent][:6 - len(recent)]
     cards = "".join(f'<li class="glass">{when(i)}<span class="kind">{p.t(i["kind"])}</span><h3>'
-                    + (p.out(i["url"], p.v(i, "name"), "activity-out") if i["url"].startswith("https://") else f'<a href="{p.url(i["url"])}">{p.v(i, "name")}</a>')
+                    + p.link(i["url"], p.v(i, "name"), "activity-out")
                     + f'</h3><p>{p.v(i, "text")}</p></li>' for i in recent)
     out.append(f'<section class="sx-proof" data-sky="2"><div class="wrap"><div class="sx-head"><h2>{pixel.svg("Proof", p.t("Evidence", "证据"), "pixel sub")}</h2>'
                f'<p>{p.t("Dated releases, test runs and notes. Nothing here is a plan.", "带日期的版本、测试和笔记，这里没有计划中的内容。")}</p>{more(p, "activity/", "All activity", "全部动态")}</div>'
@@ -611,7 +648,10 @@ def activity_page(p, d):
 
 
 def about_page(p, d):
-    contact = "".join(f'<li>{p.out(x["url"], p.v(x, "name"), "contact-out")}</li>' for x in d["site"].get("links", []))
+    contact = "".join(f'<li>{p.out(x["url"], p.v(x, "name"), "contact-out")}</li>' for x in d["site"].get("links", []) if not x["url"].startswith(SITE))
+    lang, lab = ("zh" if p.zh else "en"), d["lab"]
+    background = "".join(f'<h3>{title}</h3><ul class="cv">' + "".join(f'<li><strong>{escape(x["name"][lang])}</strong><span>{escape(x["text"][lang])}</span></li>' for x in lab[key]) + "</ul>"
+                         for key, title in (("experience", p.t("Experience", "工作经历")), ("education", p.t("Education", "教育背景")), ("certifications", p.t("Certifications", "证书"))) if lab.get(key))
     rules = "".join(f"<li>{p.t(en, zh)}</li>" for en, zh in (
         ("Private and public data are stored apart. Only reviewed files reach this site.", "私有数据与公开数据分开存放，只有审核过的文件才会进入本站。"),
         ("Every public record is approved by its exact wording. An edit needs a new approval.", "每条公开记录都按准确文字批准，修改后需要重新批准。"),
@@ -626,7 +666,70 @@ def about_page(p, d):
     commenting = p.t(" Comments load from giscus.app and GitHub only after you choose to show them.", "只有在你点击显示评论后，页面才会连接 giscus.app 和 GitHub。") if (d.get("comments") or {}).get("category_id") or d["preview"] else ""
     return (f'<div class="wrap">{intro(p.t("About XLWave Labs", "关于 XLWave Labs"), p.t(*POSITION))}<div class="prose"><p>{bio}</p>'
             f'<h2>{p.t("How it is reviewed", "如何审核")}</h2><ul>{rules}</ul><h2>{p.t("Built with AI", "使用 AI 开发")}</h2><p>{built}</p>'
+            f'<h2 id="background">{p.t("Background", "背景")}</h2>{background}'
             f'<h2>{p.t("Privacy", "隐私")}</h2><p>{privacy}{commenting}</p><h2 id="contact">{p.t("Contact", "联系方式")}</h2><ul class="links">{contact}</ul></div></div>')
+
+
+# Research notes written in Markdown: content/carbon/<slug>/README.md, with the sources table evidence.csv beside it
+
+def long_date(p, iso):
+    d = date.fromisoformat(iso)
+    return f"{d.year} 年 {d.month} 月 {d.day} 日" if p.zh else f"{d.day} {d:%B %Y}"
+
+
+def inline(text, sources):
+    """Escape a line of Markdown, then add bold, links and [E1]-style source links."""
+    out = escape(text, quote=False)
+    out = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", out)
+    out = re.sub(r"\[([^\]]+)\]\((https://[^)\s]+)\)", r'<a href="\2">\1</a>', out)
+    return re.sub(r"\[(E\d+)\]", lambda m: f'<a class="cite" href="#{m[1]}">[{m[1]}]</a>' if m[1] in sources else m[0], out)
+
+
+def markdown(text, sources):
+    """Enough Markdown for a note: ## headings, paragraphs and - lists. The # title and dateline are left out (the page writes them)."""
+    html, para, items = [], [], []
+
+    def flush():
+        if para:
+            html.append(f"<p>{inline(' '.join(para), sources)}</p>")
+            para.clear()
+        if items:
+            html.append("<ul>" + "".join(f"<li>{inline(i, sources)}</li>" for i in items) + "</ul>")
+            items.clear()
+    lines = text.splitlines()
+    for line in lines[next(i for i, x in enumerate(lines) if x.startswith("## ")):]:
+        if line.startswith("## "):
+            flush()
+            html.append(f"<h2>{inline(line[3:], sources)}</h2>")
+        elif line.startswith("- "):
+            if para:
+                flush()
+            items.append(line[2:])
+        elif not line.strip():
+            flush()
+        else:
+            para.append(line.strip())
+    flush()
+    return "".join(html)
+
+
+def note_page(p, d, n):
+    k, folder = d["lab"]["carbon"], REPO / "content" / "carbon" / n["slug"]
+    with open(folder / "evidence.csv", encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    sources = {r["id"] for r in rows}
+    table = "".join(f'<tr id="{escape(r["id"])}"><th scope="row">{escape(r["id"])}</th><td>{escape(r["claim"])}</td><td>{escape(r["as_of"])}</td>'
+                    f'<td>{p.out(r["url"], escape(r["source"]), "source-out")}</td><td>{escape(r["confidence"])}</td></tr>' for r in rows if r["url"].startswith("https://"))
+    head = "".join(f'<th scope="col">{h}</th>' for h in ("ID", "Claim", "As of", "Source", "Confidence"))
+    english = f'<p class="caption">{p.t("", "本文只有英文版。")}</p>' if p.zh else ""
+    return (f'<div class="wrap note"><p class="crumb"><a href="{p.url("research/")}">{p.t("Research", "研究")}</a> / {p.t(k["name"], k["name_zh"])}</p>'
+            f'<article lang="en"><h1>{escape(n["title"])}</h1>{english}'
+            f'<p class="meta">Research note. Published <time datetime="{n["published"]}">{long_date(Page("en", "", "", ""), n["published"])}</time>. '
+            f'Sources checked {long_date(Page("en", "", "", ""), n["checked"])}.</p><p class="disclaimer">{escape(k["disclaimer"])}</p>'
+            f'{markdown((folder / "README.md").read_text(encoding="utf-8"), sources)}'
+            f'<h2 id="sources">Sources</h2><div class="scroll" tabindex="0" role="region" aria-label="Sources"><table><thead><tr>{head}</tr></thead><tbody>{table}</tbody></table></div>'
+            f'<p>Source files: {p.out(n["source"], "the note and its sources table on GitHub", "github/note")}.</p></article>'
+            f'<p class="next"><a href="{p.url("research/")}">{p.t("All research", "全部研究")}</a> · <a href="{p.url("about/")}#contact">{p.t("Contact", "联系方式")}</a></p></div>')
 
 
 # The document around every page
@@ -642,7 +745,10 @@ def page_list(d):
            ("workflows/", titles("Workflows", "工作流"), ("Step-by-step diagrams of AI workflows, from input to output, with the points where a person decides.", "AI 工作流从输入到输出的分步图解，以及由人决定的环节。"), workflows_page, "home"),
            ("research/", titles("Research", "研究"), ("Sourced research notes, repeatable AI experiments and the test evidence behind each skill.", "附来源的研究笔记、可重复的 AI 实验，以及每个技能的测试证据。"), research_page, "home"),
            ("activity/", titles("Activity", "动态"), ("Dated releases, test results, skills, research notes and milestones, plus the roadmap.", "带日期的版本、测试结果、技能、研究笔记和里程碑，以及路线图。"), activity_page, "home"),
-           ("about/", titles("About", "关于"), ("Who runs XLWave Labs, how the work is reviewed and how to get in touch.", "XLWave Labs 由谁运营、如何审核内容，以及联系方式。"), about_page, "home")]
+           ("about/", titles("About", "关于"), ("Who runs XLWave Labs, their background, how the work is reviewed and how to get in touch.", "XLWave Labs 由谁运营、个人背景、如何审核内容，以及联系方式。"), about_page, "home")]
+    for n in d["lab"]["carbon"]["notes"]:
+        out.append((f'carbon/{n["slug"]}/', (f'{n["title"]} | {LAB}', f'{n.get("title_zh") or n["title"]} | {LAB}'), (n["summary"], n.get("summary_zh") or n["summary"]),
+                    lambda p, d, n=n: note_page(p, d, n), "home"))
     for w in d["cases"]:
         out.append((f"projects/{slug(w)}/", titles(w["name"], w.get("name_zh") or w["name"]), (w["description"], w.get("description_zh") or w["description"]),
                     lambda p, d, w=w: project_page(p, d, w), slug(w)))
@@ -670,7 +776,6 @@ def render(d, page, lang, base, version, analytics=""):
     t, s = escape(title[i]), escape(desc[i])
     other = p.root + path if p.zh else p.home + "zh/" + path
     nav = "".join(f'<a href="{p.url(u)}"{attr("aria-current", "page" if path == u else "true" if u and path.startswith(u) else "")}>{p.t(en, zh)}</a>' for u, en, zh in NAV)
-    nav += f'<a href="https://wxl0304.github.io/{"zh/" if p.zh else ""}">{p.t("Website", "个人网站")}</a>'
     content = body(p, d)
     showcase = "" if path else f'<link rel="stylesheet" href="{p.asset("showcase.css")}">\n<script src="{p.asset("showcase.js")}" defer></script>\n'
     if any(path == f"projects/{n}/" for n in STUDIO):
@@ -721,6 +826,7 @@ def render(d, page, lang, base, version, analytics=""):
 """
 
 
-def sitemap(base, paths, updated):
+def sitemap(base, paths, updated, single=()):
     urls = "".join(f"<url><loc>{base}/{z}{x}</loc><lastmod>{updated}</lastmod></url>\n" for x in paths for z in ("", "zh/"))
+    urls += "".join(f"<url><loc>{base}/{x}</loc></url>\n" for x in single)   # pages in one language only
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n'

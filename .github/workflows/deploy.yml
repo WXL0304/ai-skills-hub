@@ -27,10 +27,13 @@ jobs:
       - run: python scripts/generate_dashboard.py
       - run: python scripts/site_check.py
       - run: node tests/browser/quality.mjs
+      # The site itself is served at wxl0304.github.io and built there from this repository (see HUB_VERSION in that repository).
+      # This repository's own address, /ai-skills-hub/, only forwards old links.
+      - run: python scripts/redirects.py
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: dist
+          path: redirects
   deploy:
     needs: build
     runs-on: ubuntu-latest

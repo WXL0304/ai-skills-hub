@@ -456,3 +456,24 @@ html:not(.js) .wb { grid-template-columns: 1fr; }
 html:not(.js) .wb-bar .search { display: none; }
 .wb .skills > [hidden] { display: none !important; }
 .cards > [hidden], .compare tr[hidden] { display: none !important; }
+
+/* About: background as a quiet list */
+.cv, .prose .cv { list-style: none; padding: 0; margin-bottom: var(--s4); }
+.prose h2 + h3, .prose .cv + h3 { margin-top: var(--s4); }
+.cv li { display: flex; flex-direction: column; padding-block: var(--s2); border-top: 1px solid var(--line); }
+.cv span { color: var(--muted); font-size: .95rem; }
+
+/* Research notes */
+.note article { max-width: 46rem; }
+.note .meta, .note .disclaimer { color: var(--muted); font-size: .95rem; }
+.note .disclaimer { border-left: 3px solid var(--line); padding-left: var(--s3); }
+.note article h2 { margin-top: var(--s6); }
+.note .cite { white-space: nowrap; }
+.note table { font-size: .92rem; }
+.note tr:target { background: var(--hover); }
+.note .next { margin-top: var(--s6); }
+.note .crumb a { color: var(--link); }
+.note .crumb { margin: var(--s5) 0 var(--s4); }
+.note article h1 { font-size: clamp(2rem, 4.5vw, 3rem); margin-bottom: var(--s3); }
+.note article ul { list-style: disc; padding-left: 1.25rem; }
+.note article li { margin-bottom: var(--s2); }

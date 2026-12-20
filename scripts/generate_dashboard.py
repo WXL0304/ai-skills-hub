@@ -44,20 +44,22 @@ def build(data, out):
     for name, value in public.items():
         write(out / "data" / name, dumps(value))
     shutil.copytree(REPO / "dashboard" / "assets", out / "assets")
+    shutil.copytree(REPO / "dashboard" / "demos", out / "demos")
     version = sha("".join(sha(f.read_bytes()) for f in sorted((out / "assets").rglob("*")) if f.is_file()))[:10]
     releases, site = public["releases.json"], public["site.json"]
     order = site.get("featured", [])
     cases = sorted((w for w in workflows["assets"] if w.get("project")), key=lambda w: order.index(w["id"]) if w["id"] in order else len(order))
     d = {"skills": skills["assets"], "workflows": workflows["assets"], "cases": cases, "site": site, "releases": releases, "comments": config.get("comments"), "counting": bool(config["analytics_endpoint"]),
-         "evaluations": public["evaluations.json"]["results"], "changelog": public["changelog.json"], "categories": public["categories.json"]["categories"],
+         "evaluations": public["evaluations.json"]["results"], "lab": load(REPO / "content" / "lab.json"), "changelog": public["changelog.json"], "categories": public["categories.json"]["categories"],
          "preview": skills["preview"] or workflows["preview"], "stats": stats(skills["assets"] + workflows["assets"]),
          "updated": max([skills["updated"], workflows["updated"]] + [r["date"] for r in releases])}
     pages = site_pages.page_list(d)
     for page in pages:
         for lang, folder in (("en", out), ("zh", out / "zh")):
             write(folder / page[0] / "index.html", site_pages.render(d, page, lang, config["base_url"], version, config["analytics_endpoint"]))
-    write(out / "sitemap.xml", site_pages.sitemap(config["base_url"], [p[0] for p in pages], d["updated"]))
+    write(out / "sitemap.xml", site_pages.sitemap(config["base_url"], [p[0] for p in pages], d["updated"], ["demos/explainer.html"]))
     shutil.copyfile(REPO / "dashboard" / "404.html", out / "404.html")
+    write(out / "robots.txt", f"User-agent: *\nAllow: /\nSitemap: {config['base_url']}/sitemap.xml\n")
     return out
 
 

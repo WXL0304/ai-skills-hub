@@ -52,4 +52,4 @@ Partially Tested. 2026-12-15: every stage ran on real data, including two approv
 
 Repository: <https://github.com/WXL0304/ai-skills-hub>
 
-Demo: <https://wxl0304.github.io/ai-skills-hub/>
+Demo: <https://wxl0304.github.io/>

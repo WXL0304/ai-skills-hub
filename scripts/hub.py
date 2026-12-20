@@ -35,7 +35,7 @@ import validate_inventory
 from common import DATA, REPO, load, private_dir, save_if_changed, sha, utf8_stdout
 
 PUBLISHED = ["README.md", "LICENSE", "CHANGELOG.md", ".gitignore", "config.example.json", "data", "skills",
-             "docs", "SECURITY.md", "scripts", "dashboard", "tests", ".github"]
+             "docs", "content", "SECURITY.md", "scripts", "dashboard", "tests", ".github"]
 
 
 def git(*args, check=True):
@@ -188,6 +188,27 @@ def publish(confirm, message=None):
     git("commit", "-m", message or f"Update public skills data ({total} skills)")
     git("push", "-u", "origin", "HEAD")
     print("Pushed. GitHub Actions validates the data and deploys the site.")
+    point_site()
+
+
+SITE_REPO = REPO.parent / "wxl0304.github.io"   # a clone of the repository that serves wxl0304.github.io
+
+
+def point_site():
+    """The root site is built from this repository at the commit named in the site repository's HUB_VERSION. Move it to HEAD."""
+    head = git("rev-parse", "HEAD")
+    if not (SITE_REPO / ".git").is_dir():
+        sys.exit(f"Clone https://github.com/WXL0304/wxl0304.github.io to {SITE_REPO}, then run publish --confirm again to update the site.")
+    site = lambda *a: subprocess.run(["git", "-C", str(SITE_REPO), *a], capture_output=True, text=True, encoding="utf-8", check=True).stdout.strip()
+    site("pull", "--ff-only", "-q")
+    (SITE_REPO / "HUB_VERSION").write_text(head + "\n", encoding="utf-8", newline="\n")
+    if not site("status", "--porcelain"):
+        print("wxl0304.github.io already builds this version.")
+        return
+    site("add", "HUB_VERSION")
+    site("commit", "-m", f"Build ai-skills-hub {head[:7]}")
+    site("push", "-q", "origin", "HEAD")
+    print("wxl0304.github.io will rebuild from this version in a few minutes.")
 
 
 def main():

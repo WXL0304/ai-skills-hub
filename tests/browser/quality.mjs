@@ -10,7 +10,7 @@ import { extname, join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { launch } from "./browser.mjs";
 
-const args = process.argv.slice(2), root = args.find((a) => !a.startsWith("--")) || "dist", BASE = "/ai-skills-hub/";
+const args = process.argv.slice(2), root = args.find((a) => !a.startsWith("--")) || "dist", BASE = "/";
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".webp": "image/webp", ".png": "image/png", ".woff2": "font/woff2", ".mp4": "video/mp4", ".json": "application/json", ".xml": "text/xml" };
 
 const server = http.createServer(async (req, res) => {
@@ -26,7 +26,7 @@ const server = http.createServer(async (req, res) => {
 }).listen(0);
 await new Promise((r) => server.on("listening", r));
 const site = `http://127.0.0.1:${server.address().port}${BASE}`;
-const pages = [...readFileSync(join(root, "sitemap.xml"), "utf8").matchAll(/<loc>.*?\/ai-skills-hub\/(.*?)<\/loc>/g)].map((m) => m[1]);
+const pages = [...readFileSync(join(root, "sitemap.xml"), "utf8").matchAll(/<loc>https?:\/\/[^/]+\/(.*?)<\/loc>/g)].map((m) => m[1]);
 const failures = [], ok = (test, name) => { if (!test) { failures.push(name); console.log("FAIL", name); } };
 const browser = await launch();
 const on = async (options, path, work, settle = 250) => { const p = await browser.page(options); try { await p.goto(site + path, settle); await work(p); } finally { await p.close(); } };

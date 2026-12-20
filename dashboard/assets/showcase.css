@@ -121,3 +121,37 @@ html:not(.js) .bigplay { display: none; }
   .showcase *, .showcase *::after { animation: none !important; transition: none !important; }
   .glassy .project, .glass { transform: none; }
 }
+
+/* Try it: the meeting copilot's recorded answers. Radio buttons and :has() switch them; without :has() all answers show. */
+.try { max-width: 52rem; margin: 0 auto var(--s7); padding: var(--s6); }
+.try h2 { font-size: clamp(1.3rem, 2.6vw, 1.7rem); margin-bottom: var(--s3); color: #fff; }
+.try fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.try legend { color: var(--muted); font-size: .95rem; margin-bottom: var(--s2); padding: 0; }
+.picks { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.picks input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.picks label { cursor: pointer; display: inline-flex; align-items: center; min-height: 2.6rem; padding: 0 .95rem; border: 1px solid var(--glass-line); border-radius: 999px; background: rgba(16, 28, 44, .45); color: #E8EDF3; }
+.picks label:hover { border-color: var(--link); }
+.picks input:checked + label { background: var(--link); border-color: var(--link); color: #06211B; font-weight: 600; }
+.picks input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: 2px; }
+.answers { margin-top: var(--s4); min-height: 7rem; }
+.ans { display: none; margin: 0; padding: var(--s4) var(--s5); border-radius: 18px 18px 18px 6px; background: #F5F2EB; color: #0D1726; font-size: 1.05rem; }
+.ans .kind { display: block; font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #226B57; margin-bottom: var(--s1); }
+.ans.k-fallback { background: #173D38; color: #fff; } .ans.k-fallback .kind { color: var(--link); }
+.ans.k-silent { background: none; color: var(--muted); border: 2px dashed var(--glass-line); font-style: italic; } .ans.k-silent .kind { color: var(--muted); font-style: normal; }
+.ans.k-flaw .kind { color: #8A5A00; }
+.try:has(#ask1:checked) .a1, .try:has(#ask2:checked) .a2, .try:has(#ask3:checked) .a3, .try:has(#ask4:checked) .a4, .try:has(#ask5:checked) .a5, .try:has(#ask6:checked) .a6 { display: block; }
+@supports not selector(:has(a)) { .ans { display: block; margin-bottom: var(--s2); } }
+.try .try-note { font-size: .92rem; color: var(--muted); margin: var(--s4) 0 0; }
+
+/* Carbon notes: a deep green band with the two figures that carry the note */
+.sx-carbon { background: rgba(23, 61, 56, .88); border-block: 1px solid rgba(95, 194, 164, .25); padding-block: var(--s8); margin-bottom: var(--s8); }
+.sx-carbon .kicker { color: var(--link); font: 600 1rem var(--font-head); letter-spacing: .04em; text-transform: uppercase; margin-bottom: var(--s2); }
+.sx-carbon h2 { font-size: clamp(1.5rem, 3.2vw, 2.2rem); max-width: 30em; }
+.sx-carbon h2 a { color: #fff; text-decoration: none; } .sx-carbon h2 a:hover { text-decoration: underline; }
+.figs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5) var(--s7); margin: var(--s6) 0 var(--s4); }
+.figs div { border-top: 2px solid var(--link); padding-top: var(--s4); display: flex; flex-direction: column; gap: var(--s1); }
+.figs strong { font: 600 clamp(2rem, 5vw, 3.4rem)/1.05 var(--font-head); color: #fff; }
+.figs span { color: #C9DAD5; }
+.figs a, .sx-carbon .fine { color: #C9DAD5; font-size: .95rem; }
+.sx-carbon .actions { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s5); }
+@media (max-width: 50rem) { .figs { grid-template-columns: 1fr; } .try { padding: var(--s5); } }
