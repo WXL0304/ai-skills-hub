@@ -12,7 +12,8 @@ body.showcase {
 
 /* Header: clear over the sky, frosted once the page moves */
 .showcase header { background: transparent; transition: background-color .3s, box-shadow .3s; }
-.showcase header.scrolled, html:not(.js) .showcase header { background: rgba(10, 18, 30, .72); backdrop-filter: blur(16px) saturate(140%); box-shadow: 0 1px 0 var(--glass-line); }
+/* Solid once scrolled, so text never shows through the menu */
+.showcase header.scrolled, html:not(.js) .showcase header, .showcase header:has(.menu[open]) { background: var(--ink); box-shadow: 0 1px 0 var(--glass-line), 0 6px 16px rgba(0, 0, 0, .3); }
 .showcase nav a:hover, .showcase .tools a:hover, .showcase .tools button:hover { background: rgba(255, 255, 255, .08); }
 
 .showcase #theme { display: none; }   /* the showcase is always dark */
@@ -44,6 +45,7 @@ body.showcase {
 .composer.ready .send { animation: breathe 2.4s ease-in-out infinite; }
 @keyframes breathe { 50% { box-shadow: 0 0 0 8px var(--glow); } }
 .hint { grid-column: 1 / -1; color: var(--muted); font-size: .85rem; }
+.hint kbd { margin-right: .4em; }
 kbd { font: .78rem var(--font-code); padding: .05rem .35rem; border: 1px solid var(--glass-line); border-radius: 5px; }
 .tries { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s2); max-width: 50rem; margin: var(--s4) auto 0; }
 .tries a { display: inline-flex; align-items: center; min-height: 2.6rem; padding: 0 .95rem; border-radius: 999px; border: 1px solid var(--glass-line); background: rgba(16, 28, 44, .45);
@@ -56,10 +58,12 @@ kbd { font: .78rem var(--font-code); padding: .05rem .35rem; border: 1px solid v
 .sx-head .sub { height: clamp(2.2rem, 4.5vw, 3.2rem); width: auto; }
 .sx-head p { color: var(--muted); padding-bottom: .3rem; }
 .sx-head .more { padding-bottom: .3rem; }
-.sx-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s5); margin-bottom: var(--s9); }
-.sx-stats div { display: flex; flex-direction: column-reverse; gap: var(--s3); padding: var(--s5); border-top: 1px solid var(--glass-line); }
+.sx-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s5); margin: 0 0 var(--s3); padding: 0; list-style: none; }
+.sx-stats li { display: flex; flex-direction: column; gap: var(--s3); padding: var(--s5); border-top: 1px solid var(--glass-line); }
+.sx-stats .n { display: flex; }
+.sx-note { color: var(--muted); margin-bottom: var(--s9); }
 .sx-stats .num { height: 3.4rem; width: auto; align-self: flex-start; }
-.sx-stats dt { color: var(--muted); }
+.sx-stats .l { color: var(--muted); }
 
 /* Glass */
 .glassy .project, .glass { position: relative; background: var(--surface); backdrop-filter: blur(16px) saturate(140%); border: 1px solid var(--glass-line); border-radius: 18px;

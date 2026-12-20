@@ -13,7 +13,7 @@ REPO_URL = "https://github.com/WXL0304/ai-skills-hub"
 LAB = "XLWave Labs"
 NAV = [("", "Overview", "概览"), ("skills/", "Skills", "技能"), ("projects/", "Projects", "项目"), ("workflows/", "Workflows", "工作流"),
        ("research/", "Research", "研究"), ("activity/", "Activity", "动态"), ("about/", "About", "关于")]
-POSITION = ("AI Automation, Business Intelligence, Project Management, and Applied AI Research.", "AI 自动化、商业智能、项目管理与应用型 AI 研究。")
+POSITION = ("AI Automation, Project Management, and Applied AI Research.", "AI 自动化、项目管理与应用型 AI 研究。")
 ZH = {
     "Working prototype": "可运行原型", "Released": "已发布", "In development": "开发中", "Planned": "计划中", "Archived": "已归档", "Next": "下一步", "On hold": "暂缓",
     "Verified": "已验证", "Partially Tested": "部分测试", "Untested": "未测试", "Failed": "失败", "Blocked": "受阻",
@@ -181,12 +181,6 @@ def flow(p, steps, label):
 
 # Overview
 
-def stats_strip(p, s):
-    items = [(s["active_workflows"], "projects", "个项目"), (s["custom_skills"], "original skills", "个原创技能"),
-             (s["verified_skills"], "skills verified by a real run", "个技能经实际运行验证"), (s["total_skills"], "total, with official skills", "个技能总数，含官方技能")]
-    return '<dl class="stats">' + "".join(f"<div><dt>{p.t(en, zh)}</dt><dd>{n}</dd></div>" for n, en, zh in items) + "</dl>"
-
-
 def project_card(p, w, caps="", level="h3", shot_no=0):
     pr, link = w["project"], p.url(f"projects/{slug(w)}/")
     shot = f'<a class="shot" href="{link}" tabindex="-1" aria-hidden="true">{picture(p, pr["media"][min(shot_no, len(pr["media"]) - 1)], alt="")}</a>' if pr.get("media") else ""
@@ -221,10 +215,14 @@ def overview(p, d):
            f'<h1>{pixel.svg("XLWave Labs", "XLWave Labs", "pixel title")}<span class="tag" lang="en">Turning Ideas Into Intelligent Systems.</span></h1>'
            f'<p class="lede">{p.t(*POSITION)} {p.t("Every project shows what was tested.", "每个项目都写明测试了什么。")}</p>'
            f'{composer(p)}</div></section>']
+    # Original and official skills are counted apart, so the official tools in use are never read as my own work.
     nums = [(s["active_workflows"], "projects", "个项目"), (s["custom_skills"], "original skills", "个原创技能"),
-            (s["verified_skills"], "verified by a real run", "个经实际运行验证"), (s["total_skills"], "skills and commands in use", "个在用技能与命令")]
-    out.append('<section class="sx-band" data-sky="1"><div class="wrap"><dl class="sx-stats">' + "".join(
-        f'<div><dt>{p.t(en, zh)}</dt><dd>{pixel.svg(str(n), str(n), "pixel num")}</dd></div>' for n, en, zh in nums) + "</dl>")
+            (sum(a["source"] == "Custom" and a["test_status"] == "Verified" for a in d["skills"]), "of them verified by a real run", "个原创技能经实际运行验证"),
+            (s["total_skills"] - s["custom_skills"], "official skills and commands in use", "个在用的官方技能与命令")]
+    out.append('<section class="sx-band" data-sky="1"><div class="wrap"><ul class="sx-stats">' + "".join(
+        f'<li><span class="n">{pixel.svg(str(n), cls="pixel num", hidden=True)}<span class="sr">{n} </span></span><span class="l">{p.t(en, zh)}</span></li>' for n, en, zh in nums)
+        + f'</ul><p class="sx-note">{p.t("Verified means a real run passed, not only automated tests.", "“经实际运行验证”指真实运行通过，而不只是自动测试。")} '
+        f'<a href="{p.url("research/")}#evaluation">{p.t("What each run covered", "每次运行覆盖了什么")}</a></p>')
     if cases:
         out.append(f'<div class="sx-head"><h2>{pixel.svg("Projects", p.t("Featured projects", "精选项目"), "pixel sub")}</h2>'
                    f'<p>{p.t("Real output, a measured result and the limits for each one.", "每个项目都有真实输出、实测结果和局限说明。")}</p>{more(p, "projects/", "All projects", "全部项目")}</div>'
@@ -236,7 +234,7 @@ def overview(p, d):
     out.append("</div></section>")
     if caps:
         out.append(f'<section class="sx-caps" data-sky="1"><div class="wrap"><div class="sx-head"><h2>{pixel.svg("Focus", p.t("Capabilities", "能力方向"), "pixel sub")}</h2>'
-                   f'<p>{p.t("Where the work is, and how much of it there is.", "工作集中在哪些方向，各有多少积累。")}</p></div><ul class="sx-cards">' + "".join(
+                   f'<p>{p.t("Where the work is, and how much of it there is. A project or skill can count in more than one area.", "工作集中在哪些方向，各有多少积累。同一个项目或技能可能计入多个方向。")}</p></div><ul class="sx-cards">' + "".join(
                        f'<li class="glass"><h3><a href="{p.url("projects/")}#{ids[c["name"]]}">{p.v(c, "name")}</a></h3><p>{p.v(c, "summary")}</p>'
                        f'<p class="num">{count(p, len(c["projects"]), "project", "个项目")} · {count(p, len(c["skills"]), "skill", "个技能")}</p></li>' for c in caps) + "</ul></div></section>")
     every, recent = activity(d), {}
@@ -544,8 +542,12 @@ def project_page(p, d, w):
     else:
         top = (f'<div class="casehero"><div class="wrap"><p class="crumb"><a href="{p.url("projects/")}">{p.t("Projects", "项目")}</a></p>'
                f'<div><div>{status(p, pr.get("status", "In development"))}<h1>{p.v(w, "name")}</h1><p>{p.v(w, "description")}</p>{buttons}</div>{hero}</div></div></div>')
+    later = d["cases"][(d["cases"].index(w) + 1) % len(d["cases"])]
+    ending = (f'<nav class="next" aria-label="{p.t("More", "更多")}"><a href="{p.url("projects/")}">{p.t("All projects", "全部项目")}</a>'
+              f'<a href="{p.url(f"projects/{slug(later)}/")}">{p.t("Next", "下一个")}: {p.v(later, "name")}</a>'
+              f'<a href="{p.url("about/")}#contact">{p.t("Get in touch", "联系我")}</a></nav>')
     return (top +
-            f'<div class="wrap case"><aside><dl>{"".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in facts)}</dl>{contents}</aside><div{attr("class", "story" if contents else "")}>{body}{comments(p, d, name) if contents else ""}</div></div>')
+            f'<div class="wrap case"><aside><dl>{"".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in facts)}</dl>{contents}</aside><div{attr("class", "story" if contents else "")}>{body}{comments(p, d, name) if contents else ""}{ending}</div></div>')
 
 
 # Workflows, research, activity, about
@@ -621,7 +623,7 @@ def about_page(p, d):
     commenting = p.t(" Comments load from giscus.app and GitHub only after you choose to show them.", "只有在你点击显示评论后，页面才会连接 giscus.app 和 GitHub。") if (d.get("comments") or {}).get("category_id") or d["preview"] else ""
     return (f'<div class="wrap">{intro(p.t("About XLWave Labs", "关于 XLWave Labs"), p.t(*POSITION))}<div class="prose"><p>{bio}</p>'
             f'<h2>{p.t("How it is reviewed", "如何审核")}</h2><ul>{rules}</ul><h2>{p.t("Built with AI", "使用 AI 开发")}</h2><p>{built}</p>'
-            f'<h2>{p.t("Privacy", "隐私")}</h2><p>{privacy}{commenting}</p><h2>{p.t("Contact", "联系方式")}</h2><ul class="links">{contact}</ul></div></div>')
+            f'<h2>{p.t("Privacy", "隐私")}</h2><p>{privacy}{commenting}</p><h2 id="contact">{p.t("Contact", "联系方式")}</h2><ul class="links">{contact}</ul></div></div>')
 
 
 # The document around every page
@@ -665,6 +667,7 @@ def render(d, page, lang, base, version, analytics=""):
     t, s = escape(title[i]), escape(desc[i])
     other = p.root + path if p.zh else p.home + "zh/" + path
     nav = "".join(f'<a href="{p.url(u)}"{attr("aria-current", "page" if path == u else "true" if u and path.startswith(u) else "")}>{p.t(en, zh)}</a>' for u, en, zh in NAV)
+    nav += f'<a href="https://wxl0304.github.io/{"zh/" if p.zh else ""}">{p.t("Website", "个人网站")}</a>'
     content = body(p, d)
     showcase = "" if path else f'<link rel="stylesheet" href="{p.asset("showcase.css")}">\n<script src="{p.asset("showcase.js")}" defer></script>\n'
     if any(path == f"projects/{n}/" for n in STUDIO):
@@ -706,7 +709,7 @@ def render(d, page, lang, base, version, analytics=""):
 </head>
 <body{attr('class', 'showcase' if not path else 'workbench')}>
 <a class="skip" href="#main">{p.t('Skip to content', '跳到正文')}</a>
-<header><div class="wrap"><a class="brand" href="{p.url('')}">{p.icon('mark')}{LAB}</a><nav aria-label="{p.t('Main', '主导航')}">{nav}<a href="https://wxl0304.github.io/{'zh/' if p.zh else ''}">{p.t('Website', '个人网站')}</a></nav>
+<header><div class="wrap"><a class="brand" href="{p.url('')}">{p.icon('mark')}{LAB}</a><nav class="wide" aria-label="{p.t('Main', '主导航')}">{nav}</nav><details class="menu"><summary>{p.t('Menu', '菜单')}</summary><nav aria-label="{p.t('Main', '主导航')}">{nav}</nav></details>
 <div class="tools"><a href="{other}" hreflang="{'en' if p.zh else 'zh'}" lang="{'en' if p.zh else 'zh'}">{'English' if p.zh else '中文'}</a><button id="theme" type="button">{p.icon('theme')}<span class="sr">{p.t('Switch light or dark theme', '切换浅色或深色主题')}</span></button></div></div></header>
 <main id="main">{preview}{content}</main>
 <footer><div class="wrap"><p>{LAB}</p><p>{p.t('Updated', '更新于')} <time datetime="{d['updated']}">{d['updated']}</time></p><p>{p.out(REPO_URL, p.t('Source on GitHub', 'GitHub 源代码'), 'github/footer')}</p></div></footer>

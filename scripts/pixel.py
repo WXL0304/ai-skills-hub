@@ -38,11 +38,13 @@ def pixels(text):
     return out
 
 
-def svg(text, label=None, cls="pixel"):
-    """The word as an SVG image. Each square knows its glyph, so a script can move glyphs together."""
+def svg(text, label=None, cls="pixel", hidden=False):
+    """The word as an SVG image. Each square knows its glyph, so a script can move glyphs together.
+    hidden=True leaves it out of the accessibility tree, for when the same words are also in the page as text."""
     width = max(len(text) * 6 - 1, 1)
     rects = "".join(f'<rect x="{x}" y="{y}" width="1" height="1" data-g="{g}"/>' for x, y, g in pixels(text))
-    return (f'<svg class="{cls}" viewBox="-.5 -.5 {width + 1} 8" role="img" aria-label="{escape(label or text)}" '
+    name = 'aria-hidden="true"' if hidden else f'role="img" aria-label="{escape(label or text)}"'
+    return (f'<svg class="{cls}" viewBox="-.5 -.5 {width + 1} 8" {name} '
             f'preserveAspectRatio="xMidYMid meet">{rects}</svg>')
 
 
