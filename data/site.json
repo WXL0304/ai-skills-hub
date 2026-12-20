@@ -71,9 +71,11 @@
     {
       "name": "Sustainability and carbon markets",
       "name_zh": "可持续发展与碳市场",
-      "summary": "One research skill, one published note and a research tool with a completed MVP.",
-      "summary_zh": "已有一个研究技能、一篇研究笔记，以及一个已完成 MVP 的研究工具。",
-      "projects": [],
+      "summary": "One research tool, one research skill and one published note.",
+      "summary_zh": "一个研究工具、一个研究技能和一篇研究笔记。",
+      "projects": [
+        "wf-carbon-intelligence"
+      ],
       "skills": [
         "skill-carbon-market-research"
       ],
@@ -135,13 +137,6 @@
       "summary_zh": "用示例文件测试五个最常用的官方技能，并记录通过情况。"
     },
     {
-      "name": "Carbon intelligence",
-      "name_zh": "碳市场情报",
-      "status": "MVP complete",
-      "summary": "A research tool for carbon market supply, prices and policy. The MVP covers project data from six registries, California and Quebec auction prices and ten policy records, and drafts a weekly brief with a source for every figure. It runs locally and is a non-commercial project.",
-      "summary_zh": "面向碳市场供应、价格与政策的研究工具。MVP 包含六个登记处的项目数据、加州与魁北克拍卖价格和十条政策记录，并能生成每个数字都有来源的周报草稿。工具在本机运行，属于非商业项目。"
-    },
-    {
       "name": "AI project manager",
       "name_zh": "AI 项目经理",
       "status": "Planned",
@@ -186,6 +181,14 @@
       "summary": "64-page interiors with covers. The finished files were checked against print rules the next day.",
       "summary_zh": "64 页图书的内页与封面，次日用印刷规则检查了成品文件。",
       "project": "wf-activity-book-production"
+    },
+    {
+      "date": "2026-12-20",
+      "name": "Carbon Intelligence MVP completed",
+      "name_zh": "碳市场情报 MVP 完成",
+      "summary": "Six pages of supply, price and policy data, and a draft brief with a source for every figure.",
+      "summary_zh": "六个页面展示供给、价格和政策数据，周报草稿中的每个数字都有来源。",
+      "project": "wf-carbon-intelligence"
     }
   ],
   "links": [

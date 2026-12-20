@@ -9,7 +9,7 @@ from common import (ASSET_TYPES, DATA, GRADES, PUBLIC_FIELDS, REPO, SOURCES, TES
                     grade, load, utf8_stdout)
 
 ROADMAP = ["Next", "Planned", "On hold", "MVP complete"]
-PROJECT_STATUSES = ["Released", "Working prototype", "In development", "Planned", "Archived"]
+PROJECT_STATUSES = ["Released", "Working prototype", "MVP complete", "In development", "Planned", "Archived"]
 REQUIRED = ["id", "name", "asset_type", "description", "category", "tags", "source", "author", "scope",
             "command", "use_cases", "input", "output", "dependencies", "version", "license", "quality",
             "test_status", "last_updated", "documentation", "source_url"]

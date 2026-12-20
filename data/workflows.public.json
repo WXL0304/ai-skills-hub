@@ -3376,6 +3376,659 @@
       }
     },
     {
+      "id": "wf-carbon-intelligence",
+      "name": "Carbon Intelligence",
+      "name_zh": "碳市场情报",
+      "asset_type": "Workflow",
+      "description": "Brings carbon credit supply, auction prices and policy together, with a source for every figure in the brief.",
+      "description_zh": "汇总碳信用供给、拍卖价格和政策，周报中的每个数字都有来源。",
+      "category": "F",
+      "tags": [
+        "Carbon Markets",
+        "Data",
+        "Research"
+      ],
+      "source": "Custom",
+      "author": "XLWave Labs, with Claude",
+      "scope": "Project",
+      "command": "Project scripts",
+      "use_cases": [
+        "Market briefs",
+        "Source checking"
+      ],
+      "input": "Public registry data, auction reports and policy texts",
+      "input_zh": "公开的登记处数据、拍卖报告和政策文件",
+      "output": "Six pages and a draft weekly brief",
+      "output_zh": "六个页面和周报草稿",
+      "dependencies": [
+        "Python",
+        "DuckDB",
+        "Streamlit"
+      ],
+      "version": "Unknown",
+      "license": "All rights reserved",
+      "quality": {
+        "score": null,
+        "grade": "Unrated"
+      },
+      "test_status": "Partially Tested",
+      "test_note": "2026-12-19 to 20: 84 automated tests passed on Linux, and all six pages were opened with real data on Windows.",
+      "test_note_zh": "2026-12-19 至 20：84 项自动测试在 Linux 上通过，并在 Windows 上用真实数据打开了全部六个页面。",
+      "last_updated": "2026-12-20",
+      "documentation": "Unknown",
+      "source_url": "Unknown",
+      "project": {
+        "status": "MVP complete",
+        "demo": "https://wxl0304.github.io/demos/carbon.html",
+        "headline": "No source, no figure: one mismatch stops the brief",
+        "headline_zh": "没有来源就不用：一个数字对不上，周报就不生成",
+        "problem": "Carbon market facts are spread over registries, auction reports and legal texts, and figures are often repeated without a source or date.",
+        "problem_zh": "碳市场信息分散在登记处、拍卖报告和法规文件里，数字常被引用却没有来源或日期。",
+        "solution": "One local tool for supply, prices and policy, where every figure in the brief is tied to a source.",
+        "solution_zh": "用一个本机工具汇总供给、价格和政策，周报中的每个数字都对应来源。",
+        "architecture": "Python reads the original files into a local DuckDB database. Streamlit shows six pages in two languages.",
+        "architecture_zh": "Python 把原始文件读入本机的 DuckDB 数据库，Streamlit 用两种语言显示六个页面。",
+        "workflow": [
+          "Check the terms of use",
+          "Store the original file",
+          "Read and compare totals",
+          "Tie each figure to a source",
+          "Draft the brief",
+          "Review by a person"
+        ],
+        "workflow_zh": [
+          "查清使用条款",
+          "保存原始文件",
+          "读取并核对总数",
+          "每个数字对应来源",
+          "生成周报草稿",
+          "人工审核"
+        ],
+        "results": [
+          "84 automated tests passed on Linux",
+          "12 totals recalculated separately, all matched",
+          "52 auction records match the official summary",
+          "30 sampled records reviewed by a second AI; I checked the 3 it could not open"
+        ],
+        "results_zh": [
+          "84 项自动测试在 Linux 上通过",
+          "独立重算 12 个总数，全部一致",
+          "52 条拍卖记录与官方汇总一致",
+          "第二个 AI 抽查 30 条记录，打不开的 3 条由我手工核对"
+        ],
+        "impact": "Supply, prices and policy can be read in one place, with the source beside each figure. Time saved has not been measured.",
+        "impact_zh": "供给、价格和政策可以在一处查看，数字旁边就是来源。没有测量节省了多少时间。",
+        "limitations": [
+          "Puro.earth is not covered",
+          "Abandoned mines are not marked in the source, so the count is a minimum",
+          "Policy records are not a complete list"
+        ],
+        "limitations_zh": [
+          "不含 Puro.earth",
+          "来源没有标明废弃矿，数量只是下限",
+          "政策记录不是完整清单"
+        ],
+        "future": [
+          "Check the terms for Puro.earth data",
+          "Check United States abandoned mine projects one by one",
+          "Add a Chinese brief"
+        ],
+        "future_zh": [
+          "查清 Puro.earth 数据的使用条款",
+          "逐个核对美国废弃矿项目",
+          "增加中文周报"
+        ],
+        "layers": [
+          [
+            "Collect",
+            "Public files, stored unchanged"
+          ],
+          [
+            "Check",
+            "Totals compared with the publisher"
+          ],
+          [
+            "Store",
+            "One local database"
+          ],
+          [
+            "Prove",
+            "Each figure linked to a source"
+          ],
+          [
+            "Show",
+            "Six pages and a draft brief"
+          ]
+        ],
+        "layers_zh": [
+          [
+            "收集",
+            "公开文件，原样保存"
+          ],
+          [
+            "核对",
+            "与发布方的总数比较"
+          ],
+          [
+            "存储",
+            "一个本机数据库"
+          ],
+          [
+            "举证",
+            "每个数字链接到来源"
+          ],
+          [
+            "展示",
+            "六个页面和周报草稿"
+          ]
+        ],
+        "media": [
+          {
+            "src": "carbon-overview-en.webp",
+            "src_zh": "carbon-overview-zh.webp",
+            "alt": "Overview page with the latest auction price and a price chart since 2020",
+            "alt_zh": "总览页面，显示最近一次拍卖价格和 2020 年以来的价格走势"
+          }
+        ],
+        "story": [
+          {
+            "id": "overview",
+            "title": "The short version",
+            "title_zh": "先看结论",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Carbon Intelligence is a research tool for carbon markets. It puts project supply, auction prices and policy in one place, and every figure in its weekly brief leads back to a source.",
+                "text_zh": "Carbon Intelligence 是一个碳市场研究工具。它把项目供给、拍卖价格和政策放在一起，周报里的每个数字都能查到来源。"
+              },
+              {
+                "type": "list",
+                "items": [
+                  "12,015 projects from six registries, with data to 31 October 2026",
+                  "26 California and Quebec auctions, from August 2020 to November 2026",
+                  "10 policy records, each linked to an official page",
+                  "The method, results and sources are public. The code and the data files are not."
+                ],
+                "items_zh": [
+                  "六个登记处的 12,015 个项目，数据截至 2026 年 10 月 31 日",
+                  "26 次加州和魁北克拍卖，从 2020 年 8 月到 2026 年 11 月",
+                  "10 条政策记录，每条都链接到官方页面",
+                  "方法、成果和资料来源公开，代码和数据文件不公开"
+                ]
+              },
+              {
+                "type": "link",
+                "url": "https://wxl0304.github.io/demos/carbon.html",
+                "label": "Try the screens",
+                "label_zh": "动手试试界面"
+              },
+              {
+                "type": "text",
+                "text": "The demo holds totals only, fixed at 20 December 2026. The full tool runs on my computer.",
+                "text_zh": "演示版只有汇总数字，固定在 2026 年 12 月 20 日。完整工具在我的电脑上运行。"
+              }
+            ]
+          },
+          {
+            "id": "why",
+            "title": "Why I made it",
+            "title_zh": "为什么做这个项目",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Carbon market facts are spread over registries, auction reports and legal texts. Articles often repeat a number without saying where it came from or when it was true.",
+                "text_zh": "碳市场的信息分散在登记处、拍卖报告和法规文件里。很多文章引用数字时，不写出处，也不写是哪一天的数据。"
+              },
+              {
+                "type": "text",
+                "text": "I wanted one screen that answers simple questions: how many credits exist, what the last auction paid, and which rules are in force. If a figure has no source, the tool should refuse to use it.",
+                "text_zh": "我想用一个界面回答几个简单的问题：市场上有多少碳信用、最近一次拍卖是什么价格、哪些规则已经生效。没有来源的数字，工具应该拒绝使用。"
+              }
+            ]
+          },
+          {
+            "id": "result",
+            "title": "What it found",
+            "title_zh": "得到的结果",
+            "blocks": [
+              {
+                "type": "image",
+                "src": "carbon-prices-en.webp",
+                "src_zh": "carbon-prices-zh.webp",
+                "alt": "Line chart of California and Quebec auction prices since 2020, beside the reserve price",
+                "alt_zh": "2020 年以来加州和魁北克拍卖结算价与底价的折线图",
+                "caption": "Auction 49 on 18 November 2026 settled at 32.88 US dollars. The reserve price was 27.94. Data: CARB and MELCCFP.",
+                "caption_zh": "2026 年 11 月 18 日第 49 次拍卖，结算价 32.88 美元，底价 27.94 美元。数据：CARB 与 MELCCFP。"
+              },
+              {
+                "type": "image",
+                "src": "carbon-supply-en.webp",
+                "src_zh": "carbon-supply-zh.webp",
+                "alt": "Supply page with filters and a bar chart of credits issued and retired each year",
+                "alt_zh": "供给页面，包含筛选和每年签发与注销量的柱状图",
+                "caption": "Credits issued and retired or cancelled each year. Data: Berkeley Carbon Trading Project, v2026-10, CC BY 4.0.",
+                "caption_zh": "每年签发与注销或取消的数量。数据：伯克利碳交易项目 v2026-10，CC BY 4.0。"
+              },
+              {
+                "type": "table",
+                "head": [
+                  "Group",
+                  "Projects",
+                  "Issued",
+                  "Retired or cancelled"
+                ],
+                "head_zh": [
+                  "范围",
+                  "项目数",
+                  "签发",
+                  "注销或取消"
+                ],
+                "rows": [
+                  [
+                    "All six registries",
+                    "12,015",
+                    "2,742 million",
+                    "1,604 million"
+                  ],
+                  [
+                    "Enhanced rock weathering",
+                    "13",
+                    "24,658",
+                    "3,994"
+                  ],
+                  [
+                    "Mine methane",
+                    "245",
+                    "54.3 million",
+                    "29.6 million"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "全部六个登记处",
+                    "12,015",
+                    "27.42 亿",
+                    "16.04 亿"
+                  ],
+                  [
+                    "增强岩石风化",
+                    "13",
+                    "24,658",
+                    "3,994"
+                  ],
+                  [
+                    "矿井甲烷",
+                    "245",
+                    "5,428 万",
+                    "2,957 万"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Figures are in tonnes of CO2 equivalent, up to 31 October 2026. Mine methane covers active and abandoned mines. Its issued total may count about 1.04 million tonnes twice, as explained below.",
+                "text_zh": "单位为吨二氧化碳当量，截至 2026 年 10 月 31 日。矿井甲烷包括在产矿和废弃矿，其签发量可能重复计算了约 104 万吨，原因见下文。"
+              },
+              {
+                "type": "text",
+                "text": "Retired credits show past use. They do not show current demand, and issued minus retired is not the amount for sale.",
+                "text_zh": "注销量反映过去的使用，不代表当前需求；签发减去注销，也不等于可以买到的数量。"
+              }
+            ]
+          },
+          {
+            "id": "making",
+            "title": "How it was made",
+            "title_zh": "制作过程",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  [
+                    "Check the permission first",
+                    "Before any code, I listed each source with its terms: what may be downloaded, shown or only linked.",
+                    "EU allowance prices were left out of public pages, because the exchange limits reuse."
+                  ],
+                  [
+                    "Keep the original file",
+                    "Each download is stored unchanged with a fingerprint. Importing the same file twice adds nothing.",
+                    "A file that fails a check is refused, and the old data stays."
+                  ],
+                  [
+                    "Read and compare",
+                    "The program reads the tables and compares its totals with the publisher's own summary.",
+                    "All 26 auctions match the official summary."
+                  ],
+                  [
+                    "Tie every figure to a source",
+                    "Each figure in the brief has a line with its value, date, link and source type.",
+                    "If one figure does not match, no brief is written."
+                  ],
+                  [
+                    "Review",
+                    "Two AI systems and I checked samples. The brief stays a draft until a person has read it.",
+                    "The next section shows what each check covered."
+                  ]
+                ],
+                "items_zh": [
+                  [
+                    "先查许可",
+                    "写代码之前，先列出每个来源的使用条款：哪些可以下载、哪些可以展示、哪些只能放链接。",
+                    "欧盟配额价格没有放进公开页面，因为交易所限制再次使用。"
+                  ],
+                  [
+                    "保留原始文件",
+                    "每次下载的文件原样保存，并记录指纹。同一个文件导入两次，不会多出数据。",
+                    "没通过检查的文件会被拒绝，原有数据不变。"
+                  ],
+                  [
+                    "读取并核对",
+                    "程序读取表格，再与发布方自己的汇总表比较。",
+                    "26 次拍卖全部与官方汇总一致。"
+                  ],
+                  [
+                    "每个数字对应来源",
+                    "周报里的每个数字都有一行记录，写明数值、日期、链接和来源类型。",
+                    "只要有一个数字对不上，就不生成周报。"
+                  ],
+                  [
+                    "审核",
+                    "两个 AI 系统和我本人都做了抽查。周报在有人读过之前，一直是草稿。",
+                    "下一节写明每项检查的范围。"
+                  ]
+                ]
+              },
+              {
+                "type": "image",
+                "src": "carbon-evidence-en.webp",
+                "src_zh": "carbon-evidence-zh.webp",
+                "alt": "Evidence page with the status of each source and the record behind one figure",
+                "alt_zh": "证据页面，显示各来源的状态和一个数字背后的记录",
+                "caption": "The record behind one figure: value, date, source and link.",
+                "caption_zh": "一个数字背后的记录：数值、日期、来源和链接。"
+              },
+              {
+                "type": "image",
+                "src": "carbon-brief-en.webp",
+                "src_zh": "carbon-brief-zh.webp",
+                "alt": "Start of the automatic weekly brief, with an evidence number after each line",
+                "alt_zh": "自动周报的开头，每行末尾有证据编号",
+                "caption": "The brief is an automatic draft. Each line ends with its evidence number. Data: Berkeley Carbon Trading Project, v2026-10, CC BY 4.0.",
+                "caption_zh": "周报是自动生成的草稿（英文），每行末尾有证据编号。数据：伯克利碳交易项目 v2026-10，CC BY 4.0。"
+              }
+            ]
+          },
+          {
+            "id": "tests",
+            "title": "How it was checked",
+            "title_zh": "怎样检查",
+            "blocks": [
+              {
+                "type": "table",
+                "head": [
+                  "Check",
+                  "Scope",
+                  "Result"
+                ],
+                "head_zh": [
+                  "检查",
+                  "范围",
+                  "结果"
+                ],
+                "rows": [
+                  [
+                    "Automated tests",
+                    "84 tests on Linux",
+                    "All passed"
+                  ],
+                  [
+                    "Separate recalculation",
+                    "12 totals from the original spreadsheet",
+                    "All matched"
+                  ],
+                  [
+                    "Auction history",
+                    "52 records from 26 auctions",
+                    "All matched the official summary"
+                  ],
+                  [
+                    "Sample review by a second AI",
+                    "30 records compared with official pages",
+                    "26 matched, 1 differed, 3 could not be opened"
+                  ],
+                  [
+                    "Check by hand",
+                    "The 3 records the AI could not open",
+                    "All matched"
+                  ],
+                  [
+                    "Windows",
+                    "All six pages opened with real data",
+                    "Worked; the automated tests were not run there"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "自动测试",
+                    "84 项，在 Linux 上运行",
+                    "全部通过"
+                  ],
+                  [
+                    "独立重算",
+                    "用原始表格重算 12 个总数",
+                    "全部一致"
+                  ],
+                  [
+                    "拍卖历史",
+                    "26 次拍卖的 52 条记录",
+                    "与官方汇总全部一致"
+                  ],
+                  [
+                    "第二个 AI 抽查",
+                    "30 条记录与官方页面比对",
+                    "26 条一致，1 条不一致，3 条打不开"
+                  ],
+                  [
+                    "人工手查",
+                    "AI 打不开的那 3 条",
+                    "全部一致"
+                  ],
+                  [
+                    "Windows",
+                    "用真实数据打开全部六个页面",
+                    "可以使用；自动测试没有在上面运行"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "failures",
+            "title": "What went wrong on the way",
+            "title_zh": "过程中出过的问题",
+            "blocks": [
+              {
+                "type": "table",
+                "head": [
+                  "Problem",
+                  "Cause",
+                  "Fix"
+                ],
+                "head_zh": [
+                  "问题",
+                  "原因",
+                  "解决办法"
+                ],
+                "rows": [
+                  [
+                    "One project showed 18,332 credits, but its registry showed 9,166",
+                    "The source adds registry and California credits while a move to California is under way",
+                    "10 projects are affected, about 1.05 million tonnes. The tool marks them and keeps the source figure"
+                  ],
+                  [
+                    "One auction report could not be read again",
+                    "A change for older reports broke a newer one",
+                    "Fixed, and every original report is now read again in the tests"
+                  ],
+                  [
+                    "Old registry links stopped working",
+                    "The registry ACR moved to a new website",
+                    "Links updated, and the 3 records checked by hand"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "一个项目显示签发 18,332，登记处却是 9,166",
+                    "信用转往加州期间，来源把登记处和加州两边的签发都算了进去",
+                    "共影响 10 个项目，约 105 万吨。工具会标出来，并保留来源原数字"
+                  ],
+                  [
+                    "一份拍卖报告无法重新读取",
+                    "为旧报告做的改动影响了新报告",
+                    "已修好，测试现在会重新读取全部原始报告"
+                  ],
+                  [
+                    "登记处的旧链接失效",
+                    "ACR 登记处换了新网站",
+                    "更新链接，并手工核对了那 3 条记录"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "lessons",
+            "title": "What is not good enough yet",
+            "title_zh": "还不够好的地方",
+            "blocks": [
+              {
+                "type": "list",
+                "items": [
+                  "The registry Puro.earth is not in the source database.",
+                  "The source does not mark abandoned mines. At least 49 projects name one, and the real number may be higher.",
+                  "Policy records are added by hand and are not a complete list.",
+                  "Time saved has not been measured."
+                ],
+                "items_zh": [
+                  "来源数据库不含 Puro.earth 登记处。",
+                  "来源没有标明哪些是废弃矿。至少 49 个项目的名称写明了，实际数量可能更多。",
+                  "政策记录由人工添加，不是完整清单。",
+                  "没有测量节省了多少时间。"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "title": "What comes next",
+            "title_zh": "下一步",
+            "blocks": [
+              {
+                "type": "list",
+                "items": [
+                  "Check the terms for Puro.earth data.",
+                  "Check the United States abandoned mine projects one by one.",
+                  "Write the brief in Chinese as well."
+                ],
+                "items_zh": [
+                  "查清 Puro.earth 数据的使用条款。",
+                  "逐个核对美国的废弃矿项目。",
+                  "增加中文周报。"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sources",
+            "title": "Sources",
+            "title_zh": "资料来源",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Voluntary credits: Pamela Quartson, Barbara K Haya, Tyler Bernard, Aline Abayo, Xinyun Rong, Ivy S So, Micah Elias (2026). Voluntary Registry Offsets Database v2026-10, Berkeley Carbon Trading Project, University of California, Berkeley. Used under CC BY 4.0. I selected columns, added topic tags and reshaped the yearly figures.",
+                "text_zh": "自愿碳信用：Pamela Quartson, Barbara K Haya, Tyler Bernard, Aline Abayo, Xinyun Rong, Ivy S So, Micah Elias (2026). Voluntary Registry Offsets Database v2026-10, Berkeley Carbon Trading Project, University of California, Berkeley。按 CC BY 4.0 使用。我选取了部分列，加了专题标签，并重新整理了年度数据。"
+              },
+              {
+                "type": "links",
+                "items": [
+                  [
+                    "https://gspp.berkeley.edu/berkeley-carbon-trading-project/offsets-database",
+                    "Berkeley Voluntary Registry Offsets Database",
+                    "伯克利自愿登记处碳信用数据库"
+                  ],
+                  [
+                    "https://creativecommons.org/licenses/by/4.0/",
+                    "CC BY 4.0 license",
+                    "CC BY 4.0 许可"
+                  ],
+                  [
+                    "https://ww2.arb.ca.gov/our-work/programs/cap-and-trade-program/auction-information/auction-notices-and-reports",
+                    "California Air Resources Board: auction notices and reports",
+                    "加州空气资源委员会：拍卖公告与报告"
+                  ],
+                  [
+                    "https://ww2.arb.ca.gov/our-work/programs/cap-and-trade-program/cap-and-invest-regulation",
+                    "California: Cap-and-Invest Regulation",
+                    "加州：Cap-and-Invest 法规"
+                  ],
+                  [
+                    "https://ww2.arb.ca.gov/sites/default/files/barcu/regact/2026/cap_invest/nc-app%20b-1.pdf",
+                    "California: limit on offset credits, Appendix B-1 (PDF)",
+                    "加州：抵消信用使用上限，附录 B-1（PDF）"
+                  ],
+                  [
+                    "https://eur-lex.europa.eu/eli/reg/2026/667/oj/eng",
+                    "European Union: Regulation 2026/667, 2040 climate target",
+                    "欧盟：2026/667 号条例，2040 年气候目标"
+                  ],
+                  [
+                    "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A52026PC0616",
+                    "European Union: COM(2026) 616, proposal for the emissions trading system",
+                    "欧盟：COM(2026) 616，排放交易体系修订提案"
+                  ],
+                  [
+                    "https://climate.ec.europa.eu/areas-action/carbon-removals-and-carbon-farming/certification-methodologies_en",
+                    "European Commission: certification methods for carbon removals",
+                    "欧盟委员会：碳清除认证方法"
+                  ],
+                  [
+                    "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ%3AL_202602617",
+                    "European Union: Delegated Regulation 2026/2617, carbon farming",
+                    "欧盟：2026/2617 号授权条例，碳农业"
+                  ],
+                  [
+                    "https://unfccc.int/process-and-meetings/the-paris-agreement/article-6/article-64-pacm/registry",
+                    "UNFCCC: Article 6.4 registry",
+                    "联合国气候变化框架公约：第 6.4 条登记册"
+                  ],
+                  [
+                    "https://unfccc.int/news/un-carbon-market-approves-first-ever-issuance-of-credits-under-the-paris-agreement",
+                    "UNFCCC: first credits under Article 6.4",
+                    "联合国气候变化框架公约：第 6.4 条首次签发"
+                  ],
+                  [
+                    "https://unfccc.int/process-and-meetings/the-paris-agreement/article-6/article-6-decisions-and-documentation",
+                    "UNFCCC: Article 6 decisions",
+                    "联合国气候变化框架公约：第 6 条决定"
+                  ],
+                  [
+                    "https://unfccc.int/sites/default/files/resource/A6.4-SBM020.pdf",
+                    "UNFCCC: Supervisory Body meeting 20 report (PDF)",
+                    "联合国气候变化框架公约：监督机构第 20 次会议报告（PDF）"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Research only. This is not investment advice.",
+                "text_zh": "仅供研究，不构成投资建议。"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "wf-local-meeting-copilot",
       "name": "Local meeting copilot",
       "name_zh": "本地会议助手",
