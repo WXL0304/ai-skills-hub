@@ -1,0 +1,70 @@
+// Browser checks for the Mascot Lab, using the installed Chrome (same helper as the site tests). No packages needed.
+//   node mascot/tests/lab.browser.mjs            prints PASS/FAIL lines, exits 1 on any failure
+import http from "node:http";
+import { readFile } from "node:fs/promises";
+import { join, extname, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { launch } from "../../tests/browser/browser.mjs";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css" };
+const server = http.createServer(async (req, res) => {
+  let p = decodeURIComponent(req.url.split("?")[0]); if (p.endsWith("/")) p += "index.html";
+  let body; try { body = await readFile(join(root, p)); } catch { res.writeHead(404).end(); return; }
+  res.writeHead(200, { "content-type": TYPES[extname(p)] || "application/octet-stream" }).end(body);
+}).listen(0);
+await new Promise((r) => server.on("listening", r));
+const base = `http://127.0.0.1:${server.address().port}/lab/`;
+const fails = [], ok = (cond, name, extra = "") => { console.log(cond ? "PASS" : "FAIL", name, extra); if (!cond) fails.push(name); };
+const browser = await launch(9555);
+try {
+  const p = await browser.page({ width: 1400, height: 860 });
+  await p.goto(base + "?manual", 1500);
+  ok(!p.errors.length && !p.bad.length, "loads without errors", p.errors.join(" | "));
+  ok(await p.eval("!!window.__lab && !!document.querySelector('#view')"), "Lab ready");
+  // the canvas is not blank in all six views
+  for (const v of ["front", "back", "left", "right", "top", "bottom"]) {
+    const n = await p.eval(`(() => { __lab.setView("${v}"); __lab.step(1/60, 2); const c = document.querySelector('#view'); const g = c.getContext('webgl2') || c.getContext('webgl'); const px = new Uint8Array(4 * 64); let diff = 0; for (let i = 0; i < 16; i++) { g.readPixels(Math.floor(c.width * (0.3 + i * 0.025)), Math.floor(c.height * 0.5), 4, 1, g.RGBA, g.UNSIGNED_BYTE, px); diff += px[0] + px[1] + px[2]; } return diff; })()`);
+    ok(n > 0, `view ${v} renders`);
+  }
+  await p.eval(`__lab.setView("free")`);
+  // A02: head and base turn a full circle independently
+  const r = await p.eval(`(() => { const pet = __lab.pet; pet.manual.headYaw = Math.PI * 2; pet.manual.baseYaw = -Math.PI; __lab.step(1/60, 2); const n = pet.rig.nodes; const out = [n.headMount.rotation.y, n.base.rotation.y, n.upper.rotation.y]; pet.manual = {}; __lab.step(1/60, 2); return out; })()`);
+  ok(Math.abs(r[0] - Math.PI * 2) < 1e-6 && Math.abs(r[1] + Math.PI) < 1e-6 && r[2] === 0, "head 360° and base yaw are independent of the body");
+  // A02: tracks move with the drive: forward = both forward, turn in place = opposite
+  const tr = await p.eval(`(() => { const pet = __lab.pet; pet.play("turn"); __lab.step(1/60, 50); return pet.trackSpeed; })()`);
+  ok(tr.L < 0 && tr.R > 0 && Math.abs(tr.L + tr.R) < 1e-6, "turning in place runs the tracks in opposite directions", JSON.stringify(tr));
+  // A04: collision review of the cube path and 20 rounds in a row
+  const rev = await p.eval(`__lab.review()`);
+  ok(rev.overlaps.length === 0, `collision review: ${rev.checked} part pairs + tiles, 51 samples`, JSON.stringify(rev.overlaps));
+  const loop = await p.eval(`(() => { __lab.resetPet(1); __lab.step(1/60, 5); const r = __lab.loopTest(20); return { passed: r.passed, same: r.sameEndPose }; })()`);
+  ok(loop.passed === 20 && loop.same, "20 stow/deploy rounds", JSON.stringify(loop));
+  // A03: pocket: grab, return, closed flush at the end; the book ends where it started
+  const bk = await p.eval(`(() => { __lab.resetPet(1); const pet = __lab.pet; const home = pet.rig.book.parent.name; pet.play("book"); let held = false; for (let i = 0; i < 60 * 8; i++) { __lab.step(1/60); if (pet.rig.book.parent.name === "gripR") held = true; } return { held, back: pet.rig.book.parent.name === home, pocket: pet.pose.pocket }; })()`);
+  ok(bk.held && bk.back && bk.pocket < 1e-6, "book taken from the pocket and put back, pocket closed", JSON.stringify(bk));
+  // A05: all MVP expressions and clips trigger
+  const fx = await p.eval(`(() => { const pet = __lab.pet; const out = []; for (const n of ["neutral","happy","curious","thinking","surprised","scared","sleepy","sleeping"]) { pet.setExpression(n); __lab.step(1/60, 20); out.push(pet.face.name === n); } return out.every(Boolean); })()`);
+  ok(fx, "8 MVP expressions");
+  const cl = await p.eval(`(() => { const out = {}; for (const n of ["move","turn","wave","tilt","observe","startle","peek","celebrate","book","spin"]) { __lab.resetPet(1); out[n] = __lab.pet.play(n).ok; __lab.step(1/60, 10); } return out; })()`);
+  ok(Object.values(cl).every(Boolean), "10 clips trigger", JSON.stringify(cl));
+  // A06: replay with a fixed seed gives the same decisions twice, with startle then peek
+  const rp = await p.eval(`(() => { const runs = []; for (const k of [0, 1]) { __lab.replay(); for (let i = 0; i < 60 * 14; i++) __lab.step(1/60); runs.push(__lab.pet.behavior.log.map((l) => l.t + ":" + l.what).join(" ")); } return runs; })()`);
+  ok(rp[0] === rp[1] && /startle.*peek/.test(rp[0]), "replay is repeatable: " + rp[0]);
+  // A08: reduced motion refuses big moves; close and reopen
+  const rm = await p.eval(`(() => { __lab.resetPet(1); const pet = __lab.pet; pet.reduced = true; const a = pet.play("spin").ok; pet.reduced = false; return a; })()`);
+  ok(rm === false, "reduced motion: no spin");
+  const cr = await p.eval(`(() => { document.querySelector('#close').click(); const hidden = !__lab.pet.object.visible; document.querySelector('#reopen').click(); return hidden && __lab.pet.object.visible; })()`);
+  ok(cr, "close hides it at once, reopen brings it back");
+  // frame cost in this browser (software WebGL in headless Chrome is far slower than a real GPU)
+  const ms = await p.eval(`(() => { const t = performance.now(); __lab.step(1/60, 120); return (performance.now() - t) / 120; })()`);
+  console.log("INFO frame cost (update + render, headless software GL):", ms.toFixed(1), "ms");
+  ok(!p.errors.length, "no errors after all checks", p.errors.join(" | "));
+  await p.close();
+  // no WebGL: falls back to a static cube with a note, no errors
+  const q = await browser.page({ width: 1000, height: 700 });
+  await q.goto(base + "?nogl", 1200);
+  ok(await q.eval(`!document.querySelector('#nogl').hidden`) && !q.errors.length, "without WebGL: static cube, no errors");
+  await q.close();
+} finally { await browser.close(); server.close(); }
+console.log(fails.length ? `${fails.length} check(s) failed` : "All Lab checks passed");
+process.exit(fails.length ? 1 : 0);

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
+<title>XL-01 Mascot Lab</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="lab.css">
+<script type="module" src="lab.js"></script>
+</head>
+<body>
+<header class="bar">
+  <strong>XL-01 Mascot Lab</strong>
+  <span class="tag">P1 结构 blockout + P2 部分能力 · 独立测试页，不连接正式网站</span>
+  <span id="status" class="status" aria-live="polite"></span>
+</header>
+<main class="lab">
+  <section class="stage" id="stage" aria-label="3D 舞台：拖动旋转视角，滚轮缩放，鼠标移动模拟访客指针，点机器人戳一下">
+    <canvas id="view"></canvas>
+    <div id="nogl" class="nogl" hidden>
+      <div class="cube-fallback" aria-hidden="true"></div>
+      <p>此浏览器无法使用 WebGL，已降级为静态方块。网页其余部分正常可用。</p>
+    </div>
+    <div class="hud" id="hud"></div>
+    <div class="views" role="group" aria-label="视角">
+      <button data-view="front">前</button><button data-view="back">后</button><button data-view="left">左</button><button data-view="right">右</button><button data-view="top">顶</button><button data-view="bottom">底</button><button data-view="free" class="on">自由</button>
+    </div>
+    <button id="reopen" class="reopen" hidden>重新打开 XL-01</button>
+  </section>
+  <aside class="panel">
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="clips" aria-selected="true">动作</button>
+      <button role="tab" data-tab="face">表情</button>
+      <button role="tab" data-tab="joints">关节</button>
+      <button role="tab" data-tab="morph">变形</button>
+      <button role="tab" data-tab="mind">行为</button>
+      <button role="tab" data-tab="sys">性能/环境</button>
+    </nav>
+
+    <div class="tab" id="tab-clips">
+      <p class="hint">MVP 核心动作（项目书 9 节）。展开/收纳在“变形”页。</p>
+      <div class="grid" id="clipButtons"></div>
+      <label class="row">播放速度 <input type="range" id="clipSpeed" min="0.25" max="2" step="0.05" value="1"> <output id="clipSpeedOut">1.00×</output></label>
+      <div class="row"><button id="stopClips">停止所有动作</button><button id="driveDemo">巡逻一圈（履带与位移一致）</button></div>
+    </div>
+
+    <div class="tab" id="tab-face" hidden>
+      <p class="hint">8 个 MVP 表情，全部为程序化矢量，平滑过渡；随机眨眼 3–7 秒。</p>
+      <div class="grid" id="faceButtons"></div>
+      <label class="row">强度 <input type="range" id="faceIntensity" min="0" max="1" step="0.01" value="1"> <output id="faceIntensityOut">1.00</output></label>
+      <label class="row">视线 X <input type="range" id="gazeX" min="-1" max="1" step="0.01" value="0"></label>
+      <label class="row">视线 Y <input type="range" id="gazeY" min="-1" max="1" step="0.01" value="0"></label>
+      <div class="row"><button id="blink">眨眼</button><button id="faceReset">回到 Neutral</button></div>
+    </div>
+
+    <div class="tab" id="tab-joints" hidden>
+      <p class="hint">拖动即接管该关节；“放开全部”交还给动作和行为。头和底盘 yaw 可连续转圈。</p>
+      <div id="jointSliders"></div>
+      <div class="row"><button id="spinHead">头转一整圈</button><button id="spinBase">底盘转一整圈</button><button id="release">放开全部</button></div>
+    </div>
+
+    <div class="tab" id="tab-morph" hidden>
+      <p class="hint">魔方变形 v0：同一条可逆路径，任意时刻可取消并原路返回。时长：正常 2.8 秒，紧急 0.9 秒，休眠 4.6 秒。</p>
+      <div class="grid"><button data-morph="stow">收纳为立方体</button><button data-morph="deploy">展开</button><button data-morph="emergency">紧急收纳</button><button data-morph="sleep">休眠收纳</button><button data-morph="cancel">取消（原路返回）</button></div>
+      <label class="row">进度 <input type="range" id="morphScrub" min="0" max="1" step="0.001" value="0"> <output id="morphOut">0%</output></label>
+      <p class="phase">阶段：<span id="morphPhase">deployed</span></p>
+      <div class="row"><button id="collide">碰撞审查（51 个采样点）</button><button id="loop20">连续 20 次收纳/展开</button></div>
+      <div id="morphReport" class="report"></div>
+    </div>
+
+    <div class="tab" id="tab-mind" hidden>
+      <p class="hint">性格：好奇 98、表现欲 92、胆小 80、友善 96、活泼 85、成熟 35。种子固定时决策可复现。在舞台上快速把鼠标移向机器人会吓到它。</p>
+      <div class="row"><label><input type="checkbox" id="auto"> 自主活动</label>
+        <label>模式 <select id="mode"><option value="lab">Lab（加速）</option><option value="balanced">平衡（网站默认）</option><option value="quiet">安静</option></select></label></div>
+      <div class="row"><label>种子 <input type="number" id="seed" value="1" min="1" max="99999"></label><button id="applySeed">应用种子并重置</button></div>
+      <div class="row"><button id="replay">重放：快速靠近 → 后退 → 偷看 → 好奇接近</button></div>
+      <div id="mood" class="mood"></div>
+      <ol id="decisions" class="log" reversed></ol>
+    </div>
+
+    <div class="tab" id="tab-sys" hidden>
+      <dl id="perf" class="perf"></dl>
+      <div class="row"><label><input type="checkbox" id="reduced"> 模拟“减少动态效果”</label></div>
+      <div class="row"><label><input type="checkbox" id="mobile"> 模拟手机尺寸（390×700）</label></div>
+      <div class="row"><button id="pause">暂停</button><button id="reset">重置</button><button id="close">关闭 XL-01</button></div>
+      <ol id="events" class="log" reversed></ol>
+    </div>
+  </aside>
+</main>
+</body>
+</html>

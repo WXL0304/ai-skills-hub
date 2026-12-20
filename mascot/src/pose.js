@@ -1,0 +1,44 @@
+// The pose contract: every movable part of XL-01 is one named number. Clips, the transform and the
+// behaviour engine only ever write these numbers; rig.js is the only file that turns them into 3D.
+// Angles in radians, distances in metres (the robot is about 2.1 m tall in model units).
+export const REST = Object.freeze({
+  // M02 hidden head mount: yaw is continuous (any multiple of 2π), pitch ±20°, roll ±15°
+  headYaw: 0, headPitch: 0, headRoll: 0, headSink: 0,
+  // M03 upper shell lids (0 closed, 1 folded open)
+  lids: 0,
+  // M08 base yaw: chassis and tracks turn under the upper body, continuous
+  baseYaw: 0,
+  // hidden suspension: body height offset, lean forward/back, sideways roll, small bob
+  bodyY: 0, bodyLean: 0, bodyRoll: 0,
+  // M04 chassis block lowers to the ground before the tracks fold
+  chassisDrop: 0,
+  // M09/M10 tracks: fall outward onto their side, then slide in under the body (transform only)
+  trackFall: 0, trackSlide: 0,
+  // M05/M06 arms: shoulder pitch (+ forward), shoulder roll (+ outward), elbow (− bends forward), extension 0..0.5 (1.5×),
+  // wrist turn, claw 0 closed .. 1 open, tuck 0..1 into the side recess
+  lShoulderPitch: 0.05, lShoulderRoll: 0.14, lElbow: -0.3, lExt: 0, lWrist: 0, lClaw: 0.55, lTuck: 0,
+  rShoulderPitch: 0.05, rShoulderRoll: 0.14, rElbow: -0.3, rExt: 0, rWrist: 0, rClaw: 0.55, rTuck: 0,
+  // M07 tilt-out pocket, hinge at the bottom: 0 closed flush, 40° normal, 60° max
+  pocket: 0,
+  // M11 shell tiles: 0 stored inside, 1 pushed out through the faces, then 2 slid into the cube grid
+  tiles: 0,
+  // drive commands (not parts): forward speed m/s and turn rate rad/s; the tracks follow these
+  driveV: 0, driveW: 0,
+});
+
+export const LIMITS = {
+  headPitch: [-0.35, 0.35], headRoll: [-0.26, 0.26], pocket: [0, 1.05],
+  lElbow: [-2.62, 0], rElbow: [-2.62, 0], lExt: [0, 0.5], rExt: [0, 0.5], lClaw: [0, 1], rClaw: [0, 1],
+  lShoulderRoll: [-0.3, 1.9], rShoulderRoll: [-0.3, 1.9], lShoulderPitch: [-2.6, 2.6], rShoulderPitch: [-2.6, 2.6],
+};
+
+export const CHANNELS = Object.keys(REST);
+
+export function clampPose(pose) {
+  for (const [k, [lo, hi]] of Object.entries(LIMITS)) if (k in pose) pose[k] = Math.min(hi, Math.max(lo, pose[k]));
+  return pose;
+}
+
+export const lerp = (a, b, t) => a + (b - a) * t;
+export const smooth = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
+export const nearestTurn = (a) => Math.round(a / (Math.PI * 2)) * Math.PI * 2;

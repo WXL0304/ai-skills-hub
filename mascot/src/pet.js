@@ -1,0 +1,194 @@
+// XL-01 runtime: joins the pose contract, clips, transform, face and behaviour, and turns the pose into the 3D rig.
+// Rendering, camera and page wiring stay outside (the Lab now, the site overlay in P4).
+import * as THREE from "../vendor/three.js";
+import { buildRobot, DIM } from "./rig.js";
+import { REST, clampPose, smooth, lerp } from "./pose.js";
+import { MotionPlayer, wrap } from "./motion.js";
+import { CLIPS } from "./clips.js";
+import { Transformer, phaseAt } from "./transform.js";
+import { FaceState } from "./expressions.js";
+import { drawFace } from "./face.js";
+import { Behavior, mulberry32 } from "./behavior.js";
+
+const HALF_TRACK = DIM.track.x;
+
+export class Pet {
+  constructor({ seed = 1, outlines = true } = {}) {
+    this.rig = buildRobot({ outlines });
+    this.object = this.rig.root;
+    this.seed = seed;
+    this.face = new FaceState(mulberry32(seed + 1)); this.rand = mulberry32(seed + 2);
+    this.motion = new MotionPlayer(CLIPS);
+    this.motion.onEvent = (type, data, clip) => this.#event(type, data, clip);
+    this.transform = new Transformer();
+    this.behavior = new Behavior({ seed });
+    this.autonomous = false;
+    this.manual = {};            // Lab sliders: channel -> value (wins over everything except the transform)
+    this.pose = { ...REST };
+    this.pos = new THREE.Vector3(); this.heading = 0; this.target = null; this.bounds = 2.4;
+    this.trackOffset = { L: 0, R: 0 };
+    this.look = { yaw: 0, pitch: 0, want: null };  // soft head tracking
+    this.time = 0; this.events = []; this.blush = 0; this.prop = null; this.reduced = false;
+    this.pendingTransform = null;
+    this.#applyPose(this.pose, 0);
+  }
+
+  on(fn) { this.listener = fn; }
+  #emit(type, detail) { this.events.push({ t: +this.time.toFixed(2), type, detail }); if (this.events.length > 300) this.events.shift(); this.listener?.(type, detail); }
+
+  play(name, opts) {
+    if (this.transform.p > 0) { this.#emit("rejected", `${name}: not deployed`); return { ok: false, reason: "not deployed" }; }
+    if (this.reduced && ["spin", "celebrate", "startle"].includes(name)) { this.#emit("rejected", `${name}: reduced motion`); return { ok: false, reason: "reduced motion" }; }
+    const r = this.motion.play(name, opts);
+    this.#emit(r.ok ? "clip" : "rejected", r.ok ? name : `${name}: ${r.reason}`);
+    return r;
+  }
+  setExpression(name) { this.face.set(name); this.#emit("face", name); }
+  requestTransform(kind) {
+    if (this.motion.playing.includes("book") && kind !== "deploy") { this.pendingTransform = kind; this.#emit("transform", `${kind}: waits for the book to go back`); return true; }
+    if (kind !== "deploy" && kind !== "cancel") this.motion.stopAll();
+    const ok = this.transform.request(kind, this.pose);
+    this.#emit("transform", ok ? kind : `${kind}: already there`);
+    return ok;
+  }
+  goTo(x, z, speed = 0.5) { this.target = { x, z, speed }; }
+
+  #event(type, data, clip) {
+    if (type === "face") this.face.set(data);
+    if (type === "blush") this.blush = data;
+    if (type === "grab") this.#take(data);
+    if (type === "release") this.#putBack(data);
+    this.#emit("clip-event", `${clip}: ${type} ${data}`);
+  }
+  #take() { // book: from the pocket to the right claw, keeping its world transform, then eased into the grip
+    const b = this.rig.book, grip = this.rig.arms.R.grip;
+    grip.attach(b); this.prop = { obj: b, from: b.position.clone(), fromQ: b.quaternion.clone(), to: new THREE.Vector3(0, -0.06, 0.04), toQ: new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, Math.PI / 2)), t: 0 };
+  }
+  #putBack() {
+    const b = this.rig.book, h = this.rig.bookHome;
+    h.parent.attach(b); this.prop = { obj: b, from: b.position.clone(), fromQ: b.quaternion.clone(), to: h.position.clone(), toQ: h.quaternion.clone(), t: 0 };
+  }
+
+  update(dt, world = {}) {
+    dt = Math.min(dt, 1 / 15);
+    this.time += dt;
+    // 1. behaviour (only when deployed and not driven by hand)
+    if (this.autonomous && this.transform.state === "deployed") {
+      const d = this.behavior.update(dt, { busy: this.motion.playing.length > 0 || !!this.target, busyTransform: this.transform.busy, pointer: world.pointer, userBusy: world.userBusy });
+      if (d) this.#act(d, world);
+    }
+    // 2. base pose: rest + idle life + head tracking + locomotion toward a target
+    const pose = { ...REST };
+    const idle = this.reduced ? 0 : 1;
+    pose.bodyY += Math.sin(this.time * 1.6) * 0.006 * idle;
+    pose.lShoulderPitch += Math.sin(this.time * 1.1) * 0.03 * idle; pose.rShoulderPitch += Math.sin(this.time * 1.1 + 1) * 0.03 * idle;
+    if (this.look.want) { this.look.yaw = lerp(this.look.yaw, this.look.want.yaw, 1 - Math.exp(-dt * 4)); this.look.pitch = lerp(this.look.pitch, this.look.want.pitch, 1 - Math.exp(-dt * 4)); }
+    else { this.look.yaw = lerp(this.look.yaw, 0, 1 - Math.exp(-dt * 2)); this.look.pitch = lerp(this.look.pitch, 0, 1 - Math.exp(-dt * 2)); }
+    pose.headYaw += this.look.yaw; pose.headPitch += this.look.pitch;
+    if (this.target) {
+      const dx = this.target.x - this.pos.x, dz = this.target.z - this.pos.z, dist = Math.hypot(dx, dz);
+      const want = Math.atan2(dx, dz); let err = ((want - this.heading + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+      if (this.target.backwards) err = ((want + Math.PI - this.heading + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+      if (dist < 0.06) this.target = null;
+      else { pose.driveW = Math.max(-1.6, Math.min(1.6, err * 3)); pose.driveV = Math.abs(err) < 0.35 ? (this.target.backwards ? -1 : 1) * Math.min(this.target.speed, dist * 1.5) : 0; }
+    }
+    // 3. clips, 4. hand-set channels, 5. transform (owns its channels while not fully deployed)
+    this.motion.update(dt, pose);
+    Object.assign(pose, this.manual);
+    this.transform.update(dt);
+    if (this.transform.p > 0) Object.assign(pose, this.transform.pose());
+    else if (this.pendingTransform && !this.motion.playing.includes("book")) { const k = this.pendingTransform; this.pendingTransform = null; this.requestTransform(k); }
+    clampPose(pose);
+    this.pose = pose;
+    // locomotion: tracks follow the drive command (differential), position stays inside the stage
+    const v = this.transform.p > 0 ? 0 : pose.driveV, w = this.transform.p > 0 ? 0 : pose.driveW;
+    this.heading += w * dt;
+    this.pos.x += Math.sin(this.heading) * v * dt; this.pos.z += Math.cos(this.heading) * v * dt;
+    const r = Math.hypot(this.pos.x, this.pos.z); if (r > this.bounds) this.pos.multiplyScalar(this.bounds / r);
+    const dBase = wrap(pose.baseYaw - (this.lastBaseYaw ?? pose.baseYaw)); this.lastBaseYaw = pose.baseYaw;
+    this.trackOffset.L += (v - w * HALF_TRACK) * dt - dBase * HALF_TRACK;
+    this.trackOffset.R += (v + w * HALF_TRACK) * dt + dBase * HALF_TRACK;
+    this.trackSpeed = { L: v - w * HALF_TRACK, R: v + w * HALF_TRACK };
+    // props easing
+    if (this.prop) { const p = this.prop; p.t = Math.min(1, p.t + dt / 0.3); const s = smooth(p.t); p.obj.position.lerpVectors(p.from, p.to, s); p.obj.quaternion.slerpQuaternions(p.fromQ, p.toQ, s); if (p.t >= 1) this.prop = null; }
+    // face
+    const e = this.face.update(dt); e.blush = Math.max(e.blush, this.blush);
+    this.#applyPose(pose, dt);
+    const ctx = this.rig.faceCanvas.getContext("2d"); drawFace(ctx, e, { time: this.time }); this.rig.faceTex.needsUpdate = true;
+  }
+
+  #act(d, world) {
+    const p = world.pointer;
+    this.#emit("decide", `${d.do}: ${d.why}`);
+    switch (d.do) {
+      case "startle": {
+        this.motion.stopAll(); this.target = null; this.play("startle", { force: true });
+        if (p?.present) { const away = Math.atan2(this.pos.x - p.x, this.pos.z - p.z); this.target = { x: this.pos.x + Math.sin(away) * 0.6, z: this.pos.z + Math.cos(away) * 0.6, speed: 0.6, backwards: true }; }
+        break;
+      }
+      case "peek": this.play("peek"); break;
+      case "approach": if (p?.present) { const k = Math.max(0, (p.dist - 1.0) / p.dist); this.goTo(this.pos.x + (p.x - this.pos.x) * k, this.pos.z + (p.z - this.pos.z) * k, 0.25); this.face.set("curious"); } break;
+      case "wander": { const a = this.rand() * Math.PI * 2, r = this.rand() * this.bounds * 0.8; this.goTo(Math.sin(a) * r, Math.cos(a) * r, 0.4); break; }
+      case "sleepy": this.face.set("sleepy"); break;
+      case "sleep": this.face.set("sleeping"); break;
+      default: this.play(d.do);
+    }
+  }
+
+  wake() { this.behavior.wake(); this.face.set("surprised"); setTimeout(() => this.face.set("happy"), 500); setTimeout(() => this.face.set("neutral"), 1600); }
+
+  // Pointer seen from the robot: gaze follows it (head turns a little, eyes the rest).
+  lookAt(point) {
+    if (!point) { this.look.want = null; this.face.gaze = { x: 0, y: 0 }; return; }
+    const dx = point.x - this.pos.x, dz = point.z - this.pos.z;
+    let yaw = Math.atan2(dx, dz) - this.heading; yaw = ((yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+    const turn = Math.max(-1.1, Math.min(1.1, yaw));
+    this.look.want = { yaw: turn * 0.7, pitch: Math.max(-0.2, Math.min(0.25, (point.y ?? 0) < 1 ? 0.12 : -0.1)) };
+    this.face.gaze = { x: Math.max(-1, Math.min(1, turn * 0.6)), y: 0 };
+  }
+
+  #applyPose(P, dt) {
+    const R = this.rig, N = R.nodes, D = DIM, T = R.tracks;
+    R.root.position.copy(this.pos); R.root.rotation.y = this.heading;
+    N.base.rotation.y = P.baseYaw;
+    N.chassis.position.y = D.chassis.y + D.chassis.h / 2 - P.chassisDrop * D.chassis.y;
+    for (const side of ["L", "R"]) {
+      const t = T[side];
+      t.pivot.position.x = t.s * (D.track.x + D.track.w / 2 - P.trackSlide * 0.27);
+      t.pivot.rotation.z = -t.s * P.trackFall * Math.PI / 2;
+      t.place(this.trackOffset[side]);
+    }
+    N.upper.position.y = D.body.y + P.bodyY; N.upper.rotation.set(P.bodyLean, 0, P.bodyRoll);
+    const slide = smooth(Math.min(1, P.lids * 2)), fold = smooth(Math.max(0, P.lids * 2 - 1));
+    for (const [side, s] of [["L", -1], ["R", 1]]) { N["lid" + side].position.x = s * slide * 0.5; N["lidFold" + side].rotation.z = -s * fold * Math.PI / 2; }
+    N.headMount.position.set(0, D.body.h + D.body.lid - P.headSink, -0.03 * Math.min(1, P.headSink / 0.51)); N.headMount.rotation.y = P.headYaw;
+    N.headTilt.rotation.set(P.headPitch, 0, P.headRoll);
+    N.pocket.rotation.x = P.pocket;
+    for (const side of ["L", "R"]) {
+      const a = R.arms[side], s = a.s, k = side.toLowerCase();
+      a.tuck.position.set(s * (D.body.w / 2 + 0.02 - P[k + "Tuck"] * 0.2), D.arm.shoulderY - P[k + "Tuck"] * 0.38, 0.02 - P[k + "Tuck"] * 0.06);
+      a.shoulder.rotation.order = "ZXY"; a.shoulder.rotation.set(-P[k + "ShoulderPitch"], 0, s * P[k + "ShoulderRoll"]);
+      a.elbow.rotation.x = P[k + "Elbow"];
+      a.fore.position.y = -P[k + "Ext"] * 0.5;
+      a.wrist.rotation.y = P[k + "Wrist"];
+      for (const f of a.fingers) f.pivot.rotation.z = f.f * (0.05 + P[k + "Claw"] * 0.45);
+    }
+    // tiles: stored -> pushed out along the face normal -> slid into the grid
+    const tp = P.tiles, show = tp > 0.001;
+    const store = new THREE.Vector3(), out = new THREE.Vector3();
+    for (const t of R.tiles) {
+      t.visible = show; if (!show) continue;
+      const u = t.userData, home = u.home === "head" ? N.head : N.body;
+      home.localToWorld(store.copy(u.store)); R.root.worldToLocal(store);
+      out.copy(store); out[u.ax] = u.fin[u.ax];
+      if (tp <= 1) t.position.lerpVectors(store, out, smooth(tp)); else t.position.lerpVectors(out, u.fin, smooth(tp - 1));
+    }
+    // vines: leaves sway a little on their own pivots (secondary motion), more when moving
+    const sway = this.reduced ? 0 : 1, move = Math.min(1, Math.abs(P.driveV) + Math.abs(P.driveW) * 0.4 + Math.abs(P.bodyY) * 4);
+    for (const l of R.leaves) { l.piv.rotation.x = l.base.x + Math.sin(this.time * 2.2 + l.phase) * l.amp * (0.4 + move) * sway; }
+  }
+
+  status() {
+    return { state: this.transform.state, p: this.transform.p, phase: phaseAt(this.transform.p), clips: this.motion.playing, face: this.face.name, mood: this.behavior.mood, asleep: this.behavior.asleep, trackSpeed: this.trackSpeed };
+  }
+}
