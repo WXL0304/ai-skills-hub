@@ -8,7 +8,7 @@ from pathlib import Path
 from common import (ASSET_TYPES, DATA, GRADES, PUBLIC_FIELDS, REPO, SOURCES, TEST_STATUSES, WEIGHTS,
                     grade, load, utf8_stdout)
 
-ROADMAP = ["Next", "Planned", "On hold"]
+ROADMAP = ["Next", "Planned", "On hold", "MVP complete"]
 PROJECT_STATUSES = ["Released", "Working prototype", "In development", "Planned", "Archived"]
 REQUIRED = ["id", "name", "asset_type", "description", "category", "tags", "source", "author", "scope",
             "command", "use_cases", "input", "output", "dependencies", "version", "license", "quality",

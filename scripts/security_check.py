@@ -1,7 +1,8 @@
 """Scan files for secrets, personal paths and private terms before anything is published.
 
 Generic patterns run everywhere, including CI. Private terms (clients, employers, pen names) are read
-from <private>/denylist.json, so the list itself is never published. Matches are reported by rule and
+from <private>/denylist.json, so the list itself is never published. Its optional "allow" entry names the
+terms that one file may contain: {"allow": {"path/in/repo.json": ["term"]}}. Matches are reported by rule and
 line only; the matched text is not printed.
 
 Usage: python scripts/security_check.py [path ...]     default: the repository
@@ -40,9 +41,12 @@ def files(paths):
                     yield f
 
 
-def check(paths, terms=()):
-    findings, count = [], 0
+def check(paths, terms=(), allow=None):
+    findings, count, every = [], 0, terms
     for f in files(paths):
+        full = f.resolve()
+        ok = (allow or {}).get(full.relative_to(REPO).as_posix(), ()) if full.is_relative_to(REPO) else ()
+        terms = [t for t in every if t not in ok]
         if f.suffix.lower() in MEDIA and {"assets", "docs"} & set(f.parts):
             count += 1
             raw = f.read_bytes().lower()
@@ -67,8 +71,9 @@ def main(argv=None):
     utf8_stdout()
     argv = sys.argv[1:] if argv is None else argv
     private = private_dir()
-    terms = load(private / "denylist.json", {"terms": []})["terms"]
-    findings, count = check(argv or [REPO], terms)
+    deny = load(private / "denylist.json", {"terms": []})
+    terms = deny["terms"]
+    findings, count = check(argv or [REPO], terms, deny.get("allow"))
     for f, n, rule in findings:
         print(f"BLOCK {f}:{n} {rule}")
     scope = f"{len(terms)} private terms" if terms else "generic patterns only, no private term list here"

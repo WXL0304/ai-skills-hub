@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "preview": false,
-  "updated": "2026-12-17",
+  "updated": "2026-12-20",
   "assets": [
     {
       "id": "wf-3d-character-creation",
@@ -4278,7 +4278,7 @@
           "增加每月质量报告"
         ],
         "repo": "https://github.com/WXL0304/ai-skills-hub",
-        "demo": "https://wxl0304.github.io/ai-skills-hub/",
+        "demo": "https://wxl0304.github.io/",
         "status": "Released",
         "headline": "Every public record is approved word by word",
         "headline_zh": "每条公开记录都逐字批准",

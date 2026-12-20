@@ -71,8 +71,8 @@
     {
       "name": "Sustainability and carbon markets",
       "name_zh": "可持续发展与碳市场",
-      "summary": "One research skill and one published note. A larger research tool is on the roadmap.",
-      "summary_zh": "已有一个研究技能和一篇研究笔记，更大的研究工具列在路线图中。",
+      "summary": "One research skill, one published note and a research tool with a completed MVP.",
+      "summary_zh": "已有一个研究技能、一篇研究笔记，以及一个已完成 MVP 的研究工具。",
       "projects": [],
       "skills": [
         "skill-carbon-market-research"
@@ -137,9 +137,9 @@
     {
       "name": "Carbon intelligence",
       "name_zh": "碳市场情报",
-      "status": "Planned",
-      "summary": "A research tool for carbon market supply, prices and policy. Not started. It will reuse the evidence format of the carbon market research skill.",
-      "summary_zh": "面向碳市场供应、价格与政策的研究工具，尚未开始，将沿用碳市场研究技能的证据格式。"
+      "status": "MVP complete",
+      "summary": "A research tool for carbon market supply, prices and policy. The MVP covers project data from six registries, California and Quebec auction prices and ten policy records, and drafts a weekly brief with a source for every figure. It runs locally and is a non-commercial project.",
+      "summary_zh": "面向碳市场供应、价格与政策的研究工具。MVP 包含六个登记处的项目数据、加州与魁北克拍卖价格和十条政策记录，并能生成每个数字都有来源的周报草稿。工具在本机运行，属于非商业项目。"
     },
     {
       "name": "AI project manager",
@@ -192,11 +192,6 @@
     {
       "name": "GitHub",
       "url": "https://github.com/WXL0304"
-    },
-    {
-      "name": "Website",
-      "name_zh": "个人网站",
-      "url": "https://wxl0304.github.io/"
     },
     {
       "name": "LinkedIn",

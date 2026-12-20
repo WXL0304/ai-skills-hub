@@ -19,7 +19,7 @@ NAV = [("", "Overview", "概览"), ("skills/", "Skills", "技能"), ("projects/"
        ("research/", "Research", "研究"), ("activity/", "Activity", "动态"), ("about/", "About", "关于")]
 POSITION = ("AI Automation, Project Management, and Applied AI Research.", "AI 自动化、项目管理与应用型 AI 研究。")
 ZH = {
-    "Working prototype": "可运行原型", "Released": "已发布", "In development": "开发中", "Planned": "计划中", "Archived": "已归档", "Next": "下一步", "On hold": "暂缓",
+    "Working prototype": "可运行原型", "Released": "已发布", "In development": "开发中", "Planned": "计划中", "Archived": "已归档", "Next": "下一步", "On hold": "暂缓", "MVP complete": "MVP 已完成",
     "Verified": "已验证", "Partially Tested": "部分测试", "Untested": "未测试", "Failed": "失败", "Blocked": "受阻",
     "Official": "官方", "Custom": "原创", "Third-Party": "第三方", "Unknown": "未知", "Unrated": "未评级", "All rights reserved": "保留所有权利",
     "Release": "版本发布", "New skill": "新技能", "Milestone": "项目里程碑", "Research": "研究文章", "Test result": "测试结果",
@@ -430,6 +430,9 @@ def projects_page(p, d):
            f'<p id="pnone" class="none" hidden>{p.t("No project matches both filters.", "没有同时符合两个筛选条件的项目。")}</p>']
     if caps:
         out.append(f'<details class="capmap"><summary>{p.t("Capability map: projects, skills and business uses for each area", "能力地图：每个方向的项目、技能和业务用途")}</summary>{"".join(map(capability, caps))}</details>')
+    mvp = [r for r in d["site"].get("roadmap", []) if r["status"] == "MVP complete"]
+    if mvp:
+        out.append(section(p.t("Completed MVPs", "已完成的 MVP"), roadmap(p, mvp)))
     planned = [r for r in d["site"].get("roadmap", []) if r["status"] == "Planned"]
     if planned:
         out.append(section(p.t("Planned projects", "计划中的项目"), roadmap(p, planned)))
@@ -643,7 +646,7 @@ def activity_page(p, d):
     lead = p.t("Releases, tests, skills, research and milestones. Every entry comes from a published release or a dated record.", "版本、测试、技能、研究和里程碑。每一条都来自已发布的版本或有日期的记录。")
     return (f'<div class="wrap">{intro(p.t("Activity", "动态"), lead)}'
             + chips("kind-filter", "kind", p.t("Filter by type", "按类型筛选"), [("", p.t("Everything", "全部"))] + [(k, p.t(k)) for k in kinds]) + feed(p, items, "h2")
-            + section(p.t("Roadmap", "路线图"), f'<p>{p.t("None of these are finished.", "以下内容均未完成。")}</p>{roadmap(p, d["site"].get("roadmap", []))}', "", "roadmap")
+            + section(p.t("Roadmap", "路线图"), f'<p>{p.t("Each item shows its current status.", "每一项都标明当前状态。")}</p>{roadmap(p, d["site"].get("roadmap", []))}', "", "roadmap")
             + section(p.t("Changelog of this site", "本站更新日志"), f'<div class="log" lang="en">{log}</div>', "", "changelog") + "</div>")
 
 
