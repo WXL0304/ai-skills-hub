@@ -12,12 +12,12 @@ export const DIM = {
   body: { w: 1.0, h: 0.94, d: 0.8, y: 0.56, lid: 0.06, drop: 0.07, wall: 0.04 },  // core + rim = 1.0 tall; rides 0.07 above the tracks on rails
   head: { w: 0.96, h: 0.62, d: 0.7, gap: 0.02 },
   face: { w: 0.8, h: 0.44 },
-  pocket: { w: 0.8, h: 0.56, depth: 0.24, y: 0.06 },  // top seam at about 1/3 from the top, as in V3.1
+  pocket: { w: 0.8, h: 0.42, depth: 0.24, y: 0.17 },  // top seam at about 1/3 from the top, as in V3.1; skirts are stored below it
   arm: { r: 0.065, upper: 0.25, fore: 0.24, shoulderY: 0.8 },
   // side shrouds: three stacked C-shaped sections (outer wall + front/back walls), stored as the lower corners of the body
   shroud: { out: 0.12, h: 0.5, wall: 0.03, edge: 0.022, nest: 0.004, inner: 0.505 },
   // front/back skirts: three nested plates stored behind the lower front/back panel, dropped down in front of the track ends
-  skirt: { h: 0.165, t: 0.007, back: 0.05 },
+  skirt: { h: 0.125, t: 0.007, back: 0.05, n: 4 },
 };
 
 export const NODE_CONTRACT = ["root", "base", "chassis", "rails", "trackL", "trackR", "upper", "body", "pocket", "shroudL", "shroudR", "skirtF", "skirtB", "headMount", "headTilt", "head", "face",
@@ -96,18 +96,24 @@ export function buildRobot(opts = {}) {
   // Shell made of separate plates with real thickness over a dark grey frame, so the seams are true gaps.
   // Lower corners (front, back, sides) are the stored side shrouds; the top is an open well the head sinks into.
   const W = D.body.w / 2, Dp = D.body.d / 2, t = D.body.wall, gapM = mats.flat("#2A2A2E"), split = D.shroud.h;
-  parts.body = box("bodyCore", body, D.body.w - 0.06, split - 0.02, D.body.d - 0.1, 0.02, gapM, 0, split / 2, 0);   // lower frame (dark)
+  const coreFront = Dp - t - 0.004 - D.pocket.depth - 0.03;                               // behind the pocket recess
+  parts.body = box("bodyCore", body, D.body.w - 0.06, split - 0.02, coreFront + Dp - 0.05, 0.02, gapM, 0, split / 2, (coreFront - Dp + 0.05) / 2);   // lower frame (dark)
   const liner = (w, h, d, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), gapM); m.position.set(x, y, z); body.add(m); return m; };
   liner(D.body.w - 0.03, 0.02, D.body.d - 0.03, 0, split + 0.01, 0);                      // floor of the head well
   for (const sx of [-1, 1]) liner(0.012, coreH - split, D.body.d - 0.03, sx * (W - 0.022), split + (coreH - split) / 2, 0);
   for (const sz of [-1, 1]) liner(D.body.w - 0.03, coreH - split, 0.012, 0, split + (coreH - split) / 2, sz * (Dp - t - 0.006));
   const rr = 0.014;
-  parts.panelFront = box("panelFront", body, D.body.w, coreH - split - 0.012, t, rr, null, 0, split + 0.012 + (coreH - split - 0.012) / 2, Dp - t / 2);
+  // upper front plate: full width above the pocket, two side strips beside the pocket top
+  const pTop = D.pocket.y + D.pocket.h + 0.012, pHalf = D.pocket.w / 2 - 0.018;
+  parts.panelFront = box("panelFront", body, D.body.w, coreH - pTop, t, rr, null, 0, pTop + (coreH - pTop) / 2, Dp - t / 2);
+  for (const sx of [-1, 1]) parts["panelFrontSide" + (sx > 0 ? "R" : "L")] = box("panelFrontSide", body, W - pHalf - 0.006, pTop - split - 0.024, t, 0.008, null, sx * (pHalf + 0.006 + (W - pHalf - 0.006) / 2), split + 0.012 + (pTop - split - 0.024) / 2, Dp - t / 2);
   parts.panelBack = box("panelBack", body, D.body.w, coreH - split - 0.012, t, rr, null, 0, split + 0.012 + (coreH - split - 0.012) / 2, -Dp + t / 2);
   // lower front/back plates sit one shroud-wall deeper: the stored shroud corners cover their ends, and once the
   // shrouds slide out the uncovered ends read as a shallow step, not a hole
   const lowT = 0.02, lowZ = Dp - D.shroud.edge - lowT / 2;
-  parts.panelFrontLow = box("panelFrontLow", body, D.body.w - 0.012, split - 0.012, lowT, 0.008, null, 0, split / 2 - 0.006, lowZ);
+  // lower front: a strip under the pocket (the skirts are stored behind it) and two strips beside it, all one wall deeper
+  parts.panelFrontLow = box("panelFrontLow", body, D.body.w - 0.012, D.pocket.y - 0.012, lowT, 0.006, null, 0, (D.pocket.y - 0.012) / 2, lowZ);
+  for (const sx of [-1, 1]) box("panelFrontLowSide", body, W - pHalf - 0.012, split - D.pocket.y - 0.012, lowT, 0.006, null, sx * (pHalf + (W - pHalf) / 2), D.pocket.y + (split - D.pocket.y - 0.012) / 2, lowZ);
   parts.panelBackLow = box("panelBackLow", body, D.body.w - 0.012, split - 0.012, lowT, 0.008, null, 0, split / 2 - 0.006, -lowZ);
   for (const [side, sx] of [["L", -1], ["R", 1]]) {
     parts["panelSide" + side] = box("panelSide" + side, body, 0.016, coreH - split - 0.012, D.body.d - 2 * t - 0.012, 0.006, null, sx * (W - 0.008), split + 0.012 + (coreH - split - 0.012) / 2, 0);
@@ -121,7 +127,11 @@ export function buildRobot(opts = {}) {
   seam(body, -0.42, P.y + P.h + 0.03, 0.42, P.y + P.h + 0.03, fz);
   seam(body, 0.12, P.y + P.h + 0.03, 0.44, 0.86, fz);
   // cavity behind the pocket front (seen when the pocket tilts out)
-  const cav = new THREE.Mesh(new RoundedBoxGeometry(P.w - 0.02, P.h - 0.02, 0.02, 2, 0.02), cavity); cav.position.set(0, P.y + P.h / 2, D.body.d / 2 + 0.002); body.add(cav);
+  // the pocket recess: a real dark box behind the opening (back, sides, top, floor)
+  { const back = Dp - t - P.depth, cw = pHalf * 2, cd = Dp - back, my = P.y + P.h / 2;
+    const wall = (w, h, d, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), cavity); m.position.set(x, y, z); body.add(m); };
+    wall(cw, P.h, 0.01, 0, my, back - 0.005); wall(cw, 0.01, cd, 0, P.y - 0.005, back + cd / 2); wall(cw, 0.01, cd, 0, P.y + P.h + 0.005, back + cd / 2);
+    for (const sx of [-1, 1]) wall(0.01, P.h, cd, sx * (pHalf + 0.005), my, back + cd / 2); }
   // M07 tilt-out pocket: hinge at the bottom front edge
   const pocket = group("pocket", body, 0, P.y, D.body.d / 2);
   parts.pocketFront = box("pocketFront", pocket, P.w, P.h, 0.04, 0.02, null, 0, P.h / 2, 0.005);
@@ -129,7 +139,7 @@ export function buildRobot(opts = {}) {
   const notch = new THREE.Mesh(new RoundedBoxGeometry(0.16, 0.035, 0.02, 2, 0.01), cavity); notch.position.set(0, P.h / 2 - 0.035, 0.02); parts.pocketFront.add(notch);
   const tray = new THREE.Group(); tray.name = "pocketTray"; pocket.add(tray);
   const wall = (x) => { // side wall: a wedge, deep at the bottom, so the open pocket reads as a bin
-    const sh = new THREE.Shape(); sh.moveTo(0, 0); sh.lineTo(-P.depth, 0); sh.lineTo(-0.06, P.h * 0.92 * 0.6); sh.lineTo(-0.03, P.h * 0.92); sh.lineTo(0, P.h * 0.92); sh.closePath();
+    const Hh = P.h * 0.92, sh = new THREE.Shape(); sh.moveTo(0, 0); sh.lineTo(-P.depth, 0); sh.lineTo(-0.13, Hh * 0.66); sh.lineTo(-0.04, Hh * 0.76); sh.lineTo(-0.03, Hh); sh.lineTo(0, Hh); sh.closePath();
     const g = new THREE.ExtrudeGeometry(sh, { depth: 0.025, bevelEnabled: false }); g.rotateY(-Math.PI / 2);   // wedge reaches back into the body
     const m = new THREE.Mesh(g, mats.shell(seed++)); m.position.set(x + 0.0125, 0, -0.015); tray.add(m); return m;
   };
@@ -137,9 +147,10 @@ export function buildRobot(opts = {}) {
   parts.pocketTray = new THREE.Mesh(new THREE.BoxGeometry(P.w - 0.04, 0.025, P.depth), cavity); parts.pocketTray.position.set(0, 0.012, -P.depth / 2); tray.add(parts.pocketTray);
   // collision volume: the wedge as three stacked boxes (deep at the bottom, thin at the top)
   const hidden = new THREE.MeshBasicMaterial({ visible: false });
-  for (let i = 0; i < 4; i++) {
-    const y0 = (P.h * 0.92 * i) / 4, y1 = (P.h * 0.92 * (i + 1)) / 4, f = y0 / (P.h * 0.92);   // wedge: deep at the bottom, thin above 60%
-    const dep = f < 0.6 ? P.depth - (P.depth - 0.06) * (f / 0.6) : 0.06 - 0.03 * ((f - 0.6) / 0.4);
+  const wedge = (f) => (f < 0.66 ? P.depth - (P.depth - 0.13) * (f / 0.66) : f < 0.76 ? 0.13 - 0.09 * ((f - 0.66) / 0.1) : 0.04 - 0.01 * ((f - 0.76) / 0.24));
+  for (let i = 0; i < 8; i++) {
+    const y0 = (P.h * 0.92 * i) / 8, y1 = (P.h * 0.92 * (i + 1)) / 8, f = y0 / (P.h * 0.92);   // wedge: deep at the bottom, thin at the top
+    const dep = wedge(f);
     const v = new THREE.Mesh(new THREE.BoxGeometry(P.w - 0.06, y1 - y0, dep), hidden); v.position.set(0, (y0 + y1) / 2, -dep / 2 + 0.01); v.name = "pocketVolume" + i; tray.add(v); parts["pocketVolume" + i] = v;
   }
   // ---- side shrouds: three C-shaped sections per side. Stored: nested at the lower body corners (the outer one is the
@@ -163,7 +174,7 @@ export function buildRobot(opts = {}) {
   const skirts = {};
   for (const [side, sz] of [["F", 1], ["B", -1]]) {
     const g = group("skirt" + side, body), plates = [];
-    for (let k = 0; k < 3; k++) {
+    for (let k = 0; k < D.skirt.n; k++) {
       const pl = box("skirt" + side + k, g, 2 * S.inner - 0.01 - k * 0.004, D.skirt.h, D.skirt.t, 0.004, null, 0, D.skirt.h / 2, 0);
       parts["skirt" + side + k] = pl; plates.push(pl);
     }
@@ -189,18 +200,22 @@ export function buildRobot(opts = {}) {
   const arms = {};
   for (const [side, s] of [["L", -1], ["R", 1]]) {
     const A = D.arm;
-    const tuck = group("arm" + side, body, s * (D.body.w / 2 + 0.02), A.shoulderY, 0.02);
+    const tuck = group("arm" + side, body, s * (D.body.w / 2 + 0.035), A.shoulderY, 0.02);
     const shoulder = group("shoulder" + side, tuck);
     const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.06, 20), joint); disc.rotation.z = Math.PI / 2; disc.position.x = -s * 0.005; shoulder.add(disc); outline(disc, 0.008);
     const upperArm = box("upperArm" + side, shoulder, A.r * 2, A.upper, A.r * 2, A.r * 0.9, null, s * 0.045, -A.upper / 2 - 0.03, 0);
     const elbow = group("elbow" + side, shoulder, s * 0.045, -A.upper - 0.05, 0);
     const ej = new THREE.Mesh(new THREE.SphereGeometry(0.06, 16, 12), joint); elbow.add(ej);
-    const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.3, 14), joint); sleeve.position.y = -0.15; elbow.add(sleeve); // telescoping inner tube, seen when extended
+    // telescoping forearm: four nested tubes; each one follows the forearm a quarter less, so they stay overlapped
+    const sleeves = [];
+    for (let i = 0; i < 4; i++) { const sv = new THREE.Mesh(new THREE.CylinderGeometry(0.044 - i * 0.005, 0.044 - i * 0.005, 0.26, 14), joint); sv.position.y = -0.13; elbow.add(sv); sleeves.push(sv); }
     const fore = group("fore" + side, elbow);
     const foreArm = box("foreArm" + side, fore, A.r * 2, A.fore, A.r * 2, A.r * 0.9, null, 0, -A.fore / 2 - 0.035, 0);
     const wrist = group("wrist" + side, fore, 0, -A.fore - 0.06, 0);
     const wj = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.055, 0.05, 16), joint); wrist.add(wj);
     const claw = group("claw" + side, wrist, 0, -0.03, 0);
+    // claw rod: the claw can also telescope out of the wrist; the rod is hidden in the forearm until it does
+    const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.32, 12), joint); rod.position.y = 0.13; wrist.add(rod);
     const fingers = [];
     for (const f of [-1, 1]) { // two C-shaped fingers
       const pivot = new THREE.Group(); pivot.position.set(0, 0, 0); claw.add(pivot);
@@ -212,14 +227,14 @@ export function buildRobot(opts = {}) {
     let tool = null;
     if (side === "R") { // Morph Arm: a magnifier folded inside the wrist, swapped in for the claw
       // wrist turret: the magnifier is stored inside the forearm, pointing up; a half turn of the turret swaps it with the claw
-      tool = group("toolR", wrist, 0, 0, 0); tool.rotation.x = Math.PI;
+      tool = group("toolR", fore, 0, -A.fore - 0.06, 0); tool.rotation.x = Math.PI;   // on the forearm, so a wrist bend leaves it stored
       const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.06, 10), joint); stem.position.y = -0.04; tool.add(stem);
       const ring = new THREE.Mesh(new THREE.TorusGeometry(0.048, 0.011, 10, 32), mats.flat(PALETTE.amber)); ring.position.y = -0.12; tool.add(ring); outline(ring, 0.004);
       const lens = new THREE.Mesh(new THREE.CircleGeometry(0.046, 32), new THREE.MeshBasicMaterial({ color: 0xcff3ff, transparent: true, opacity: 0.32, side: THREE.DoubleSide, depthWrite: false }));
       lens.position.y = -0.12; tool.add(lens);
       const glint = new THREE.Mesh(new THREE.TorusGeometry(0.032, 0.004, 6, 16, 1.1), new THREE.MeshBasicMaterial({ color: 0xffffff })); glint.position.set(0, -0.12, 0.002); glint.rotation.z = 0.6; tool.add(glint);
     }
-    arms[side] = { tuck, shoulder, elbow, fore, wrist, claw, fingers, grip, tool, s, upperArm, foreArm };
+    arms[side] = { tuck, shoulder, elbow, fore, wrist, claw, fingers, grip, tool, s, upperArm, foreArm, sleeves, rod };
     parts["upperArm" + side] = upperArm; parts["foreArm" + side] = foreArm;
   }
 
@@ -253,10 +268,20 @@ export function buildRobot(opts = {}) {
   // ---- props (Pocket Engine): the book lives in the pocket until grabbed
   const props = group("props", root);
   const book = new THREE.Group(); book.name = "book";
-  const cover = box("bookCover", book, 0.2, 0.26, 0.06, 0.012, mats.flat(PALETTE.book));
-  const pages = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.24, 0.05), mats.flat("#F7F0DF")); pages.position.x = 0.012; cover.add(pages);
-  const strap = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.03, 0.065), mats.flat(PALETTE.amber)); strap.position.set(0.09, 0, 0); cover.add(strap);
-  book.position.set(0.12, 0.15, -0.1); book.rotation.set(-0.15, 0, 0); tray.add(book);
+  // two halves on a spine hinge (book-local x = -0.1), so it can open; inner pages carry a few printed lines
+  const bookMat = mats.flat(PALETTE.book), pageMat = mats.flat("#F7F0DF"), inkMat = new THREE.MeshBasicMaterial({ color: "#8F8676" });
+  const spine = box("bookSpine", book, 0.02, 0.22, 0.06, 0.008, bookMat, 0.1, 0, 0);   // spine on the right, toward the right claw
+  const halves = [];
+  for (const sz of [1, -1]) {
+    const hinge = new THREE.Group(); hinge.position.set(0.1, 0, 0); book.add(hinge);
+    parts["bookCover" + (sz > 0 ? "A" : "B")] = box("bookCover" + (sz > 0 ? "A" : "B"), hinge, 0.2, 0.22, 0.01, 0.004, bookMat, -0.1, 0, sz * 0.025);
+    const pg = new THREE.Mesh(new THREE.BoxGeometry(0.185, 0.205, 0.02), pageMat); pg.position.set(-0.098, 0, sz * 0.01); hinge.add(pg);
+    for (let i = 0; i < 7; i++) { const ln = new THREE.Mesh(new THREE.PlaneGeometry(0.12 - (i % 3) * 0.02, 0.008), inkMat); ln.position.set(-0.1, 0.07 - i * 0.022, -sz * 0.0012); if (sz > 0) ln.rotation.y = Math.PI; hinge.add(ln); }
+    halves.push({ hinge, s: sz });
+  }
+  const strap = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.035, 0.064), mats.flat(PALETTE.amber)); strap.position.set(-0.195, 0, 0); halves[0].hinge.add(strap);
+  book.userData.halves = halves; parts.bookSpine = spine;
+  book.position.set(0.23, 0.135, -0.075); book.rotation.set(0.15, 0, 0); tray.add(book);   // leans forward, spine top within reach of the right claw
   const bookHome = { parent: tray, position: book.position.clone(), quaternion: book.quaternion.clone() };
 
   return { root, nodes, parts, tracks, arms, leaves, shrouds, skirts, faceCanvas, faceTex, book, bookHome, mats };

@@ -10,6 +10,10 @@ import { FaceState } from "./expressions.js";
 import { drawFace } from "./face.js";
 import { Behavior, mulberry32 } from "./behavior.js";
 
+const BOOK_ANCHOR = new THREE.Vector3(0.1, 0.11, 0);     // top of the spine, where the claw holds the book
+// reading: pages open toward the screen (book x -> robot +z, spine away from the face), upright
+const READ_Q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, 1, 0), new THREE.Vector3(-1, 0, 0)));
+
 const HALF_TRACK = DIM.track.x;
 
 export class Pet {
@@ -28,7 +32,7 @@ export class Pet {
     this.pos = new THREE.Vector3(); this.heading = 0; this.target = null; this.bounds = 2.4;
     this.trackOffset = { L: 0, R: 0 };
     this.look = { yaw: 0, pitch: 0, want: null };  // soft head tracking
-    this.time = 0; this.events = []; this.blush = 0; this.prop = null; this.reduced = false;
+    this.time = 0; this.events = []; this.blush = 0; this.prop = null; this.hold = null; this.reduced = false;
     this.pendingTransform = null;
     this.#applyPose(this.pose, 0);
   }
@@ -58,22 +62,32 @@ export class Pet {
     if (type === "blush") this.blush = data;
     if (type === "grab") this.#take(data);
     if (type === "release") this.#putBack(data);
-    if (type === "hold") this.#holdBoth(data);
-    if (type === "regrip") this.#take(data);
+    if (type === "read") this.#turnBook(true);
+    if (type === "unread") this.#turnBook(false);
     this.#emit("clip-event", `${clip}: ${type} ${data}`);
   }
-  #take() { // book: from the pocket to the right claw, keeping its world transform, then eased into the grip
-    const b = this.rig.book, grip = this.rig.arms.R.grip;
-    grip.attach(b); this.prop = { obj: b, from: b.position.clone(), fromQ: b.quaternion.clone(), to: new THREE.Vector3(0, -0.06, 0.04), toQ: new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, Math.PI / 2)), t: 0 };
+  // Book in the claw: the claw holds the top of the spine. While held, the book hangs from the grip point and keeps its
+  // own orientation (in the robot's frame): the grab orientation, or turned to face the screen for reading.
+  #take() {
+    const b = this.rig.book, root = this.rig.root, grip = this.rig.arms.R.grip, A = BOOK_ANCHOR.clone();
+    root.updateMatrixWorld(true); root.attach(b);
+    const g = root.worldToLocal(grip.getWorldPosition(new THREE.Vector3()));
+    const off = b.position.clone().add(A.applyQuaternion(b.quaternion)).sub(g);     // small mismatch, eased away
+    this.hold = { grabQ: b.quaternion.clone(), from: b.quaternion.clone(), to: b.quaternion.clone(), t: 1, dur: 1, off, offT: 0 };
+    this.prop = null;
   }
-  #holdBoth() { // book: held in front of the chest between both claws, facing the face (two-handed reading)
-    const b = this.rig.book, body = this.rig.nodes.body, A = this.rig.arms, v = new THREE.Vector3(), w = new THREE.Vector3();
-    body.updateMatrixWorld(true); A.L.grip.getWorldPosition(v); A.R.grip.getWorldPosition(w); v.add(w).multiplyScalar(0.5); body.worldToLocal(v); v.z += 0.02;
-    body.attach(b); this.prop = { obj: b, from: b.position.clone(), fromQ: b.quaternion.clone(), to: v, toQ: new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.55, 0, Math.PI / 2, "XYZ")), t: 0 };
-  }
+  #turnBook(read) { if (!this.hold) return; const h = this.hold; h.from = this.rig.book.quaternion.clone(); h.to = read ? READ_Q.clone() : h.grabQ.clone(); h.t = 0; h.dur = 1.0; }
   #putBack() {
-    const b = this.rig.book, h = this.rig.bookHome;
+    const b = this.rig.book, h = this.rig.bookHome; this.hold = null;
     h.parent.attach(b); this.prop = { obj: b, from: b.position.clone(), fromQ: b.quaternion.clone(), to: h.position.clone(), toQ: h.quaternion.clone(), t: 0 };
+  }
+  #followHold(dt) {
+    const h = this.hold, b = this.rig.book, root = this.rig.root, grip = this.rig.arms.R.grip;
+    h.t = Math.min(1, h.t + dt / h.dur); h.offT = Math.min(1, h.offT + dt / 0.25);
+    b.quaternion.slerpQuaternions(h.from, h.to, smooth(h.t));
+    root.updateMatrixWorld(true);
+    const g = root.worldToLocal(grip.getWorldPosition(new THREE.Vector3()));
+    b.position.copy(g).add(h.off.clone().multiplyScalar(1 - smooth(h.offT))).sub(BOOK_ANCHOR.clone().applyQuaternion(b.quaternion));
   }
 
   update(dt, world = {}) {
@@ -117,7 +131,9 @@ export class Pet {
     this.trackOffset.R += (v + w * HALF_TRACK) * dt + dBase * HALF_TRACK;
     this.trackSpeed = { L: v - w * HALF_TRACK, R: v + w * HALF_TRACK };
     // props easing
-    if (this.prop) { const p = this.prop; p.t = Math.min(1, p.t + dt / 0.3); const s = smooth(p.t); p.obj.position.lerpVectors(p.from, p.to, s); p.obj.quaternion.slerpQuaternions(p.fromQ, p.toQ, s); if (p.t >= 1) this.prop = null; }
+    if (this.hold && !this.motion.playing.includes("book")) this.#putBack();   // clip cut short: the book goes home
+    if (this.hold) this.#followHold(dt);
+    if (this.prop) { const p = this.prop; p.t = Math.min(1, p.t + dt / 0.2); const s = smooth(p.t); p.obj.position.lerpVectors(p.from, p.to, s); p.obj.quaternion.slerpQuaternions(p.fromQ, p.toQ, s); if (p.t >= 1) this.prop = null; }
     // face
     const e = this.face.update(dt); e.blush = Math.max(e.blush, this.blush);
     this.#applyPose(pose, dt);
@@ -175,7 +191,7 @@ export class Pet {
     for (const side of ["F", "B"]) {
       const sk = R.skirts[side], zFinal = D.body.d / 2 - K.t / 2 - 0.001;   // 1 mm behind the face: no z-fighting while still inside
       sk.plates.forEach((pl, k) => {
-        const z = zFinal - k * K.t, y0 = 0.02, y1 = (D.body.y - D.body.drop) - bodyWorldY - (k + 1) * (K.h - 0.0025) + 0.0025;
+        const z = zFinal - k * K.t, y0 = 0.015, y1 = (D.body.y - D.body.drop) - bodyWorldY - (k + 1) * (K.h - 0.0025) + 0.0025;
         pl.position.set(0, lerp(y0, y1, down) + K.h / 2, sk.s * lerp(z - K.back, z, fwd));
       });
     }
@@ -185,11 +201,13 @@ export class Pet {
     for (const side of ["L", "R"]) {
       const a = R.arms[side], s = a.s, k = side.toLowerCase();
       const tin = smooth(Math.min(1, P[k + "Tuck"] * 1.7)), tdown = smooth(Math.max(0, (P[k + "Tuck"] - 0.4) / 0.6)); // in through the slot, then down
-      a.tuck.position.set(s * (D.body.w / 2 + 0.02 - tin * 0.34), D.arm.shoulderY + 0.06 * tin - tdown * 0.5, 0.02 - tdown * 0.04);
+      a.tuck.position.set(s * (D.body.w / 2 + 0.035 - tin * 0.355), D.arm.shoulderY + 0.06 * tin - tdown * 0.5, 0.02 - tdown * 0.12);
       a.shoulder.rotation.order = "ZXY"; a.shoulder.rotation.set(-P[k + "ShoulderPitch"], s * P[k + "ShoulderTwist"], s * P[k + "ShoulderRoll"]);
       a.elbow.rotation.x = P[k + "Elbow"];
-      a.fore.position.y = -P[k + "Ext"] * 0.5;
-      a.wrist.rotation.y = P[k + "Wrist"];
+      const E = P[k + "Ext"] * 0.5; a.fore.position.y = -E;
+      a.sleeves.forEach((sv, i) => { sv.position.y = -0.13 - (E * i) / 4; });
+      const ce = side === "R" ? P.rClawExt : 0; a.claw.position.y = -0.03 - ce; a.rod.position.y = 0.13 - ce;
+      a.wrist.rotation.order = "YXZ"; a.wrist.rotation.set(P[k + "WristBend"], P[k + "Wrist"], 0);   // turn about the arm, then bend
       for (const f of a.fingers) f.pivot.rotation.z = f.f * (0.05 + P[k + "Claw"] * 0.45);
       if (a.tool) { // Morph Arm turret: claw closes, the wrist turret turns half a turn (claw into the forearm, magnifier out), then latches
         const t = P.rTool, shut = smooth(Math.min(1, t / 0.2)), turn = lockEase(Math.min(1, Math.max(0, (t - 0.15) / 0.8)));
@@ -197,6 +215,7 @@ export class Pet {
         a.claw.rotation.x = Math.PI * turn; a.tool.rotation.x = Math.PI * (1 + turn);
       }
     }
+    for (const h of R.book.userData.halves) h.hinge.rotation.y = h.s * P.bookOpen * 1.3;
     // vines: leaves sway a little on their own pivots (secondary motion), more when moving
     const sway = this.reduced ? 0 : 1, move = Math.min(1, Math.abs(P.driveV) + Math.abs(P.driveW) * 0.4 + Math.abs(P.bodyY) * 4);
     for (const l of R.leaves) { l.piv.rotation.x = l.base.x + Math.sin(this.time * 2.2 + l.phase) * l.amp * (0.4 + move) * sway; }

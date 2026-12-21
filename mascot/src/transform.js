@@ -3,13 +3,13 @@
 // every p is a safe recovery point and nothing jumps. Pure logic, no 3D, so it is unit tested in Node.
 import { REST, lerp, smooth, lockEase, nearestTurn } from "./pose.js";
 
-const ARM = ["ShoulderPitch", "ShoulderRoll", "ShoulderTwist", "Elbow", "Ext", "Wrist"];
+const ARM = ["ShoulderPitch", "ShoulderRoll", "ShoulderTwist", "Elbow", "Ext", "Wrist", "WristBend"];
 // [start, end, channel, target, ease]. Targets may be functions of the pose captured when stowing began.
 // Order follows the storyboard: arms in + head down, side shrouds out, shrouds extend down over the tracks,
 // body drops on its rails into the shrouds, front/back skirts close. Neighbouring steps overlap; nothing waits idle.
 export const SEGMENTS = [
   [0.00, 0.08, "pocket", 0],
-  [0.00, 0.08, "lClaw", 0], [0.00, 0.08, "rClaw", 0], [0.00, 0.08, "rTool", 0],
+  [0.00, 0.08, "lClaw", 0], [0.00, 0.08, "rClaw", 0], [0.00, 0.08, "rTool", 0], [0.00, 0.08, "rClawExt", 0],
   ...["l", "r"].flatMap((s) => ARM.map((j) => [0.03, 0.20, s + j, j === "Elbow" ? -2.5 : 0])),   // elbows fold 145° so the arm fits in the slot
   [0.03, 0.18, "bodyLean", 0], [0.03, 0.18, "bodyRoll", 0], [0.03, 0.18, "bodyY", 0],
   [0.03, 0.22, "headYaw", (snap) => nearestTurn(snap.headYaw)], [0.03, 0.22, "headPitch", 0], [0.03, 0.22, "headRoll", 0],

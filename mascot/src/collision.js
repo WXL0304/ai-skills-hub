@@ -5,7 +5,7 @@ import { OBB } from "../vendor/obb.js";
 
 const SHRINK = 0.006; // parts that only touch are fine
 
-function obbOf(mesh) {
+export function obbOf(mesh) {
   mesh.geometry.computeBoundingBox();
   const b = mesh.geometry.boundingBox.clone(); b.min.addScalar(SHRINK); b.max.addScalar(-SHRINK);
   return new OBB().fromBox3(b).applyMatrix4(mesh.matrixWorld);
@@ -19,7 +19,7 @@ export function pairs(rig) {
   const shroud = Object.keys(P).filter((n) => n.startsWith("shroud"));
   const skirts = Object.keys(P).filter((n) => n.startsWith("skirt"));
   const shell = ["body", "panelFront", "panelBack", "panelFrontLow", "panelBackLow", "panelSideL", "panelSideR"];
-  const pocket = ["pocketVolume0", "pocketVolume1", "pocketVolume2", "pocketVolume3"];
+  const pocket = Object.keys(P).filter((n) => n.startsWith("pocketVolume"));
   for (const t of ["trackL", "trackR"]) for (const n of ["chassis", ...shell, ...shroud, ...skirts, ...arms]) out.push([t, n]);
   for (const n of [...pocket, ...arms, "panelFront", "panelBack", "panelSideL", "panelSideR", ...shroud]) out.push(["head", n]);
   for (const a of arms) for (const n of [...pocket, ...shroud.filter((x) => /Top|Outer/.test(x))]) out.push([a, n]);
@@ -52,7 +52,7 @@ export function closureCheck(pet) {
   const rig = pet.rig; pet.transform.scrub(1); pet.update(0.0001); rig.root.updateMatrixWorld(true);
   const geo = (n) => { const m = rig.parts[n]; m.geometry.computeBoundingBox(); return m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld); };
   const tr = geo("trackL").union(geo("trackR"));
-  const out = { L: geo("shroudOuterL2"), R: geo("shroudOuterR2"), F: geo("skirtF2"), B: geo("skirtB2"), front: geo("panelFront"), back: geo("panelBack") };
+  const out = { L: geo("shroudOuterL2"), R: geo("shroudOuterR2"), F: geo("skirtF3"), B: geo("skirtB3"), front: geo("panelFront"), back: geo("panelBack") };
   const r3 = (v) => Math.round(v * 1000) / 1000;
   const res = {
     trackClear: { side: r3(Math.min(out.R.min.x - tr.max.x, tr.min.x - out.L.max.x)), front: r3(out.F.min.z - tr.max.z), back: r3(tr.min.z - out.B.max.z) },
@@ -64,6 +64,24 @@ export function closureCheck(pet) {
   res.tracksInside = res.trackClear.side > 0 && res.trackClear.front > 0 && res.trackClear.back > 0;
   res.ok = res.tracksInside && res.frontFlush <= 0.004 && res.backFlush <= 0.004 && res.shroudFrontFlush <= 0.004 && res.onGround >= -0.003 && res.onGround <= 0.012;
   return res;
+}
+
+// Clip review: play a clip in simulated time and check the moving arm and the carried prop against the body.
+export function clipReview(pet, name, fps = 30) {
+  pet.motion.active.length = 0; pet.target = null; pet.manual = {}; pet.autonomous = false;
+  const P = pet.rig.parts, movers = ["upperArmR", "foreArmR", "bookSpine", "bookCoverA", "bookCoverB"];
+  const still = ["head", "body", "panelFront", "panelFrontSideR", "panelFrontLow", "panelSideR", "pocketFront", "trackR", "shroudOuterR0", "shroudFrontR0"];
+  const list = []; for (const a of movers) for (const b of still) if (P[a] && P[b]) list.push([a, b]);
+  const found = new Map(); pet.play(name, { force: true });
+  const dur = pet.motion.active[0]?.clip.dur ?? 0;
+  for (let i = 0, n = Math.ceil(dur * fps) + 2; i < n; i++) {
+    pet.update(1 / fps); pet.rig.root.updateMatrixWorld(true);
+    const box = {}, get = (k) => (box[k] ??= obbOf(P[k]));
+    // while the book sits in its tray it is inside the pocket by design
+    for (const [a, b] of list) { if (a.startsWith("book") && pet.rig.book.parent !== pet.rig.root) continue;
+      if (get(a).intersectsOBB(get(b))) { const k = a + " × " + b, r = found.get(k) || { pair: k, from: i / fps, to: i / fps, n: 0 }; r.to = i / fps; r.n++; found.set(k, r); } }
+  }
+  return { clip: name, checked: list.length, frames: Math.ceil(dur * fps), overlaps: [...found.values()].map((r) => ({ ...r, from: +r.from.toFixed(2), to: +r.to.toFixed(2) })) };
 }
 
 // Endurance: stow and deploy N times in simulated time; after each round the pose must be back at the start

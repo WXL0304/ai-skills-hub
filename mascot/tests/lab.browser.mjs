@@ -50,8 +50,12 @@ try {
   const loop = await p.eval(`(() => { __lab.resetPet(1); __lab.step(1/60, 5); const r = __lab.loopTest(20); return { passed: r.passed, same: r.sameEndPose }; })()`);
   ok(loop.passed === 20 && loop.same, "20 stow/deploy rounds", JSON.stringify(loop));
   // A03: pocket: grab, return, closed flush at the end; the book ends where it started
-  const bk = await p.eval(`(() => { __lab.resetPet(1); const pet = __lab.pet; const home = pet.rig.book.parent.name; pet.play("book"); let held = false; for (let i = 0; i < 60 * 8; i++) { __lab.step(1/60); if (pet.rig.book.parent.name === "gripR") held = true; } return { held, back: pet.rig.book.parent.name === home, pocket: pet.pose.pocket }; })()`);
-  ok(bk.held && bk.back && bk.pocket < 1e-6, "book taken from the pocket and put back, pocket closed", JSON.stringify(bk));
+  const bk = await p.eval(`(() => { __lab.resetPet(1); const pet = __lab.pet; pet.autonomous = false; const home = pet.rig.book.parent.name, v = new __lab.THREE.Vector3(); pet.play("book"); let held = false, lifted = false, opened = false;
+    for (let i = 0; i < 30 * 11.5; i++) { pet.update(1/30); if (pet.rig.book.parent === pet.rig.root) held = true; pet.rig.book.getWorldPosition(v); if (v.y > 1.3) lifted = true; if (pet.pose.bookOpen > 0.99) opened = true; }
+    return { held, lifted, opened, back: pet.rig.book.parent.name === home, pocket: pet.pose.pocket }; })()`);
+  const bkRev = await p.eval(`(() => { __lab.resetPet(1); return __lab.clipReview("book"); })()`);
+  ok(bkRev.overlaps.length === 0, `book clip: arm and book never pass through body, head or pocket (${bkRev.checked} pairs, ${bkRev.frames} frames)`, JSON.stringify(bkRev.overlaps));
+  ok(bk.held && bk.lifted && bk.opened && bk.back && bk.pocket < 1e-6, "book: taken out, lifted, opened, put back, pocket closed", JSON.stringify(bk));
   // A05: all MVP expressions and clips trigger
   const fx = await p.eval(`(() => { const pet = __lab.pet; const out = []; for (const n of ["neutral","happy","curious","thinking","surprised","scared","sleepy","sleeping"]) { pet.setExpression(n); __lab.step(1/60, 20); out.push(pet.face.name === n); } return out.every(Boolean); })()`);
   ok(fx, "8 MVP expressions");

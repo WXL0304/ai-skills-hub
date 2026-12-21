@@ -93,9 +93,9 @@ test("motion: the MVP list has the brief's core actions", () => {
 test("motion: book clip grabs before it releases, pocket closes in between and at the end", () => {
   const c = CLIPS.book, grab = c.events.find((e) => e[1] === "grab")[0], rel = c.events.find((e) => e[1] === "release")[0];
   assert.ok(grab < rel);
-  assert.ok(sample(c.keys.pocket, grab) > 0.6, "pocket open when grabbing");
+  assert.ok(sample(c.keys.pocket, grab) >= 0.55, "pocket open when grabbing");
   assert.ok(sample(c.keys.pocket, (grab + rel) / 2) < 0.01, "closed while reading");
-  assert.ok(sample(c.keys.pocket, rel) > 0.6, "open when putting back");
+  assert.ok(sample(c.keys.pocket, rel) >= 0.55, "open when putting back");
   assert.equal(sample(c.keys.pocket, c.dur), 0);
 });
 
