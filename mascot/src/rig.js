@@ -211,12 +211,13 @@ export function buildRobot(opts = {}) {
     const grip = group("grip" + side, claw, 0, -0.07, 0);
     let tool = null;
     if (side === "R") { // Morph Arm: a magnifier folded inside the wrist, swapped in for the claw
-      tool = group("toolR", wrist, 0, 0.02, -A.r - 0.012);   // hinge at the back of the wrist; stored folded up along the forearm
-      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.07, 10), joint); stem.position.y = -0.035; tool.add(stem);
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.085, 0.016, 10, 32), mats.flat(PALETTE.amber)); ring.position.y = -0.155; tool.add(ring); outline(ring, 0.006);
-      const lens = new THREE.Mesh(new THREE.CircleGeometry(0.08, 32), new THREE.MeshBasicMaterial({ color: 0xcff3ff, transparent: true, opacity: 0.32, side: THREE.DoubleSide, depthWrite: false }));
-      lens.position.y = -0.155; tool.add(lens);
-      const glint = new THREE.Mesh(new THREE.TorusGeometry(0.055, 0.006, 6, 16, 1.1), new THREE.MeshBasicMaterial({ color: 0xffffff })); glint.position.set(0, -0.155, 0.002); glint.rotation.z = 0.6; tool.add(glint);
+      // wrist turret: the magnifier is stored inside the forearm, pointing up; a half turn of the turret swaps it with the claw
+      tool = group("toolR", wrist, 0, 0, 0); tool.rotation.x = Math.PI;
+      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.06, 10), joint); stem.position.y = -0.04; tool.add(stem);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.048, 0.011, 10, 32), mats.flat(PALETTE.amber)); ring.position.y = -0.12; tool.add(ring); outline(ring, 0.004);
+      const lens = new THREE.Mesh(new THREE.CircleGeometry(0.046, 32), new THREE.MeshBasicMaterial({ color: 0xcff3ff, transparent: true, opacity: 0.32, side: THREE.DoubleSide, depthWrite: false }));
+      lens.position.y = -0.12; tool.add(lens);
+      const glint = new THREE.Mesh(new THREE.TorusGeometry(0.032, 0.004, 6, 16, 1.1), new THREE.MeshBasicMaterial({ color: 0xffffff })); glint.position.set(0, -0.12, 0.002); glint.rotation.z = 0.6; tool.add(glint);
     }
     arms[side] = { tuck, shoulder, elbow, fore, wrist, claw, fingers, grip, tool, s, upperArm, foreArm };
     parts["upperArm" + side] = upperArm; parts["foreArm" + side] = foreArm;

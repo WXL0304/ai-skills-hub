@@ -59,9 +59,9 @@ try {
   ok(Object.values(cl).every(Boolean), "11 clips trigger", JSON.stringify(cl));
   // P2 Morph Arm: claw folds away and the magnifier turns out at the wrist, then the claw comes back
   const ma = await p.eval(`(() => { const L = __lab; L.resetPet(1); L.pet.autonomous = false; const a = L.pet.rig.arms.R; L.pet.play("inspect", { force: true });
-    L.step(1/30, 66); const mid = { clawIn: a.claw.position.y > 0.1, toolOut: Math.abs(a.tool.rotation.x) < 0.01, scale: a.claw.scale.x === 1 && a.tool.scale.x === 1 };
-    L.step(1/30, 80); return { mid, end: { clawOut: Math.abs(a.claw.position.y + 0.03) < 1e-6, toolFolded: Math.abs(a.tool.rotation.x - Math.PI) < 1e-6 } }; })()`);
-  ok(ma.mid.clawIn && ma.mid.toolOut && ma.mid.scale && ma.end.clawOut && ma.end.toolFolded, "Morph Arm: claw retracts, magnifier folds out, then back (no scaling)", JSON.stringify(ma));
+    L.step(1/30, 66); const mid = { clawIn: Math.abs(a.claw.rotation.x - Math.PI) < 0.01, toolOut: Math.abs(a.tool.rotation.x - 2 * Math.PI) < 0.01, scale: a.claw.scale.x === 1 && a.tool.scale.x === 1 };
+    L.step(1/30, 80); return { mid, end: { clawOut: Math.abs(a.claw.rotation.x) < 1e-6, toolFolded: Math.abs(a.tool.rotation.x - Math.PI) < 1e-6 } }; })()`);
+  ok(ma.mid.clawIn && ma.mid.toolOut && ma.mid.scale && ma.end.clawOut && ma.end.toolFolded, "Morph Arm: turret turns the magnifier out of the forearm and back (no scaling)", JSON.stringify(ma));
   // A06: replay with a fixed seed gives the same decisions twice, with startle then peek
   const rp = await p.eval(`(() => { const runs = []; for (const k of [0, 1]) { __lab.replay(); for (let i = 0; i < 60 * 14; i++) __lab.step(1/60); runs.push(__lab.pet.behavior.log.map((l) => l.t + ":" + l.what).join(" ")); } return runs; })()`);
   ok(rp[0] === rp[1] && /startle.*peek/.test(rp[0]), "replay is repeatable: " + rp[0]);

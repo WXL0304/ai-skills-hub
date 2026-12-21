@@ -2,7 +2,7 @@
 // Rendering, camera and page wiring stay outside (the Lab now, the site overlay in P4).
 import * as THREE from "../vendor/three.js";
 import { buildRobot, DIM } from "./rig.js";
-import { REST, clampPose, smooth, lerp } from "./pose.js";
+import { REST, clampPose, smooth, lerp, lockEase } from "./pose.js";
 import { MotionPlayer, wrap } from "./motion.js";
 import { CLIPS } from "./clips.js";
 import { Transformer, phaseAt } from "./transform.js";
@@ -191,11 +191,10 @@ export class Pet {
       a.fore.position.y = -P[k + "Ext"] * 0.5;
       a.wrist.rotation.y = P[k + "Wrist"];
       for (const f of a.fingers) f.pivot.rotation.z = f.f * (0.05 + P[k + "Claw"] * 0.45);
-      if (a.tool) { // Morph Arm: claw closes and retracts into the forearm, then the magnifier folds down from the back of the wrist
-        const t = P.rTool, back = smooth(Math.min(1, t * 2.2)), flip = smooth(Math.max(0, (t - 0.4) / 0.6));
-        if (back > 0) for (const f of a.fingers) f.pivot.rotation.z *= 1 - Math.min(1, back * 2);
-        a.claw.position.y = -0.03 + back * 0.17;
-        a.tool.rotation.x = Math.PI * (1 - flip);
+      if (a.tool) { // Morph Arm turret: claw closes, the wrist turret turns half a turn (claw into the forearm, magnifier out), then latches
+        const t = P.rTool, shut = smooth(Math.min(1, t / 0.2)), turn = lockEase(Math.min(1, Math.max(0, (t - 0.15) / 0.8)));
+        if (shut > 0) for (const f of a.fingers) f.pivot.rotation.z *= 1 - shut;
+        a.claw.rotation.x = Math.PI * turn; a.tool.rotation.x = Math.PI * (1 + turn);
       }
     }
     // vines: leaves sway a little on their own pivots (secondary motion), more when moving
