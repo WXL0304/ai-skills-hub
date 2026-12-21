@@ -33,7 +33,7 @@ const t0 = performance.now();
 
 // ---------- camera: orbit around the robot; fixed six views for checking proportions
 const cam = { az: 0.55, el: 0.2, dist: 6.4, target: new THREE.Vector3(0, 1.05, 0), view: "free" };
-const VIEWS = { front: [0, 0.02], back: [Math.PI, 0.02], left: [-Math.PI / 2, 0.02], right: [Math.PI / 2, 0.02], top: [0, 1.5], bottom: [0, -1.5] };
+const VIEWS = { q45: [Math.PI / 4, 0.3], q45b: [Math.PI * 0.75, 0.3], front: [0, 0.02], back: [Math.PI, 0.02], left: [-Math.PI / 2, 0.02], right: [Math.PI / 2, 0.02], top: [0, 1.5], bottom: [0, -1.5] };
 function placeCamera() {
   const t = cam.target.clone(); t.x += pet.pos.x; t.z += pet.pos.z;
   const az = cam.view === "free" ? cam.az : VIEWS[cam.view][0] + pet.heading, el = cam.view === "free" ? cam.el : VIEWS[cam.view][1];
@@ -145,10 +145,13 @@ $("#release").addEventListener("click", () => { pet.manual = {}; Object.values(j
 // ---------- transform
 for (const b of $$("[data-morph]")) b.addEventListener("click", () => pet.requestTransform(b.dataset.morph));
 $("#morphScrub").addEventListener("input", (e) => pet.transform.scrub(+e.target.value));
+// frame-by-frame: one frame of the normal 3.0 s run at 60 fps
+for (const b of $$("[data-frame]")) b.addEventListener("click", () => pet.transform.scrub(pet.transform.p + (+b.dataset.frame) / (60 * 3.0)));
 $("#collide").addEventListener("click", () => {
-  const r = review(pet);
+  const r = review(pet), c = r.closure, mm = (v) => Math.round(v * 1000) + " mm";
   const rows = r.overlaps.map((o) => `<tr><td>${o.pair}</td><td>${Math.round(o.from * 100)}–${Math.round(o.to * 100)}%</td></tr>`).join("");
-  $("#morphReport").innerHTML = `<p>检查 ${r.checked} 组部件 + 45 块外壳，采样 ${r.steps + 1} 个进度点。</p>` + (r.overlaps.length ? `<p class="bad">发现 ${r.overlaps.length} 处重叠（需要在 P1 审核中改结构或路径）：</p><table><tr><th>部件</th><th>进度区间</th></tr>${rows}</table>` : `<p class="ok">未发现重叠。</p>`);
+  $("#morphReport").innerHTML = `<p>检查 ${r.checked} 组部件，采样 ${r.steps + 1} 个进度点。</p>` + (r.overlaps.length ? `<p class="bad">发现 ${r.overlaps.length} 处重叠：</p><table><tr><th>部件</th><th>进度区间</th></tr>${rows}</table>` : `<p class="ok">未发现重叠。</p>`)
+    + `<p class="${c.ok ? "ok" : "bad"}">方盒闭合：履带离外壁 侧 ${mm(c.trackClear.side)} · 前 ${mm(c.trackClear.front)} · 后 ${mm(c.trackClear.back)}；前裙板与机身前面差 ${mm(c.frontFlush)}，后 ${mm(c.backFlush)}；侧挡板前面差 ${mm(c.shroudFrontFlush)}；落地 ${mm(c.onGround)}；外形 宽 ${c.width} × 深 ${c.depth} × 高 ${c.height} m</p>`;
   window.__lastReview = r;
 });
 $("#loop20").addEventListener("click", () => {

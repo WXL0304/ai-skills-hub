@@ -34,9 +34,19 @@ try {
   // A02: tracks move with the drive: forward = both forward, turn in place = opposite
   const tr = await p.eval(`(() => { const pet = __lab.pet; pet.play("turn"); __lab.step(1/60, 50); return pet.trackSpeed; })()`);
   ok(tr.L < 0 && tr.R > 0 && Math.abs(tr.L + tr.R) < 1e-6, "turning in place runs the tracks in opposite directions", JSON.stringify(tr));
+  // Storyboard rules: nothing is hidden by scaling, visibility or opacity; tracks and ground contact never move
+  const rules = await p.eval(`(() => { const L = __lab, pet = L.pet, T = L.THREE; L.resetPet(1); pet.autonomous = false; const v = new T.Vector3(); const meshes = [];
+    pet.rig.root.traverse((o) => { if (o.isMesh) meshes.push(o); });
+    const snap = () => { pet.rig.root.updateMatrixWorld(true); const s = new T.Vector3(); return meshes.map((m) => { m.getWorldScale(s); return [m.visible, +s.x.toFixed(4), +s.y.toFixed(4), +s.z.toFixed(4), m.material.opacity]; }).join("|"); };
+    const ground = () => { const b = new T.Box3().setFromObject(pet.rig.tracks.L.body); return [+b.min.y.toFixed(4), +pet.rig.tracks.L.group.getWorldPosition(v).y.toFixed(4)].join(","); };
+    pet.transform.scrub(0); L.step(1e-4); const s0 = snap(), g0 = ground(); let same = true, ground0 = true;
+    for (let i = 1; i <= 60; i++) { pet.transform.scrub(i / 60); L.step(1e-4); same = same && snap() === s0; ground0 = ground0 && ground() === g0; }
+    pet.transform.scrub(0); L.step(1e-4); return { same, ground0, meshes: meshes.length }; })()`);
+  ok(rules.same && rules.ground0, "transform: no part scaled, hidden or faded; tracks and ground contact fixed", JSON.stringify(rules));
   // A04: collision review of the cube path and 20 rounds in a row
   const rev = await p.eval(`__lab.review()`);
-  ok(rev.overlaps.length === 0, `collision review: ${rev.checked} part pairs + tiles, 51 samples`, JSON.stringify(rev.overlaps));
+  ok(rev.overlaps.length === 0, `collision review: ${rev.checked} part pairs, 51 samples`, JSON.stringify(rev.overlaps));
+  ok(rev.closure.ok, "closed box: tracks covered, front/back/side flush, on the ground", JSON.stringify(rev.closure));
   const loop = await p.eval(`(() => { __lab.resetPet(1); __lab.step(1/60, 5); const r = __lab.loopTest(20); return { passed: r.passed, same: r.sameEndPose }; })()`);
   ok(loop.passed === 20 && loop.same, "20 stow/deploy rounds", JSON.stringify(loop));
   // A03: pocket: grab, return, closed flush at the end; the book ends where it started
@@ -49,9 +59,9 @@ try {
   ok(Object.values(cl).every(Boolean), "11 clips trigger", JSON.stringify(cl));
   // P2 Morph Arm: claw folds away and the magnifier turns out at the wrist, then the claw comes back
   const ma = await p.eval(`(() => { const L = __lab; L.resetPet(1); L.pet.autonomous = false; const a = L.pet.rig.arms.R; L.pet.play("inspect", { force: true });
-    L.step(1/30, 66); const mid = { claw: a.claw.visible, tool: a.tool.visible && a.tool.scale.x > 0.99 };
-    L.step(1/30, 80); return { mid, end: { claw: a.claw.visible && a.claw.scale.x > 0.99, tool: a.tool.visible } }; })()`);
-  ok(!ma.mid.claw && ma.mid.tool && ma.end.claw && !ma.end.tool, "Morph Arm swaps claw -> magnifier -> claw", JSON.stringify(ma));
+    L.step(1/30, 66); const mid = { clawIn: a.claw.position.y > 0.1, toolOut: Math.abs(a.tool.rotation.x) < 0.01, scale: a.claw.scale.x === 1 && a.tool.scale.x === 1 };
+    L.step(1/30, 80); return { mid, end: { clawOut: Math.abs(a.claw.position.y + 0.03) < 1e-6, toolFolded: Math.abs(a.tool.rotation.x - Math.PI) < 1e-6 } }; })()`);
+  ok(ma.mid.clawIn && ma.mid.toolOut && ma.mid.scale && ma.end.clawOut && ma.end.toolFolded, "Morph Arm: claw retracts, magnifier folds out, then back (no scaling)", JSON.stringify(ma));
   // A06: replay with a fixed seed gives the same decisions twice, with startle then peek
   const rp = await p.eval(`(() => { const runs = []; for (const k of [0, 1]) { __lab.replay(); for (let i = 0; i < 60 * 14; i++) __lab.step(1/60); runs.push(__lab.pet.behavior.log.map((l) => l.t + ":" + l.what).join(" ")); } return runs; })()`);
   ok(rp[0] === rp[1] && /startle.*peek/.test(rp[0]), "replay is repeatable: " + rp[0]);

@@ -10,16 +10,17 @@ import { PRESETS, MVP, FIELDS, blend, FaceState } from "../src/expressions.js";
 
 const run = (tr, secs, dt = 1 / 60) => { for (let t = 0; t < secs; t += dt) tr.update(dt); };
 
-test("transform: stow then deploy, normal speed about 2.8 s", () => {
+test("transform: stow then deploy, normal speed 3.0 s (storyboard asks 2.5-3.5 s)", () => {
+  assert.ok(SPEEDS.normal >= 2.5 && SPEEDS.normal <= 3.5);
   const tr = new Transformer();
-  assert.ok(tr.request("stow", REST)); run(tr, 2.7); assert.equal(tr.state, "stowing");
-  run(tr, 0.2); assert.equal(tr.state, "cube");
-  tr.request("deploy"); run(tr, 2.9); assert.equal(tr.state, "deployed"); assert.equal(tr.p, 0);
+  assert.ok(tr.request("stow", REST)); run(tr, 2.9); assert.equal(tr.state, "stowing");
+  run(tr, 0.15); assert.equal(tr.state, "cube");
+  tr.request("deploy"); run(tr, 3.1); assert.equal(tr.state, "deployed"); assert.equal(tr.p, 0);
 });
 
 test("transform: emergency is faster, sleep slower", () => {
-  assert.ok(SPEEDS.emergency >= 0.8 && SPEEDS.emergency <= 1); assert.ok(SPEEDS.sleep >= 4 && SPEEDS.sleep <= 5);
-  const tr = new Transformer(); tr.request("emergency", REST); run(tr, 0.95); assert.equal(tr.state, "cube");
+  assert.ok(SPEEDS.emergency < SPEEDS.normal && SPEEDS.sleep > SPEEDS.normal && SPEEDS.sleep <= 3.5);
+  const tr = new Transformer(); tr.request("emergency", REST); run(tr, SPEEDS.emergency + 0.05); assert.equal(tr.state, "cube");
 });
 
 test("transform: cancel turns around from the current point, no jump", () => {
@@ -43,7 +44,7 @@ test("transform: path is continuous (no channel jumps between close samples)", (
 test("transform: head and base return to a whole turn, all parts reach the cube pose", () => {
   const end = poseAt(1, { ...REST, headYaw: 7.0, baseYaw: -2.5 });
   assert.ok(Math.abs(end.headYaw - 2 * Math.PI) < 1e-9); assert.ok(Math.abs(end.baseYaw) < 1e-9);
-  assert.equal(end.pocket, 0); assert.equal(end.lTuck, 1); assert.equal(end.trackFall, 1); assert.equal(end.tiles, 2);
+  assert.equal(end.pocket, 0); assert.equal(end.lTuck, 1); assert.equal(end.shroud, 1); assert.equal(end.shroudExt, 1); assert.equal(end.skirt, 1); assert.ok(Math.abs(end.bodyY + 0.07) < 1e-9);
   for (const [, , ch] of SEGMENTS) assert.ok(CHANNELS.includes(ch), ch + " is in the pose contract");
 });
 

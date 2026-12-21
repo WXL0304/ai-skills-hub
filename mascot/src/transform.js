@@ -1,45 +1,46 @@
 // Cube transformation (brief 3.1): one reversible path, driven by a single progress value p (0 deployed, 1 cube).
 // Stowing and deploying walk the same path in opposite directions, so a cancel simply turns around from where it is:
 // every p is a safe recovery point and nothing jumps. Pure logic, no 3D, so it is unit tested in Node.
-import { REST, lerp, smooth, nearestTurn } from "./pose.js";
+import { REST, lerp, smooth, lockEase, nearestTurn } from "./pose.js";
 
 const ARM = ["ShoulderPitch", "ShoulderRoll", "ShoulderTwist", "Elbow", "Ext", "Wrist"];
-// [start, end, channel, target]. Targets may be functions of the pose captured when stowing began.
+// [start, end, channel, target, ease]. Targets may be functions of the pose captured when stowing began.
+// Order follows the storyboard: arms in + head down, side shrouds out, shrouds extend down over the tracks,
+// body drops on its rails into the shrouds, front/back skirts close. Neighbouring steps overlap; nothing waits idle.
 export const SEGMENTS = [
-  [0.00, 0.12, "pocket", 0],
-  [0.00, 0.12, "lClaw", 0], [0.00, 0.12, "rClaw", 0], [0.00, 0.12, "rTool", 0],
-  ...["l", "r"].flatMap((s) => ARM.map((j) => [0.12, 0.28, s + j, j === "Elbow" ? -2.5 : 0])),   // elbows fold 145° so the arm fits below the head
-  [0.12, 0.28, "bodyLean", 0], [0.12, 0.28, "bodyRoll", 0], [0.12, 0.28, "bodyY", 0],
-  [0.12, 0.30, "headYaw", (snap) => nearestTurn(snap.headYaw)], [0.12, 0.30, "headPitch", 0], [0.12, 0.30, "headRoll", 0],
-  [0.12, 0.30, "baseYaw", (snap) => nearestTurn(snap.baseYaw)],
-  [0.24, 0.33, "lTuck", 1], [0.24, 0.33, "rTuck", 1],
-  [0.30, 0.38, "lids", 1],
-  [0.36, 0.50, "headSink", 0.51],
-  [0.50, 0.56, "chassisDrop", 1], [0.50, 0.56, "bodyY", 0.08],   // body rises a little so the tracks can tip out under it
-  [0.56, 0.72, "trackFall", 1],
-  [0.72, 0.79, "trackSlide", 1],
-  [0.79, 0.86, "bodyY", -0.15],
-  [0.86, 1.00, "tiles", 2],
+  [0.00, 0.08, "pocket", 0],
+  [0.00, 0.08, "lClaw", 0], [0.00, 0.08, "rClaw", 0], [0.00, 0.08, "rTool", 0],
+  ...["l", "r"].flatMap((s) => ARM.map((j) => [0.03, 0.20, s + j, j === "Elbow" ? -2.5 : 0])),   // elbows fold 145° so the arm fits in the slot
+  [0.03, 0.18, "bodyLean", 0], [0.03, 0.18, "bodyRoll", 0], [0.03, 0.18, "bodyY", 0],
+  [0.03, 0.22, "headYaw", (snap) => nearestTurn(snap.headYaw)], [0.03, 0.22, "headPitch", 0], [0.03, 0.22, "headRoll", 0],
+  [0.03, 0.22, "baseYaw", (snap) => nearestTurn(snap.baseYaw)],
+  [0.13, 0.33, "lTuck", 1], [0.13, 0.33, "rTuck", 1],
+  [0.20, 0.40, "headSink", 0.44],
+  [0.32, 0.50, "shroud", 1, lockEase],
+  [0.46, 0.58, "headSink", 0.545],                // the last bit, once the shroud corners are out of its way
+  [0.47, 0.70, "shroudExt", 1, lockEase],
+  [0.64, 0.84, "bodyY", -0.07, lockEase],          // body drops on its rails into the shrouds
+  [0.74, 0.96, "skirt", 1, lockEase],
 ];
 export const OWNED = [...new Set(SEGMENTS.map((s) => s[2]))];
 
-// Phase names for the Lab readout, matching the six steps in 02-cube-transformation.png.
-export const PHASES = [[0, "deployed"], [0.001, "close pocket"], [0.12, "fold arms"], [0.30, "lower head"], [0.50, "fold tracks"], [0.86, "lock panels"], [1, "cube"]];
+// Phase names for the Lab readout, matching the six panels of the 2026-12-21 storyboard.
+export const PHASES = [[0, "deployed"], [0.001, "arms in, head down"], [0.32, "side shrouds out"], [0.47, "shrouds down over tracks"], [0.64, "body down on rails"], [0.74, "skirts close"], [1, "locked cube"]];
 export const phaseAt = (p) => PHASES.reduce((name, [at, n]) => (p >= at ? n : name), "deployed");
 
 // The pose along the path. `snap` is the pose when stowing began; deploying from a fresh cube uses REST.
 export function poseAt(p, snap = REST) {
   const out = {};
   for (const ch of OWNED) out[ch] = snap[ch] ?? REST[ch];
-  for (const [a, b, ch, target] of SEGMENTS) {
+  for (const [a, b, ch, target, ease] of SEGMENTS) {
     const goal = typeof target === "function" ? target(snap) : target;
-    const t = smooth((p - a) / (b - a));
+    const t = (ease || smooth)((p - a) / (b - a));
     if (p >= a) out[ch] = lerp(out[ch], goal, t);   // later segments on the same channel start from the earlier result
   }
   return out;
 }
 
-export const SPEEDS = { normal: 2.8, emergency: 0.9, sleep: 4.6 }; // seconds for the whole path
+export const SPEEDS = { normal: 3.0, emergency: 1.6, sleep: 3.5 }; // seconds for the whole path
 
 // State machine: deployed -> stowing -> cube -> deploying -> deployed. Requests during a run are queued or reverse it.
 export class Transformer {

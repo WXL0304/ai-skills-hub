@@ -1,5 +1,7 @@
 # XL-01 桌宠 · P0 仓库体检与实施方案
 
+> 收纳路径 v0（下文第 3 节）已在 2026-12-21 按新分镜替换为 v1，见 [transform-v1.zh.md](transform-v1.zh.md)。
+
 2026-12-20 · 依据：XL-01 项目书 V1.0、references/ 全部 8 张图（01-approved-appearance-v3.1 为唯一外观基准）
 
 P0 结论：现有仓库可以承载一个真正的 3D 桌宠，技术上选 Three.js（本地打包，不走 CDN）；现有的 2D 吉祥物与 V3.1 有 4 处冲突，不建议沿用。按你的要求，已在独立分支 `mascot-lab` 建好 Mascot Lab，做出了 P1 结构 blockout 和大部分 P2 MVP 的可运行切片；正式网站和 main 分支一行未改。

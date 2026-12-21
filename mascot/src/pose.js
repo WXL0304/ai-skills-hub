@@ -4,16 +4,13 @@
 export const REST = Object.freeze({
   // M02 hidden head mount: yaw is continuous (any multiple of 2π), pitch ±20°, roll ±15°
   headYaw: 0, headPitch: 0, headRoll: 0, headSink: 0,
-  // M03 upper shell lids (0 closed, 1 folded open)
-  lids: 0,
   // M08 base yaw: chassis and tracks turn under the upper body, continuous
   baseYaw: 0,
   // hidden suspension: body height offset, lean forward/back, sideways roll, small bob
   bodyY: 0, bodyLean: 0, bodyRoll: 0,
-  // M04 chassis block lowers to the ground before the tracks fold
-  chassisDrop: 0,
-  // M09/M10 tracks: fall outward onto their side, then slide in under the body (transform only)
-  trackFall: 0, trackSlide: 0,
+  // cube transform (storyboard 2026-12-21): side shrouds slide out (0..1), then extend top/bottom (0..1);
+  // front/back skirts drop in front of the track ends (0..1). The tracks never move; the body drops on its rails (bodyY).
+  shroud: 0, shroudExt: 0, skirt: 0,
   // M05/M06 arms: shoulder pitch (+ forward), shoulder roll (+ outward), elbow (− bends forward), extension 0..0.5 (1.5×),
   // wrist turn, claw 0 closed .. 1 open, tuck 0..1 into the side recess
   lShoulderPitch: 0.05, lShoulderRoll: 0.14, lShoulderTwist: 0, lElbow: -0.3, lExt: 0, lWrist: 0, lClaw: 0.55, lTuck: 0,
@@ -22,8 +19,6 @@ export const REST = Object.freeze({
   rTool: 0,
   // M07 tilt-out pocket, hinge at the bottom: 0 closed flush, 40° normal, 60° max
   pocket: 0,
-  // M11 shell tiles: 0 stored inside, 1 pushed out through the faces, then 2 slid into the cube grid
-  tiles: 0,
   // drive commands (not parts): forward speed m/s and turn rate rad/s; the tracks follow these
   driveV: 0, driveW: 0,
 });
@@ -42,5 +37,7 @@ export function clampPose(pose) {
 }
 
 export const lerp = (a, b, t) => a + (b - a) * t;
+// "Mechanical lock": a quick ease-in-out that overshoots by about 3% and settles, so a part seems to latch.
+export const lockEase = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t < 0.82 ? 1.03 * smooth(t / 0.82) : 1.03 - 0.03 * smooth((t - 0.82) / 0.18));
 export const smooth = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
 export const nearestTurn = (a) => Math.round(a / (Math.PI * 2)) * Math.PI * 2;

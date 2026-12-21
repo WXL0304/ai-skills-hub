@@ -158,44 +158,45 @@ export class Pet {
     const R = this.rig, N = R.nodes, D = DIM, T = R.tracks;
     R.root.position.copy(this.pos); R.root.rotation.y = this.heading;
     N.base.rotation.y = P.baseYaw;
-    N.chassis.position.y = D.chassis.y + D.chassis.h / 2 - P.chassisDrop * D.chassis.y;
+    for (const side of ["L", "R"]) T[side].place(this.trackOffset[side]);   // tracks never leave the base
+    const bodyWorldY = D.body.y + P.bodyY;
+    N.upper.position.y = bodyWorldY; N.upper.rotation.set(P.bodyLean, 0, P.bodyRoll);
+    // side shrouds: slide out, then the top section rises to the final top and the bottom one drops to the floor.
+    // Extended sections hold their height above the ground, so the body then slides down between them.
+    const S = D.shroud, top = D.body.y - D.body.drop + D.body.h + D.body.lid;          // final top of the box, above ground
+    const finalY = [top - S.h, top - 2 * S.h + 0.005, 0.001];                           // bottom of each section, above ground
     for (const side of ["L", "R"]) {
-      const t = T[side];
-      t.pivot.position.x = t.s * (D.track.x + D.track.w / 2 - P.trackSlide * 0.27);
-      t.pivot.rotation.z = -t.s * P.trackFall * Math.PI / 2;
-      t.place(this.trackOffset[side]);
+      const sh = R.shrouds[side];
+      sh.group.position.x = sh.s * (P.shroud - 1) * S.out;
+      sh.sections.forEach((sec, k) => { sec.position.y = lerp(0, finalY[k] - bodyWorldY, P.shroudExt); });
     }
-    N.upper.position.y = D.body.y + P.bodyY; N.upper.rotation.set(P.bodyLean, 0, P.bodyRoll);
-    const slide = smooth(Math.min(1, P.lids * 2)), fold = smooth(Math.max(0, P.lids * 2 - 1));
-    for (const [side, s] of [["L", -1], ["R", 1]]) { N["lid" + side].position.x = s * slide * 0.5; N["lidFold" + side].rotation.z = -s * fold * Math.PI / 2; }
-    N.headMount.position.set(0, D.body.h + D.body.lid - P.headSink, -0.03 * Math.min(1, P.headSink / 0.51)); N.headMount.rotation.y = P.headYaw;
+    // skirts: step forward out of the body, then the three plates drop to the floor in front of the track ends
+    const K = D.skirt, fwd = smooth(Math.min(1, P.skirt * 3)), down = smooth(Math.max(0, (P.skirt - 0.2) / 0.8));
+    for (const side of ["F", "B"]) {
+      const sk = R.skirts[side], zFinal = D.body.d / 2 - K.t / 2 - 0.001;   // 1 mm behind the face: no z-fighting while still inside
+      sk.plates.forEach((pl, k) => {
+        const z = zFinal - k * K.t, y0 = 0.02, y1 = (D.body.y - D.body.drop) - bodyWorldY - (k + 1) * (K.h - 0.0025) + 0.0025;
+        pl.position.set(0, lerp(y0, y1, down) + K.h / 2, sk.s * lerp(z - K.back, z, fwd));
+      });
+    }
+    N.headMount.position.set(0, D.body.h + D.body.lid - P.headSink, 0); N.headMount.rotation.y = P.headYaw;
     N.headTilt.rotation.set(P.headPitch, 0, P.headRoll);
     N.pocket.rotation.x = P.pocket;
     for (const side of ["L", "R"]) {
       const a = R.arms[side], s = a.s, k = side.toLowerCase();
-      a.tuck.position.set(s * (D.body.w / 2 + 0.02 - P[k + "Tuck"] * 0.2), D.arm.shoulderY - P[k + "Tuck"] * 0.38, 0.02 - P[k + "Tuck"] * 0.06);
+      const tin = smooth(Math.min(1, P[k + "Tuck"] * 1.7)), tdown = smooth(Math.max(0, (P[k + "Tuck"] - 0.4) / 0.6)); // in through the slot, then down
+      a.tuck.position.set(s * (D.body.w / 2 + 0.02 - tin * 0.34), D.arm.shoulderY + 0.06 * tin - tdown * 0.5, 0.02 - tdown * 0.04);
       a.shoulder.rotation.order = "ZXY"; a.shoulder.rotation.set(-P[k + "ShoulderPitch"], s * P[k + "ShoulderTwist"], s * P[k + "ShoulderRoll"]);
       a.elbow.rotation.x = P[k + "Elbow"];
       a.fore.position.y = -P[k + "Ext"] * 0.5;
       a.wrist.rotation.y = P[k + "Wrist"];
       for (const f of a.fingers) f.pivot.rotation.z = f.f * (0.05 + P[k + "Claw"] * 0.45);
-      if (a.tool) { // Morph Arm: claw folds shut and shrinks into the wrist, the wrist turns, the magnifier grows out
-        const t = P.rTool, out = smooth(Math.min(1, t * 2)), inn = smooth(Math.max(0, t * 2 - 1));
-        a.claw.scale.setScalar(Math.max(0.001, 1 - out)); a.claw.visible = out < 0.999;
-        if (out > 0) for (const f of a.fingers) f.pivot.rotation.z = f.f * 0.05 * (1 - out);
-        a.tool.scale.setScalar(Math.max(0.001, inn)); a.tool.visible = inn > 0.001;
-        a.wrist.rotation.y += Math.sin(t * Math.PI) * Math.PI;
+      if (a.tool) { // Morph Arm: claw closes and retracts into the forearm, then the magnifier folds down from the back of the wrist
+        const t = P.rTool, back = smooth(Math.min(1, t * 2.2)), flip = smooth(Math.max(0, (t - 0.4) / 0.6));
+        if (back > 0) for (const f of a.fingers) f.pivot.rotation.z *= 1 - Math.min(1, back * 2);
+        a.claw.position.y = -0.03 + back * 0.17;
+        a.tool.rotation.x = Math.PI * (1 - flip);
       }
-    }
-    // tiles: stored -> pushed out along the face normal -> slid into the grid
-    const tp = P.tiles, show = tp > 0.001;
-    const store = new THREE.Vector3(), out = new THREE.Vector3();
-    for (const t of R.tiles) {
-      t.visible = show; if (!show) continue;
-      const u = t.userData, home = u.home === "head" ? N.head : N.body;
-      home.localToWorld(store.copy(u.store)); R.root.worldToLocal(store);
-      out.copy(store); out[u.ax] = u.fin[u.ax];
-      if (tp <= 1) t.position.lerpVectors(store, out, smooth(tp)); else t.position.lerpVectors(out, u.fin, smooth(tp - 1));
     }
     // vines: leaves sway a little on their own pivots (secondary motion), more when moving
     const sway = this.reduced ? 0 : 1, move = Math.min(1, Math.abs(P.driveV) + Math.abs(P.driveW) * 0.4 + Math.abs(P.bodyY) * 4);

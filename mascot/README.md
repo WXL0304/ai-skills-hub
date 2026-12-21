@@ -23,10 +23,10 @@ A single-file copy for review (no server needed) is produced by bundling `lab/la
 | `src/rig.js` | Procedural 3D blockout of V3.1, one addressable node per part (`NODE_CONTRACT`). A later GLB must keep these names. |
 | `src/face.js`, `src/expressions.js` | Face screen drawn as vector shapes on a canvas texture; 8 MVP presets as numbers that blend; seeded blinking. |
 | `src/motion.js`, `src/clips.js` | Clip player (masks, priority, cooldown, fade in/out, events) and the MVP clips. |
-| `src/transform.js` | Cube transformation: one reversible path driven by progress p (0 deployed, 1 cube), cancel turns around anywhere. |
+| `src/transform.js` | Cube transformation v1 (storyboard 2026-12-21, see docs/transform-v1.zh.md): one reversible path driven by progress p, overlapping steps with lock easing, cancel turns around anywhere. |
 | `src/behavior.js` | Personality and autonomous choices: seeded random + utility rules, no AI model. |
 | `src/pet.js` | Runtime: joins the above and turns the pose into the 3D rig; tracks follow the drive command. |
-| `src/collision.js` | Collision review of the cube path (oriented boxes, 51 samples) and the 20-round endurance check. |
+| `src/collision.js` | Collision review of the cube path (oriented boxes, 51 samples), closed-box check, and the 20-round endurance check. |
 | `lab/` | The Mascot Lab page (brief 9.1). |
 | `vendor/` | three.js r187 subset (MIT), RoundedBoxGeometry and OBB from three's examples (MIT). See `THREE-LICENSE.txt`. |
 | `tools/vendor-three.mjs` | Rebuilds `vendor/three.js` with only the parts used (run by hand when the three.js version changes). |
