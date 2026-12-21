@@ -69,6 +69,7 @@ export class Behavior {
     if (this.time > this.nextWander) {
       this.nextWander = this.time + this.#range(this.cfg.wanderEvery);
       const r = this.rand() * (T.curiosity + T.lively);
+      if (r < T.curiosity * 0.2) return this.#say(this.time, "inspect", "takes out the magnifier for a closer look");
       if (r < T.curiosity * 0.5) return this.#say(this.time, "observe", "curious about the surroundings");
       if (r < T.curiosity) return this.#say(this.time, "tilt", "curious");
       return this.#say(this.time, "wander", "patrolling");

@@ -3,11 +3,11 @@
 // every p is a safe recovery point and nothing jumps. Pure logic, no 3D, so it is unit tested in Node.
 import { REST, lerp, smooth, nearestTurn } from "./pose.js";
 
-const ARM = ["ShoulderPitch", "ShoulderRoll", "Elbow", "Ext", "Wrist"];
+const ARM = ["ShoulderPitch", "ShoulderRoll", "ShoulderTwist", "Elbow", "Ext", "Wrist"];
 // [start, end, channel, target]. Targets may be functions of the pose captured when stowing began.
 export const SEGMENTS = [
   [0.00, 0.12, "pocket", 0],
-  [0.00, 0.12, "lClaw", 0], [0.00, 0.12, "rClaw", 0],
+  [0.00, 0.12, "lClaw", 0], [0.00, 0.12, "rClaw", 0], [0.00, 0.12, "rTool", 0],
   ...["l", "r"].flatMap((s) => ARM.map((j) => [0.12, 0.28, s + j, j === "Elbow" ? -2.5 : 0])),   // elbows fold 145° so the arm fits below the head
   [0.12, 0.28, "bodyLean", 0], [0.12, 0.28, "bodyRoll", 0], [0.12, 0.28, "bodyY", 0],
   [0.12, 0.30, "headYaw", (snap) => nearestTurn(snap.headYaw)], [0.12, 0.30, "headPitch", 0], [0.12, 0.30, "headRoll", 0],

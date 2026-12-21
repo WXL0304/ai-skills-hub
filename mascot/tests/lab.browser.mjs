@@ -45,8 +45,13 @@ try {
   // A05: all MVP expressions and clips trigger
   const fx = await p.eval(`(() => { const pet = __lab.pet; const out = []; for (const n of ["neutral","happy","curious","thinking","surprised","scared","sleepy","sleeping"]) { pet.setExpression(n); __lab.step(1/60, 20); out.push(pet.face.name === n); } return out.every(Boolean); })()`);
   ok(fx, "8 MVP expressions");
-  const cl = await p.eval(`(() => { const out = {}; for (const n of ["move","turn","wave","tilt","observe","startle","peek","celebrate","book","spin"]) { __lab.resetPet(1); out[n] = __lab.pet.play(n).ok; __lab.step(1/60, 10); } return out; })()`);
-  ok(Object.values(cl).every(Boolean), "10 clips trigger", JSON.stringify(cl));
+  const cl = await p.eval(`(() => { const out = {}; for (const n of ["move","turn","wave","tilt","observe","startle","peek","celebrate","book","spin","inspect"]) { __lab.resetPet(1); out[n] = __lab.pet.play(n).ok; __lab.step(1/60, 10); } return out; })()`);
+  ok(Object.values(cl).every(Boolean), "11 clips trigger", JSON.stringify(cl));
+  // P2 Morph Arm: claw folds away and the magnifier turns out at the wrist, then the claw comes back
+  const ma = await p.eval(`(() => { const L = __lab; L.resetPet(1); L.pet.autonomous = false; const a = L.pet.rig.arms.R; L.pet.play("inspect", { force: true });
+    L.step(1/30, 66); const mid = { claw: a.claw.visible, tool: a.tool.visible && a.tool.scale.x > 0.99 };
+    L.step(1/30, 80); return { mid, end: { claw: a.claw.visible && a.claw.scale.x > 0.99, tool: a.tool.visible } }; })()`);
+  ok(!ma.mid.claw && ma.mid.tool && ma.end.claw && !ma.end.tool, "Morph Arm swaps claw -> magnifier -> claw", JSON.stringify(ma));
   // A06: replay with a fixed seed gives the same decisions twice, with startle then peek
   const rp = await p.eval(`(() => { const runs = []; for (const k of [0, 1]) { __lab.replay(); for (let i = 0; i < 60 * 14; i++) __lab.step(1/60); runs.push(__lab.pet.behavior.log.map((l) => l.t + ":" + l.what).join(" ")); } return runs; })()`);
   ok(rp[0] === rp[1] && /startle.*peek/.test(rp[0]), "replay is repeatable: " + rp[0]);

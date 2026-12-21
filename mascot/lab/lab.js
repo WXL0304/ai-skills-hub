@@ -107,6 +107,7 @@ for (const name of MVP_CLIPS) {
   const b = document.createElement("button"); b.textContent = CLIPS[name].label[1] + " · " + CLIPS[name].label[0];
   b.addEventListener("click", () => pet.play(name, { speed: +speedIn.value, force: true })); $("#clipButtons").append(b);
 }
+{ const b = document.createElement("button"); b.textContent = "变形臂·放大镜 · Morph Arm（P2）"; b.addEventListener("click", () => pet.play("inspect", { speed: +speedIn.value, force: true })); $("#clipButtons").append(b); }
 { const b = document.createElement("button"); b.textContent = "旋转舞 · Spin dance（加分项）"; b.addEventListener("click", () => pet.play("spin", { speed: +speedIn.value, force: true })); $("#clipButtons").append(b); }
 $("#stopClips").addEventListener("click", () => { pet.motion.stopAll(); pet.target = null; });
 $("#driveDemo").addEventListener("click", () => { const pts = [[1.2, 0.8], [1.2, -1], [-1.2, -1], [-1.2, 0.8], [0, 0]]; let i = 0; pet.goTo(...pts[0], 0.5); const step = setInterval(() => { if (!pet.target) { if (++i >= pts.length) clearInterval(step); else pet.goTo(...pts[i], 0.5); } }, 100); });
@@ -122,8 +123,8 @@ $("#faceReset").addEventListener("click", () => { pet.setExpression("neutral"); 
 const JOINTS = [
   ["headYaw", "头 yaw（M02）", -2 * Math.PI, 2 * Math.PI], ["headPitch", "头 pitch ±20°"], ["headRoll", "头 roll ±15°"], ["baseYaw", "底盘 yaw（M08）", -2 * Math.PI, 2 * Math.PI],
   ["pocket", "翻斗舱（M07）0–60°"], ["bodyLean", "机身前后倾", -0.3, 0.3],
-  ["rShoulderPitch", "右肩 pitch"], ["rShoulderRoll", "右肩 外展"], ["rElbow", "右肘 0–150°"], ["rExt", "右臂伸缩 ≤1.5×"], ["rWrist", "右腕旋转", -Math.PI, Math.PI], ["rClaw", "右夹爪开合"],
-  ["lShoulderPitch", "左肩 pitch"], ["lShoulderRoll", "左肩 外展"], ["lElbow", "左肘 0–150°"], ["lExt", "左臂伸缩 ≤1.5×"], ["lWrist", "左腕旋转", -Math.PI, Math.PI], ["lClaw", "左夹爪开合"],
+  ["rShoulderPitch", "右肩 pitch"], ["rShoulderRoll", "右肩 外展"], ["rShoulderTwist", "右上臂旋转"], ["rElbow", "右肘 0–150°"], ["rExt", "右臂伸缩 ≤1.5×"], ["rWrist", "右腕旋转", -Math.PI, Math.PI], ["rClaw", "右夹爪开合"], ["rTool", "右腕工具 夹爪↔放大镜"],
+  ["lShoulderPitch", "左肩 pitch"], ["lShoulderRoll", "左肩 外展"], ["lShoulderTwist", "左上臂旋转"], ["lElbow", "左肘 0–150°"], ["lExt", "左臂伸缩 ≤1.5×"], ["lWrist", "左腕旋转", -Math.PI, Math.PI], ["lClaw", "左夹爪开合"],
 ];
 const jointInputs = {};
 for (const [ch, label, lo, hi] of JOINTS) {

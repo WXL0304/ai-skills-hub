@@ -2,7 +2,7 @@
 // Each clip: duration, mask (channels it owns), priority, cooldown, key lists [[time s, value]], optional
 // `relative` channels (added to the value at clip start, for continuous yaw), events [[time, type, data]].
 const T = Math.PI * 2;
-const R_ARM = ["rShoulderPitch", "rShoulderRoll", "rElbow", "rWrist", "rClaw", "rExt"];
+const R_ARM = ["rShoulderPitch", "rShoulderRoll", "rShoulderTwist", "rElbow", "rWrist", "rClaw", "rExt"];
 const L_ARM = R_ARM.map((c) => "l" + c.slice(1));
 const ARMS = [...L_ARM, ...R_ARM];
 const HEAD = ["headYaw", "headPitch", "headRoll"];
@@ -16,8 +16,8 @@ export const CLIPS = {
   turn: { label: ["Turn", "转向"], dur: 1.8, mask: DRIVE, priority: 2, cooldown: 0,
     keys: { driveV: k(0, 0, 1.8, 0), driveW: k(0, 0, 0.3, 1.4, 1.5, 1.4, 1.8, 0) } },
   wave: { label: ["Wave", "招手"], dur: 2.4, mask: R_ARM, priority: 3, cooldown: 1,
-    keys: { rShoulderPitch: k(0, 0.05, 0.4, 1.45, 2.0, 1.45, 2.4, 0.05), rShoulderRoll: k(0, 0.14, 0.4, 1.0, 0.7, 0.7, 1.0, 1.05, 1.3, 0.7, 1.6, 1.05, 2.0, 0.9, 2.4, 0.14),
-      rElbow: k(0, -0.3, 0.4, -1.1, 2.0, -1.1, 2.4, -0.3), rWrist: k(0, 0, 2.4, 0), rClaw: k(0, 0.55, 0.4, 1, 2.0, 1, 2.4, 0.55), rExt: k(0, 0, 2.4, 0) },
+    keys: { rShoulderPitch: k(0, 0.05, 0.45, 0.15, 2.0, 0.15, 2.4, 0.05), rShoulderRoll: k(0, 0.14, 0.45, 2.45, 0.75, 2.15, 1.05, 2.5, 1.35, 2.15, 1.65, 2.5, 2.0, 2.4, 2.4, 0.14),
+      rElbow: k(0, -0.3, 0.45, -0.7, 0.75, -0.95, 1.05, -0.65, 1.35, -0.95, 1.65, -0.65, 2.0, -0.7, 2.4, -0.3), rWrist: k(0, 0, 2.4, 0), rClaw: k(0, 0.55, 0.45, 1, 2.0, 1, 2.4, 0.55), rExt: k(0, 0, 2.4, 0) },
     events: [[0.05, "face", "happy"], [2.3, "face", "neutral"]] },
   tilt: { label: ["Head tilt", "歪头"], dur: 1.8, mask: ["headRoll", "headPitch"], priority: 2, cooldown: 0.5,
     keys: { headRoll: k(0, 0, 0.35, 0.24, 1.4, 0.24, 1.8, 0), headPitch: k(0, 0, 0.35, -0.08, 1.4, -0.08, 1.8, 0) },
@@ -40,9 +40,9 @@ export const CLIPS = {
       lWrist: k(0, 0, 3.0, 0), lClaw: k(0, 0.55, 0.6, 0.2, 2.4, 0.2, 3.0, 0.55), lExt: k(0, 0, 3.0, 0) },
     events: [[0.05, "face", "curious"], [1.2, "blush", 1], [2.8, "blush", 0], [2.9, "face", "neutral"]] },
   celebrate: { label: ["Celebrate", "庆祝"], dur: 2.6, mask: [...ARMS, ...BODY, "headRoll"], priority: 4, cooldown: 4,
-    keys: { lShoulderRoll: k(0, 0.14, 0.35, 0.9, 0.7, 0.6, 1.05, 0.9, 1.4, 0.6, 1.75, 0.9, 2.2, 0.8, 2.6, 0.14), rShoulderRoll: k(0, 0.14, 0.35, 0.9, 0.7, 0.6, 1.05, 0.9, 1.4, 0.6, 1.75, 0.9, 2.2, 0.8, 2.6, 0.14),
-      lShoulderPitch: k(0, 0.05, 0.35, 1.4, 2.2, 1.4, 2.6, 0.05), rShoulderPitch: k(0, 0.05, 0.35, 1.4, 2.2, 1.4, 2.6, 0.05),
-      lElbow: k(0, -0.3, 0.35, -1.05, 2.2, -1.05, 2.6, -0.3), rElbow: k(0, -0.3, 0.35, -1.05, 2.2, -1.05, 2.6, -0.3),
+    keys: { lShoulderRoll: k(0, 0.14, 0.35, 2.35, 0.7, 2.05, 1.05, 2.35, 1.4, 2.05, 1.75, 2.35, 2.2, 2.3, 2.6, 0.14), rShoulderRoll: k(0, 0.14, 0.35, 2.35, 0.7, 2.05, 1.05, 2.35, 1.4, 2.05, 1.75, 2.35, 2.2, 2.3, 2.6, 0.14),
+      lShoulderPitch: k(0, 0.05, 0.35, 0.25, 2.2, 0.25, 2.6, 0.05), rShoulderPitch: k(0, 0.05, 0.35, 0.25, 2.2, 0.25, 2.6, 0.05),
+      lElbow: k(0, -0.3, 0.35, -0.45, 2.2, -0.45, 2.6, -0.3), rElbow: k(0, -0.3, 0.35, -0.45, 2.2, -0.45, 2.6, -0.3),
       lClaw: k(0, 0.55, 0.35, 1, 2.2, 1, 2.6, 0.55), rClaw: k(0, 0.55, 0.35, 1, 2.2, 1, 2.6, 0.55), lWrist: k(0, 0, 2.6, 0), rWrist: k(0, 0, 2.6, 0), lExt: k(0, 0, 0.35, 0.2, 2.2, 0.2, 2.6, 0), rExt: k(0, 0, 0.35, 0.2, 2.2, 0.2, 2.6, 0),
       bodyY: k(0, 0, 0.35, 0.06, 0.55, 0, 0.8, 0.06, 1.0, 0, 1.25, 0.06, 1.45, 0, 2.6, 0), bodyLean: k(0, 0, 2.6, 0), bodyRoll: k(0, 0, 0.5, 0.08, 1.0, -0.08, 1.5, 0.08, 2.0, -0.04, 2.6, 0), headRoll: k(0, 0, 0.5, -0.12, 1.0, 0.12, 1.5, -0.12, 2.0, 0.06, 2.6, 0) },
     events: [[0.05, "face", "happy"], [2.5, "face", "neutral"]] },
@@ -55,15 +55,25 @@ export const CLIPS = {
   // Pocket Engine demo: open the tilt-out pocket, take the book with the right claw, read, put it back, close.
   book: { label: ["Book from pocket", "开舱取书还书"], dur: 7.6, mask: ["pocket", ...R_ARM, ...L_ARM, "headPitch", "bodyLean"], priority: 5, cooldown: 1,
     keys: { pocket: k(0, 0, 0.7, 0.7, 1.9, 0.7, 2.2, 0, 4.4, 0, 4.8, 0.7, 6.4, 0.7, 7.0, 0, 7.6, 0),
-      rShoulderPitch: k(0, 0.05, 0.7, 0.05, 1.3, 0.62, 1.8, 0.62, 2.3, 1.05, 4.6, 1.05, 5.3, 0.62, 5.9, 0.62, 6.5, 0.05, 7.6, 0.05),
-      rShoulderRoll: k(0, 0.14, 1.3, -0.12, 1.8, -0.12, 2.3, -0.28, 4.6, -0.28, 5.3, -0.12, 5.9, -0.12, 6.5, 0.14, 7.6, 0.14),
-      rElbow: k(0, -0.3, 1.3, -0.85, 1.8, -0.85, 2.3, -1.05, 4.6, -1.05, 5.3, -0.85, 5.9, -0.85, 6.5, -0.3, 7.6, -0.3),
-      rExt: k(0, 0, 1.3, 0.12, 1.8, 0.12, 2.3, 0, 4.6, 0, 5.3, 0.12, 5.9, 0.12, 6.5, 0, 7.6, 0),
+      rShoulderPitch: k(0, 0.05, 0.7, 0.05, 1.3, 0.62, 1.8, 0.62, 2.6, 0.95, 4.6, 0.95, 5.3, 0.62, 5.9, 0.62, 6.5, 0.05, 7.6, 0.05),
+      rShoulderRoll: k(0, 0.14, 1.3, -0.12, 1.8, -0.12, 2.6, 0.14, 4.6, 0.14, 5.3, -0.12, 5.9, -0.12, 6.5, 0.14, 7.6, 0.14),
+      rShoulderTwist: k(0, 0, 1.8, 0, 2.6, -1.4, 4.6, -1.4, 5.3, 0, 7.6, 0),
+      rElbow: k(0, -0.3, 1.3, -0.85, 1.8, -0.85, 2.6, -1.25, 4.6, -1.25, 5.3, -0.85, 5.9, -0.85, 6.5, -0.3, 7.6, -0.3),
+      rExt: k(0, 0, 1.3, 0.12, 1.8, 0.12, 2.6, 0, 4.6, 0, 5.3, 0.12, 5.9, 0.12, 6.5, 0, 7.6, 0),
       rWrist: k(0, 0, 7.6, 0), rClaw: k(0, 0.55, 1.0, 1, 1.6, 1, 1.8, 0.35, 5.6, 0.35, 5.8, 1, 6.5, 0.55, 7.6, 0.55),
-      lShoulderPitch: k(0, 0.05, 2.3, 0.05, 2.7, 1.05, 4.4, 1.05, 4.8, 0.05, 7.6, 0.05), lShoulderRoll: k(0, 0.14, 2.3, 0.14, 2.7, -0.28, 4.4, -0.28, 4.8, 0.14, 7.6, 0.14),
-      lElbow: k(0, -0.3, 2.3, -0.3, 2.7, -1.05, 4.4, -1.05, 4.8, -0.3, 7.6, -0.3), lClaw: k(0, 0.55, 2.3, 0.55, 2.7, 0.35, 4.4, 0.35, 4.8, 0.55, 7.6, 0.55), lWrist: k(0, 0, 7.6, 0), lExt: k(0, 0, 7.6, 0),
-      headPitch: k(0, 0, 0.7, 0.15, 1.9, 0.18, 2.4, 0.12, 4.4, 0.12, 5.3, 0.18, 6.6, 0.15, 7.6, 0), bodyLean: k(0, 0, 0.7, 0.06, 6.6, 0.06, 7.6, 0) },
-    events: [[0.05, "face", "curious"], [1.8, "grab", "book"], [2.4, "face", "happy"], [5.8, "release", "book"], [7.0, "face", "neutral"]] },
+      lShoulderPitch: k(0, 0.05, 2.1, 0.05, 2.6, 0.95, 4.5, 0.95, 5.0, 0.05, 7.6, 0.05), lShoulderRoll: k(0, 0.14, 7.6, 0.14),
+      lShoulderTwist: k(0, 0, 2.1, 0, 2.6, -1.4, 4.5, -1.4, 5.0, 0, 7.6, 0),
+      lElbow: k(0, -0.3, 2.1, -0.3, 2.6, -1.25, 4.5, -1.25, 5.0, -0.3, 7.6, -0.3), lClaw: k(0, 0.55, 2.1, 1, 2.6, 1, 2.8, 0.35, 4.3, 0.35, 4.5, 1, 5.0, 0.55, 7.6, 0.55), lWrist: k(0, 0, 7.6, 0), lExt: k(0, 0, 7.6, 0),
+      headPitch: k(0, 0, 0.7, 0.15, 1.9, 0.18, 2.6, 0.22, 4.4, 0.22, 5.3, 0.18, 6.6, 0.15, 7.6, 0), bodyLean: k(0, 0, 0.7, 0.06, 6.6, 0.06, 7.6, 0) },
+    events: [[0.05, "face", "curious"], [1.8, "grab", "book"], [2.62, "hold", "book"], [2.9, "face", "happy"], [4.4, "regrip", "book"], [5.8, "release", "book"], [7.0, "face", "neutral"]] },
+  // Morph Arm demo (P2): raise the right arm, fold the claw into the wrist, turn the magnifier out, look through it, swap back.
+  inspect: { label: ["Magnifier (Morph Arm)", "变形臂·放大镜"], dur: 4.4, mask: [...R_ARM, "rTool", "headRoll", "headPitch"], priority: 4, cooldown: 2,
+    keys: { rShoulderPitch: k(0, 0.05, 0.6, 1.4, 3.7, 1.4, 4.4, 0.05), rShoulderRoll: k(0, 0.14, 0.6, 0.14, 4.4, 0.14),
+      rShoulderTwist: k(0, 0, 0.6, -0.45, 3.7, -0.45, 4.4, 0), rElbow: k(0, -0.3, 0.6, -1.35, 3.7, -1.35, 4.4, -0.3),
+      rExt: k(0, 0, 0.6, 0.3, 1.4, 0.45, 2.1, 0.38, 2.6, 0.47, 3.1, 0.45, 3.7, 0.3, 4.4, 0), rWrist: k(0, 0, 4.4, 0), rClaw: k(0, 0.55, 0.5, 0, 3.6, 0, 4.4, 0.55),
+      rTool: k(0, 0, 0.6, 0, 1.4, 1, 2.9, 1, 3.6, 0, 4.4, 0),
+      headRoll: k(0, 0, 1.4, 0, 1.8, -0.12, 2.6, 0.08, 3.1, 0, 4.4, 0), headPitch: k(0, 0, 1.4, 0, 1.9, 0.06, 3.0, 0.06, 3.6, 0, 4.4, 0) },
+    events: [[0.05, "face", "curious"], [1.5, "face", "surprised"], [2.0, "face", "curious"], [3.9, "face", "neutral"]] },
 };
 
 for (const [name, clip] of Object.entries(CLIPS)) clip.name = name;
