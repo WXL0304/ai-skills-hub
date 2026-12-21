@@ -3,18 +3,19 @@
 // every p is a safe recovery point and nothing jumps. Pure logic, no 3D, so it is unit tested in Node.
 import { REST, lerp, smooth, lockEase, nearestTurn } from "./pose.js";
 
-const ARM = ["ShoulderPitch", "ShoulderRoll", "ShoulderTwist", "Elbow", "Ext", "Wrist", "WristBend"];
+// Docked flex arm: the tube reeled in, the cuff against the socket mouth, claw closed and pointing straight out.
+export const DOCK = { Hx: 0.252, Hy: 0, Hz: 0, Hpitch: 0, Hyaw: 0, Hroll: Math.PI / 2, Hspin: 0, ExitYaw: 0, ExitPitch: 0, Bend: 1 };
 // [start, end, channel, target, ease]. Targets may be functions of the pose captured when stowing began.
 // Order follows the storyboard: arms in + head down, side shrouds out, shrouds extend down over the tracks,
 // body drops on its rails into the shrouds, front/back skirts close. Neighbouring steps overlap; nothing waits idle.
 export const SEGMENTS = [
   [0.00, 0.08, "pocket", 0],
-  [0.00, 0.08, "lClaw", 0], [0.00, 0.08, "rClaw", 0], [0.00, 0.08, "rTool", 0], [0.00, 0.08, "rClawExt", 0],
-  ...["l", "r"].flatMap((s) => ARM.map((j) => [0.03, 0.20, s + j, j === "Elbow" ? -2.5 : 0])),   // elbows fold 145° so the arm fits in the slot
+  [0.00, 0.08, "lClaw", 0], [0.00, 0.08, "rClaw", 0], [0.00, 0.08, "rTool", 0], [0.00, 0.06, "lAttach", 0], [0.00, 0.06, "rAttach", 0], [0.00, 0.06, "rPage", 0],
+  ...["l", "r"].flatMap((s) => Object.entries(DOCK).map(([j, v]) => [0.03, 0.17, s + j, v])),   // claws come home to their sockets
   [0.03, 0.18, "bodyLean", 0], [0.03, 0.18, "bodyRoll", 0], [0.03, 0.18, "bodyY", 0],
   [0.03, 0.22, "headYaw", (snap) => nearestTurn(snap.headYaw)], [0.03, 0.22, "headPitch", 0], [0.03, 0.22, "headRoll", 0],
   [0.03, 0.22, "baseYaw", (snap) => nearestTurn(snap.baseYaw)],
-  [0.13, 0.33, "lTuck", 1], [0.13, 0.33, "rTuck", 1],
+  [0.17, 0.33, "lTuck", 1], [0.17, 0.33, "rTuck", 1],         // docked arm slides in through the side slot, then down
   [0.20, 0.40, "headSink", 0.44],
   [0.32, 0.50, "shroud", 1, lockEase],
   [0.46, 0.58, "headSink", 0.545],                // the last bit, once the shroud corners are out of its way

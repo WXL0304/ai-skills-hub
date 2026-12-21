@@ -36,7 +36,7 @@ test("transform: opposite request while running is queued, not mixed", () => {
 });
 
 test("transform: path is continuous (no channel jumps between close samples)", () => {
-  const snap = { ...REST, headYaw: 7.0, baseYaw: -2.5, pocket: 0.7, rElbow: -1.2 };
+  const snap = { ...REST, headYaw: 7.0, baseYaw: -2.5, pocket: 0.7, rHx: -0.2, rHpitch: 1.2 };
   let prev = poseAt(0, snap);
   for (let i = 1; i <= 2000; i++) { const cur = poseAt(i / 2000, snap); for (const k in cur) assert.ok(Math.abs(cur[k] - prev[k]) < 0.02, `${k} jumps at ${i / 2000}`); prev = cur; }
 });
@@ -90,13 +90,16 @@ test("motion: the MVP list has the brief's core actions", () => {
   for (const n of ["move", "turn", "wave", "tilt", "observe", "startle", "peek", "celebrate", "book"]) assert.ok(MVP_CLIPS.includes(n));
 });
 
-test("motion: book clip grabs before it releases, pocket closes in between and at the end", () => {
-  const c = CLIPS.book, grab = c.events.find((e) => e[1] === "grab")[0], rel = c.events.find((e) => e[1] === "release")[0];
-  assert.ok(grab < rel);
-  assert.ok(sample(c.keys.pocket, grab) >= 0.55, "pocket open when grabbing");
-  assert.ok(sample(c.keys.pocket, (grab + rel) / 2) < 0.01, "closed while reading");
-  assert.ok(sample(c.keys.pocket, rel) >= 0.55, "open when putting back");
+test("motion: book clip takes the book out of the open drawer, reads with it closed, puts it back and closes", () => {
+  const c = CLIPS.book, held = c.keys.bookHeld, up = held.find(([, v]) => v > 0.5)[0], down = held.filter(([, v]) => v > 0.5).pop()[0];
+  const giveBack = held.find(([t, v]) => t > down && v < 0.5)[0];
+  assert.ok(up < down);
+  assert.ok(sample(c.keys.pocket, up) >= 0.55, "drawer open when the book comes out");
+  assert.ok(sample(c.keys.pocket, (up + down) / 2) < 0.01, "drawer closed while reading");
+  assert.ok(sample(c.keys.pocket, giveBack) >= 0.55, "drawer open when the book goes back");
   assert.equal(sample(c.keys.pocket, c.dur), 0);
+  assert.ok(sample(c.keys.pageTurn, (up + down) / 2 + 2) > 0, "pages are turned while reading");
+  for (const s of ["l", "r"]) assert.ok(sample(c.keys[s + "Attach"], (up + down) / 2) > 0.99, s + " claw is on the book while it is held");
 });
 
 test("behaviour: same seed, same decisions", () => {

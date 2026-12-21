@@ -1,6 +1,10 @@
 // The pose contract: every movable part of XL-01 is one named number. Clips, the transform and the
 // behaviour engine only ever write these numbers; rig.js is the only file that turns them into 3D.
 // Angles in radians, distances in metres (the robot is about 2.1 m tall in model units).
+export const HAND_REST = { Hx: 0.14, Hy: -0.4, Hz: 0.2, Hpitch: -0.45, Hyaw: -0.25, Hroll: 0, Hspin: 0, Claw: 0.55, ExitYaw: 0.35, ExitPitch: 0.55, Bend: 1,
+  Attach: 0, Cx: 0, Cy: 0, Cz: 0, Cpitch: 0, Cyaw: 0, Croll: 0, Hinge: 0, Tuck: 0 };
+export const ARM_KEYS = Object.keys(HAND_REST);
+function armRest(k) { return Object.fromEntries(ARM_KEYS.map((n) => [k + n, HAND_REST[n]])); }
 export const REST = Object.freeze({
   // M02 hidden head mount: yaw is continuous (any multiple of 2π), pitch ±20°, roll ±15°
   headYaw: 0, headPitch: 0, headRoll: 0, headSink: 0,
@@ -11,14 +15,20 @@ export const REST = Object.freeze({
   // cube transform (storyboard 2026-12-21): side shrouds slide out (0..1), then extend top/bottom (0..1);
   // front/back skirts drop in front of the track ends (0..1). The tracks never move; the body drops on its rails (bodyY).
   shroud: 0, shroudExt: 0, skirt: 0,
-  // M05/M06 arms: shoulder pitch (+ forward), shoulder roll (+ outward), elbow (− bends forward), extension 0..0.5 (1.5×),
-  // wrist turn, claw 0 closed .. 1 open, tuck 0..1 into the side recess
-  lShoulderPitch: 0.05, lShoulderRoll: 0.14, lShoulderTwist: 0, lElbow: -0.3, lExt: 0, lWrist: 0, lWristBend: 0, lClaw: 0.55, lTuck: 0,
-  rShoulderPitch: 0.05, rShoulderRoll: 0.14, rShoulderTwist: 0, rElbow: -0.3, rExt: 0, rWrist: 0, rWristBend: 0, rClawExt: 0, rClaw: 0.55, rTuck: 0,
-  // the pocket book: 0 closed .. 1 open about 150°
-  bookOpen: 0,
-  // Morph Arm (P2): right wrist tool, 0 claw .. 1 magnifier (the claw folds away, the magnifier turns in)
+  // Flex arms (permanent structure since 2026-12-21): a corrugated telescoping tube from a fixed shoulder socket to a
+  // claw. Each arm is driven by its claw, not by joints: hand position relative to its socket (metres, x positive =
+  // outward on both sides), hand orientation (YXZ Euler: pitch, yaw, roll; the claw points down at 0), an independent
+  // claw spin about its own axis, claw 0 closed .. 1 open, the tube's exit direction at the socket (yaw forward, pitch
+  // down) and bend (tangent length). The tube follows a spline between socket and hand.
+  // Attach (0..1) moves the hand onto a contact frame given in the book's frame (C*), optionally following one cover's
+  // hinge (Hinge 0..1): this is how the claws keep contact with the book. Tuck 0..1 pulls the docked arm into the body.
+  ...armRest("l"), ...armRest("r"),
+  // Morph Arm (P2): right hand tool, 0 claw .. 1 magnifier (the claw head turns half a turn into the cuff, the magnifier out)
   rTool: 0,
+  // right claw on a page corner (0..1) and which page (0, 1)
+  rPage: 0, rPageIdx: 0,
+  // the book: held (0 = resting in the drawer, 1 = at the keyed pose in the body frame), pose, cover opening, pages turned
+  bookHeld: 0, bookX: 0, bookY: 0, bookZ: 0, bookPitch: 0, bookYaw: 0, bookRoll: 0, bookOpen: 0, pageTurn: 0,
   // M07 tilt-out pocket, hinge at the bottom: 0 closed flush, 40° normal, 60° max
   pocket: 0,
   // drive commands (not parts): forward speed m/s and turn rate rad/s; the tracks follow these
@@ -27,8 +37,8 @@ export const REST = Object.freeze({
 
 export const LIMITS = {
   headPitch: [-0.35, 0.35], headRoll: [-0.26, 0.26], pocket: [0, 1.05],
-  lElbow: [-2.62, 0], rElbow: [-2.62, 0], lExt: [0, 1.8], rExt: [0, 1.8], lClaw: [0, 1], rClaw: [0, 1], rTool: [0, 1], lWristBend: [-1.6, 1.6], rWristBend: [-1.6, 1.6], rClawExt: [0, 0.3],
-  lShoulderRoll: [-0.8, 2.7], rShoulderRoll: [-0.8, 2.7], lShoulderTwist: [-1.6, 1.6], rShoulderTwist: [-1.6, 1.6], lShoulderPitch: [-2.6, 2.6], rShoulderPitch: [-2.6, 2.6],
+  lClaw: [0, 1], rClaw: [0, 1], rTool: [0, 1], lAttach: [0, 1], rAttach: [0, 1], lHinge: [0, 1], rHinge: [0, 1], rPage: [0, 1], bookHeld: [0, 1], bookOpen: [0, 1], pageTurn: [0, 2],
+  lBend: [0.2, 2.5], rBend: [0.2, 2.5],
 };
 
 export const CHANNELS = Object.keys(REST);

@@ -5,6 +5,7 @@ import { CLIPS, MVP_CLIPS } from "../src/clips.js";
 import { MVP } from "../src/expressions.js";
 import { REST, LIMITS } from "../src/pose.js";
 import { review, loopTest, clipReview, obbOf } from "../src/collision.js";
+import { routeClip, repairClip } from "../src/route.js";
 import { DIM } from "../src/rig.js";
 
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
@@ -123,8 +124,9 @@ $("#faceReset").addEventListener("click", () => { pet.setExpression("neutral"); 
 const JOINTS = [
   ["headYaw", "头 yaw（M02）", -2 * Math.PI, 2 * Math.PI], ["headPitch", "头 pitch ±20°"], ["headRoll", "头 roll ±15°"], ["baseYaw", "底盘 yaw（M08）", -2 * Math.PI, 2 * Math.PI],
   ["pocket", "翻斗舱（M07）0–60°"], ["bodyLean", "机身前后倾", -0.3, 0.3],
-  ["rShoulderPitch", "右肩 pitch"], ["rShoulderRoll", "右肩 外展"], ["rShoulderTwist", "右上臂旋转"], ["rElbow", "右肘 0–150°"], ["rExt", "右臂伸缩 0–0.9 m"], ["rWrist", "右腕旋转", -Math.PI, Math.PI], ["rWristBend", "右腕弯曲"], ["rClawExt", "右夹爪伸出"], ["rClaw", "右夹爪开合"], ["rTool", "右腕工具 夹爪↔放大镜"],
-  ["lShoulderPitch", "左肩 pitch"], ["lShoulderRoll", "左肩 外展"], ["lShoulderTwist", "左上臂旋转"], ["lElbow", "左肘 0–150°"], ["lExt", "左臂伸缩 0–0.9 m"], ["lWrist", "左腕旋转", -Math.PI, Math.PI], ["lWristBend", "左腕弯曲"], ["lClaw", "左夹爪开合"],
+  ["rHx", "右手爪 外/内 (m)", -1.2, 1.2], ["rHy", "右手爪 上/下 (m)", -1.0, 1.2], ["rHz", "右手爪 前/后 (m)", -0.6, 1.4], ["rHpitch", "右手爪 俯仰", -3.2, 3.2], ["rHyaw", "右手爪 偏转", -3.2, 3.2], ["rHroll", "右手爪 侧倾", -3.2, 3.2], ["rHspin", "右夹爪 自转", -3.2, 3.2], ["rClaw", "右夹爪开合"], ["rExitYaw", "右软管出口 前摆", -1.6, 1.6], ["rExitPitch", "右软管出口 下摆", -1.6, 1.6], ["rBend", "右软管弯曲度"],
+  ["rTool", "右手工具 夹爪↔放大镜"],
+  ["lHx", "左手爪 外/内 (m)", -1.2, 1.2], ["lHy", "左手爪 上/下 (m)", -1.0, 1.2], ["lHz", "左手爪 前/后 (m)", -0.6, 1.4], ["lHpitch", "左手爪 俯仰", -3.2, 3.2], ["lHyaw", "左手爪 偏转", -3.2, 3.2], ["lHroll", "左手爪 侧倾", -3.2, 3.2], ["lHspin", "左夹爪 自转", -3.2, 3.2], ["lClaw", "左夹爪开合"], ["lExitYaw", "左软管出口 前摆", -1.6, 1.6], ["lExitPitch", "左软管出口 下摆", -1.6, 1.6], ["lBend", "左软管弯曲度"],
 ];
 const jointInputs = {};
 for (const [ch, label, lo, hi] of JOINTS) {
@@ -235,4 +237,4 @@ if (!manual) requestAnimationFrame(loop);
 else { step(0.016); render(); ui(); }
 
 // Hooks for automated tests (the Lab only).
-window.__lab = { get pet() { return pet; }, replay, get clock() { return clock; }, THREE, cam, scene, step: (dt = 1 / 60, n = 1) => { for (let i = 0; i < n; i++) step(dt); render(); ui(); }, render, review: () => review(pet), loopTest: (n) => loopTest(pet, n), clipReview: (n) => clipReview(pet, n), hits: (as, bs) => { pet.rig.root.updateMatrixWorld(true); let n = 0; for (const a of as) for (const b of bs) if (obbOf(pet.rig.parts[a]).intersectsOBB(obbOf(pet.rig.parts[b]))) n++; return n; }, feedPointer, resetPet, DIM, setView: (v) => { cam.view = v; floor.visible = ringM.visible = v !== "bottom"; } };
+window.__lab = { get pet() { return pet; }, replay, get clock() { return clock; }, THREE, cam, scene, step: (dt = 1 / 60, n = 1) => { for (let i = 0; i < n; i++) step(dt); render(); ui(); }, render, review: () => review(pet), loopTest: (n) => loopTest(pet, n), clipReview: (n) => clipReview(pet, n), routeClip: (n, step) => routeClip(pet, n, step), repairClip: (n) => repairClip(pet, n), hits: (as, bs) => { pet.rig.root.updateMatrixWorld(true); let n = 0; for (const a of as) for (const b of bs) if (obbOf(pet.rig.parts[a]).intersectsOBB(obbOf(pet.rig.parts[b]))) n++; return n; }, feedPointer, resetPet, DIM, setView: (v) => { cam.view = v; floor.visible = ringM.visible = v !== "bottom"; } };

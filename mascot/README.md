@@ -21,22 +21,25 @@ A single-file copy for review (no server needed) is produced by bundling `lab/la
 |---|---|
 | `src/pose.js` | The pose contract: every movable part is one named number (M01 to M12). Clips, transform and behaviour only write these numbers. |
 | `src/rig.js` | Procedural 3D blockout of V3.1, one addressable node per part (`NODE_CONTRACT`). A later GLB must keep these names. |
+| `src/flexarm.js` | Flex arm, XL-01's permanent arm structure (see docs/flex-arm.zh.md): fixed socket, corrugated telescoping tube on a spline, cuff, claw turret. Driven by the claw pose, not by joints. |
+| `src/route.js` | Tube router: picks the tube's exit direction and bend so it stays clear of the body, head, props and the other arm. |
 | `src/face.js`, `src/expressions.js` | Face screen drawn as vector shapes on a canvas texture; 8 MVP presets as numbers that blend; seeded blinking. |
 | `src/motion.js`, `src/clips.js` | Clip player (masks, priority, cooldown, fade in/out, events) and the MVP clips. |
 | `src/transform.js` | Cube transformation v1 (storyboard 2026-12-21, see docs/transform-v1.zh.md): one reversible path driven by progress p, overlapping steps with lock easing, cancel turns around anywhere. |
 | `src/behavior.js` | Personality and autonomous choices: seeded random + utility rules, no AI model. |
 | `src/pet.js` | Runtime: joins the above and turns the pose into the 3D rig; tracks follow the drive command. |
-| `src/collision.js` | Collision review of the cube path (oriented boxes, 51 samples), closed-box check, and the 20-round endurance check. |
+| `src/collision.js` | Collision review of the cube path (oriented boxes, 51 samples), closed-box check, 20-round endurance check, and per-frame clip review (tubes and cuffs as spheres). |
 | `lab/` | The Mascot Lab page (brief 9.1). |
 | `vendor/` | three.js r187 subset (MIT), RoundedBoxGeometry and OBB from three's examples (MIT). See `THREE-LICENSE.txt`. |
 | `tools/vendor-three.mjs` | Rebuilds `vendor/three.js` with only the parts used (run by hand when the three.js version changes). |
+| `tools/genbook.py`, `tools/route-book.mjs`, `tools/book-tube.json` | Generate the two-handed reading clip into `src/clips.js`, plan its tube routes, and the saved plan. |
 | `tests/` | `logic.test.mjs` (Node, no browser) and `lab.browser.mjs` (installed Chrome, same helper as the site tests). |
 
 ## Tests
 
 ```
 node --test mascot/tests/logic.test.mjs      # 19 logic tests
-node mascot/tests/lab.browser.mjs            # 20 browser checks, needs Chrome (CHROME_PATH to override)
+node mascot/tests/lab.browser.mjs            # 25 browser checks, needs Chrome (CHROME_PATH to override)
 ```
 
 ## Rules this code keeps

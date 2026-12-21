@@ -6,8 +6,19 @@ import { lerp, smooth } from "./pose.js";
 const FADE = 0.2;
 export const wrap = (a) => a - Math.round(a / (Math.PI * 2)) * Math.PI * 2;
 
-export function sample(keys, t) {
+export function sample(keys, t, spline = false) {
   if (t <= keys[0][0]) return keys[0][1];
+  if (spline) { // Catmull-Rom through the keys: no stop at every key (used for planned, densely keyed channels)
+    for (let i = 1; i < keys.length; i++) {
+      const [t1, v1] = keys[i];
+      if (t <= t1) {
+        const [t0, v0] = keys[i - 1], vm = (keys[i - 2] ?? keys[i - 1])[1], vp = (keys[i + 1] ?? keys[i])[1], u = (t - t0) / (t1 - t0 || 1);
+        const m0 = (v1 - vm) / 2, m1 = (vp - v0) / 2, u2 = u * u, u3 = u2 * u;
+        return (2 * u3 - 3 * u2 + 1) * v0 + (u3 - 2 * u2 + u) * m0 + (-2 * u3 + 3 * u2) * v1 + (u3 - u2) * m1;
+      }
+    }
+    return keys[keys.length - 1][1];
+  }
   for (let i = 1; i < keys.length; i++) {
     const [t1, v1] = keys[i];
     if (t <= t1) { const [t0, v0] = keys[i - 1]; return lerp(v0, v1, smooth((t - t0) / (t1 - t0 || 1))); }
@@ -50,7 +61,7 @@ export class MotionPlayer {
       const w = smooth(a.w);
       for (const ch of c.mask) {
         const k = c.keys[ch]; if (!k) continue;
-        let v = sample(k, a.t);
+        let v = sample(k, a.t, !!c.spline?.includes(ch));
         if (a.start[ch] !== undefined) { v += a.start[ch]; pose[ch] += wrap(v - pose[ch]) * w; continue; } // yaw: shortest way, same look
         pose[ch] = lerp(pose[ch], v, w);
       }

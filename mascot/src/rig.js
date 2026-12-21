@@ -4,6 +4,7 @@ import * as THREE from "../vendor/three.js";
 import { RoundedBoxGeometry } from "../vendor/rounded-box.js";
 import { PALETTE } from "./palette.js";
 import { FACE_W, FACE_H } from "./face.js";
+import { buildFlexArm } from "./flexarm.js";
 
 // Model units: metres. The robot faces +z, y is up, ground at y = 0.
 export const DIM = {
@@ -13,7 +14,8 @@ export const DIM = {
   head: { w: 0.96, h: 0.62, d: 0.7, gap: 0.02 },
   face: { w: 0.8, h: 0.44 },
   pocket: { w: 0.8, h: 0.42, depth: 0.24, y: 0.17 },  // top seam at about 1/3 from the top, as in V3.1; skirts are stored below it
-  arm: { r: 0.065, upper: 0.25, fore: 0.24, shoulderY: 0.8 },
+  arm: { shoulderY: 0.8, socketX: 0.535, socketZ: 0.02 },  // flex arm socket centre (body frame, x mirrored)
+  book: { W: 0.25, H: 0.3, T: 0.06, cover: 0.008, sheets: 2 },
   // side shrouds: three stacked C-shaped sections (outer wall + front/back walls), stored as the lower corners of the body
   shroud: { out: 0.12, h: 0.5, wall: 0.03, edge: 0.022, nest: 0.004, inner: 0.505 },
   // front/back skirts: three nested plates stored behind the lower front/back panel, dropped down in front of the track ends
@@ -21,7 +23,7 @@ export const DIM = {
 };
 
 export const NODE_CONTRACT = ["root", "base", "chassis", "rails", "trackL", "trackR", "upper", "body", "pocket", "shroudL", "shroudR", "skirtF", "skirtB", "headMount", "headTilt", "head", "face",
-  "armL", "armR", "shoulderL", "shoulderR", "elbowL", "elbowR", "foreL", "foreR", "wristL", "wristR", "clawL", "clawR", "vines", "props"];
+  "armL", "armR", "socketL", "socketR", "tubeL", "tubeR", "handL", "handR", "turretL", "turretR", "clawL", "clawR", "vines", "props", "book"];
 
 const toonRamp = (() => { const t = new THREE.DataTexture(new Uint8Array([90, 90, 90, 255, 185, 185, 185, 255, 255, 255, 255, 255]), 3, 1); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; })();
 
@@ -143,7 +145,7 @@ export function buildRobot(opts = {}) {
     const g = new THREE.ExtrudeGeometry(sh, { depth: 0.025, bevelEnabled: false }); g.rotateY(-Math.PI / 2);   // wedge reaches back into the body
     const m = new THREE.Mesh(g, mats.shell(seed++)); m.position.set(x + 0.0125, 0, -0.015); tray.add(m); return m;
   };
-  wall(-P.w / 2 + 0.03); wall(P.w / 2 - 0.03);
+  parts.pocketWallL = wall(-P.w / 2 + 0.03); parts.pocketWallR = wall(P.w / 2 - 0.03);
   parts.pocketTray = new THREE.Mesh(new THREE.BoxGeometry(P.w - 0.04, 0.025, P.depth), cavity); parts.pocketTray.position.set(0, 0.012, -P.depth / 2); tray.add(parts.pocketTray);
   // collision volume: the wedge as three stacked boxes (deep at the bottom, thin at the top)
   const hidden = new THREE.MeshBasicMaterial({ visible: false });
@@ -196,46 +198,12 @@ export function buildRobot(opts = {}) {
   const face = new THREE.Mesh(fgeo, new THREE.MeshBasicMaterial({ map: faceTex })); face.name = "face"; face.position.set(0, -0.01, D.head.d / 2 + 0.004); head.add(face); nodes.face = face;
   const bezel = new THREE.Mesh(new THREE.ShapeGeometry(roundedRect(fw + 0.03, fh + 0.03, 0.105), 8), mats.seam); bezel.position.set(0, -0.01, D.head.d / 2 + 0.002); head.add(bezel);
 
-  // ---- arms (M05/M06): tuck -> shoulder -> elbow -> forearm (extends) -> wrist -> claw
+  // ---- flex arms (M05/M06, permanent since 2026-12-21): fixed socket -> corrugated telescoping tube -> cuff -> claw
   const arms = {};
   for (const [side, s] of [["L", -1], ["R", 1]]) {
-    const A = D.arm;
-    const tuck = group("arm" + side, body, s * (D.body.w / 2 + 0.035), A.shoulderY, 0.02);
-    const shoulder = group("shoulder" + side, tuck);
-    const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.06, 20), joint); disc.rotation.z = Math.PI / 2; disc.position.x = -s * 0.005; shoulder.add(disc); outline(disc, 0.008);
-    const upperArm = box("upperArm" + side, shoulder, A.r * 2, A.upper, A.r * 2, A.r * 0.9, null, s * 0.045, -A.upper / 2 - 0.03, 0);
-    const elbow = group("elbow" + side, shoulder, s * 0.045, -A.upper - 0.05, 0);
-    const ej = new THREE.Mesh(new THREE.SphereGeometry(0.06, 16, 12), joint); elbow.add(ej);
-    // telescoping forearm: four nested tubes; each one follows the forearm a quarter less, so they stay overlapped
-    const sleeves = [];
-    for (let i = 0; i < 4; i++) { const sv = new THREE.Mesh(new THREE.CylinderGeometry(0.044 - i * 0.005, 0.044 - i * 0.005, 0.26, 14), joint); sv.position.y = -0.13; elbow.add(sv); sleeves.push(sv); }
-    const fore = group("fore" + side, elbow);
-    const foreArm = box("foreArm" + side, fore, A.r * 2, A.fore, A.r * 2, A.r * 0.9, null, 0, -A.fore / 2 - 0.035, 0);
-    const wrist = group("wrist" + side, fore, 0, -A.fore - 0.06, 0);
-    const wj = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.055, 0.05, 16), joint); wrist.add(wj);
-    const claw = group("claw" + side, wrist, 0, -0.03, 0);
-    // claw rod: the claw can also telescope out of the wrist; the rod is hidden in the forearm until it does
-    const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.32, 12), joint); rod.position.y = 0.13; wrist.add(rod);
-    const fingers = [];
-    for (const f of [-1, 1]) { // two C-shaped fingers
-      const pivot = new THREE.Group(); pivot.position.set(0, 0, 0); claw.add(pivot);
-      const finger = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.02, 8, 16, Math.PI * 0.95), joint);
-      finger.rotation.set(0, f > 0 ? 0 : Math.PI, -Math.PI / 2 - 0.05); finger.position.set(0, -0.055, 0); pivot.add(finger); outline(finger, 0.006);
-      fingers.push({ pivot, f });
-    }
-    const grip = group("grip" + side, claw, 0, -0.07, 0);
-    let tool = null;
-    if (side === "R") { // Morph Arm: a magnifier folded inside the wrist, swapped in for the claw
-      // wrist turret: the magnifier is stored inside the forearm, pointing up; a half turn of the turret swaps it with the claw
-      tool = group("toolR", fore, 0, -A.fore - 0.06, 0); tool.rotation.x = Math.PI;   // on the forearm, so a wrist bend leaves it stored
-      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.06, 10), joint); stem.position.y = -0.04; tool.add(stem);
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.048, 0.011, 10, 32), mats.flat(PALETTE.amber)); ring.position.y = -0.12; tool.add(ring); outline(ring, 0.004);
-      const lens = new THREE.Mesh(new THREE.CircleGeometry(0.046, 32), new THREE.MeshBasicMaterial({ color: 0xcff3ff, transparent: true, opacity: 0.32, side: THREE.DoubleSide, depthWrite: false }));
-      lens.position.y = -0.12; tool.add(lens);
-      const glint = new THREE.Mesh(new THREE.TorusGeometry(0.032, 0.004, 6, 16, 1.1), new THREE.MeshBasicMaterial({ color: 0xffffff })); glint.position.set(0, -0.12, 0.002); glint.rotation.z = 0.6; tool.add(glint);
-    }
-    arms[side] = { tuck, shoulder, elbow, fore, wrist, claw, fingers, grip, tool, s, upperArm, foreArm, sleeves, rod };
-    parts["upperArm" + side] = upperArm; parts["foreArm" + side] = foreArm;
+    const at = new THREE.Vector3(s * D.arm.socketX, D.arm.shoulderY, D.arm.socketZ);
+    arms[side] = buildFlexArm({ side, s, parent: body, at, mats, outline, outlines, group, parts });
+    arms[side].home = at;
   }
 
   // ---- M12 vines: root nodes on the head (left top) and body (left side); leaves sway on their own pivots
@@ -265,28 +233,48 @@ export function buildRobot(opts = {}) {
   const sl = shrouds.L.sections[2], so = -(D.shroud.inner + D.shroud.out - 2 * D.shroud.nest);
   vine(sl, [[so + 0.07, D.shroud.h - 0.02, bd + 0.012], [so + 0.04, 0.32, bd + 0.012], [so + 0.09, 0.18, bd + 0.012], [so + 0.03, 0.04, bd + 0.01]], 6, 13);
 
-  // ---- props (Pocket Engine): the book lives in the pocket until grabbed
+  // ---- props (Pocket Engine): a hardcover book standing in the drawer, spine to the front. Book frame: the spine runs
+  // along y at the origin, the pages reach back to z = −W. Two halves turn about hinges at x = ±T/2 (R half +x, L half −x);
+  // loose sheets turn from the R half to the L half and bend while they do.
   const props = group("props", root);
-  const book = new THREE.Group(); book.name = "book";
-  // two halves on a spine hinge (book-local x = -0.1), so it can open; inner pages carry a few printed lines
-  const bookMat = mats.flat(PALETTE.book), pageMat = mats.flat("#F7F0DF"), inkMat = new THREE.MeshBasicMaterial({ color: "#8F8676" });
-  const spine = box("bookSpine", book, 0.02, 0.22, 0.06, 0.008, bookMat, 0.1, 0, 0);   // spine on the right, toward the right claw
-  const halves = [];
-  for (const sz of [1, -1]) {
-    const hinge = new THREE.Group(); hinge.position.set(0.1, 0, 0); book.add(hinge);
-    parts["bookCover" + (sz > 0 ? "A" : "B")] = box("bookCover" + (sz > 0 ? "A" : "B"), hinge, 0.2, 0.22, 0.01, 0.004, bookMat, -0.1, 0, sz * 0.025);
-    const pg = new THREE.Mesh(new THREE.BoxGeometry(0.185, 0.205, 0.02), pageMat); pg.position.set(-0.098, 0, sz * 0.01); hinge.add(pg);
-    for (let i = 0; i < 7; i++) { const ln = new THREE.Mesh(new THREE.PlaneGeometry(0.12 - (i % 3) * 0.02, 0.008), inkMat); ln.position.set(-0.1, 0.07 - i * 0.022, -sz * 0.0012); if (sz > 0) ln.rotation.y = Math.PI; hinge.add(ln); }
-    halves.push({ hinge, s: sz });
+  const B = D.book, book = group("book", null);
+  const bookMat = mats.flat(PALETTE.book), pageTex = pageTexture(), pageMat = new THREE.MeshToonMaterial({ map: pageTex, gradientMap: toonRamp, side: THREE.DoubleSide });
+  const blockMat = mats.flat("#F3EAD6"), gold = mats.flat(PALETTE.amber);
+  parts.bookSpine = box("bookSpine", book, B.T + 0.006, B.H + 0.008, 0.014, 0.006, bookMat, 0, 0, 0.003);
+  for (const y of [-0.08, 0.08]) { const band = new THREE.Mesh(new THREE.BoxGeometry(B.T + 0.008, 0.008, 0.004), gold); band.position.set(0, y, 0.011); book.add(band); }
+  const halves = {};
+  for (const [hs, sx] of [["R", 1], ["L", -1]]) {
+    const hinge = group("bookHalf" + hs, book, sx * B.T / 2, 0, 0);
+    parts["bookCover" + hs] = box("bookCover" + hs, hinge, B.cover, B.H + 0.008, B.W + 0.004, 0.003, bookMat, -sx * B.cover / 2, 0, -B.W / 2 - 0.002);
+    const pw = B.T / 2 - B.cover - 0.002;
+    parts["bookPages" + hs] = box("bookPages" + hs, hinge, pw, B.H - 0.012, B.W - 0.01, 0.002, blockMat, -sx * (B.cover + pw / 2), 0, -B.W / 2 - 0.003);
+    const face = new THREE.Mesh(new THREE.PlaneGeometry(B.W - 0.016, B.H - 0.02), pageMat); face.rotation.y = -sx * Math.PI / 2; face.position.set(-sx * (B.cover + pw + 0.0006), 0, -B.W / 2 - 0.003); hinge.add(face);
+    halves[hs] = { hinge, s: sx };
   }
-  const strap = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.035, 0.064), mats.flat(PALETTE.amber)); strap.position.set(-0.195, 0, 0); halves[0].hinge.add(strap);
-  book.userData.halves = halves; parts.bookSpine = spine;
-  book.position.set(0.23, 0.135, -0.075); book.rotation.set(0.15, 0, 0); tray.add(book);   // leans forward, spine top within reach of the right claw
+  { // front cover (the L half's outside): gold frame lines and a leaf, as on the storyboard book
+    const em = new THREE.Mesh(leafGeometry(), gold); em.scale.setScalar(1.5); em.rotation.set(0, -Math.PI / 2, 0); em.position.set(-0.0015, -0.06, -B.W / 2); halves.L.hinge.add(em);
+    for (const y of [-0.125, 0.125]) { const ln = new THREE.Mesh(new THREE.PlaneGeometry(B.W - 0.04, 0.005), gold); ln.rotation.y = -Math.PI / 2; ln.position.set(-0.001, y, -B.W / 2); halves.L.hinge.add(ln); } }
+  // loose sheets: a grid that pet.js bends every frame
+  const sheets = [];
+  for (let i = 0; i < B.sheets; i++) {
+    const g = new THREE.PlaneGeometry(1, 1, 12, 4); const m = new THREE.Mesh(g, pageMat); m.name = "bookSheet" + i; m.frustumCulled = false; book.add(m);
+    sheets.push(m);
+  }
+  book.userData = { halves, sheets };
+  book.position.set(B.W / 2, 0.025 + B.H / 2 + 0.004, -0.085 - B.T / 2); book.rotation.y = Math.PI / 2; tray.add(book);   // front cover out, spine right
   const bookHome = { parent: tray, position: book.position.clone(), quaternion: book.quaternion.clone() };
 
   return { root, nodes, parts, tracks, arms, leaves, shrouds, skirts, faceCanvas, faceTex, book, bookHome, mats };
 }
 
+function pageTexture() {   // printed page: lines of text and a small leaf sketch
+  const c = document.createElement("canvas"); c.width = 128; c.height = 160; const g = c.getContext("2d");
+  g.fillStyle = "#F7F0DF"; g.fillRect(0, 0, 128, 160); g.fillStyle = "#8F8676";
+  for (let i = 0; i < 12; i++) { const y = 16 + i * 11; if (i >= 4 && i <= 7) { g.fillRect(14, y, 46, 3); continue; } g.fillRect(14, y, 100 - (i % 4) * 9, 3); }
+  g.strokeStyle = "#5E8C4A"; g.lineWidth = 3; g.beginPath(); g.moveTo(80, 92); g.quadraticCurveTo(104, 66, 108, 56); g.stroke();
+  g.fillStyle = "#7BAF5A"; g.beginPath(); g.ellipse(96, 70, 12, 6, -0.8, 0, Math.PI * 2); g.fill();
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
 function roundedRect(w, h, r) {
   const s = new THREE.Shape(), x = -w / 2, y = -h / 2;
   s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);

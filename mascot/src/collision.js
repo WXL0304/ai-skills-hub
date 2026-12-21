@@ -15,7 +15,7 @@ export function obbOf(mesh) {
 // skirts, the folded arms) are allowed to share that hidden volume with each other, so those pairs are not listed.
 export function pairs(rig) {
   const P = rig.parts, out = [];
-  const arms = ["upperArmL", "foreArmL", "upperArmR", "foreArmR"];
+  const arms = ["cuffL", "clawL", "cuffR", "clawR"];
   const shroud = Object.keys(P).filter((n) => n.startsWith("shroud"));
   const skirts = Object.keys(P).filter((n) => n.startsWith("skirt"));
   const shell = ["body", "panelFront", "panelBack", "panelFrontLow", "panelBackLow", "panelSideL", "panelSideR"];
@@ -66,22 +66,44 @@ export function closureCheck(pet) {
   return res;
 }
 
-// Clip review: play a clip in simulated time and check the moving arm and the carried prop against the body.
+// Flex arm collision shapes: the tube and the cuff are round, so they are checked as chains of spheres (world space);
+// the claw fingers as a box.
+const _s = new THREE.Sphere();
+export function tubeSpheres(arm) { arm.root.updateMatrixWorld(true); return arm.pts.map((p) => p.clone().applyMatrix4(arm.root.matrixWorld)); }
+export function cuffSpheres(arm) { arm.hand.updateMatrixWorld(true); return [0.1, 0.14, 0.18].map((y) => new THREE.Vector3(0, y, 0).applyMatrix4(arm.hand.matrixWorld)); }
+const CUFF_R = 0.05, TUBE_R = 0.045;
+const hitSpheres = (box, pts, r) => pts.some((c) => box.intersectsSphere(_s.set(c, r)));
+const near = (a, ra, b, rb) => a.some((p) => b.some((q) => p.distanceTo(q) < ra + rb));
+
+// Clip review: play a clip in simulated time and check both flex arms (tube, cuff, claw) and the carried book against
+// the body, head, drawer and each other. Claw fingers on the book are contacts by design; cuffs and tubes stay off it.
 export function clipReview(pet, name, fps = 30) {
   pet.motion.active.length = 0; pet.target = null; pet.manual = {}; pet.autonomous = false;
-  const P = pet.rig.parts, movers = ["upperArmR", "foreArmR", "bookSpine", "bookCoverA", "bookCoverB"];
-  const still = ["head", "body", "panelFront", "panelFrontSideR", "panelFrontLow", "panelSideR", "pocketFront", "trackR", "shroudOuterR0", "shroudFrontR0"];
-  const list = []; for (const a of movers) for (const b of still) if (P[a] && P[b]) list.push([a, b]);
-  const found = new Map(); pet.play(name, { force: true });
+  const P = pet.rig.parts, A = pet.rig.arms;
+  const book = ["bookSpine", "bookCoverL", "bookCoverR", "bookPagesL", "bookPagesR"];
+  const still = ["head", "body", "panelFront", "panelFrontSideL", "panelFrontSideR", "panelFrontLow", "panelSideL", "panelSideR", "pocketFront", "pocketWallL", "pocketWallR", "pocketTray",
+    "trackL", "trackR", "shroudOuterL0", "shroudOuterR0", "shroudFrontL0", "shroudFrontR0", "rimF", "rimL", "rimR"].filter((n) => P[n]);
+  const found = new Map(), note = (k, i) => { const r = found.get(k) || { pair: k, from: i / fps, to: i / fps, n: 0 }; r.to = i / fps; r.n++; found.set(k, r); };
+  pet.play(name, { force: true });
   const dur = pet.motion.active[0]?.clip.dur ?? 0;
   for (let i = 0, n = Math.ceil(dur * fps) + 2; i < n; i++) {
     pet.update(1 / fps); pet.rig.root.updateMatrixWorld(true);
-    const box = {}, get = (k) => (box[k] ??= obbOf(P[k]));
-    // while the book sits in its tray it is inside the pocket by design
-    for (const [a, b] of list) { if (a.startsWith("book") && pet.rig.book.parent !== pet.rig.root) continue;
-      if (get(a).intersectsOBB(get(b))) { const k = a + " × " + b, r = found.get(k) || { pair: k, from: i / fps, to: i / fps, n: 0 }; r.to = i / fps; r.n++; found.set(k, r); } }
+    const box = {}, get = (k) => (box[k] ??= obbOf(P[k])), held = pet.held;
+    const tube = { L: tubeSpheres(A.L), R: tubeSpheres(A.R) }, cuff = { L: cuffSpheres(A.L), R: cuffSpheres(A.R) };
+    if (held) for (const b of book) for (const t of still) if (get(b).intersectsOBB(get(t))) note(b + " × " + t, i);
+    for (const side of ["L", "R"]) {
+      const o = side === "L" ? "R" : "L", targets = [...still.filter((t) => t !== "panelSide" + side), ...(held ? book : [])];
+      for (const t of still) if (get("claw" + side).intersectsOBB(get(t))) note("claw" + side + " × " + t, i);
+      for (const t of targets) {
+        if (hitSpheres(get(t), cuff[side], CUFF_R)) note("cuff" + side + " × " + t, i);
+        if (hitSpheres(get(t), tube[side], TUBE_R)) note("tube" + side + " × " + t, i);
+      }
+      if (hitSpheres(get("claw" + o), tube[side], TUBE_R) || hitSpheres(get("claw" + o), cuff[side], CUFF_R)) note("arm" + side + " × claw" + o, i);
+    }
+    if (near(tube.L, TUBE_R, tube.R, TUBE_R) || near(cuff.L, CUFF_R, cuff.R, CUFF_R) || near(tube.L, TUBE_R, cuff.R, CUFF_R) || near(cuff.L, CUFF_R, tube.R, TUBE_R)) note("armL × armR", i);
+    if (get("clawL").intersectsOBB(get("clawR"))) note("clawL × clawR", i);
   }
-  return { clip: name, checked: list.length, frames: Math.ceil(dur * fps), overlaps: [...found.values()].map((r) => ({ ...r, from: +r.from.toFixed(2), to: +r.to.toFixed(2) })) };
+  return { clip: name, checked: still.length * 6 + book.length * (still.length + 4) + 4, frames: Math.ceil(dur * fps), overlaps: [...found.values()].map((r) => ({ ...r, from: +r.from.toFixed(2), to: +r.to.toFixed(2) })) };
 }
 
 // Endurance: stow and deploy N times in simulated time; after each round the pose must be back at the start
@@ -102,4 +124,4 @@ export function loopTest(pet, rounds = 20) {
   const after = JSON.stringify(roundPose(pet.pose));
   return { rounds, passed: results.filter((x) => x.reachedCube && x.back && x.finite).length, sameEndPose: before === after, results };
 }
-const roundPose = (p) => Object.fromEntries(Object.entries(p).filter(([k]) => !["bodyY", "lShoulderPitch", "rShoulderPitch", "headYaw", "headPitch"].includes(k)).map(([k, v]) => [k, Math.round(v * 100) / 100]));
+const roundPose = (p) => Object.fromEntries(Object.entries(p).filter(([k]) => !["bodyY", "lHy", "rHy", "headYaw", "headPitch"].includes(k)).map(([k, v]) => [k, Math.round(v * 100) / 100]));

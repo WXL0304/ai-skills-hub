@@ -49,13 +49,26 @@ try {
   ok(rev.closure.ok, "closed box: tracks covered, front/back/side flush, on the ground", JSON.stringify(rev.closure));
   const loop = await p.eval(`(() => { __lab.resetPet(1); __lab.step(1/60, 5); const r = __lab.loopTest(20); return { passed: r.passed, same: r.sameEndPose }; })()`);
   ok(loop.passed === 20 && loop.same, "20 stow/deploy rounds", JSON.stringify(loop));
-  // A03: pocket: grab, return, closed flush at the end; the book ends where it started
-  const bk = await p.eval(`(() => { __lab.resetPet(1); const pet = __lab.pet; pet.autonomous = false; const home = pet.rig.book.parent.name, v = new __lab.THREE.Vector3(); pet.play("book"); let held = false, lifted = false, opened = false;
-    for (let i = 0; i < 30 * 11.5; i++) { pet.update(1/30); if (pet.rig.book.parent === pet.rig.root) held = true; pet.rig.book.getWorldPosition(v); if (v.y > 1.3) lifted = true; if (pet.pose.bookOpen > 0.99) opened = true; }
-    return { held, lifted, opened, back: pet.rig.book.parent.name === home, pocket: pet.pose.pocket }; })()`);
+  // Flex arm: the claw goes where it is told (any distance), the tube follows from the fixed socket
+  const fa = await p.eval(`(() => { const L = __lab; L.resetPet(1); const pet = L.pet; pet.autonomous = false; const a = pet.rig.arms.R;
+    const sock = a.root.position.clone(); pet.manual = { rHx: 1.6, rHy: 0.6, rHz: 1.2 }; L.step(1/60, 2);
+    const far = a.length, hand = a.hand.position.clone(), socket = a.root.position.equals(sock);
+    pet.manual = {}; L.step(1/60, 2); return { far: +far.toFixed(2), rest: +a.length.toFixed(2), hand: hand.toArray().map((v) => +v.toFixed(3)), socket, rings: a.rings.count }; })()`);
+  ok(fa.far > 2 && fa.rest < 1 && fa.socket && Math.abs(fa.hand[0] - 1.6) < 1e-6, "flex arm: claw reaches any target, tube stretches from the fixed socket", JSON.stringify(fa));
+  // Reading: both claws take the book out of the drawer, open it, the L claw holds the spine, the R claw turns two
+  // pages, both close it and put it back. While it is out, at least one closed claw holds it in every frame.
+  const bk = await p.eval(`(() => { __lab.resetPet(1); const pet = __lab.pet; pet.autonomous = false; const home = pet.rig.book.parent.name, v = new __lab.THREE.Vector3(); pet.play("book");
+    let held = false, lifted = false, opened = false, pages = 0, unsupported = 0, spine = false;
+    for (let i = 0; i < 30 * 23.5; i++) { pet.update(1/30); const P = pet.pose; if (pet.held) { held = true;
+        const l = P.lAttach > 0.99 && P.lClaw < 0.5, r = P.rAttach > 0.99 && P.rClaw < 0.5 && P.rPage < 0.01; if (!l && !r) unsupported++;
+        if (P.lAttach > 0.99 && Math.abs(P.lCy + 0.154) < 0.01 && P.lClaw < 0.5) spine = true; }
+      pet.rig.book.getWorldPosition(v); if (v.y > 1.2) lifted = true; if (P.bookOpen > 0.99) opened = true; pages = Math.max(pages, P.pageTurn); }
+    return { held, lifted, opened, pages, spine, unsupported, back: pet.rig.book.parent.name === home, pocket: pet.pose.pocket }; })()`);
   const bkRev = await p.eval(`(() => { __lab.resetPet(1); return __lab.clipReview("book"); })()`);
-  ok(bkRev.overlaps.length === 0, `book clip: arm and book never pass through body, head or pocket (${bkRev.checked} pairs, ${bkRev.frames} frames)`, JSON.stringify(bkRev.overlaps));
-  ok(bk.held && bk.lifted && bk.opened && bk.back && bk.pocket < 1e-6, "book: taken out, lifted, opened, put back, pocket closed", JSON.stringify(bk));
+  ok(bkRev.overlaps.length === 0, `book clip: tubes, cuffs, claws and book never pass through body, head, drawer or each other (${bkRev.frames} frames)`, JSON.stringify(bkRev.overlaps));
+  ok(bk.held && bk.lifted && bk.opened && bk.pages > 1.99 && bk.spine && bk.unsupported === 0 && bk.back && bk.pocket < 1e-6, "book: out with both claws, opened, spine held from below, two pages turned, always held, put back, drawer closed", JSON.stringify(bk));
+  const others = await p.eval(`(() => { const o = {}; for (const n of ["wave", "startle", "peek", "celebrate", "spin", "inspect"]) { __lab.resetPet(1); o[n] = __lab.clipReview(n).overlaps.length; } return o; })()`);
+  ok(Object.values(others).every((n) => n === 0), "arm clips: no tube or claw passes through the body", JSON.stringify(others));
   // A05: all MVP expressions and clips trigger
   const fx = await p.eval(`(() => { const pet = __lab.pet; const out = []; for (const n of ["neutral","happy","curious","thinking","surprised","scared","sleepy","sleeping"]) { pet.setExpression(n); __lab.step(1/60, 20); out.push(pet.face.name === n); } return out.every(Boolean); })()`);
   ok(fx, "8 MVP expressions");
@@ -65,7 +78,7 @@ try {
   const ma = await p.eval(`(() => { const L = __lab; L.resetPet(1); L.pet.autonomous = false; const a = L.pet.rig.arms.R; L.pet.play("inspect", { force: true });
     L.step(1/30, 66); const mid = { clawIn: Math.abs(a.claw.rotation.x - Math.PI) < 0.01, toolOut: Math.abs(a.tool.rotation.x - 2 * Math.PI) < 0.01, scale: a.claw.scale.x === 1 && a.tool.scale.x === 1 };
     L.step(1/30, 80); return { mid, end: { clawOut: Math.abs(a.claw.rotation.x) < 1e-6, toolFolded: Math.abs(a.tool.rotation.x - Math.PI) < 1e-6 } }; })()`);
-  ok(ma.mid.clawIn && ma.mid.toolOut && ma.mid.scale && ma.end.clawOut && ma.end.toolFolded, "Morph Arm: turret turns the magnifier out of the forearm and back (no scaling)", JSON.stringify(ma));
+  ok(ma.mid.clawIn && ma.mid.toolOut && ma.mid.scale && ma.end.clawOut && ma.end.toolFolded, "Morph Arm: turret turns the magnifier out of the cuff and back (no scaling)", JSON.stringify(ma));
   // A06: replay with a fixed seed gives the same decisions twice, with startle then peek
   const rp = await p.eval(`(() => { const runs = []; for (const k of [0, 1]) { __lab.replay(); for (let i = 0; i < 60 * 14; i++) __lab.step(1/60); runs.push(__lab.pet.behavior.log.map((l) => l.t + ":" + l.what).join(" ")); } return runs; })()`);
   ok(rp[0] === rp[1] && /startle.*peek/.test(rp[0]), "replay is repeatable: " + rp[0]);
