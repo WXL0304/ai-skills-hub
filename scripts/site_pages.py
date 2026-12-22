@@ -10,8 +10,8 @@ from datetime import date
 from html import escape
 
 import pixel
+import scorecards as sc
 from common import REPO
-from portfolio import RUBRIC
 
 REPO_URL = "https://github.com/WXL0304/ai-skills-hub"
 SITE = "https://wxl0304.github.io/"   # this site; old links to it are written as links inside the site
@@ -389,25 +389,64 @@ def chips(ident, key, label, options):
         f'<button type="button" aria-pressed="{"true" if not v else "false"}" data-{key}="{v}">{t}</button>' for v, t in options) + "</div>"
 
 
-# What each area of the project self-check looks at. The points per area come from portfolio.py, which runs the checks.
-SELF_CHECK = {
-    "Documentation": ("文档完整性", "README 5, quick start 4, architecture or method 3, stated limits 3", "README 5，快速开始 4，架构或方法说明 3，写明局限 3"),
-    "Reproducibility": ("可复现性", "Requirements stated 5, sample data 5, tests pass from the repository files alone 10", "写明运行要求 5，附示例数据 5，只用仓库内的文件就能通过测试 10"),
-    "Testing": ("测试", "Tests exist 6, tests pass 8, tests run on GitHub 6", "有自动测试 6，测试通过 8，在 GitHub 上自动运行 6"),
-    "Business value": ("业务价值", "Judged from written evidence of real use, up to 20. No evidence, no points", "依据实际使用的书面证据判断，最高 20；没有证据计 0 分"),
-    "Security": ("安全", "No secrets, personal paths or private terms 7, license 3, security policy 2, read-only workflow permissions 3", "无密钥、个人路径和隐私词 7，许可证 3，安全说明 2，工作流默认只读权限 3"),
-    "Maintainability": ("可维护性", "Changelog 3, versioned release 3, contributing notes 2, .gitignore 2", "更新日志 3，正式版本 3，贡献说明 2，.gitignore 2"),
-}
+# The project self-check: the standard and all results on the Projects page, the full scorecard on each project's own page
+
+def verdict(p, data, card):
+    ok = sc.passed(data, card)
+    return f'<span class="status s-{"released" if ok else "planned"}">{p.t("Passed", "已达到及格线") if ok else p.t("Room to improve", "有补强空间")}</span>'
 
 
-def self_check(p):
-    head = "".join(f'<th scope="col">{h}</th>' for h in (p.t("Area", "维度"), p.t("Points", "分值"), p.t("What is checked", "检查内容")))
-    rows = "".join(f'<tr><th scope="row">{p.t(k, SELF_CHECK[k][0])}</th><td>{v}</td><td>{p.t(*SELF_CHECK[k][1:])}</td></tr>' for k, v in RUBRIC.items())
-    total = f'<tr><th scope="row"><strong>{p.t("Total", "合计")}</strong></th><td><strong>{sum(RUBRIC.values())}</strong></td><td></td></tr>'
-    lead = p.t("I check each public project repository against the same 100 points. Five areas are fixed checks run by a script. Business value is a judgment and needs written evidence.",
-               "每个公开的项目仓库都按同一套 100 分标准自检。其中五个维度由脚本按固定项目检查，业务价值属于判断，必须有书面证据。")
+def grid(head, rows, cls=""):
+    cols = "".join(f'<th scope="col">{h}</th>' for h in head)
+    return (f'<div class="fit"><table class="score{cls}"><thead><tr>{cols}</tr></thead><tbody>'
+            + "".join(f'<tr><th scope="row">{r[0]}</th>' + "".join(f"<td>{c}</td>" for c in r[1:]) + "</tr>" for r in rows) + "</tbody></table></div>")
+
+
+def self_check(p, d):
+    data = d["scorecards"]
+    base = data["base"]
+    pages = {w["id"]: f"projects/{slug(w)}/" for w in d["cases"]}
+    rows = [(p.t(a, sc.AREAS_ZH[a]), top, p.t(*{"Documentation": ("Can another person understand it, use it and see its limits?", "别人能否看懂、会用，并知道它的局限？"),
+             "Reproducibility": ("Can the same result be made again?", "能否再做出同样的结果？"), "Testing": ("Was it really run and checked?", "是否真正运行并检查过？"),
+             "Business value": ("Is there written evidence of real use? No evidence, no points", "有没有实际使用的书面依据？没有依据计 0 分"),
+             "Security": ("Are private data, rights and permissions under control?", "隐私、版权和权限是否受控？"),
+             "Maintainability": ("Can it be changed and followed over time?", "以后能否持续修改和追踪？")}[a])) for a, top in sc.AREAS.items()]
+    rows.append((f'<strong>{p.t("Total", "合计")}</strong>', f'<strong>{sum(sc.AREAS.values())}</strong>', ""))
+    raises = bullets([f"+{f['points']}{p.t(': ', '：')}{p.raw(f, 'text')}" for f in data["factors"].values()])
+    results = []
+    for c in sorted(data["projects"], key=lambda c: -sc.total(data, c)):
+        link = f'<a href="{p.url(pages[c["id"]])}#self-check">{p.v(c, "name")}</a>' if c["id"] in pages else f'<a href="{p.url("research/")}#self-check">{p.v(c, "name")}</a>'
+        results.append((link, sc.total(data, c), sc.line(data, c), verdict(p, data, c), p.v(c, "why")))
+    lead = p.t("Every project is checked against the same 100 points. The pass line differs, because a mistake costs more in some projects than in others. A project passes when it reaches its line and meets its own must-pass checks. The rule is to publish only what passes; a project below its line lists what to improve. Projects that were online before this rule stay online with their gaps shown.",
+               "所有项目使用同一套 100 分标准，但及格线不同，因为有些项目出错的代价更高。总分达到及格线，并且满足该项目的必过项，才算通过。规则是通过后才发布；没到及格线的项目会列出补强空间。规则生效前已上线的项目继续保留，并标明缺少什么。")
     return section(p.t("Project self-check standard (100 points)", "项目自检评分标准（100 分）"),
-                   f'<p>{lead}</p><div class="fit"><table><thead><tr>{head}</tr></thead><tbody>{rows}{total}</tbody></table></div>', "", "self-check")
+                   f'<p>{lead}</p>{grid((p.t("Area", "维度"), p.t("Points", "分值"), p.t("Question", "检查的问题")), rows)}'
+                   f'<h3>{p.t("How the pass line is set", "及格线怎么定")}</h3><p>{p.t(f"Every project starts at {base}. Each risk that applies raises the line:", f"每个项目从 {base} 分起算，每符合一项风险就提高及格线：")}</p>{raises}'
+                   f'<h3>{p.t("Results", "各项目结果")}</h3>{grid((p.t("Project", "项目"), p.t("Score", "得分"), p.t("Pass line", "及格线"), p.t("Result", "结果"), p.t("Why this line", "及格线的理由")), results, " wide")}'
+                   f'<p class="caption">{p.t("Checked", "检查日期")}{p.t(": ", "：")}{data["updated"]}</p>', "", "self-check")
+
+
+def scorecard(p, d, ident):
+    """One project's full scorecard, or nothing when it has not been checked."""
+    data = d["scorecards"]
+    c = next((c for c in data["projects"] if c["id"] == ident), None)
+    if c is None:
+        return ""
+    base = data["base"]
+    sep, i = p.t(", ", "，"), 4 if p.zh else 3
+    names = lambda checks: sep.join(f"{escape(k[i])} {k[2]}" for k in checks) or "—"
+    rows = [(p.t(a, sc.AREAS_ZH[a]), f"{got} / {top}", p.v(c["business"], "text") if a == "Business value" else names(good),
+             p.t(f"More evidence of real use {top - got}", f"更多实际使用的依据 {top - got}") if a == "Business value" else names(bad)) for a, got, top, good, bad in sc.areas(data, c)]
+    raised = "".join(p.t(f", +{f['points']} because {f['text']}", f"，{f['text_zh']} +{f['points']}") for f in (data["factors"][k] for k in c["raise"]))
+    must = "".join(f'<li><strong>{p.t("Met", "满足") if m["ok"] else p.t("Not met", "未满足")}{p.t(": ", "：")}{p.v(m, "text")}</strong>{p.t(". ", "。")}{p.v(m, "proof")}{p.t(".", "。")}</li>' for m in c["must"])
+    better = bullets([zh if p.zh else en for en, zh in sc.improvements(data, c)])
+    return (f'<section id="self-check"><h2>{p.t("Self-check score", "自检评分")}</h2>'
+            f'<p class="points"><strong>{sc.total(data, c)}</strong> / 100 <span>{p.t("Pass line", "及格线")} {sc.line(data, c)}</span> {verdict(p, data, c)}</p>'
+            f'<p>{p.v(c, "why")}{p.t(f" The line starts at {base} for every project{raised}.", f"及格线从 {base} 分起算{raised}。")}</p>'
+            f'{grid((p.t("Area", "维度"), p.t("Score", "得分"), p.t("Met", "已满足"), p.t("Missing", "缺少")), rows, " wide")}'
+            f'<h3>{p.t("Must pass, whatever the total", "必过项（与总分无关）")}</h3><ul>{must}</ul>'
+            f'<h3>{p.t("Room to improve", "补强空间")}</h3>{better}'
+            f'<p><a href="{p.url("projects/")}#self-check">{p.t("How projects are scored", "评分标准说明")}</a>{p.t(". Checked ", "。检查日期：")}{data["updated"]}</p></section>')
 
 
 def projects_page(p, d):
@@ -452,7 +491,7 @@ def projects_page(p, d):
            f'<p id="pnone" class="none" hidden>{p.t("No project matches both filters.", "没有同时符合两个筛选条件的项目。")}</p>']
     if caps:
         out.append(f'<details class="capmap"><summary>{p.t("Capability map: projects, skills and business uses for each area", "能力地图：每个方向的项目、技能和业务用途")}</summary>{"".join(map(capability, caps))}</details>')
-    out.append(self_check(p))
+    out.append(self_check(p, d))
     mvp = [r for r in d["site"].get("roadmap", []) if r["status"] == "MVP complete"]
     if mvp:
         out.append(section(p.t("Completed MVPs", "已完成的 MVP"), roadmap(p, mvp)))
@@ -524,7 +563,7 @@ def number_steps(sections):
 def story(p, pr, name):
     """The long case study: (contents list, sections)."""
     starts = dict(number_steps(pr["story"]))
-    contents = "".join(f'<li><a href="#{s["id"]}">{p.v(s, "title")}</a></li>' for s in pr["story"])
+    contents = "".join(f'<li><a href="#{s["id"]}">{p.v(s, "title")}</a></li>' for s in pr["story"]) + f'<li><a href="#self-check">{p.t("Self-check score", "自检评分")}</a></li>'
     body = "".join(f'<section id="{s["id"]}"><h2>{p.v(s, "title")}</h2>' + "".join(story_block(p, {**b, "start": starts.get(id(b), 1)}, name) for b in s["blocks"]) + "</section>" for s in pr["story"])
     return f'<nav class="contents" aria-label="{p.t("On this page", "本页内容")}"><strong>{p.t("On this page", "本页内容")}</strong><ol>{contents}</ol></nav>', body
 
@@ -613,7 +652,7 @@ def project_page(p, d, w):
               f'<a href="{p.url(f"projects/{slug(later)}/")}">{p.t("Next", "下一个")}: {p.v(later, "name")}</a>'
               f'<a href="{p.url("about/")}#contact">{p.t("Get in touch", "联系我")}</a></nav>')
     return (top +
-            f'<div class="wrap case"><aside><dl>{"".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in facts)}</dl>{contents}</aside><div{attr("class", "story" if contents else "")}>{body}{comments(p, d, name) if contents else ""}{ending}</div></div>')
+            f'<div class="wrap case"><aside><dl>{"".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in facts)}</dl>{contents}</aside><div{attr("class", "story" if contents else "")}>{body}{scorecard(p, d, w["id"])}{comments(p, d, name) if contents else ""}{ending}</div></div>')
 
 
 # Workflows, research, activity, about
@@ -659,7 +698,7 @@ def research_page(p, d):
     return (f'<div class="wrap">{intro(p.t("Research", "研究"), lead)}' + section(p.t("Notes and experiments", "笔记与实验"), knowledge(p, d["site"].get("knowledge", [])))
             + section(p.t("Test evidence", "测试证据"), f'{table}<ul class="method">{method}</ul>', "", "evaluation")
             + section(p.t("What the library covers", "技能库构成"), f'<div class="pair"><div><h3>{p.t("By category", "按分类")}</h3>{note}{bars([r for r in by_cat if r[1]], len(skills))}</div>'
-                      f'<div><h3>{p.t("By test status", "按测试状态")}</h3>{note}{bars(by_status, len(skills))}</div></div>') + "</div>")
+                      f'<div><h3>{p.t("By test status", "按测试状态")}</h3>{note}{bars(by_status, len(skills))}</div></div>') + scorecard(p, d, "applied-ai-research") + "</div>")
 
 
 def activity_page(p, d):

@@ -15,6 +15,7 @@ import classify_skills as cl  # noqa: E402
 import generate_dashboard as ge  # noqa: E402
 import portfolio as po  # noqa: E402
 import scan_skills as sc  # noqa: E402
+import scorecards  # noqa: E402
 import security_check as se  # noqa: E402
 import site_check  # noqa: E402
 import site_pages  # noqa: E402
@@ -224,17 +225,31 @@ class Site(unittest.TestCase):
 
 
 class SelfCheck(unittest.TestCase):
-    def test_published_standard_matches_the_points_the_script_gives(self):
-        self.assertEqual(sum(po.RUBRIC.values()), 100)
-        self.assertEqual(list(site_pages.SELF_CHECK), list(po.RUBRIC))
-        docs = [(po.REPO / f).read_text(encoding="utf-8") for f in ("README.md", "docs/methodology.md")]
-        for area, points in po.RUBRIC.items():
-            zh, *texts = site_pages.SELF_CHECK[area]
-            for doc in docs:
-                self.assertIn(f"| {area} | {points} |", doc)
-            if area != "Business value":
-                for text in texts:
-                    self.assertEqual(sum(map(int, re.findall(r"\d+", text))), points, area)
+    data = load(DATA / "scorecards.json")
+
+    def test_points_add_up_and_every_project_has_a_card(self):
+        self.assertEqual(sum(scorecards.AREAS.values()), 100)
+        self.assertEqual(scorecards.problems(self.data), [])
+        cards = {c["id"] for c in self.data["projects"]}
+        projects = {a["id"] for a in load(DATA / "workflows.public.json")["assets"] if a.get("project")}
+        self.assertEqual(projects - cards, set())
+
+    def test_a_failed_must_pass_check_fails_the_project(self):
+        card = json.loads(json.dumps(self.data["projects"][0]))
+        self.assertTrue(scorecards.passed(self.data, card))
+        card["must"][0]["ok"] = False
+        self.assertFalse(scorecards.passed(self.data, card))
+
+    def test_below_the_line_fails(self):
+        card = json.loads(json.dumps(self.data["projects"][0]))
+        card["business"]["points"] = 0
+        self.assertFalse(scorecards.passed(self.data, card))
+
+    def test_section_is_replaced_not_repeated(self):
+        once = scorecards.place("# X\n\n## Limits\n\n- a\n", f"{scorecards.START}\nold\n{scorecards.END}")
+        twice = scorecards.place(once, f"{scorecards.START}\nnew\n{scorecards.END}")
+        self.assertEqual(twice, once.replace("old", "new"))
+        self.assertLess(once.index("old"), once.index("## Limits"))
 
 
 class Story(unittest.TestCase):

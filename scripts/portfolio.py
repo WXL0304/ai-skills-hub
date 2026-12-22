@@ -13,10 +13,10 @@ import subprocess
 import sys
 from pathlib import Path
 
+import scorecards
 import security_check
-from common import REPO, load, private_dir, utf8_stdout
-
-RUBRIC = {"Documentation": 15, "Reproducibility": 20, "Testing": 20, "Business value": 20, "Security": 15, "Maintainability": 10}
+from common import DATA, load, private_dir, utf8_stdout
+from scorecards import AREAS as RUBRIC
 
 
 def gh():
@@ -105,11 +105,14 @@ def main():
     today = dt.date.today().isoformat()
     lines = [f"# Portfolio quality report, {today} (private)", "", "| Repository | " + " | ".join(f"{k} /{v}" for k, v in RUBRIC.items()) + " | Total |",
              "|---|" + "---:|" * (len(RUBRIC) + 1)]
-    notes = []
+    notes, public = [], load(DATA / "scorecards.json")
+    shown = {c["repo"]: scorecards.total(public, c) for c in public["projects"] if c.get("repo")}
     for item in cfg["repositories"]:
         scores, missing = audit(item["path"], item.get("business_value"), terms, allow)
         lines.append(f"| {item['name']} | " + " | ".join(str(scores[k]) for k in RUBRIC) + f" | {sum(scores.values())} |")
         print(f"{item['name']}: {sum(scores.values())}/100")
+        if shown.get(item["name"]) != sum(scores.values()):
+            print(f"  The published scorecard says {shown.get(item['name'])}; update data/scorecards.json.")
         notes += ["", f"## {item['name']}", ""] + [f"- Missing: {m}" for m in missing]
         notes += [f"- Business value evidence: {item['business_value']['evidence']}"] if item.get("business_value") else []
     lines += notes + ["", "## On GitHub", ""]

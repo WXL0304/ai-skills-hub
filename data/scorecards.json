@@ -1,0 +1,149 @@
+{
+  "updated": "2026-12-22",
+  "base": 75,
+  "factors": {
+    "paid": {"points": 5, "text": "customers pay for the result", "text_zh": "成果卖给顾客"},
+    "final": {"points": 5, "text": "a mistake is hard to take back", "text_zh": "出错后难以收回"},
+    "private": {"points": 5, "text": "it handles private or restricted information", "text_zh": "处理私密或使用受限的信息"},
+    "facts": {"points": 5, "text": "people may rely on its facts", "text_zh": "别人可能依据其中的事实做判断"},
+    "public": {"points": 5, "text": "it publishes to the public web", "text_zh": "会直接发布到公开网站"}
+  },
+  "checklists": {
+    "repo": [
+      ["readme", "Documentation", 5, "README", "README 说明"],
+      ["start", "Documentation", 4, "Quick start", "快速开始"],
+      ["method", "Documentation", 3, "Architecture or method described", "说明架构或方法"],
+      ["limits", "Documentation", 3, "Limits stated", "写明局限"],
+      ["needs", "Reproducibility", 5, "Requirements stated", "写明运行要求"],
+      ["sample", "Reproducibility", 5, "Sample data included", "附示例数据"],
+      ["alone", "Reproducibility", 10, "Tests pass from the repository files alone", "只用仓库内的文件就能通过测试"],
+      ["tests", "Testing", 6, "Automated tests exist", "有自动测试"],
+      ["pass", "Testing", 8, "Automated tests pass", "自动测试通过"],
+      ["ci", "Testing", 6, "Tests run on GitHub", "在 GitHub 上自动运行测试"],
+      ["clean", "Security", 7, "No secrets, personal paths or private terms", "无密钥、个人路径和隐私词"],
+      ["license", "Security", 3, "License", "许可证"],
+      ["policy", "Security", 2, "Security policy", "安全说明"],
+      ["readonly", "Security", 3, "Read-only workflow permissions by default", "工作流默认只读权限"],
+      ["log", "Maintainability", 3, "Changelog", "更新日志"],
+      ["release", "Maintainability", 3, "Versioned release", "正式版本"],
+      ["contribute", "Maintainability", 2, "Contributing notes", "贡献说明"],
+      ["ignore", "Maintainability", 2, ".gitignore", ".gitignore"]
+    ],
+    "app": [
+      ["readme", "Documentation", 5, "README", "README 说明"],
+      ["start", "Documentation", 4, "Steps to start it", "启动步骤"],
+      ["method", "Documentation", 3, "Method described on this site", "在本站说明方法"],
+      ["limits", "Documentation", 3, "Limits stated", "写明局限"],
+      ["needs", "Reproducibility", 5, "Requirements stated", "写明运行要求"],
+      ["sample", "Reproducibility", 5, "Sample input data included", "附示例输入数据"],
+      ["alone", "Reproducibility", 10, "Tests pass from a clean copy of the code", "只用一份干净的代码就能通过测试"],
+      ["tests", "Testing", 6, "Automated tests exist", "有自动测试"],
+      ["pass", "Testing", 8, "Automated tests pass", "自动测试通过"],
+      ["ci", "Testing", 6, "Tests run on GitHub", "在 GitHub 上自动运行测试"],
+      ["clean", "Security", 7, "No secrets or private terms in the public page and demo", "公开页面和演示中无密钥和隐私词"],
+      ["terms", "Security", 3, "Terms of use recorded for each data source", "记录每个数据来源的使用条款"],
+      ["policy", "Security", 2, "Security policy", "安全说明"],
+      ["readonly", "Security", 3, "Read-only workflow permissions by default", "工作流默认只读权限"],
+      ["log", "Maintainability", 3, "Changelog", "更新日志"],
+      ["release", "Maintainability", 3, "Versioned release", "正式版本"],
+      ["contribute", "Maintainability", 2, "Contributing notes", "贡献说明"],
+      ["ignore", "Maintainability", 2, ".gitignore", ".gitignore"]
+    ],
+    "media": [
+      ["steps", "Documentation", 5, "Every production step explained", "说明每个制作步骤"],
+      ["repeat", "Documentation", 4, "Guide to making your own", "附自己动手的方法"],
+      ["wrong", "Documentation", 3, "Mistakes and fixes recorded", "记录出过的问题和改法"],
+      ["limits", "Documentation", 3, "Limits stated", "写明局限"],
+      ["needs", "Reproducibility", 5, "Tools listed", "列出所用工具"],
+      ["source", "Reproducibility", 5, "Script or sample files public", "公开脚本或示例文件"],
+      ["again", "Reproducibility", 10, "A new render from the saved files completed", "用保存的文件重新渲染并完成"],
+      ["measured", "Testing", 6, "A dated, measured test render", "有注明日期和用时的测试渲染"],
+      ["complete", "Testing", 8, "Every planned view or frame rendered", "计划的画面全部渲染完成"],
+      ["auto", "Testing", 6, "An automatic check after every render", "每次渲染后自动检查"],
+      ["clean", "Security", 7, "No secrets, personal paths or private terms on the page", "页面无密钥、个人路径和隐私词"],
+      ["license", "Security", 3, "Rights stated", "写明版权"],
+      ["local", "Security", 5, "Made on a local computer", "在本地电脑上制作"],
+      ["log", "Maintainability", 3, "Changelog", "更新日志"],
+      ["release", "Maintainability", 3, "Versioned release", "正式版本"],
+      ["reuse", "Maintainability", 2, "Built once and used again", "一次制作，重复使用"],
+      ["next", "Maintainability", 2, "Next steps listed", "列出下一步"]
+    ]
+  },
+  "projects": [
+    {
+      "id": "wf-activity-book-production", "name": "Activity book production", "name_zh": "活动书制作", "repo": "ai-publishing-pipeline", "kind": "repo", "raise": ["paid", "final"], "missed": {},
+      "why": "A printed book reaches paying customers and cannot be corrected after it ships.", "why_zh": "印好的书会交到付费顾客手里，寄出后无法修改。",
+      "must": [
+        {"ok": true, "text": "The interior has no print-rule failures", "text_zh": "内页没有违反印刷规则", "proof": "The 64-page interior of Little Bear's Sweet Surprise passed", "proof_zh": "Little Bear's Sweet Surprise 的 64 页内页通过检查"},
+        {"ok": true, "text": "Puzzle counts match the answers", "text_zh": "谜题数量与答案一致", "proof": "8 of 8 puzzles in the public sample book", "proof_zh": "公开示例书的 8 道谜题全部一致"}],
+      "business": {"points": 12, "text": "Little Bear's Sweet Surprise is on sale on Amazon.", "text_zh": "Little Bear's Sweet Surprise 已在 Amazon 上架。"},
+      "improve": [["Business value: record how long one book takes with and without this workflow", "业务价值：记录使用和不使用这套流程时，做一本书各需多久"], ["Quality: replace the 12 images printed under 300 DPI", "质量：替换 12 张低于 300 DPI 的图片"], ["Scope: support a second book format", "范围：支持第二种书籍规格"]]
+    },
+    {
+      "id": "wf-local-meeting-copilot", "name": "Local meeting copilot", "name_zh": "本地会议助手", "repo": "local-meeting-copilot", "kind": "repo", "raise": ["private", "facts"], "missed": {},
+      "why": "It listens to private conversations, and a wrong answer is spoken in a live meeting.", "why_zh": "它会接触私密对话，答错的内容会直接出现在会议中。",
+      "must": [
+        {"ok": true, "text": "No invented facts in the latest simulation", "text_zh": "最近一次模拟中没有编造事实", "proof": "59 answers, none invented, 4 that needed care", "proof_zh": "59 个回答，没有编造，其中 4 个需要留意"},
+        {"ok": true, "text": "Stays silent when nobody asks a question", "text_zh": "没有人提问时保持安静", "proof": "5 of 5 statements in the public test", "proof_zh": "公开测试中的 5 句陈述全部正确处理"}],
+      "business": {"points": 11, "text": "The private version was used in a real Google Meet call.", "text_zh": "私有版本在一次真实的 Google Meet 会议中使用过。"},
+      "improve": [["Business value: use it in more real calls and record which answers helped", "业务价值：在更多真实会议中使用，并记录哪些回答有帮助"], ["Accuracy: 6 of 45 test questions missed the right card; add more ways of asking", "准确度：45 个测试问题中有 6 个没找到正确卡片，需补充更多问法"], ["Caution: 1 of 5 questions without an answer card was not declined", "谨慎度：5 个没有对应卡片的问题中，有 1 个没有婉拒"]]
+    },
+    {
+      "id": "wf-animated-explainer-video", "name": "2D animated explainer video", "name_zh": "2D 动画科普视频", "repo": "ai-explainer-studio", "kind": "repo", "raise": [], "missed": {},
+      "why": "A mistake can be found by watching the video and fixed with one edit and one new render.", "why_zh": "看一遍视频就能发现错误，改一处再渲染一次即可。",
+      "must": [
+        {"ok": true, "text": "No layout or timing warnings", "text_zh": "没有排版或时间警告", "proof": "4 videos from one storyboard on 16 December 2026, no layout warnings; the public sample has no timing problems", "proof_zh": "2026 年 12 月 16 日由一份分镜生成 4 个视频，无排版警告；公开示例没有时间问题"},
+        {"ok": true, "text": "Planted errors are caught", "text_zh": "能发现故意植入的错误", "proof": "4 of 4 kinds found in the tests", "proof_zh": "测试中 4 类错误全部发现"}],
+      "business": {"points": 9, "text": "It renders finished videos in English and Chinese.", "text_zh": "能渲染出完整的中英文视频。"},
+      "improve": [["Business value: use it for a real published topic and record viewer response", "业务价值：用于一个真实发布的主题，并记录观众反馈"], ["Demo: add sound and MP4 export to the public version", "演示：为公开版本增加声音和 MP4 导出"], ["Content: add maps and timelines", "内容：增加地图和时间线"]]
+    },
+    {
+      "id": "wf-3d-host-explainer-video", "name": "3D host explainer video", "name_zh": "3D 主持人科普视频", "kind": "media", "raise": [],
+      "missed": {"source": ["Publish a small sample scene and script", "公开一个小型示例场景和脚本"], "auto": ["Add a script that looks for missing, black or damaged frames", "增加脚本，检查缺失、全黑或损坏的画面"], "log": ["Start a changelog", "建立更新日志"], "release": ["Number the versions of the studio and host", "为演播室和主持人编版本号"]},
+      "why": "A mistake can be found by watching the film, and one shot can be rendered again.", "why_zh": "看一遍影片就能发现错误，单个镜头可以重新渲染。",
+      "must": [
+        {"ok": true, "text": "The sample is complete, with voice and charts", "text_zh": "样片完整，包含配音和图表", "proof": "3 shots, 386 frames, 13 seconds", "proof_zh": "3 个镜头、386 帧、13 秒"},
+        {"ok": true, "text": "Damaged shots are replaced", "text_zh": "有问题的镜头已重做", "proof": "4 shots with a black cup were rendered again", "proof_zh": "杯子变黑的 4 个镜头已重新渲染"}],
+      "business": {"points": 10, "text": "A film of 5 minutes 46 seconds was finished with the same host and studio.", "text_zh": "用同一个主持人和演播室完成了一部 5 分 46 秒的影片。"},
+      "improve": [["Business value: record how much work a second film saves by using the same studio", "业务价值：记录第二部影片重复使用演播室后省下多少工作"], ["Speed: one second of the host takes about 3 minutes to render", "速度：主持人每 1 秒画面约需渲染 3 分钟"]]
+    },
+    {
+      "id": "wf-3d-character-creation", "name": "3D character creation", "name_zh": "3D 角色创立", "kind": "media", "raise": [],
+      "missed": {"source": ["Publish a simple version of the model script", "公开一个简化版的建模脚本"], "auto": ["Add a script that renders every expression and compares it with the approved picture", "增加脚本，渲染每个表情并与确认过的图片对比"], "log": ["Start a changelog", "建立更新日志"], "release": ["Number each version of the character", "为角色的每一版编号"]},
+      "why": "A mistake is visible in the picture and can be corrected before the character is used.", "why_zh": "问题在画面上看得到，使用角色之前就能修正。",
+      "must": [
+        {"ok": true, "text": "The model renders from every side", "text_zh": "模型的每个角度都能渲染", "proof": "24 of 24 views on 16 December 2026", "proof_zh": "2026 年 12 月 16 日，24 个角度全部完成"},
+        {"ok": true, "text": "The character can speak", "text_zh": "角色可以说话", "proof": "First speaking test on 3 December 2026", "proof_zh": "2026 年 12 月 3 日完成首次说话测试"}],
+      "business": {"points": 10, "text": "The owl is the host of the 3D explainer videos.", "text_zh": "这只猫头鹰是 3D 科普视频的主持人。"},
+      "improve": [["Business value: use the character in a second kind of product, such as a cover or stickers", "业务价值：把角色用于第二类产品，例如封面或贴纸"], ["Model: attach the bow tie to the body", "模型：把领结固定到身体上"], ["Faces: draw side views", "表情：补画侧面视图"]]
+    },
+    {
+      "id": "wf-carbon-intelligence", "name": "Carbon Intelligence", "name_zh": "碳市场情报", "kind": "app", "raise": ["private", "facts"],
+      "missed": {"sample": ["Add a small invented data set, so the tool can be tried without the original files", "增加一小份虚构数据，不用原始文件也能试用"], "ci": ["Run the tests on GitHub after every change", "每次修改后在 GitHub 上自动运行测试"], "policy": ["Add a security policy", "增加安全说明"], "readonly": ["Set read-only permissions when the GitHub tests are added", "增加 GitHub 测试时设为只读权限"], "log": ["Start a changelog", "建立更新日志"], "release": ["Mark the finished MVP as version 1", "把完成的 MVP 标为第 1 版"], "contribute": ["Add notes on how to change the code", "增加代码修改说明"]},
+      "why": "Readers may rely on its figures, and some data sources limit how they may be used.", "why_zh": "读者可能依据其中的数字做判断，部分数据来源还限制用途。",
+      "must": [
+        {"ok": true, "text": "No source, no figure", "text_zh": "没有来源就不写数字", "proof": "One mismatch stops the brief", "proof_zh": "只要有一处不符，就不生成简报"},
+        {"ok": true, "text": "Totals match a separate calculation", "text_zh": "总数与独立计算一致", "proof": "12 of 12 totals matched", "proof_zh": "12 项总数全部一致"}],
+      "business": {"points": 10, "text": "The MVP passed its acceptance list, and all six pages work with real data.", "text_zh": "MVP 通过验收清单，六个页面都能用真实数据运行。"},
+      "improve": [["Business value: use the brief in regular research and collect feedback from readers", "业务价值：在日常研究中使用简报，并收集读者反馈"], ["Coverage: check the terms for Puro.earth data", "覆盖范围：核实 Puro.earth 数据的使用条款"]]
+    },
+    {
+      "id": "wf-skills-hub-maintenance", "name": "Skills hub maintenance", "name_zh": "技能库维护", "repo": "ai-skills-hub", "kind": "repo", "raise": ["private", "public"], "missed": {},
+      "why": "It reads private records and publishes to the public web, so a leak is the main risk.", "why_zh": "它读取私有记录并发布到公开网站，最大的风险是泄露。",
+      "must": [
+        {"ok": true, "text": "The privacy check has no findings", "text_zh": "隐私检查没有发现问题", "proof": "0 findings on 22 December 2026", "proof_zh": "2026 年 12 月 22 日检查，0 个问题"},
+        {"ok": true, "text": "Every public record is approved word by word", "text_zh": "每条公开记录都经过逐字批准", "proof": "A changed record is held back until it is approved again", "proof_zh": "记录一经修改，重新批准前不会发布"}],
+      "business": {"points": 12, "text": "It maintains this whole website and its public records.", "text_zh": "整个网站和公开记录都由它维护。"},
+      "improve": [["Business value: record how long an update takes, and let another person set it up", "业务价值：记录每次更新的用时，并请另一个人试着安装使用"], ["Coverage: test the official skills used most", "覆盖范围：测试最常用的官方技能"]]
+    },
+    {
+      "id": "applied-ai-research", "name": "Applied AI research", "name_zh": "应用型 AI 研究", "repo": "applied-ai-research", "kind": "repo", "raise": ["facts"],
+      "missed": {"sample": ["Put the experiment's sample files in one clearly named folder", "把实验的示例文件放进一个名称清楚的文件夹"]},
+      "why": "Readers may rely on the facts in the notes.", "why_zh": "读者可能依据笔记中的事实做判断。",
+      "must": [
+        {"ok": true, "text": "Every note has a checked source list", "text_zh": "每篇笔记都有经过检查的来源清单", "proof": "The evidence check runs in the automated tests", "proof_zh": "来源检查包含在自动测试中"}],
+      "business": {"points": 8, "text": "One sourced market note, and one experiment that improved a tool.", "text_zh": "一篇附来源的市场笔记，以及一个改进了工具的实验。"},
+      "improve": [["Business value: publish more notes and collect feedback from readers", "业务价值：发布更多笔记，并收集读者反馈"]]
+    }
+  ]
+}

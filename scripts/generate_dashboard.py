@@ -56,6 +56,7 @@ def build(data, out):
     public = {"skills.public.json": skills, "workflows.public.json": workflows, "history.json": load(data / "history.json"),
               "categories.json": load(DATA / "categories.json"), "site.json": load(data / "site.json", {}),
               "evaluations.json": load(DATA / "evaluations.json", {"results": []}), "releases.json": load(DATA / "releases.json", []),
+              "scorecards.json": load(DATA / "scorecards.json"),
               "changelog.json": changelog((REPO / "CHANGELOG.md").read_text(encoding="utf-8"))}
     for name, value in public.items():
         write(out / "data" / name, dumps(value))
@@ -67,7 +68,7 @@ def build(data, out):
     order = site.get("featured", [])
     cases = sorted((w for w in workflows["assets"] if w.get("project")), key=lambda w: order.index(w["id"]) if w["id"] in order else len(order))
     d = {"skills": skills["assets"], "workflows": workflows["assets"], "cases": cases, "site": site, "releases": releases, "comments": config.get("comments"), "counting": bool(config["analytics_endpoint"]),
-         "evaluations": public["evaluations.json"]["results"], "lab": load(REPO / "content" / "lab.json"), "changelog": public["changelog.json"], "categories": public["categories.json"]["categories"],
+         "scorecards": public["scorecards.json"], "evaluations": public["evaluations.json"]["results"], "lab": load(REPO / "content" / "lab.json"), "changelog": public["changelog.json"], "categories": public["categories.json"]["categories"],
          "preview": skills["preview"] or workflows["preview"], "stats": stats(skills["assets"] + workflows["assets"]),
          "updated": max([skills["updated"], workflows["updated"]] + [r["date"] for r in releases])}
     d["xl01"] = {"stage": robot, "agent": config.get("agent_endpoint", "")}

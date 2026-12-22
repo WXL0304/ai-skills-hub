@@ -30,19 +30,11 @@ Each skill in `skills/` has its own automated tests. `data/evaluations.json` rec
 
 ## Repository score
 
-`hub.py portfolio` checks each public project repository against this 100-point standard.
+Every project is checked against 100 points: documentation 15, reproducibility 20, testing 20, business value 20, security 15 and maintainability 10. The checks inside each area depend on the kind of project: a public repository, a private application or rendered media. `data/scorecards.json` lists them all.
 
-| Area | Points | What is checked |
-|---|---:|---|
-| Documentation | 15 | README 5, quick start 4, architecture or method 3, stated limits 3 |
-| Reproducibility | 20 | Requirements stated 5, sample data 5, tests pass from the repository files alone 10 |
-| Testing | 20 | Tests exist 6, tests pass 8, tests run on GitHub 6 |
-| Business value | 20 | Judged from written evidence of real use; no evidence, no points |
-| Security | 15 | No secrets, personal paths or private terms 7, license 3, security policy 2, read-only workflow permissions 3 |
-| Maintainability | 10 | Changelog 3, versioned release 3, contributing notes 2, `.gitignore` 2 |
-| **Total** | **100** | |
+The pass line starts at 75. It rises by 5 for each of these: customers pay for the result, a mistake is hard to take back, it handles private or restricted information, people may rely on its facts, or it publishes to the public web. A project passes when it reaches its line and meets its must-pass checks. The rule is to publish only what passes. A project below its line lists what to improve. Projects that were online before this rule stay online with their gaps shown.
 
-All areas except business value are fixed checks on the files, so two runs on the same files give the same score. Business value needs written evidence and is zero without it. The score is for planning and is not published.
+`hub.py portfolio` runs the fixed checks on the public repositories and reports any difference from the published score. The other projects are checked by hand against dated records. Business value is a judgment and is zero without written evidence. `python scripts/scorecards.py` writes each score into the project's README.
 
 ## Duplicates
 

@@ -54,3 +54,33 @@ Partially Tested. 2026-12-15: a 3-shot vertical video rendered from script to fi
 Repository: <https://github.com/WXL0304/ai-explainer-studio>
 
 Demo: <https://wxl0304.github.io/demos/explainer.html>
+
+<!-- self-check:start -->
+## Self-check
+
+**89 of 100. Pass line: 75. Passed** (checked 2026-12-22).
+
+A mistake can be found by watching the video and fixed with one edit and one new render. The line starts at 75 for every project.
+
+| Area | Score | Met | Missing |
+|---|---:|---|---|
+| Documentation | 15/15 | README 5, Quick start 4, Architecture or method described 3, Limits stated 3 | - |
+| Reproducibility | 20/20 | Requirements stated 5, Sample data included 5, Tests pass from the repository files alone 10 | - |
+| Testing | 20/20 | Automated tests exist 6, Automated tests pass 8, Tests run on GitHub 6 | - |
+| Business value | 9/20 | It renders finished videos in English and Chinese. | More evidence of real use 11 |
+| Security | 15/15 | No secrets, personal paths or private terms 7, License 3, Security policy 2, Read-only workflow permissions by default 3 | - |
+| Maintainability | 10/10 | Changelog 3, Versioned release 3, Contributing notes 2, .gitignore 2 | - |
+
+Must pass, whatever the total:
+
+- Met: No layout or timing warnings. 4 videos from one storyboard on 16 December 2026, no layout warnings; the public sample has no timing problems.
+- Met: Planted errors are caught. 4 of 4 kinds found in the tests.
+
+Room to improve:
+
+- Business value: use it for a real published topic and record viewer response
+- Demo: add sound and MP4 export to the public version
+- Content: add maps and timelines
+
+[How projects are scored](https://wxl0304.github.io/projects/#self-check)
+<!-- self-check:end -->

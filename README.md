@@ -40,22 +40,6 @@ GitHub Actions never reads my computer. It only sees files in this repository.
 - **Verified** means a real run passed; the test note says what it covered.
 - **Unrated** means there is not enough evidence for a score.
 
-## Project self-check standard (100 points)
-
-I check each public project repository against the same standard. `python scripts/hub.py portfolio` runs the fixed checks; business value is a judgment.
-
-| Area | Points | What is checked |
-|---|---:|---|
-| Documentation | 15 | README 5, quick start 4, architecture or method 3, stated limits 3 |
-| Reproducibility | 20 | Requirements stated 5, sample data 5, tests pass from the repository files alone 10 |
-| Testing | 20 | Tests exist 6, tests pass 8, tests run on GitHub 6 |
-| Business value | 20 | Judged from written evidence of real use; no evidence, no points |
-| Security | 15 | No secrets, personal paths or private terms 7, license 3, security policy 2, read-only workflow permissions 3 |
-| Maintainability | 10 | Changelog 3, versioned release 3, contributing notes 2, `.gitignore` 2 |
-| **Total** | **100** | |
-
-Skills use a separate 100-point standard. Both are in the [method](docs/methodology.md).
-
 ## Quick start
 
 Python 3.10 or later, no packages to install.
@@ -69,6 +53,35 @@ python -m unittest discover tests
 ```
 
 See the [user guide](docs/user-guide.md), [maintenance guide](docs/maintenance.md), [architecture](docs/architecture.md), [design system](docs/design-system.md), [analytics](docs/analytics.md), [method](docs/methodology.md) and [contributing notes](docs/contributing.md).
+
+<!-- self-check:start -->
+## Self-check
+
+**92 of 100. Pass line: 85. Passed** (checked 2026-12-22).
+
+It reads private records and publishes to the public web, so a leak is the main risk. The line starts at 75 for every project, +5 because it handles private or restricted information, +5 because it publishes to the public web.
+
+| Area | Score | Met | Missing |
+|---|---:|---|---|
+| Documentation | 15/15 | README 5, Quick start 4, Architecture or method described 3, Limits stated 3 | - |
+| Reproducibility | 20/20 | Requirements stated 5, Sample data included 5, Tests pass from the repository files alone 10 | - |
+| Testing | 20/20 | Automated tests exist 6, Automated tests pass 8, Tests run on GitHub 6 | - |
+| Business value | 12/20 | It maintains this whole website and its public records. | More evidence of real use 8 |
+| Security | 15/15 | No secrets, personal paths or private terms 7, License 3, Security policy 2, Read-only workflow permissions by default 3 | - |
+| Maintainability | 10/10 | Changelog 3, Versioned release 3, Contributing notes 2, .gitignore 2 | - |
+
+Must pass, whatever the total:
+
+- Met: The privacy check has no findings. 0 findings on 22 December 2026.
+- Met: Every public record is approved word by word. A changed record is held back until it is approved again.
+
+Room to improve:
+
+- Business value: record how long an update takes, and let another person set it up
+- Coverage: test the official skills used most
+
+[How projects are scored](https://wxl0304.github.io/projects/#self-check)
+<!-- self-check:end -->
 
 ## Limits
 

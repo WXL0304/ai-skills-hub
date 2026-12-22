@@ -28,6 +28,7 @@ import portfolio
 import releases
 import run_evaluations
 import scan_skills
+import scorecards
 import security_check
 import site_check
 import traffic
@@ -127,7 +128,7 @@ def cases():
     """One Markdown page per approved project, so the case studies can be read on GitHub as well."""
     folder = REPO / "docs" / "projects"
     folder.mkdir(parents=True, exist_ok=True)
-    wanted = {}
+    wanted, cards = {}, load(DATA / "scorecards.json")
     for w in load(DATA / "workflows.public.json")["assets"]:
         p = w.get("project")
         if not p:
@@ -141,6 +142,9 @@ def cases():
         for label, key in (("Repository", "repo"), ("Demo", "demo")):
             if p.get(key):
                 out += [f"{label}: <{p[key]}>", ""]
+        card = next((c for c in cards["projects"] if c["id"] == w["id"]), None)
+        if card:
+            out += [scorecards.markdown(cards, card), ""]
         wanted[w["id"].removeprefix("wf-") + ".md"] = "\n".join(out)
     for name, text in wanted.items():
         (folder / name).write_text(text, encoding="utf-8", newline="\n")
