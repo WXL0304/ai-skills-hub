@@ -166,7 +166,17 @@ def release(confirm):
     subprocess.run([portfolio.gh(), "release", "create", tag, "--title", tag, "--notes", notes, "--verify-tag"], cwd=REPO, check=True)
 
 
+def cloud_guard():
+    """Cloud-first: refuse to publish from a clone that is behind GitHub main."""
+    git("fetch", "-q", "origin", check=False)
+    behind = git("rev-list", "--count", "HEAD..@{u}", check=False)
+    if behind.isdigit() and int(behind):
+        sys.exit(f"Local clone is {behind} commit(s) behind GitHub. Pull first "
+                 "(git pull --ff-only); the cloud copy is authoritative. See docs/cloud-first.md.")
+
+
 def publish(confirm, message=None):
+    cloud_guard()
     releases.main()
     update()
     cases()

@@ -5,6 +5,7 @@ escaped on the way in. The pages work without JavaScript; app.js adds filters, c
 """
 import csv
 import json
+from pathlib import Path
 import re
 from datetime import date
 from html import escape
@@ -783,6 +784,9 @@ def xl01(p, robot):
 
 def render(d, page, lang, base, version, analytics=""):
     path, title, desc, body, image = page
+    # Cloud-first: a project added in the cloud may not have a bespoke share image yet.
+    if not (Path(__file__).resolve().parent.parent / "dashboard" / "assets" / "og" / f"{image}.png").is_file():
+        image = "home"
     p = Page(lang, path, base, version)
     i = int(p.zh)
     t, s = escape(title[i]), escape(desc[i])
