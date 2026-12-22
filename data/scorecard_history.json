@@ -215,5 +215,25 @@
       "draft": 0.42,
       "manual": null
     }
+  },
+  {
+    "id": "wf-carbon-intelligence",
+    "date": "2026-12-22",
+    "version": "1.0",
+    "performance": 99,
+    "delivery": 68,
+    "line": 85,
+    "status": "Attention",
+    "values": {
+      "pages": 6,
+      "trace": 100,
+      "sample": 29,
+      "totals": 12,
+      "tests": 84,
+      "repeat": 0,
+      "filter": 0.05,
+      "draft": 0.42,
+      "manual": null
+    }
   }
 ]

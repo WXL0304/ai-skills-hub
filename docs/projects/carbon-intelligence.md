@@ -61,7 +61,7 @@ Demo: <https://wxl0304.github.io/demos/carbon.html>
 <!-- self-check:start -->
 ## Project evaluation
 
-**Attention. Performance 99, delivery 56, pass line 85** (each out of 100, evaluated 2026-12-22, next 2027-01-22).
+**Attention. Performance 99, delivery 68, pass line 85** (each out of 100, evaluated 2026-12-22, next 2027-01-22).
 
 Goal: Bring supply, prices and policy together, with a source for every figure.
 
@@ -89,7 +89,7 @@ Gates, which no score can replace:
 |---|---|---|---|---|
 | 1 of 30 records differs from the register | The source counts some credits twice while they move between registries | Keep the source figure and mark the amount that may be counted twice | The source corrects the record, or every affected project is marked | Done |
 
-Delivery, 56 of 100:
+Delivery, 68 of 100:
 
 | Area | Score | Reason |
 |---|---:|---|
@@ -97,8 +97,8 @@ Delivery, 56 of 100:
 | Reproducibility | 15/20 | The required packages are listed, and the tests passed from a clean copy of the code on 22 December 2026. No sample input is included, so a new user must first download the original files. |
 | Testing | 14/20 | 84 automated tests passed on Linux on 19 December 2026. They still have to be started by hand, so a change could be saved without being tested. |
 | Business value | 10/20 | The first version passed its acceptance list, and all six pages work with real data. It is not yet part of regular research, so it earns 10 of the 12 points for use and result. The comparison with manual work was dropped, and there is no reader feedback. |
-| Security | 0/15 | The code is public since 22 December 2026. It holds no secrets and no downloaded data, but the privacy check asks for two lines to be reworded. There is no license, no written way to report a problem, and no automatic run with limited permissions. |
-| Maintainability | 2/10 | Downloaded data and generated files stay out of the repository. There is no changelog, version number or note on how to change the code, so progress is hard to follow. |
+| Security | 7/15 | The code is public since 22 December 2026. It holds no secrets, private terms or downloaded data, and the terms of each source are written down. There is no license, no written way to report a security problem, and no automatic run with limited permissions. |
+| Maintainability | 7/10 | There is a changelog and a note on how to contribute, and downloaded data and generated files stay out of the repository. No versioned release is published yet. |
 
 Where points were lost, and how to win them back:
 
@@ -109,13 +109,10 @@ Where points were lost, and how to win them back:
 | Business value | -4 | There is no measured benefit; the comparison with manual work was dropped | Over 4 weeks of use, count the errors the source check stops and the figures found without opening the original files. | Both counts are on this page; no time saving is claimed |
 | Business value | -4 | No feedback from readers has been collected | Send one brief to 3 readers who follow carbon markets. Ask which figure was useful and which source was unclear. | The answers and the changes made are recorded |
 | Business value | -2 | The brief is not yet used in regular research | Draft one brief a week for 4 weeks and use it for real questions. | 4 dated briefs, each with the question it answered |
-| Security | -7 | The privacy check asks for two lines in the planning notes to be reworded | Merge the corrected wording, then run the privacy check on every file in the repository. | The check finds nothing |
 | Security | -3 | The code is public, but the repository does not say how others may use it | Choose a license and add the file. To keep all rights, say so in the README. | The repository page shows the terms of use |
 | Security | -3 | There is no automatic run, so no limited permission has been set | When the GitHub workflow is added, give it permission to read files only. | The workflow file states read-only access |
 | Security | -2 | There is no written way to report a security problem | Add a short security file: how to report a problem, which data must never be stored, and that the tool runs only on the local computer. | The file is linked from the README |
-| Maintainability | -3 | Changes are not recorded in one place | Start a changelog. For each change to the tool, write the date, what changed and why, beginning with the changes already known. | Every later change has a dated entry |
-| Maintainability | -3 | The finished first version has no number | Mark the accepted code of 20 December 2026 as version 1.0.0 and write the version on each brief. | A brief can be traced to the code that made it |
-| Maintainability | -2 | There is no note on how to change the code | Explain how to add a source: check its terms, add a reader, add a test and compare the totals. | A new source can be added by following the note |
+| Maintainability | -3 | The code says version 0.2.0, but no release is published | Publish 0.2.0 as a release on GitHub and write the version on each brief. | A brief can be traced to the code that made it |
 
 [How projects are evaluated](https://wxl0304.github.io/projects/#self-check)
 <!-- self-check:end -->
