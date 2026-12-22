@@ -54,3 +54,22 @@ LinkedIn, ChatGPT (visuals)
 Partially Tested. Issues No.002 to No.005 were published on 1, 8, 15 and 22 December 2026, each after a figure-by-figure check against the original source.
 
 Repository: <https://github.com/WXL0304/carbon-intelligence>
+
+## LinkedIn maintenance
+
+Alongside the weekly column, this project maintains the company page on LinkedIn: new posts on the company page are checked daily, duplicate-checked, then reposted without added comment and liked from the column author's account, verified in Activity, and reported to the author.
+
+## Cover templates
+
+Each issue's cover uses one of four templates, chosen by what the source contains: key number (one figure carries the story), data chart (official time-series data only), timeline (dated steps in order), or framework (fact → mechanism → industry impact, drawn with icons).
+
+## Design standard
+
+- Canvas: 1080×1350 portrait
+- Brand colours: deep sea blue #102C3C, forest green #356B59, ivory #F5F2EB, champagne gold #B69A62
+- Top-left: CARBON INTELLIGENCE + subtitle (Research · Markets · Policy · Finance); top-right: INSIGHT No.NNN + category
+- Serif headline stating the finding plainly; centre graphic or icons; source line along the bottom
+- Data: only figures from the original source, each traceable to a specific sentence or table, with unit and base period
+- Write the full cover text list first and fact-check it with the post; generate with ChatGPT (every line given, exact spelling required), Python PIL as fallback
+- Zoom in and verify every word and number character by character; fix or regenerate on any error, then independent re-check
+- No third-party logos implying endorsement, no investment advice, no client names, no company-internal information

@@ -4054,8 +4054,8 @@
       "name": "LinkedIn weekly: Carbon Intelligence",
       "name_zh": "LinkedIn周报",
       "asset_type": "Workflow",
-      "description": "A weekly English LinkedIn column on carbon markets and carbon finance. Every figure is checked against its original source before publishing.",
-      "description_zh": "每周一期的英文 LinkedIn 碳市场与碳金融栏目。发布前，每个数字都与原文逐项核对。",
+      "description": "Weekly English LinkedIn column on carbon markets and finance, plus company-page maintenance. Every figure checked against its source.",
+      "description_zh": "每周一期的英文 LinkedIn 碳市场与碳金融栏目，含公司主页维护。每个数字都与原文核对。",
       "category": "F",
       "tags": [
         "Carbon Markets",
@@ -4069,7 +4069,8 @@
       "command": "Weekly editorial workflow",
       "use_cases": [
         "Carbon market briefs",
-        "Source checking"
+        "Source checking",
+        "LinkedIn maintenance"
       ],
       "input": "Original reports, policy texts and market data from authoritative sources",
       "input_zh": "权威来源的原始报告、政策文件和市场数据",
@@ -4203,6 +4204,42 @@
               1200,
               750
             ]
+          },
+          {
+            "src": "linkedin-template-key-number.svg",
+            "alt": "Key-number cover template",
+            "alt_zh": "关键数字封面模板",
+            "size": [
+              1080,
+              1350
+            ]
+          },
+          {
+            "src": "linkedin-template-data-chart.svg",
+            "alt": "Data-chart cover template",
+            "alt_zh": "数据图封面模板",
+            "size": [
+              1080,
+              1350
+            ]
+          },
+          {
+            "src": "linkedin-template-timeline.svg",
+            "alt": "Timeline cover template",
+            "alt_zh": "时间线封面模板",
+            "size": [
+              1080,
+              1350
+            ]
+          },
+          {
+            "src": "linkedin-template-framework.svg",
+            "alt": "Framework cover template",
+            "alt_zh": "机制框架封面模板",
+            "size": [
+              1080,
+              1350
+            ]
           }
         ],
         "story": [
@@ -4262,6 +4299,262 @@
                 "alt_zh": "Carbon Intelligence 栏目卡：Research、Markets、Policy、Finance，No.002 至 No.005",
                 "caption": "The column card. Issues No.002 to No.005 were published in December 2026; No.001 was produced but not published.",
                 "caption_zh": "栏目卡。No.002 至 No.005 于 2026 年 12 月发布；No.001 已制作但未发布。"
+              }
+            ]
+          },
+          {
+            "id": "maintenance",
+            "title": "LinkedIn maintenance",
+            "title_zh": "LinkedIn maintenance（公司主页维护）",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Alongside the weekly column, this project maintains the company page on LinkedIn. New posts on the company page are reposted and liked from the column author’s account, so the company’s updates reach his network without manual checking.",
+                "text_zh": "除每周栏目外，这个项目还负责公司主页的 LinkedIn maintenance（维护）：公司主页发布新帖后，用栏目作者的账号转发并点赞，让公司动态触达他的关系网络，无需手动盯帖。"
+              },
+              {
+                "type": "steps",
+                "items": [
+                  [
+                    "Monitor daily",
+                    "Check the company page for new posts every day.",
+                    "New posts only."
+                  ],
+                  [
+                    "Check for duplicates",
+                    "Confirm the post has not already been reposted before acting.",
+                    "Prevents double reposts."
+                  ],
+                  [
+                    "Repost and like",
+                    "Repost the new post without added comment, and like it.",
+                    "Like the post as well."
+                  ],
+                  [
+                    "Verify and report",
+                    "Confirm the repost appears in the account’s Activity, then notify the author.",
+                    "Report only after verification."
+                  ]
+                ],
+                "items_zh": [
+                  [
+                    "每日监控",
+                    "每天查看公司主页是否有新帖。",
+                    "只处理新帖。"
+                  ],
+                  [
+                    "先查重",
+                    "操作前确认该帖尚未被转发过。",
+                    "避免重复转发。"
+                  ],
+                  [
+                    "转发加点赞",
+                    "直接转发新帖、不加评论，并点赞。",
+                    "同时点赞。"
+                  ],
+                  [
+                    "验证并汇报",
+                    "确认转发已出现在账号 Activity 中，再通知作者。",
+                    "验证后再汇报。"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "templates",
+            "title": "Cover templates: pick the shape that fits",
+            "title_zh": "配图模板：按情况选版式",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Every issue uses one of these cover templates, chosen by what the source actually contains. All four share the same frame: column name and subtitle top-left, INSIGHT number and category top-right, a serif headline, a graphic centre, and the source along the bottom.",
+                "text_zh": "每期配图从以下模板中选一种，按原文实际包含的内容决定。四种模板共用同一框架：左上栏目名与副标题、右上 INSIGHT 编号与分类、衬线大标题、中间图形、底部来源。"
+              },
+              {
+                "type": "picker",
+                "label": "Choose a cover template",
+                "label_zh": "选择配图模板",
+                "small": true,
+                "caption": "Cover templates (1080×1350).",
+                "caption_zh": "配图模板（1080×1350）。",
+                "items": [
+                  {
+                    "label": "Key number",
+                    "label_zh": "关键数字",
+                    "src": "linkedin-template-key-number.svg",
+                    "alt": "Key-number cover template",
+                    "alt_zh": "关键数字封面模板",
+                    "size": [
+                      1080,
+                      1350
+                    ],
+                    "text": "When one figure carries the story: the number, its unit and its base period, nothing else competing.",
+                    "text_zh": "当一个数字就是故事本身时：数字、单位、比较基期，不放其他竞争元素。"
+                  },
+                  {
+                    "label": "Data chart",
+                    "label_zh": "数据图",
+                    "src": "linkedin-template-data-chart.svg",
+                    "alt": "Data-chart cover template",
+                    "alt_zh": "数据图封面模板",
+                    "size": [
+                      1080,
+                      1350
+                    ],
+                    "text": "When the source has a time series: a chart drawn only from official source data, axes and units labelled.",
+                    "text_zh": "当原文有时间序列数据时：只用官方原文数据作图，坐标轴与单位标注清楚。"
+                  },
+                  {
+                    "label": "Timeline",
+                    "label_zh": "时间线",
+                    "src": "linkedin-template-timeline.svg",
+                    "alt": "Timeline cover template",
+                    "alt_zh": "时间线封面模板",
+                    "size": [
+                      1080,
+                      1350
+                    ],
+                    "text": "When the story is a sequence: dated steps in order, each date taken from the source.",
+                    "text_zh": "当故事是一串事件时：带日期的步骤按序排列，每个日期都来自原文。"
+                  },
+                  {
+                    "label": "Framework",
+                    "label_zh": "机制框架",
+                    "src": "linkedin-template-framework.svg",
+                    "alt": "Framework cover template",
+                    "alt_zh": "机制框架封面模板",
+                    "size": [
+                      1080,
+                      1350
+                    ],
+                    "text": "When the point is a mechanism: fact → how it works → industry impact, drawn with icons and structure.",
+                    "text_zh": "当重点是机制时：事实 → 如何运作 → 行业影响，用图标和结构画出来。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "design-standard",
+            "title": "Design standard",
+            "title_zh": "设计标准",
+            "blocks": [
+              {
+                "type": "table",
+                "head": [
+                  "Item",
+                  "Standard"
+                ],
+                "head_zh": [
+                  "项目",
+                  "标准"
+                ],
+                "rows": [
+                  [
+                    "Canvas",
+                    "1080×1350 portrait"
+                  ],
+                  [
+                    "Brand colours",
+                    "Deep sea blue #102C3C · forest green #356B59 · ivory #F5F2EB · champagne gold #B69A62"
+                  ],
+                  [
+                    "Top-left",
+                    "CARBON INTELLIGENCE + subtitle: Research · Markets · Policy · Finance"
+                  ],
+                  [
+                    "Top-right",
+                    "INSIGHT No.NNN (three digits) + category"
+                  ],
+                  [
+                    "Headline",
+                    "Serif, states the finding plainly; no exaggeration"
+                  ],
+                  [
+                    "Centre",
+                    "Graphic or icons — graphic or icons. Timeline, chart, key number or framework, per template"
+                  ],
+                  [
+                    "Data",
+                    "Only figures from the original source; every number traceable to a specific sentence or table, with unit and base period"
+                  ],
+                  [
+                    "Bottom",
+                    "Source line: institution/author, title, date"
+                  ],
+                  [
+                    "Text list first",
+                    "Write out every line of cover text before generating; the list is fact-checked with the post"
+                  ],
+                  [
+                    "Generation",
+                    "ChatGPT first: give every line of text and require exact spelling. Python PIL is the fallback (serif headline, sans body)"
+                  ],
+                  [
+                    "Verification",
+                    "Zoom in and check every word and number character by character; fix or regenerate on any error, then independent re-check"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "画布",
+                    "1080×1350 竖版"
+                  ],
+                  [
+                    "品牌色",
+                    "深海蓝 #102C3C · 森林绿 #356B59 · 象牙白 #F5F2EB · 香槟金 #B69A62"
+                  ],
+                  [
+                    "左上",
+                    "CARBON INTELLIGENCE + 副标题 Research · Markets · Policy · Finance"
+                  ],
+                  [
+                    "右上",
+                    "INSIGHT No.NNN（三位数编号）+ 分类"
+                  ],
+                  [
+                    "标题",
+                    "衬线大标题，平实陈述发现，不夸张"
+                  ],
+                  [
+                    "中间",
+                    "图形或图标；按模板用时间线、数据图、关键数字或机制框架"
+                  ],
+                  [
+                    "数据",
+                    "只用原文数字；每个数字都能对到原文具体句子或表格，带单位和比较基期"
+                  ],
+                  [
+                    "底部",
+                    "来源行：机构/作者、标题、日期"
+                  ],
+                  [
+                    "先列文字清单",
+                    "生成前逐行列出配图全部文字，清单与帖子一起核验"
+                  ],
+                  [
+                    "生成方式",
+                    "首选 ChatGPT：逐条给出文字并要求 exact spelling（拼写完全一致）；备选 Python PIL（衬线标题、无衬线正文）"
+                  ],
+                  [
+                    "核验",
+                    "放大逐字核对每一行文字和数字，有错改图或重画，再经独立复核"
+                  ]
+                ]
+              },
+              {
+                "type": "list",
+                "items": [
+                  "No third-party logos implying partnership or endorsement",
+                  "No investment advice, no client names, no company-internal information",
+                  "Nothing is published without the author’s explicit approval of the exact version shown"
+                ],
+                "items_zh": [
+                  "不用第三方 Logo 暗示合作或背书",
+                  "不给投资建议、不点名客户、不使用公司内部信息",
+                  "未经作者对所见版本的明确确认，不发布任何内容"
+                ]
               }
             ]
           },

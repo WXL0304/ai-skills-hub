@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" role="img" aria-label="Carbon Intelligence Timeline template template">
+<rect width="1080" height="1350" fill="#F5F2EB"/>
+<rect width="1080" height="210" fill="#102C3C"/>
+<text x="70" y="92" font-family="Helvetica,Arial,sans-serif" font-size="40" font-weight="bold" letter-spacing="3" fill="#F5F2EB">CARBON INTELLIGENCE</text>
+<text x="72" y="148" font-family="Helvetica,Arial,sans-serif" font-size="27" letter-spacing="2" fill="#B69A62">Research · Markets · Policy · Finance</text>
+<text x="1010" y="92" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="34" font-weight="bold" fill="#F5F2EB">INSIGHT No.000</text>
+<text x="1010" y="148" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="27" fill="#B69A62">CATEGORY</text>
+<text x="70" y="330" font-family="Georgia,'Times New Roman',serif" font-size="72" fill="#102C3C">How we got here,</text>
+<text x="70" y="415" font-family="Georgia,'Times New Roman',serif" font-size="72" fill="#102C3C">step by step</text>
+<rect x="70" y="455" width="180" height="8" fill="#B69A62"/>
+<line x1="110" y1="800" x2="970" y2="800" stroke="#102C3C" stroke-width="8"/><circle cx="170" cy="800" r="34" fill="#356B59"/><text x="170" y="700" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="34" font-weight="bold" fill="#102C3C">Step 1</text><text x="170" y="905" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="28" fill="#102C3C">[date]</text><circle cx="420" cy="800" r="34" fill="#356B59"/><text x="420" y="700" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="34" font-weight="bold" fill="#102C3C">Step 2</text><text x="420" y="905" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="28" fill="#102C3C">[date]</text><circle cx="670" cy="800" r="34" fill="#356B59"/><text x="670" y="700" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="34" font-weight="bold" fill="#102C3C">Step 3</text><text x="670" y="905" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="28" fill="#102C3C">[date]</text><circle cx="920" cy="800" r="34" fill="#B69A62"/><text x="920" y="700" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="34" font-weight="bold" fill="#102C3C">Step 4</text><text x="920" y="905" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="28" fill="#102C3C">[date]</text>
+<text x="540" y="1080" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="34" fill="#102C3C">What happened, in order, with dates from the source</text>
+<rect y="1210" width="1080" height="140" fill="#102C3C"/>
+<text x="70" y="1272" font-family="Helvetica,Arial,sans-serif" font-size="28" fill="#F5F2EB">Source: [institution, title, date]</text>
+<text x="1010" y="1272" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="28" fill="#B69A62">Timeline template</text>
+</svg>

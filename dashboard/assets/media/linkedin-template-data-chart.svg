@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" role="img" aria-label="Carbon Intelligence Data-chart template template">
+<rect width="1080" height="1350" fill="#F5F2EB"/>
+<rect width="1080" height="210" fill="#102C3C"/>
+<text x="70" y="92" font-family="Helvetica,Arial,sans-serif" font-size="40" font-weight="bold" letter-spacing="3" fill="#F5F2EB">CARBON INTELLIGENCE</text>
+<text x="72" y="148" font-family="Helvetica,Arial,sans-serif" font-size="27" letter-spacing="2" fill="#B69A62">Research · Markets · Policy · Finance</text>
+<text x="1010" y="92" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="34" font-weight="bold" fill="#F5F2EB">INSIGHT No.000</text>
+<text x="1010" y="148" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="27" fill="#B69A62">CATEGORY</text>
+<text x="70" y="330" font-family="Georgia,'Times New Roman',serif" font-size="72" fill="#102C3C">A trend the reader</text>
+<text x="70" y="415" font-family="Georgia,'Times New Roman',serif" font-size="72" fill="#102C3C">can see at a glance</text>
+<rect x="70" y="455" width="180" height="8" fill="#B69A62"/>
+<line x1="120" y1="1050" x2="980" y2="1050" stroke="#102C3C" stroke-width="5"/>
+<line x1="120" y1="540" x2="120" y2="1050" stroke="#102C3C" stroke-width="5"/>
+<rect x="150" y="870" width="95" height="180" fill="#356B59"/><rect x="310" y="790" width="95" height="260" fill="#356B59"/><rect x="470" y="820" width="95" height="230" fill="#356B59"/><rect x="630" y="690" width="95" height="360" fill="#356B59"/><rect x="790" y="580" width="95" height="470" fill="#B69A62"/>
+<polyline points="197,860 357,780 517,810 677,680 837,570" fill="none" stroke="#102C3C" stroke-width="7"/>
+<text x="120" y="1120" font-family="Helvetica,Arial,sans-serif" font-size="30" fill="#102C3C">Year →</text>
+<text x="980" y="1120" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="30" fill="#102C3C">unit, official data only</text>
+<rect y="1210" width="1080" height="140" fill="#102C3C"/>
+<text x="70" y="1272" font-family="Helvetica,Arial,sans-serif" font-size="28" fill="#F5F2EB">Source: [institution, title, date]</text>
+<text x="1010" y="1272" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="28" fill="#B69A62">Data-chart template</text>
+</svg>
