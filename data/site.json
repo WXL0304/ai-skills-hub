@@ -71,21 +71,24 @@
     {
       "name": "Sustainability and carbon markets",
       "name_zh": "可持续发展与碳市场",
-      "summary": "One research tool, one research skill and one published note.",
-      "summary_zh": "一个研究工具、一个研究技能和一篇研究笔记。",
+      "summary": "One research tool, one research skill, one published note and a weekly LinkedIn column.",
+      "summary_zh": "一个研究工具、一个研究技能、一篇研究笔记和一个 LinkedIn 周更栏目。",
       "projects": [
-        "wf-carbon-intelligence"
+        "wf-carbon-intelligence",
+        "wf-linkedin-weekly"
       ],
       "skills": [
         "skill-carbon-market-research"
       ],
       "uses": [
         "Market briefs",
-        "Source checking"
+        "Source checking",
+        "Weekly column"
       ],
       "uses_zh": [
         "市场简报",
-        "来源核对"
+        "来源核对",
+        "周更栏目"
       ]
     }
   ],
@@ -189,6 +192,14 @@
       "summary": "Six pages of supply, price and policy data, and a draft brief with a source for every figure.",
       "summary_zh": "六个页面展示供给、价格和政策数据，周报草稿中的每个数字都有来源。",
       "project": "wf-carbon-intelligence"
+    },
+    {
+      "date": "2026-12-22",
+      "name": "Carbon Intelligence No.005 published",
+      "name_zh": "Carbon Intelligence No.005 发布",
+      "summary": "The fourth published issue of the weekly LinkedIn column, on Carbon at Risk (Nature Climate Change).",
+      "summary_zh": "LinkedIn 周更栏目第四期已发布，主题为 Carbon at Risk（Nature Climate Change）。",
+      "project": "wf-linkedin-weekly"
     }
   ],
   "links": [
@@ -214,3 +225,4 @@
     "text_zh": "34 秒无声演示，展示三个公开演示项目。所有画面均为使用虚构数据的真实输出。"
   }
 }
+

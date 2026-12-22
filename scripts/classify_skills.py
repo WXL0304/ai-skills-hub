@@ -162,6 +162,19 @@ def main(argv=None):
     save_if_changed(private / "duplicates.json", duplicates(records))
     approvals = load(private / "approvals.json", {})
     assets, withheld = export(records, approvals, args.preview)
+    if not args.preview:
+        # Cloud-first guard: data/ on GitHub is authoritative. Never let a stale
+        # local private inventory silently drop records added in the cloud.
+        cloud_ids = set()
+        for name in ("skills.public.json", "workflows.public.json"):
+            cloud_ids |= {a["id"] for a in (load(DATA / name) or {}).get("assets", [])}
+        dropped = sorted(cloud_ids - {a["id"] for a in assets})
+        if dropped:
+            raise SystemExit(
+                "Refusing to overwrite cloud data: these public records are missing "
+                f"from the local private inventory: {', '.join(dropped)}. "
+                "Sync them into the private inventory/curation first (see docs/cloud-first.md), "
+                "or edit data/ in the cloud instead.")
     folder = private / "preview-data" if args.preview else DATA
     site, site_withheld = export_site(load(private / "site.json"), approvals, args.preview)
     withheld += site_withheld
