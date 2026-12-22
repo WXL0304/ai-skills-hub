@@ -6080,8 +6080,8 @@
       "name": "LinkedIn Benchmark: What High-Engagement Carbon Posts Do Differently",
       "name_zh": "LinkedIn 爆款基准：碳市场高互动帖子的评分标准",
       "asset_type": "Workflow",
-      "description": "Three carbon-market posts, 118–126 reactions each, torn down into a fixed 100-point standard: Theme 35, Text 40, Visuals 25.",
-      "description_zh": "拆解三篇各有 118–126 个反应的碳市场帖子，定成固定的 100 分标准：主题 35、文字 40、画面 25。",
+      "description": "Three carbon-market posts, 118–126 reactions each, torn down into a fixed 100-point standard: Theme 25, Text 30, Visuals 15, Credibility 20, Timing 10.",
+      "description_zh": "拆解三篇各有 118–126 个反应的碳市场帖子，定成固定的 100 分标准：主题 25、文字 30、画面 15、可信度 20、时机 10。",
       "category": "F",
       "tags": [
         "Carbon Markets",
@@ -6112,22 +6112,22 @@
         "grade": "Unrated"
       },
       "test_status": "Partially Tested",
-      "test_note": "The standard was derived from three posts verified on 22 December 2026 (118–126 reactions) and applied retrospectively to Carbon Intelligence No.005, which scored 66.",
-      "test_note_zh": "标准来自 2026 年 12 月 22 日核实的三篇帖子（118–126 个反应），并已回溯用于 Carbon Intelligence No.005，得分 66。",
+      "test_note": "The standard was derived from three posts verified on 22 December 2026 (118–126 reactions) and applied retrospectively to Carbon Intelligence No.005, which scored 71.",
+      "test_note_zh": "标准来自 2026 年 12 月 22 日核实的三篇帖子（118–126 个反应），并已回溯用于 Carbon Intelligence No.005，得分 71。",
       "last_updated": "2026-12-22",
       "documentation": "https://www.linkedin.com/in/xuanliangwang/",
       "source_url": "https://github.com/WXL0304/carbon-intelligence",
       "project": {
         "status": "Released",
         "repo": "https://github.com/WXL0304/carbon-intelligence",
-        "headline": "Theme 35 · Text 40 · Visuals 25 — scored before publishing",
-        "headline_zh": "主题 35 · 文字 40 · 画面 25——发布前先评分",
+        "headline": "Theme 25 · Text 30 · Visuals 15 · Credibility 20 · Timing 10 — scored before publishing",
+        "headline_zh": "主题 25 · 文字 30 · 画面 15 · 可信度 20 · 时机 10——发布前先评分",
         "problem": "A sourced, accurate post can still be invisible. Without a fixed standard, each issue is judged by feel, and weak hooks or missing discussion triggers slip through.",
         "problem_zh": "有来源、准确的帖子也可能没人看。没有固定标准，每期只能凭感觉判断，弱钩子、缺讨论触发点就会漏过去。",
-        "solution": "Three carbon-market posts with 118–126 reactions each were torn down by theme, text and visuals. What they share became a fixed 100-point standard that every Carbon Intelligence draft is scored against before publishing.",
-        "solution_zh": "拆解三篇各有 118–126 个反应的碳市场帖子，按主题、文字、画面归因。它们的共同点定成固定的 100 分标准，每期 Carbon Intelligence 稿子发布前都先按它评分。",
-        "architecture": "A fixed rubric (Theme 35, Text 40, Visuals 25), a publish threshold, a strengthening loop for the weakest dimension, and engagement recorded a week after each issue to check prediction against outcome.",
-        "architecture_zh": "一套固定量表（主题 35、文字 40、画面 25）、一个发布门槛、针对最弱维度的补强循环，以及每期发布一周后记录互动，核对预测与结果。",
+        "solution": "Three carbon-market posts with 118–126 reactions each were torn down by theme, text, visuals, credibility and timing. What they share became a fixed 100-point standard that every Carbon Intelligence draft is scored against before publishing.",
+        "solution_zh": "拆解三篇各有 118–126 个反应的碳市场帖子，按主题、文字、画面、可信度、时机归因。它们的共同点定成固定的 100 分标准，每期 Carbon Intelligence 稿子发布前都先按它评分。",
+        "architecture": "A fixed rubric (Theme 25, Text 30, Visuals 15, Credibility 20, Timing 10), a publish threshold, a strengthening loop for the weakest dimension, and engagement recorded a week after each issue to check prediction against outcome.",
+        "architecture_zh": "一套固定量表（主题 25、文字 30、画面 15、可信度 20、时机 10）、一个发布门槛、针对最弱维度的补强循环，以及每期发布一周后记录互动，核对预测与结果。",
         "workflow": [
           "Score the draft item by item",
           "Name the weakest dimension",
@@ -6146,13 +6146,13 @@
           "Sample: 126 reactions, pure text, about 50 words",
           "Sample: 118 reactions, 13 reposts, infographic",
           "Sample: 122 reactions, 39 comments, position piece",
-          "Carbon Intelligence No.005 scored 66 under the standard"
+          "Carbon Intelligence No.005 scored 71 under the standard"
         ],
         "results_zh": [
           "样本：126 个反应，纯文本，约 50 词",
           "样本：118 个反应、13 次转发，含信息图",
           "样本：122 个反应、39 条评论，立场型帖子",
-          "Carbon Intelligence No.005 按此标准得分 66"
+          "Carbon Intelligence No.005 按此标准得分 71"
         ],
         "impact": "Every issue now faces the same bar, so quality rises issue by issue instead of depending on feel. The benchmark average also feeds the project scorecard as a quality metric.",
         "impact_zh": "每期面对同一把尺子，水准逐期提高，不再凭感觉。基准分平均值同时作为质量指标进入项目评分卡。",
@@ -6179,15 +6179,23 @@
         "layers": [
           [
             "Theme",
-            "35 points"
+            "25 points"
           ],
           [
             "Text",
-            "40 points"
+            "30 points"
           ],
           [
             "Visuals",
-            "25 points"
+            "15 points"
+          ],
+          [
+            "Credibility",
+            "20 points"
+          ],
+          [
+            "Timing",
+            "10 points"
           ],
           [
             "Gate",
@@ -6201,15 +6209,23 @@
         "layers_zh": [
           [
             "主题",
-            "35 分"
+            "25 分"
           ],
           [
             "文字",
-            "40 分"
+            "30 分"
           ],
           [
             "画面",
-            "25 分"
+            "15 分"
+          ],
+          [
+            "可信度",
+            "20 分"
+          ],
+          [
+            "时机",
+            "10 分"
           ],
           [
             "门槛",
@@ -6223,8 +6239,8 @@
         "media": [
           {
             "src": "linkedin-benchmark.svg",
-            "alt": "LinkedIn benchmark standard: Theme 35, Text 40, Visuals 25",
-            "alt_zh": "LinkedIn 爆款基准标准：主题 35、文字 40、画面 25",
+            "alt": "LinkedIn benchmark standard: Theme 25, Text 30, Visuals 15, Credibility 20, Timing 10",
+            "alt_zh": "LinkedIn 爆款基准标准：主题 25、文字 30、画面 15、可信度 20、时机 10",
             "size": [
               1200,
               750
@@ -6266,40 +6282,56 @@
                 ],
                 "rows": [
                   [
-                    "Theme (35)",
-                    "Counterintuitive claim or hidden actor 10 · concrete stakes 8 · timeliness 6 · audience relevance 6 · clear position 5"
+                    "Theme (25)",
+                    "Counterintuitive claim or hidden actor 8 · concrete stakes 6 · audience relevance 6 · clear position 5"
                   ],
                   [
-                    "Text (40)",
-                    "Hook in the first two lines 10 · numbers and names early 7 · scannable structure 7 · point of view 6 · discussion trigger 6 · length discipline 4"
+                    "Text (30)",
+                    "Hook in the first two lines 8 · numbers and names early 6 · scannable structure 6 · point of view 5 · discussion trigger 5"
                   ],
                   [
-                    "Visuals (25)",
-                    "Native visual 7 · carries information 7 · one idea, readable at feed size 6 · series identity and source 5"
+                    "Visuals (15)",
+                    "Native visual 4 · carries information 5 · one idea, readable at feed size 3 · series identity and source 3"
+                  ],
+                  [
+                    "Credibility (20)",
+                    "Every figure traceable to source 7 · limitations stated 5 · author judgment vs own judgment separated 4 · funding and conflict disclosure 4"
+                  ],
+                  [
+                    "Timing (10)",
+                    "Inside relevance window 5 · tied to a live decision, deadline or debate 5"
                   ]
                 ],
                 "rows_zh": [
                   [
-                    "主题（35）",
-                    "反直觉主张或隐藏主角 10 · 具体利害 8 · 时效 6 · 受众相关性 6 · 立场清晰 5"
+                    "主题（25）",
+                    "反直觉主张或隐藏主角 8 · 具体利害 6 · 受众相关性 6 · 立场清晰 5"
                   ],
                   [
-                    "文字（40）",
-                    "头两行钩子 10 · 数字与具名主体靠前 7 · 可扫读结构 7 · 有观点 6 · 讨论触发点 6 · 篇幅克制 4"
+                    "文字（30）",
+                    "头两行钩子 8 · 数字与具名主体靠前 6 · 可扫读结构 6 · 有观点 5 · 讨论触发点 5"
                   ],
                   [
-                    "画面（25）",
-                    "原生视觉 7 · 承载信息 7 · 一个想法、信息流尺寸可读 6 · 系列识别与来源 5"
+                    "画面（15）",
+                    "原生视觉 4 · 承载信息 5 · 一个想法、信息流尺寸可读 3 · 系列识别与来源 3"
+                  ],
+                  [
+                    "可信度（20）",
+                    "每个数字可溯源 7 · 写明局限 5 · 作者判断与自己判断分开 4 · 资助与利益冲突披露 4"
+                  ],
+                  [
+                    "时机（10）",
+                    "在时效窗口内 5 · 挂钩正在发生的决策、期限或争议 5"
                   ]
                 ]
               },
               {
                 "type": "image",
                 "src": "linkedin-benchmark.svg",
-                "alt": "LinkedIn benchmark standard: Theme 35, Text 40, Visuals 25",
-                "alt_zh": "LinkedIn 爆款基准标准：主题 35、文字 40、画面 25",
-                "caption": "Theme 35 · Text 40 · Visuals 25.",
-                "caption_zh": "主题 35 · 文字 40 · 画面 25。"
+                "alt": "LinkedIn benchmark standard: Theme 25, Text 30, Visuals 15, Credibility 20, Timing 10",
+                "alt_zh": "LinkedIn 爆款基准标准：主题 25、文字 30、画面 15、可信度 20、时机 10",
+                "caption": "Theme 25 · Text 30 · Visuals 15 · Credibility 20 · Timing 10.",
+                "caption_zh": "主题 25 · 文字 30 · 画面 15 · 可信度 20 · 时机 10。"
               }
             ]
           },

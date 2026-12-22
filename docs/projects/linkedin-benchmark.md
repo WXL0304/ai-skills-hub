@@ -6,9 +6,11 @@ What they share: a claim or reveal in the first two lines, specific numbers and 
 
 ## The standard — 100 points
 
-- Theme (35): counterintuitive claim or hidden actor 10 · concrete stakes 8 · timeliness 6 · audience relevance 6 · clear position 5
-- Text (40): hook in the first two lines 10 · numbers and names early 7 · scannable structure 7 · point of view 6 · discussion trigger 6 · length discipline 4
-- Visuals (25): native visual 7 · carries information 7 · one idea, readable at feed size 6 · series identity and source 5
+- Theme (25): counterintuitive claim or hidden actor 8 · concrete stakes 6 · audience relevance 6 · clear position 5
+- Text (30): hook in the first two lines 8 · numbers and names early 6 · scannable structure 6 · point of view 5 · discussion trigger 5
+- Visuals (15): native visual 4 · carries information 5 · one idea, readable at feed size 3 · series identity and source 3
+- Credibility (20): every figure traceable to source 7 · limitations stated 5 · author judgment vs own judgment separated 4 · funding and conflict disclosure 4
+- Timing (10): inside relevance window 5 · tied to a live decision, deadline or debate 5
 
 ## How each issue uses it
 
@@ -24,6 +26,6 @@ The rolling four-issue benchmark average feeds the project scorecard as a qualit
 
 ## Test status
 
-Partially Tested. The standard was derived from three posts verified on 22 December 2026 (118–126 reactions) and applied retrospectively to Carbon Intelligence No.005, which scored 66.
+Partially Tested. The standard was derived from three posts verified on 22 December 2026 (118–126 reactions) and applied retrospectively to Carbon Intelligence No.005, which scored 71.
 
 Repository: <https://github.com/WXL0304/carbon-intelligence>
