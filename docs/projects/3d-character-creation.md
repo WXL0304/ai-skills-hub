@@ -55,8 +55,10 @@ Partially Tested. 2026-12-16: the model script was run again and rendered 24 vie
 
 The owl hosts both of these public films and also appears on their covers.
 
-- [Direct air capture: a very late carbon vacuum](https://youtu.be/h3E_JB4Gw8Q) (5:46, 2026-12-09)
-- [Airlines need 200 million carbon credits](https://youtu.be/LBnNlxs_KDU) (6:03, 2026-12-04)
+YouTube Studio records up to 2026-12-21:
+
+- [Direct air capture: a very late carbon vacuum](https://youtu.be/h3E_JB4Gw8Q) (5:46, 2026-12-09): 24 views, 55.4% watched, cover opened 5.1% of the time
+- [Airlines need 200 million carbon credits](https://youtu.be/LBnNlxs_KDU) (6:03, 2026-12-04): 14 views, 35.7% watched, cover opened 7.3% of the time
 
 ## Project evaluation
 

@@ -845,7 +845,7 @@
       "raise": [],
       "missed": {},
       "business": {
-        "points": 12,
+        "points": 13,
         "lost": [
           {
             "points": 4,
@@ -857,9 +857,9 @@
             "done_zh": "本页写出两种方法的用时"
           },
           {
-            "points": 4,
-            "why": "No viewer opinion on these videos is recorded",
-            "why_zh": "没有记录观众对这些视频的意见",
+            "points": 3,
+            "why": "Only one viewer has written a comment",
+            "why_zh": "只有一位观众写过评论",
             "fix": "Show the video to at least 5 people. Ask each to repeat the main point and name one unclear scene.",
             "fix_zh": "请至少 5 人观看，让他们复述要点，并指出一个不清楚的画面。",
             "done": "The answers and the changes made are recorded",
@@ -877,108 +877,52 @@
           "内容：增加地图和时间线"
         ]
       ],
-      "goal": "Turn one storyboard into correct videos in every planned language and format, without paid tools.",
-      "goal_zh": "用一份分镜生成各语言、各画幅的正确视频，不用付费工具。",
-      "rule": "Taken from the project's brief, its built-in quality check and the publishing rules for its videos. They set no weights, so every measure counts the same.",
-      "rule_zh": "来自项目需求、内置质量检查和视频发布标准。原规定没有权重，因此各指标同等计分。",
+      "goal": "Publish correct explainer videos that people choose to open and keep watching, without paid tools.",
+      "goal_zh": "不用付费工具，发布内容正确、观众愿意点开并看下去的科普视频。",
+      "rule": "The YouTube records of the published videos are the standard. The three measures count the same. Production checks are gates.",
+      "rule_zh": "以已发布视频的 YouTube 记录为评分标准，三项指标同等计分；制作检查列为关卡。",
       "metrics": [
         {
-          "id": "videos",
-          "text": "Videos completed from one storyboard",
-          "text_zh": "一份分镜完成的视频数",
-          "target": "4",
-          "target_zh": "4",
-          "actual": "4",
-          "actual_zh": "4",
+          "id": "yt_views",
+          "text": "Views for each video",
+          "text_zh": "平均每支视频的观看次数",
+          "target": "100",
+          "target_zh": "100",
+          "actual": "35.5",
+          "actual_zh": "35.5",
           "better": "up",
-          "full": 4,
-          "value": 4,
-          "evidence": "Test render, 16 December 2026",
-          "evidence_zh": "2026 年 12 月 16 日测试渲染"
+          "full": 100,
+          "value": 35.5,
+          "evidence": "462 views of 13 videos. The target is the point from which YouTube calls the opening rate more stable",
+          "evidence_zh": "13 支视频共 462 次观看。YouTube 说明观看少于 100 次时点击率波动较大，因此以 100 为目标"
         },
         {
-          "id": "layout",
-          "text": "Layout warnings",
-          "text_zh": "排版警告",
-          "target": "0",
-          "target_zh": "0",
-          "actual": "0",
-          "actual_zh": "0",
-          "better": "down",
-          "full": 0,
-          "value": 0,
-          "evidence": "Automatic report of the same render",
-          "evidence_zh": "同一次渲染的自动报告"
-        },
-        {
-          "id": "languages",
-          "text": "Languages rendered",
-          "text_zh": "完成的语言",
-          "target": "2 (English and Chinese)",
-          "target_zh": "2（中英文）",
-          "actual": "2",
-          "actual_zh": "2",
+          "id": "yt_watched",
+          "text": "Share of a video that was watched",
+          "text_zh": "平均观看比例",
+          "target": "40%",
+          "target_zh": "40%",
+          "actual": "42.2%",
+          "actual_zh": "42.2%",
           "better": "up",
-          "full": 2,
-          "value": 2,
-          "evidence": "Test film, 1 December 2026",
-          "evidence_zh": "2026 年 12 月 1 日测试片"
+          "full": 40,
+          "value": 42.2,
+          "evidence": "Average percentage viewed, weighted by views and length. An industry guide suggests about 30% for videos of 6 to 9 minutes and more for shorter ones",
+          "evidence_zh": "平均观看百分比，按观看次数和片长加权。行业参考为 6 至 9 分钟视频约 30%，更短的视频应更高"
         },
         {
-          "id": "formats",
-          "text": "Screen formats rendered",
-          "text_zh": "完成的画幅",
-          "target": "3 (wide, vertical and square)",
-          "target_zh": "3（横屏、竖屏、方形）",
-          "actual": "3",
-          "actual_zh": "3",
+          "id": "yt_opened",
+          "text": "How often a shown cover was opened",
+          "text_zh": "封面点击率",
+          "target": "3.5%",
+          "target_zh": "3.5%",
+          "actual": "5.1%",
+          "actual_zh": "5.1%",
           "better": "up",
-          "full": 3,
-          "value": 3,
-          "evidence": "Test film, 1 December 2026",
-          "evidence_zh": "2026 年 12 月 1 日测试片"
-        },
-        {
-          "id": "subtitles",
-          "text": "Published videos with subtitles in three languages",
-          "text_zh": "配有三种语言字幕的已发布视频",
-          "target": "13 of 13",
-          "target_zh": "13 / 13",
-          "actual": "13",
-          "actual_zh": "13",
-          "better": "up",
-          "full": 13,
-          "value": 13,
-          "evidence": "English, Chinese and Spanish; required by the publishing rules since 2 December 2026",
-          "evidence_zh": "英文、中文和西班牙语；2026 年 12 月 2 日起的发布标准要求"
-        },
-        {
-          "id": "cost",
-          "text": "Paid services called",
-          "text_zh": "调用的付费服务",
-          "target": "0",
-          "target_zh": "0",
-          "actual": "0",
-          "actual_zh": "0",
-          "better": "down",
-          "full": 0,
-          "value": 0,
-          "evidence": "All tools run on the local computer",
-          "evidence_zh": "所有工具都在本机运行"
-        },
-        {
-          "id": "facts",
-          "text": "Statements checked against a source",
-          "text_zh": "与来源核对过的陈述",
-          "target": "100%",
-          "target_zh": "100%",
-          "actual": null,
-          "actual_zh": null,
-          "better": "up",
-          "full": null,
-          "value": null,
-          "evidence": "Sources were checked while writing, but the checked statements were not counted",
-          "evidence_zh": "写稿时核对过来源，但没有统计核对了多少条陈述"
+          "full": 3.5,
+          "value": 5.1,
+          "evidence": "3,031 times shown. The target is the channel's own result of November 2026; YouTube gives 2% to 10% as usual",
+          "evidence_zh": "共展示 3,031 次。目标是频道 2026 年 11 月的实际水平；YouTube 给出的常见范围为 2% 至 10%"
         }
       ],
       "gates": [
@@ -995,9 +939,35 @@
           "text_zh": "能发现故意植入的错误",
           "proof": "4 of 4 kinds found in the tests",
           "proof_zh": "测试中 4 类错误全部发现"
+        },
+        {
+          "ok": true,
+          "text": "Every published video has subtitles in three languages",
+          "text_zh": "每支已发布视频都有三种语言字幕",
+          "proof": "13 of 13: English, Chinese and Spanish",
+          "proof_zh": "13 支全部有英文、中文和西班牙语字幕"
+        },
+        {
+          "ok": true,
+          "text": "One storyboard gives every planned version",
+          "text_zh": "一份分镜能生成所有计划的版本",
+          "proof": "4 of 4 videos on 16 December 2026",
+          "proof_zh": "2026 年 12 月 16 日生成 4 个视频"
         }
       ],
       "actions": [
+        {
+          "metric": "yt_views",
+          "issue": "35.5 views for each video, below 100",
+          "issue_zh": "平均每支 35.5 次观看，低于 100",
+          "cause": "The covers were shown only 3,031 times; three videos have fewer than 13 views",
+          "cause_zh": "封面总共只展示 3,031 次；有 3 支视频不到 13 次观看",
+          "action": "Give the five least viewed videos a title that answers a search question, link them from the most viewed one, and compare after 28 days",
+          "action_zh": "为观看最少的 5 支视频改用能回答搜索问题的标题，并从观看最多的视频链接过去，28 天后对比",
+          "done_when": "The average reaches 100 views",
+          "done_when_zh": "平均观看次数达到 100",
+          "status": "Open"
+        },
         {
           "metric": "facts",
           "issue": "Accuracy of the statements was not measured",
@@ -1028,8 +998,8 @@
           "text_zh": "2026 年 12 月 22 日 5 项自动测试全部通过，会生成所有版本，并确认能发现四类故意植入的错误。主版本每次修改后，GitHub 都会自动运行。"
         },
         "Business value": {
-          "text": "13 videos made with the 2D method are public on YouTube, the first on 18 November and the latest on 17 December 2026. That earns the full 12 points for use and result. The time saved and the opinion of viewers have not been recorded.",
-          "text_zh": "用 2D 方法制作的 13 支视频已在 YouTube 公开，第一支发布于 2026 年 11 月 18 日，最近一支发布于 12 月 17 日，因此“使用和成果”得满 12 分。节省的时间和观众意见都没有记录。"
+          "text": "13 videos made with the 2D method are public on YouTube, published from 18 November to 17 December 2026. That earns the full 12 points for use and result. One viewer wrote that a video was useful, which earns 1 of the 4 points for feedback. The time saved has not been measured.",
+          "text_zh": "用 2D 方法制作的 13 支视频已在 YouTube 公开，发布于 2026 年 11 月 18 日至 12 月 17 日，因此“使用和成果”得满 12 分。一位观众留言说内容有用，反馈的 4 分得 1 分。节省的时间还没有测量。"
         },
         "Security": {
           "text": "The privacy check of 22 December 2026 found nothing. The finished pages load no outside files, and text is made safe before it is shown. The license and the automatic tests' read-only access are stated.",
@@ -1049,93 +1019,172 @@
             "date": "2026-12-17",
             "length": "3:30",
             "title": "Blue carbon: why mangrove credits cost more",
-            "title_zh": "蓝碳：红树林碳信用为什么更贵"
+            "title_zh": "蓝碳：红树林碳信用为什么更贵",
+            "views": 5,
+            "watched": 59.9,
+            "shown": 25,
+            "opened": 4.0,
+            "likes": 1,
+            "comments": 0
           },
           {
             "id": "4vkdjvkf3wg",
             "date": "2026-11-26",
             "length": "3:57",
             "title": "Biochar: the fire that stores carbon",
-            "title_zh": "生物炭：把碳存起来的火"
+            "title_zh": "生物炭：把碳存起来的火",
+            "views": 12,
+            "watched": 31.6,
+            "shown": 88,
+            "opened": 3.4,
+            "likes": 0,
+            "comments": 0
           },
           {
             "id": "9m_-ToDUrvM",
             "date": "2026-11-26",
             "length": "0:43",
             "title": "Biochar in short, for phones",
-            "title_zh": "生物炭短片，手机竖屏"
+            "title_zh": "生物炭短片，手机竖屏",
+            "views": 38,
+            "watched": 66.6,
+            "shown": 149,
+            "opened": 1.3,
+            "likes": 3,
+            "comments": 0
           },
           {
             "id": "vCN1N9F1X7w",
             "date": "2026-11-26",
             "length": "0:36",
             "title": "Introduction to the series",
-            "title_zh": "系列介绍"
+            "title_zh": "系列介绍",
+            "views": 27,
+            "watched": 79.1,
+            "shown": 99,
+            "opened": 2.0,
+            "likes": 1,
+            "comments": 0
           },
           {
             "id": "9Ylm649nnsg",
             "date": "2026-11-25",
             "length": "3:54",
             "title": "The gas that leaks from closed coal mines",
-            "title_zh": "关闭煤矿泄漏的气体"
+            "title_zh": "关闭煤矿泄漏的气体",
+            "views": 35,
+            "watched": 51.3,
+            "shown": 218,
+            "opened": 4.1,
+            "likes": 1,
+            "comments": 0
           },
           {
             "id": "UP_TN3bm6T0",
             "date": "2026-11-25",
             "length": "4:00",
             "title": "Rice methane: how farmers cut emissions",
-            "title_zh": "水稻甲烷：农民怎样减排"
+            "title_zh": "水稻甲烷：农民怎样减排",
+            "views": 40,
+            "watched": 46.9,
+            "shown": 228,
+            "opened": 8.8,
+            "likes": 3,
+            "comments": 0
           },
           {
             "id": "S5G1y99rnPs",
             "date": "2026-11-24",
             "length": "3:16",
             "title": "Reforestation: from coal mine to forest",
-            "title_zh": "造林：从煤矿到森林"
+            "title_zh": "造林：从煤矿到森林",
+            "views": 14,
+            "watched": 26.1,
+            "shown": 224,
+            "opened": 2.7,
+            "likes": 0,
+            "comments": 0
           },
           {
             "id": "7toDc5vO0iE",
             "date": "2026-11-23",
             "length": "3:07",
             "title": "REDD+: paying to keep rainforests",
-            "title_zh": "REDD+：为保住雨林付费"
+            "title_zh": "REDD+：为保住雨林付费",
+            "views": 11,
+            "watched": 62.5,
+            "shown": 109,
+            "opened": 5.5,
+            "likes": 1,
+            "comments": 0
           },
           {
             "id": "4UOlJzviggU",
             "date": "2026-11-21",
             "length": "3:05",
             "title": "Small hydropower and carbon credits",
-            "title_zh": "小水电与碳信用"
+            "title_zh": "小水电与碳信用",
+            "views": 14,
+            "watched": 40.5,
+            "shown": 290,
+            "opened": 2.1,
+            "likes": 2,
+            "comments": 0
           },
           {
             "id": "hkopAF2pPps",
             "date": "2026-11-21",
             "length": "3:34",
             "title": "Clean cookstoves and carbon credits",
-            "title_zh": "清洁炉灶与碳信用"
+            "title_zh": "清洁炉灶与碳信用",
+            "views": 23,
+            "watched": 29.7,
+            "shown": 218,
+            "opened": 3.2,
+            "likes": 3,
+            "comments": 0
           },
           {
             "id": "rCmOOwy8jSA",
             "date": "2026-11-20",
             "length": "3:55",
             "title": "Coal mine methane",
-            "title_zh": "煤矿甲烷"
+            "title_zh": "煤矿甲烷",
+            "views": 166,
+            "watched": 40.9,
+            "shown": 733,
+            "opened": 8.9,
+            "likes": 2,
+            "comments": 1
           },
           {
             "id": "5_TCqVAbdCk",
             "date": "2026-11-19",
             "length": "3:44",
             "title": "Can rock dust remove carbon?",
-            "title_zh": "岩石粉末能去除碳吗？"
+            "title_zh": "岩石粉末能去除碳吗？",
+            "views": 24,
+            "watched": 28.5,
+            "shown": 439,
+            "opened": 2.1,
+            "likes": 2,
+            "comments": 0
           },
           {
             "id": "9CJYMe7TnIQ",
             "date": "2026-11-18",
             "length": "2:17",
             "title": "What is a carbon market?",
-            "title_zh": "什么是碳市场？"
+            "title_zh": "什么是碳市场？",
+            "views": 53,
+            "watched": 43.1,
+            "shown": 211,
+            "opened": 8.1,
+            "likes": 2,
+            "comments": 0
           }
-        ]
+        ],
+        "asof": "2026-12-21"
       }
     },
     {
@@ -1202,108 +1251,52 @@
         ]
       },
       "improve": [],
-      "goal": "Finish an explainer film with a 3D host who speaks naturally beside correct charts.",
-      "goal_zh": "完成由 3D 主持人讲解的科普影片，讲话自然，图表正确。",
-      "rule": "Taken from the project's render records and the publishing rules for its videos. They set no weights, so every measure counts the same.",
-      "rule_zh": "来自项目的渲染记录和视频发布标准。原规定没有权重，因此各指标同等计分。",
+      "goal": "Publish films with a 3D host that people choose to open and keep watching.",
+      "goal_zh": "发布由 3D 主持人讲解、观众愿意点开并看下去的影片。",
+      "rule": "The YouTube records of the published videos are the standard. The three measures count the same. Production checks are gates.",
+      "rule_zh": "以已发布视频的 YouTube 记录为评分标准，三项指标同等计分；制作检查列为关卡。",
       "metrics": [
         {
-          "id": "frames",
-          "text": "Frames of the sample rendered",
-          "text_zh": "样片完成的帧数",
-          "target": "386",
-          "target_zh": "386",
-          "actual": "386",
-          "actual_zh": "386",
+          "id": "yt_views",
+          "text": "Views for each video",
+          "text_zh": "平均每支视频的观看次数",
+          "target": "100",
+          "target_zh": "100",
+          "actual": "19.0",
+          "actual_zh": "19.0",
           "better": "up",
-          "full": 386,
-          "value": 386,
-          "evidence": "Render of 16 December 2026",
-          "evidence_zh": "2026 年 12 月 16 日渲染记录"
+          "full": 100,
+          "value": 19.0,
+          "evidence": "38 views of 2 videos. The target is the point from which YouTube calls the opening rate more stable",
+          "evidence_zh": "2 支视频共 38 次观看。YouTube 说明观看少于 100 次时点击率波动较大，因此以 100 为目标"
         },
         {
-          "id": "shots",
-          "text": "Shots of a full film completed",
-          "text_zh": "完整影片完成的镜头数",
-          "target": "31",
-          "target_zh": "31",
-          "actual": "31",
-          "actual_zh": "31",
+          "id": "yt_watched",
+          "text": "Share of a video that was watched",
+          "text_zh": "平均观看比例",
+          "target": "40%",
+          "target_zh": "40%",
+          "actual": "47.9%",
+          "actual_zh": "47.9%",
           "better": "up",
-          "full": 31,
-          "value": 31,
-          "evidence": "Film of 5 minutes 46 seconds, published on YouTube on 9 December 2026",
-          "evidence_zh": "5 分 46 秒影片，2026 年 12 月 9 日在 YouTube 发布"
+          "full": 40,
+          "value": 47.9,
+          "evidence": "Average percentage viewed, weighted by views and length. An industry guide suggests about 30% for videos of 6 to 9 minutes and more for shorter ones",
+          "evidence_zh": "平均观看百分比，按观看次数和片长加权。行业参考为 6 至 9 分钟视频约 30%，更短的视频应更高"
         },
         {
-          "id": "damage",
-          "text": "Damaged shots left in the film",
-          "text_zh": "影片中遗留的损坏镜头",
-          "target": "0",
-          "target_zh": "0",
-          "actual": "0",
-          "actual_zh": "0",
-          "better": "down",
-          "full": 0,
-          "value": 0,
-          "evidence": "Pictures checked by eye on 9 December 2026",
-          "evidence_zh": "2026 年 12 月 9 日抽帧目视检查"
-        },
-        {
-          "id": "subtitles",
-          "text": "Published videos with subtitles in three languages",
-          "text_zh": "配有三种语言字幕的已发布视频",
-          "target": "2 of 2",
-          "target_zh": "2 / 2",
-          "actual": "2",
-          "actual_zh": "2",
+          "id": "yt_opened",
+          "text": "How often a shown cover was opened",
+          "text_zh": "封面点击率",
+          "target": "3.5%",
+          "target_zh": "3.5%",
+          "actual": "5.9%",
+          "actual_zh": "5.9%",
           "better": "up",
-          "full": 2,
-          "value": 2,
-          "evidence": "English, Chinese and Spanish; required by the publishing rules since 2 December 2026",
-          "evidence_zh": "英文、中文和西班牙语；2026 年 12 月 2 日起的发布标准要求"
-        },
-        {
-          "id": "mouth",
-          "text": "Beak movement matches the sound",
-          "text_zh": "口型与声音同步",
-          "target": "Difference measured in every shot",
-          "target_zh": "每个镜头都测量误差",
-          "actual": null,
-          "actual_zh": null,
-          "better": "up",
-          "full": null,
-          "value": null,
-          "evidence": "The beak follows loudness; the difference was never measured",
-          "evidence_zh": "口型跟随音量，从未测量误差"
-        },
-        {
-          "id": "natural",
-          "text": "Viewers find the movement natural",
-          "text_zh": "观众认为动作自然",
-          "target": "Rated by at least 3 viewers",
-          "target_zh": "至少 3 位观众评分",
-          "actual": null,
-          "actual_zh": null,
-          "better": "up",
-          "full": null,
-          "value": null,
-          "evidence": "No viewer has been asked",
-          "evidence_zh": "还没有请观众评价"
-        },
-        {
-          "id": "time",
-          "text": "Render time for one second of the host",
-          "text_zh": "主持人每秒画面的渲染时间",
-          "target": "A target must be set first",
-          "target_zh": "需先设定目标值",
-          "actual": null,
-          "actual_zh": null,
-          "better": "up",
-          "full": null,
-          "value": null,
-          "evidence": "About 3 minutes; there is no target to compare with",
-          "evidence_zh": "约 3 分钟；没有可对比的目标值"
+          "full": 3.5,
+          "value": 5.9,
+          "evidence": "240 times shown. The target is the channel's own result of November 2026; YouTube gives 2% to 10% as usual",
+          "evidence_zh": "共展示 240 次。目标是频道 2026 年 11 月的实际水平；YouTube 给出的常见范围为 2% 至 10%"
         }
       ],
       "gates": [
@@ -1320,9 +1313,35 @@
           "text_zh": "有问题的镜头已重做",
           "proof": "4 shots with a black cup were rendered again",
           "proof_zh": "杯子变黑的 4 个镜头已重新渲染"
+        },
+        {
+          "ok": true,
+          "text": "Every shot of the film is complete and undamaged",
+          "text_zh": "影片的每个镜头都完整、没有损坏",
+          "proof": "31 of 31 shots, checked by eye on 9 December 2026",
+          "proof_zh": "31 个镜头全部完成，2026 年 12 月 9 日抽帧目视检查"
+        },
+        {
+          "ok": true,
+          "text": "Every published film has subtitles in three languages",
+          "text_zh": "每部已发布影片都有三种语言字幕",
+          "proof": "2 of 2: English, Chinese and Spanish",
+          "proof_zh": "2 部全部有英文、中文和西班牙语字幕"
         }
       ],
       "actions": [
+        {
+          "metric": "yt_views",
+          "issue": "19.0 views for each video, below 100",
+          "issue_zh": "平均每支 19.0 次观看，低于 100",
+          "cause": "Only two films are public, and their covers were shown 240 times",
+          "cause_zh": "只有两部公开影片，封面共展示 240 次",
+          "action": "Cut one vertical short of under 60 seconds from each film, link it to the full film, and compare after 28 days",
+          "action_zh": "从每部影片剪一支 60 秒以内的竖屏短片并链接到完整影片，28 天后对比",
+          "done_when": "The average reaches 100 views",
+          "done_when_zh": "平均观看次数达到 100",
+          "status": "Open"
+        },
         {
           "metric": "mouth",
           "issue": "Beak timing was not measured",
@@ -1398,16 +1417,29 @@
             "date": "2026-12-09",
             "length": "5:46",
             "title": "Direct air capture: a very late carbon vacuum",
-            "title_zh": "直接空气捕集：迟到的吸碳工厂"
+            "title_zh": "直接空气捕集：迟到的吸碳工厂",
+            "views": 24,
+            "watched": 55.4,
+            "shown": 158,
+            "opened": 5.1,
+            "likes": 1,
+            "comments": 2
           },
           {
             "id": "LBnNlxs_KDU",
             "date": "2026-12-04",
             "length": "6:03",
             "title": "Airlines need 200 million carbon credits",
-            "title_zh": "航空公司需要 2 亿碳信用"
+            "title_zh": "航空公司需要 2 亿碳信用",
+            "views": 14,
+            "watched": 35.7,
+            "shown": 82,
+            "opened": 7.3,
+            "likes": 1,
+            "comments": 0
           }
-        ]
+        ],
+        "asof": "2026-12-21"
       }
     },
     {
@@ -1668,16 +1700,29 @@
             "date": "2026-12-09",
             "length": "5:46",
             "title": "Direct air capture: a very late carbon vacuum",
-            "title_zh": "直接空气捕集：迟到的吸碳工厂"
+            "title_zh": "直接空气捕集：迟到的吸碳工厂",
+            "views": 24,
+            "watched": 55.4,
+            "shown": 158,
+            "opened": 5.1,
+            "likes": 1,
+            "comments": 2
           },
           {
             "id": "LBnNlxs_KDU",
             "date": "2026-12-04",
             "length": "6:03",
             "title": "Airlines need 200 million carbon credits",
-            "title_zh": "航空公司需要 2 亿碳信用"
+            "title_zh": "航空公司需要 2 亿碳信用",
+            "views": 14,
+            "watched": 35.7,
+            "shown": 82,
+            "opened": 7.3,
+            "likes": 1,
+            "comments": 0
           }
-        ]
+        ],
+        "asof": "2026-12-21"
       }
     },
     {
@@ -2259,7 +2304,7 @@
       "change": "First version",
       "change_zh": "第一版",
       "approved": null,
-      "rules": "7d032340afec"
+      "rules": "70961303c816"
     }
   ],
   "business_rule": {

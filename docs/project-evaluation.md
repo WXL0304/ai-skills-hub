@@ -21,6 +21,16 @@ A project's own rules come first. Where they set weights, those weights are used
 
 A result that is already public, such as a video on YouTube, is listed under `videos` with its link, so the score can be checked against it. Look for published results before scoring business value.
 
+A project that publishes videos is scored by their YouTube records. In YouTube Studio, open Insights, Advanced mode, Lifetime, Content, and copy views, average percentage viewed, impressions and click-through rate of each video to `videos`. The script calculates the three measures from them, and the checks fail when they differ:
+
+| Measure | Target | Origin of the target |
+|---|---|---|
+| Views for each video | 100 | YouTube says that the click-through rate varies more below 100 views |
+| Share of a video that was watched | 40% | vidIQ suggests about 30% for videos of 6 to 9 minutes, and more for shorter ones |
+| How often a shown cover was opened | 3.5% | The channel's own result of November 2026 |
+
+Production checks, such as subtitles and complete shots, are gates for these projects.
+
 Every area states the reason for its score, also when it is full. Every lost point states the cause, the improvement and how to tell that it is done.
 
 ## Pass line

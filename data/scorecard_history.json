@@ -167,5 +167,33 @@
       "model": null,
       "faces": null
     }
+  },
+  {
+    "id": "wf-animated-explainer-video",
+    "date": "2026-12-22",
+    "version": "1.0",
+    "performance": 78,
+    "delivery": 93,
+    "line": 75,
+    "status": "On track",
+    "values": {
+      "yt_views": 35.5,
+      "yt_watched": 42.2,
+      "yt_opened": 5.1
+    }
+  },
+  {
+    "id": "wf-3d-host-explainer-video",
+    "date": "2026-12-22",
+    "version": "1.0",
+    "performance": 73,
+    "delivery": 76,
+    "line": 75,
+    "status": "Attention",
+    "values": {
+      "yt_views": 19.0,
+      "yt_watched": 47.9,
+      "yt_opened": 5.9
+    }
   }
 ]

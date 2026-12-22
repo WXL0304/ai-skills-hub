@@ -6,8 +6,8 @@ Written by `scripts/scorecards.py` from `data/scorecards.json`. See the [evaluat
 |---|---|---:|---:|---:|---:|---|
 | Activity book production | On track | 90 | 92 | 90 | 4 | 2027-01-22 |
 | Local meeting copilot | Attention | 78 | 91 | 85 | 9 | 2027-01-22 |
-| 2D animated explainer video | On track | 85 | 92 | 75 | 3 | 2027-01-22 |
-| 3D host explainer video | Attention | 57 | 76 | 75 | 9 | 2027-01-22 |
+| 2D animated explainer video | On track | 78 | 93 | 75 | 4 | 2027-01-22 |
+| 3D host explainer video | Attention | 73 | 76 | 75 | 10 | 2027-01-22 |
 | 3D character creation | Attention | 33 | 75 | 75 | 10 | 2027-01-22 |
 | Carbon Intelligence | Attention | 99 | 66 | 85 | 10 | 2027-01-22 |
 | Skills hub maintenance | Attention | 84 | 92 | 85 | 3 | 2027-01-22 |
@@ -115,39 +115,38 @@ Where points were lost, and how to win them back:
 
 ### Project evaluation
 
-**On track. Performance 85, delivery 92, pass line 75** (each out of 100, evaluated 2026-12-22, next 2027-01-22).
+**On track. Performance 78, delivery 93, pass line 75** (each out of 100, evaluated 2026-12-22, next 2027-01-22).
 
-Goal: Turn one storyboard into correct videos in every planned language and format, without paid tools.
+Goal: Publish correct explainer videos that people choose to open and keep watching, without paid tools.
 
-Taken from the project's brief, its built-in quality check and the publishing rules for its videos. They set no weights, so every measure counts the same.
+The YouTube records of the published videos are the standard. The three measures count the same. Production checks are gates.
 
 | Measure | Weight | Target | Measured | Points | Result | Evidence |
 |---|---:|---|---|---:|---|---|
-| Videos completed from one storyboard | 14 | 4 | 4 | 14.3 | Met | Test render, 16 December 2026 |
-| Layout warnings | 14 | 0 | 0 | 14.3 | Met | Automatic report of the same render |
-| Languages rendered | 14 | 2 (English and Chinese) | 2 | 14.3 | Met | Test film, 1 December 2026 |
-| Screen formats rendered | 14 | 3 (wide, vertical and square) | 3 | 14.3 | Met | Test film, 1 December 2026 |
-| Published videos with subtitles in three languages | 14 | 13 of 13 | 13 | 14.3 | Met | English, Chinese and Spanish; required by the publishing rules since 2 December 2026 |
-| Paid services called | 14 | 0 | 0 | 14.3 | Met | All tools run on the local computer |
-| Statements checked against a source | 14 | 100% | - | 0.0 | Not evaluated | Sources were checked while writing, but the checked statements were not counted |
+| Views for each video | 33 | 100 | 35.5 | 11.8 | Below target | 462 views of 13 videos. The target is the point from which YouTube calls the opening rate more stable |
+| Share of a video that was watched | 33 | 40% | 42.2% | 33.3 | Met | Average percentage viewed, weighted by views and length. An industry guide suggests about 30% for videos of 6 to 9 minutes and more for shorter ones |
+| How often a shown cover was opened | 33 | 3.5% | 5.1% | 33.3 | Met | 3,031 times shown. The target is the channel's own result of November 2026; YouTube gives 2% to 10% as usual |
 
 Gates, which no score can replace:
 
 - Met: No layout or timing warning is left. 0 warnings in the render of 16 December 2026.
 - Met: Planted errors are caught. 4 of 4 kinds found in the tests.
+- Met: Every published video has subtitles in three languages. 13 of 13: English, Chinese and Spanish.
+- Met: One storyboard gives every planned version. 4 of 4 videos on 16 December 2026.
 
 | Gap | Cause | Corrective action | Done when | Status |
 |---|---|---|---|---|
+| 35.5 views for each video, below 100 | The covers were shown only 3,031 times; three videos have fewer than 13 views | Give the five least viewed videos a title that answers a search question, link them from the most viewed one, and compare after 28 days | The average reaches 100 views | Open |
 | Accuracy of the statements was not measured | The storyboard has no field for a source | Add a source to every factual line and count them in the check | The report shows 100% of factual lines with a source | Open |
 
-Delivery, 92 of 100:
+Delivery, 93 of 100:
 
 | Area | Score | Reason |
 |---|---:|---|
 | Documentation | 15/15 | The README gives the commands, explains how one storyboard becomes four pages, links to a finished sample, and states that the public version has no sound or MP4 export. |
 | Reproducibility | 20/20 | It needs only Python 3.10. The storyboard and its finished output are both included, and a test confirms that they still match. |
 | Testing | 20/20 | 5 of 5 automated tests passed on 22 December 2026. They build every version and confirm that four kinds of planted error are found. GitHub runs them after every change to the main version. |
-| Business value | 12/20 | 13 videos made with the 2D method are public on YouTube, the first on 18 November and the latest on 17 December 2026. That earns the full 12 points for use and result. The time saved and the opinion of viewers have not been recorded. |
+| Business value | 13/20 | 13 videos made with the 2D method are public on YouTube, published from 18 November to 17 December 2026. That earns the full 12 points for use and result. One viewer wrote that a video was useful, which earns 1 of the 4 points for feedback. The time saved has not been measured. |
 | Security | 15/15 | The privacy check of 22 December 2026 found nothing. The finished pages load no outside files, and text is made safe before it is shown. The license and the automatic tests' read-only access are stated. |
 | Maintainability | 10/10 | Version 1.0.0 is released with a changelog. The contributing notes say which tests to run, and generated files stay out of the repository except for the chosen sample. |
 
@@ -156,35 +155,34 @@ Where points were lost, and how to win them back:
 | Area | Points | Why | Improvement | Done when |
 |---|---:|---|---|---|
 | Business value | -4 | The time saved was not measured | Change one sentence in all four versions, once with this workflow and once in a normal video editor. Time both. | Both times are on this page |
-| Business value | -4 | No viewer opinion on these videos is recorded | Show the video to at least 5 people. Ask each to repeat the main point and name one unclear scene. | The answers and the changes made are recorded |
+| Business value | -3 | Only one viewer has written a comment | Show the video to at least 5 people. Ask each to repeat the main point and name one unclear scene. | The answers and the changes made are recorded |
 
 ## 3D host explainer video
 
 ### Project evaluation
 
-**Attention. Performance 57, delivery 76, pass line 75** (each out of 100, evaluated 2026-12-22, next 2027-01-22).
+**Attention. Performance 73, delivery 76, pass line 75** (each out of 100, evaluated 2026-12-22, next 2027-01-22).
 
-Goal: Finish an explainer film with a 3D host who speaks naturally beside correct charts.
+Goal: Publish films with a 3D host that people choose to open and keep watching.
 
-Taken from the project's render records and the publishing rules for its videos. They set no weights, so every measure counts the same.
+The YouTube records of the published videos are the standard. The three measures count the same. Production checks are gates.
 
 | Measure | Weight | Target | Measured | Points | Result | Evidence |
 |---|---:|---|---|---:|---|---|
-| Frames of the sample rendered | 14 | 386 | 386 | 14.3 | Met | Render of 16 December 2026 |
-| Shots of a full film completed | 14 | 31 | 31 | 14.3 | Met | Film of 5 minutes 46 seconds, published on YouTube on 9 December 2026 |
-| Damaged shots left in the film | 14 | 0 | 0 | 14.3 | Met | Pictures checked by eye on 9 December 2026 |
-| Published videos with subtitles in three languages | 14 | 2 of 2 | 2 | 14.3 | Met | English, Chinese and Spanish; required by the publishing rules since 2 December 2026 |
-| Beak movement matches the sound | 14 | Difference measured in every shot | - | 0.0 | Not evaluated | The beak follows loudness; the difference was never measured |
-| Viewers find the movement natural | 14 | Rated by at least 3 viewers | - | 0.0 | Not evaluated | No viewer has been asked |
-| Render time for one second of the host | 14 | A target must be set first | - | 0.0 | Not evaluated | About 3 minutes; there is no target to compare with |
+| Views for each video | 33 | 100 | 19.0 | 6.3 | Below target | 38 views of 2 videos. The target is the point from which YouTube calls the opening rate more stable |
+| Share of a video that was watched | 33 | 40% | 47.9% | 33.3 | Met | Average percentage viewed, weighted by views and length. An industry guide suggests about 30% for videos of 6 to 9 minutes and more for shorter ones |
+| How often a shown cover was opened | 33 | 3.5% | 5.9% | 33.3 | Met | 240 times shown. The target is the channel's own result of November 2026; YouTube gives 2% to 10% as usual |
 
 Gates, which no score can replace:
 
 - Met: The sample is complete, with voice and charts. 3 shots, 386 frames, 13 seconds.
 - Met: Damaged shots are replaced. 4 shots with a black cup were rendered again.
+- Met: Every shot of the film is complete and undamaged. 31 of 31 shots, checked by eye on 9 December 2026.
+- Met: Every published film has subtitles in three languages. 2 of 2: English, Chinese and Spanish.
 
 | Gap | Cause | Corrective action | Done when | Status |
 |---|---|---|---|---|
+| 19.0 views for each video, below 100 | Only two films are public, and their covers were shown 240 times | Cut one vertical short of under 60 seconds from each film, link it to the full film, and compare after 28 days | The average reaches 100 views | Open |
 | Beak timing was not measured | The method uses loudness only | Compare the beak opening with the sound in each shot | A difference is recorded for every shot | Open |
 | No viewer rating | Only the maker has judged the movement | Ask at least 3 viewers to rate the sample | The ratings and the comments are recorded | Open |
 | Render time has no target | It was never set at the start | Set a target, then try fewer light samples | A test meets the target without visible noise | Open |

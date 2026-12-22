@@ -446,7 +446,7 @@ def scorecard(p, d, ident):
     delivery = [(f'<span class="nowrap">{p.t(a, sc.AREAS_ZH[a])}</span>', f'<span class="nowrap">{got} / {top}</span>', p.v(c["reasons"][a], "text")) for a, got, top, _, _ in sc.areas(data, c)]
     lost = [(p.t(a, sc.AREAS_ZH[a]), f"−{n}", p.v(x, "why"), p.v(x, "fix"), p.v(x, "done")) for a, n, x in sc.deductions(data, c)]
     more = f'<h3>{p.t("Other improvements", "其他改进")}</h3>{bullets([zh if p.zh else en for en, zh in c["improve"]])}' if c["improve"] else ""
-    past = [(h["date"], h["performance"], h["delivery"], h["line"], health(p, h["status"]), h["version"]) for h in d["scorehistory"] if h["id"] == ident]
+    past = [(h["date"], h["performance"], h["delivery"], h["line"], health(p, h["status"]), h["version"]) for h in {h["date"]: h for h in d["scorehistory"] if h["id"] == ident}.values()]   # the last result of each day
     raised = "".join(p.t(f", +{f['points']} because {f['text']}", f"，{f['text_zh']} +{f['points']}") for f in (data["factors"][k] for k in c["raise"]))
     why = p.t("The line of 90 comes from the project's own rules.", "及格线 90 来自项目原有规定。") if c.get("line") else p.t(f"The line starts at {data['base']}{raised}.", f"及格线从 {data['base']} 分起算{raised}。")
     note = p.t(f" {r['missing']} not evaluated yet.", f"其中 {r['missing']} 项尚未评估。") if r["missing"] else ""
@@ -470,9 +470,11 @@ def published_videos(p, d, w):
     v = (result(d, w["id"])[0] or {}).get("videos")
     if not v:
         return ""
-    rows = [(p.out(sc.YOUTUBE + x["id"], p.v(x, "title"), f"video/{slug(w)}"), x["length"], f'<span class="nowrap">{x["date"]}</span>') for x in v["items"]]
+    asof = v["asof"]
+    rows = [(p.out(sc.YOUTUBE + x["id"], p.v(x, "title"), f"video/{slug(w)}"), x["length"], f'<span class="nowrap">{x["date"]}</span>', x["views"], f'{x["watched"]}%', f'{x["opened"]}%') for x in v["items"]]
     return (f'<section id="videos"><h2>{p.t("Published on YouTube", "已在 YouTube 发布")}</h2><p>{p.v(v, "text")}</p>'
-            f'{grid(p, p.t("Published on YouTube", "已在 YouTube 发布"), (p.t("Video", "视频"), p.t("Length", "时长"), p.t("Date", "发布日期")), rows, " words")}</section>')
+            f'{grid(p, p.t("Published on YouTube", "已在 YouTube 发布"), (p.t("Video", "视频"), p.t("Length", "时长"), p.t("Date", "发布日期"), p.t("Views", "观看次数"), p.t("Watched", "观看比例"), p.t("Cover opened", "封面点击率")), rows, " words wide")}'
+            f'<p class="meta">{p.t(f"YouTube Studio records up to {asof}. Videos with few views change quickly.", f"YouTube Studio 记录，截至 {asof}。观看次数少时，比例变化较大。")}</p></section>')
 
 
 def projects_page(p, d):

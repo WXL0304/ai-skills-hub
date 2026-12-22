@@ -55,34 +55,35 @@ Partially Tested. 2026-12-16: three shots, 386 frames, rendered from a public he
 
 Both films are public on YouTube, with the owl as host and subtitles in three languages.
 
-- [Direct air capture: a very late carbon vacuum](https://youtu.be/h3E_JB4Gw8Q) (5:46, 2026-12-09)
-- [Airlines need 200 million carbon credits](https://youtu.be/LBnNlxs_KDU) (6:03, 2026-12-04)
+YouTube Studio records up to 2026-12-21:
+
+- [Direct air capture: a very late carbon vacuum](https://youtu.be/h3E_JB4Gw8Q) (5:46, 2026-12-09): 24 views, 55.4% watched, cover opened 5.1% of the time
+- [Airlines need 200 million carbon credits](https://youtu.be/LBnNlxs_KDU) (6:03, 2026-12-04): 14 views, 35.7% watched, cover opened 7.3% of the time
 
 ## Project evaluation
 
-**Attention. Performance 57, delivery 76, pass line 75** (each out of 100, evaluated 2026-12-22, next 2027-01-22).
+**Attention. Performance 73, delivery 76, pass line 75** (each out of 100, evaluated 2026-12-22, next 2027-01-22).
 
-Goal: Finish an explainer film with a 3D host who speaks naturally beside correct charts.
+Goal: Publish films with a 3D host that people choose to open and keep watching.
 
-Taken from the project's render records and the publishing rules for its videos. They set no weights, so every measure counts the same.
+The YouTube records of the published videos are the standard. The three measures count the same. Production checks are gates.
 
 | Measure | Weight | Target | Measured | Points | Result | Evidence |
 |---|---:|---|---|---:|---|---|
-| Frames of the sample rendered | 14 | 386 | 386 | 14.3 | Met | Render of 16 December 2026 |
-| Shots of a full film completed | 14 | 31 | 31 | 14.3 | Met | Film of 5 minutes 46 seconds, published on YouTube on 9 December 2026 |
-| Damaged shots left in the film | 14 | 0 | 0 | 14.3 | Met | Pictures checked by eye on 9 December 2026 |
-| Published videos with subtitles in three languages | 14 | 2 of 2 | 2 | 14.3 | Met | English, Chinese and Spanish; required by the publishing rules since 2 December 2026 |
-| Beak movement matches the sound | 14 | Difference measured in every shot | - | 0.0 | Not evaluated | The beak follows loudness; the difference was never measured |
-| Viewers find the movement natural | 14 | Rated by at least 3 viewers | - | 0.0 | Not evaluated | No viewer has been asked |
-| Render time for one second of the host | 14 | A target must be set first | - | 0.0 | Not evaluated | About 3 minutes; there is no target to compare with |
+| Views for each video | 33 | 100 | 19.0 | 6.3 | Below target | 38 views of 2 videos. The target is the point from which YouTube calls the opening rate more stable |
+| Share of a video that was watched | 33 | 40% | 47.9% | 33.3 | Met | Average percentage viewed, weighted by views and length. An industry guide suggests about 30% for videos of 6 to 9 minutes and more for shorter ones |
+| How often a shown cover was opened | 33 | 3.5% | 5.9% | 33.3 | Met | 240 times shown. The target is the channel's own result of November 2026; YouTube gives 2% to 10% as usual |
 
 Gates, which no score can replace:
 
 - Met: The sample is complete, with voice and charts. 3 shots, 386 frames, 13 seconds.
 - Met: Damaged shots are replaced. 4 shots with a black cup were rendered again.
+- Met: Every shot of the film is complete and undamaged. 31 of 31 shots, checked by eye on 9 December 2026.
+- Met: Every published film has subtitles in three languages. 2 of 2: English, Chinese and Spanish.
 
 | Gap | Cause | Corrective action | Done when | Status |
 |---|---|---|---|---|
+| 19.0 views for each video, below 100 | Only two films are public, and their covers were shown 240 times | Cut one vertical short of under 60 seconds from each film, link it to the full film, and compare after 28 days | The average reaches 100 views | Open |
 | Beak timing was not measured | The method uses loudness only | Compare the beak opening with the sound in each shot | A difference is recorded for every shot | Open |
 | No viewer rating | Only the maker has judged the movement | Ask at least 3 viewers to rate the sample | The ratings and the comments are recorded | Open |
 | Render time has no target | It was never set at the start | Set a target, then try fewer light samples | A test meets the target without visible noise | Open |

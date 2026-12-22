@@ -85,6 +85,14 @@ def metric_status(m):
     return "Met" if met else "Below target"
 
 
+def audience(items):
+    """Views for each video, the share of a video that was watched, and how often a shown cover was opened (both in percent)."""
+    seconds = lambda v: int(v["length"].split(":")[0]) * 60 + int(v["length"].split(":")[1])
+    offered, shown = sum(v["views"] * seconds(v) for v in items), sum(v["shown"] for v in items)
+    return {"yt_views": sum(v["views"] for v in items) / len(items), "yt_watched": sum(v["views"] * seconds(v) * v["watched"] for v in items) / max(offered, 1),
+            "yt_opened": sum(v["shown"] * v["opened"] for v in items) / max(shown, 1)}
+
+
 def weights(card):
     """{metric: weight}, adding up to 100. A waived metric has none; metrics without weights count the same."""
     active = [m for m in card["metrics"] if not m.get("waived")]
@@ -161,6 +169,8 @@ def card_problems(data, card):
         items = card["videos"]["items"]
         if not items or len({v["id"] for v in items}) != len(items) or any(not re.fullmatch(r"[\w-]{11}", v["id"]) or not all(v.get(k) for k in ("date", "length", "title", "title_zh")) for v in items):
             out.append(f"{who}: every published video needs its own YouTube id, a date, a length and a title in both languages")
+        real = audience(items)
+        out += [f"{who}: {m['id']} is {m['value']} but the YouTube records of its videos give {real[m['id']]:.1f}" for m in card["metrics"] if m["id"] in real and m["value"] != round(real[m["id"]], 1)]
     fixed = {a["metric"] for a in card["actions"]}
     out += [f"{who}: {m['id']} missed its target and needs a corrective action" for m in card["metrics"] if metric_status(m) in ("Below target", "Not evaluated", "Unverified") and m["id"] not in fixed]
     return out
@@ -253,7 +263,7 @@ def markdown(data, card, heading="##"):
 
 def published_videos(card):
     v = card.get("videos")
-    return ["## Published on YouTube", "", v["text"].replace(" shown above", ""), ""] + [f"- [{x['title']}]({YOUTUBE}{x['id']}) ({x['length']}, {x['date']})" for x in v["items"]] + [""] if v else []
+    return ["## Published on YouTube", "", v["text"].replace(" shown above", ""), "", f"YouTube Studio records up to {v['asof']}:", ""] + [f"- [{x['title']}]({YOUTUBE}{x['id']}) ({x['length']}, {x['date']}): {x['views']} views, {x['watched']}% watched, cover opened {x['opened']}% of the time" for x in v["items"]] + [""] if v else []
 
 
 def section(data, card):
