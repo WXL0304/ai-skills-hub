@@ -114,5 +114,58 @@
       "approval": 0,
       "official": 1
     }
+  },
+  {
+    "id": "wf-animated-explainer-video",
+    "date": "2026-12-22",
+    "version": "1.0",
+    "performance": 85,
+    "delivery": 92,
+    "line": 75,
+    "status": "On track",
+    "values": {
+      "videos": 4,
+      "layout": 0,
+      "languages": 2,
+      "formats": 3,
+      "subtitles": 13,
+      "cost": 0,
+      "facts": null
+    }
+  },
+  {
+    "id": "wf-3d-host-explainer-video",
+    "date": "2026-12-22",
+    "version": "1.0",
+    "performance": 57,
+    "delivery": 76,
+    "line": 75,
+    "status": "Attention",
+    "values": {
+      "frames": 386,
+      "shots": 31,
+      "damage": 0,
+      "subtitles": 2,
+      "mouth": null,
+      "natural": null,
+      "time": null
+    }
+  },
+  {
+    "id": "wf-3d-character-creation",
+    "date": "2026-12-22",
+    "version": "1.0",
+    "performance": 33,
+    "delivery": 75,
+    "line": 75,
+    "status": "Attention",
+    "values": {
+      "views": 24,
+      "speaks": 1,
+      "faults": 2,
+      "likeness": null,
+      "model": null,
+      "faces": null
+    }
   }
 ]

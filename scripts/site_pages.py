@@ -465,6 +465,16 @@ def scorecard(p, d, ident):
             f'<p><a href="{p.url("projects/")}#self-check">{p.t("How projects are evaluated", "评估方法说明")}</a>{p.t(". Next evaluation: ", "。下次评估：")}{c["next"]}</p></section>')
 
 
+def published_videos(p, d, w):
+    """The project's own videos on YouTube: plain links, so nothing loads from outside this site."""
+    v = (result(d, w["id"])[0] or {}).get("videos")
+    if not v:
+        return ""
+    rows = [(p.out(sc.YOUTUBE + x["id"], p.v(x, "title"), f"video/{slug(w)}"), x["length"], f'<span class="nowrap">{x["date"]}</span>') for x in v["items"]]
+    return (f'<section id="videos"><h2>{p.t("Published on YouTube", "已在 YouTube 发布")}</h2><p>{p.v(v, "text")}</p>'
+            f'{grid(p, p.t("Published on YouTube", "已在 YouTube 发布"), (p.t("Video", "视频"), p.t("Length", "时长"), p.t("Date", "发布日期")), rows, " words")}</section>')
+
+
 def projects_page(p, d):
     ids, caps, by = capability_ids(d), d["site"].get("capabilities", []), {a["id"]: a for a in d["skills"] + d["workflows"]}
 
@@ -633,6 +643,9 @@ def project_page(p, d, w):
         buttons += p.out(pr["demo"], p.t("Open the demo", "打开演示"), f"demo/{name}", "button")
     if pr.get("repo"):
         buttons += p.out(pr["repo"], p.t("View on GitHub", "在 GitHub 查看"), f"github/{name}", "button quiet")
+    videos = published_videos(p, d, w)
+    if videos:
+        buttons += f'<a class="button{" quiet" if buttons else ""}" href="#videos">{p.t("Watch on YouTube", "在 YouTube 观看")}</a>'
     if buttons:
         buttons = f'<p class="actions">{buttons}</p>'
     if pr.get("demo"):
@@ -659,6 +672,9 @@ def project_page(p, d, w):
              (p.t("Next steps", "后续改进"), bullets(p.raw(pr, "future")))]
     hero = clip(p, {**media[0], "src": media[0]["clip"], "src_zh": ""}) if media and media[0].get("clip") else picture(p, media[0], True, "") if media else ""
     contents, body = story(p, pr, name) if pr.get("story") else ("", "".join(f"<section><h2>{a}</h2>{b}</section>" for a, b in parts if b))
+    if videos:   # right after the first section, and second in the contents list
+        body = body.replace("</section>", "</section>" + videos, 1)
+        contents = contents.replace("</li>", f'</li><li><a href="#videos">{p.t("Published on YouTube", "已在 YouTube 发布")}</a></li>', 1)
     if name in STUDIO:
         top = studio_hero(p, w, buttons)
     else:

@@ -19,6 +19,7 @@ from common import DATA, REPO, dumps, load, save_if_changed, sha, utf8_stdout
 
 AREAS = {"Documentation": 15, "Reproducibility": 20, "Testing": 20, "Business value": 20, "Security": 15, "Maintainability": 10}
 AREAS_ZH = {"Documentation": "文档完整性", "Reproducibility": "可复现性", "Testing": "测试", "Business value": "业务价值", "Security": "安全", "Maintainability": "可维护性"}
+YOUTUBE = "https://youtu.be/"
 START, END = "<!-- self-check:start -->", "<!-- self-check:end -->"
 SITE = "https://wxl0304.github.io/"
 HISTORY = DATA / "scorecard_history.json"
@@ -156,6 +157,10 @@ def card_problems(data, card):
             if not all(x.get(k + z) for k in ("why", "fix", "done") for z in ("", "_zh"))]
     if not all(card.get(k) for k in ("goal", "rule", "gates", "evaluated", "next")):
         out.append(f"{who}: needs a goal, the origin of its rules, gates and evaluation dates")
+    if "videos" in card:
+        items = card["videos"]["items"]
+        if not items or len({v["id"] for v in items}) != len(items) or any(not re.fullmatch(r"[\w-]{11}", v["id"]) or not all(v.get(k) for k in ("date", "length", "title", "title_zh")) for v in items):
+            out.append(f"{who}: every published video needs its own YouTube id, a date, a length and a title in both languages")
     fixed = {a["metric"] for a in card["actions"]}
     out += [f"{who}: {m['id']} missed its target and needs a corrective action" for m in card["metrics"] if metric_status(m) in ("Below target", "Not evaluated", "Unverified") and m["id"] not in fixed]
     return out
@@ -246,8 +251,13 @@ def markdown(data, card, heading="##"):
     return "\n".join(out)
 
 
+def published_videos(card):
+    v = card.get("videos")
+    return ["## Published on YouTube", "", v["text"].replace(" shown above", ""), ""] + [f"- [{x['title']}]({YOUTUBE}{x['id']}) ({x['length']}, {x['date']})" for x in v["items"]] + [""] if v else []
+
+
 def section(data, card):
-    return "\n".join([START, markdown(data, card), "", f"[How projects are evaluated]({SITE}projects/#self-check)", END])
+    return "\n".join([START, *published_videos(card), markdown(data, card), "", f"[How projects are evaluated]({SITE}projects/#self-check)", END])
 
 
 def register(data):

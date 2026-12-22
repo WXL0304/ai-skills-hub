@@ -19,6 +19,8 @@ A project's own rules come first. Where they set weights, those weights are used
 - **Performance:** the weight of each measure times the share of its target that was reached. The total is never rounded up.
 - **Delivery:** documentation 15, reproducibility 20, testing 20, business value 20, security 15, maintainability 10. Business value gives up to 12 points for real use and a finished result, 4 for a measured benefit and 4 for feedback from other people.
 
+A result that is already public, such as a video on YouTube, is listed under `videos` with its link, so the score can be checked against it. Look for published results before scoring business value.
+
 Every area states the reason for its score, also when it is full. Every lost point states the cause, the improvement and how to tell that it is done.
 
 ## Pass line

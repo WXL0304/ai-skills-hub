@@ -350,6 +350,12 @@ class ProjectEvaluation(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "a deduction needs"):
             self.result()
 
+    def test_a_published_video_needs_a_link_and_reaches_the_readme(self):
+        card = next(c for c in self.data["projects"] if "videos" in c)
+        self.assertIn(scorecards.YOUTUBE + card["videos"]["items"][0]["id"], scorecards.section(self.data, card))
+        card["videos"]["items"][0]["id"] = "https://example.com"
+        self.assertIn("YouTube id", "; ".join(scorecards.card_problems(self.data, card)))
+
     def test_section_is_replaced_not_repeated(self):
         once = scorecards.place("# X\n\n## Limits\n\n- a\n", f"{scorecards.START}\nold\n{scorecards.END}")
         twice = scorecards.place(once, f"{scorecards.START}\nnew\n{scorecards.END}")

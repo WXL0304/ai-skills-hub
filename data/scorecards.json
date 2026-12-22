@@ -845,17 +845,8 @@
       "raise": [],
       "missed": {},
       "business": {
-        "points": 9,
+        "points": 12,
         "lost": [
-          {
-            "points": 3,
-            "why": "No published topic is recorded for this workflow",
-            "why_zh": "没有用这套流程发布主题的记录",
-            "fix": "Choose one topic, give every fact a source, and publish the finished video in both languages.",
-            "fix_zh": "选定一个主题，为每条事实附上来源，发布中英文成片。",
-            "done": "A public link to the video and its source list",
-            "done_zh": "有公开视频链接和来源清单"
-          },
           {
             "points": 4,
             "why": "The time saved was not measured",
@@ -867,8 +858,8 @@
           },
           {
             "points": 4,
-            "why": "No feedback from viewers has been collected",
-            "why_zh": "没有收集观众反馈",
+            "why": "No viewer opinion on these videos is recorded",
+            "why_zh": "没有记录观众对这些视频的意见",
             "fix": "Show the video to at least 5 people. Ask each to repeat the main point and name one unclear scene.",
             "fix_zh": "请至少 5 人观看，让他们复述要点，并指出一个不清楚的画面。",
             "done": "The answers and the changes made are recorded",
@@ -888,8 +879,8 @@
       ],
       "goal": "Turn one storyboard into correct videos in every planned language and format, without paid tools.",
       "goal_zh": "用一份分镜生成各语言、各画幅的正确视频，不用付费工具。",
-      "rule": "Taken from the project's brief and its built-in quality check. The brief sets no weights, so every measure counts the same.",
-      "rule_zh": "来自项目需求和内置质量检查。原需求没有规定权重，因此各指标同等计分。",
+      "rule": "Taken from the project's brief, its built-in quality check and the publishing rules for its videos. They set no weights, so every measure counts the same.",
+      "rule_zh": "来自项目需求、内置质量检查和视频发布标准。原规定没有权重，因此各指标同等计分。",
       "metrics": [
         {
           "id": "videos",
@@ -948,6 +939,20 @@
           "evidence_zh": "2026 年 12 月 1 日测试片"
         },
         {
+          "id": "subtitles",
+          "text": "Published videos with subtitles in three languages",
+          "text_zh": "配有三种语言字幕的已发布视频",
+          "target": "13 of 13",
+          "target_zh": "13 / 13",
+          "actual": "13",
+          "actual_zh": "13",
+          "better": "up",
+          "full": 13,
+          "value": 13,
+          "evidence": "English, Chinese and Spanish; required by the publishing rules since 2 December 2026",
+          "evidence_zh": "英文、中文和西班牙语；2026 年 12 月 2 日起的发布标准要求"
+        },
+        {
           "id": "cost",
           "text": "Paid services called",
           "text_zh": "调用的付费服务",
@@ -972,8 +977,8 @@
           "better": "up",
           "full": null,
           "value": null,
-          "evidence": "No count was kept during the tests",
-          "evidence_zh": "测试时没有记录核对数量"
+          "evidence": "Sources were checked while writing, but the checked statements were not counted",
+          "evidence_zh": "写稿时核对过来源，但没有统计核对了多少条陈述"
         }
       ],
       "gates": [
@@ -1023,8 +1028,8 @@
           "text_zh": "2026 年 12 月 22 日 5 项自动测试全部通过，会生成所有版本，并确认能发现四类故意植入的错误。主版本每次修改后，GitHub 都会自动运行。"
         },
         "Business value": {
-          "text": "It renders finished videos in English and Chinese, and the public demo works. No published topic is recorded for it, so it earns 9 of the 12 points for use and result. Benefit and feedback have not been recorded.",
-          "text_zh": "能渲染完整的中英文视频，公开演示也能运行。但没有用于已发布主题的记录，因此“使用和成果”的 12 分得 9 分。好处和反馈都没有记录。"
+          "text": "13 videos made with the 2D method are public on YouTube, the first on 18 November and the latest on 17 December 2026. That earns the full 12 points for use and result. The time saved and the opinion of viewers have not been recorded.",
+          "text_zh": "用 2D 方法制作的 13 支视频已在 YouTube 公开，第一支发布于 2026 年 11 月 18 日，最近一支发布于 12 月 17 日，因此“使用和成果”得满 12 分。节省的时间和观众意见都没有记录。"
         },
         "Security": {
           "text": "The privacy check of 22 December 2026 found nothing. The finished pages load no outside files, and text is made safe before it is shown. The license and the automatic tests' read-only access are stated.",
@@ -1034,6 +1039,103 @@
           "text": "Version 1.0.0 is released with a changelog. The contributing notes say which tests to run, and generated files stay out of the repository except for the chosen sample.",
           "text_zh": "已发布 1.0.0 正式版本并附更新日志。贡献说明写明要运行哪些测试；除选定的示例外，生成的文件不进入仓库。"
         }
+      },
+      "videos": {
+        "text": "These 13 videos are public on YouTube. They use the 2D method: a written script, a computer voice and flat pictures that move. Each one has its own scene files, so they do not come from the single-storyboard tool shown above.",
+        "text_zh": "这 13 支视频已在 YouTube 公开，用的是 2D 方法：先写脚本，再加电脑配音和会动的平面画面。每支都有自己的场景文件，不是由上面的“一份分镜”工具生成。",
+        "items": [
+          {
+            "id": "Y8dny1hTnD0",
+            "date": "2026-12-17",
+            "length": "3:30",
+            "title": "Blue carbon: why mangrove credits cost more",
+            "title_zh": "蓝碳：红树林碳信用为什么更贵"
+          },
+          {
+            "id": "4vkdjvkf3wg",
+            "date": "2026-11-26",
+            "length": "3:57",
+            "title": "Biochar: the fire that stores carbon",
+            "title_zh": "生物炭：把碳存起来的火"
+          },
+          {
+            "id": "9m_-ToDUrvM",
+            "date": "2026-11-26",
+            "length": "0:43",
+            "title": "Biochar in short, for phones",
+            "title_zh": "生物炭短片，手机竖屏"
+          },
+          {
+            "id": "vCN1N9F1X7w",
+            "date": "2026-11-26",
+            "length": "0:36",
+            "title": "Introduction to the series",
+            "title_zh": "系列介绍"
+          },
+          {
+            "id": "9Ylm649nnsg",
+            "date": "2026-11-25",
+            "length": "3:54",
+            "title": "The gas that leaks from closed coal mines",
+            "title_zh": "关闭煤矿泄漏的气体"
+          },
+          {
+            "id": "UP_TN3bm6T0",
+            "date": "2026-11-25",
+            "length": "4:00",
+            "title": "Rice methane: how farmers cut emissions",
+            "title_zh": "水稻甲烷：农民怎样减排"
+          },
+          {
+            "id": "S5G1y99rnPs",
+            "date": "2026-11-24",
+            "length": "3:16",
+            "title": "Reforestation: from coal mine to forest",
+            "title_zh": "造林：从煤矿到森林"
+          },
+          {
+            "id": "7toDc5vO0iE",
+            "date": "2026-11-23",
+            "length": "3:07",
+            "title": "REDD+: paying to keep rainforests",
+            "title_zh": "REDD+：为保住雨林付费"
+          },
+          {
+            "id": "4UOlJzviggU",
+            "date": "2026-11-21",
+            "length": "3:05",
+            "title": "Small hydropower and carbon credits",
+            "title_zh": "小水电与碳信用"
+          },
+          {
+            "id": "hkopAF2pPps",
+            "date": "2026-11-21",
+            "length": "3:34",
+            "title": "Clean cookstoves and carbon credits",
+            "title_zh": "清洁炉灶与碳信用"
+          },
+          {
+            "id": "rCmOOwy8jSA",
+            "date": "2026-11-20",
+            "length": "3:55",
+            "title": "Coal mine methane",
+            "title_zh": "煤矿甲烷"
+          },
+          {
+            "id": "5_TCqVAbdCk",
+            "date": "2026-11-19",
+            "length": "3:44",
+            "title": "Can rock dust remove carbon?",
+            "title_zh": "岩石粉末能去除碳吗？"
+          },
+          {
+            "id": "9CJYMe7TnIQ",
+            "date": "2026-11-18",
+            "length": "2:17",
+            "title": "What is a carbon market?",
+            "title_zh": "什么是碳市场？"
+          }
+        ]
       }
     },
     {
@@ -1077,17 +1179,8 @@
         }
       },
       "business": {
-        "points": 10,
+        "points": 13,
         "lost": [
-          {
-            "points": 2,
-            "why": "Only a 13-second sample can be seen here",
-            "why_zh": "本页只能看到 13 秒样片",
-            "fix": "Make a complete film of 1 to 2 minutes from public facts and place it on this page.",
-            "fix_zh": "用公开资料制作一部 1 至 2 分钟的完整影片，放在本页。",
-            "done": "The film plays on this page with subtitles and sources",
-            "done_zh": "影片可在本页播放，附字幕和来源"
-          },
           {
             "points": 4,
             "why": "The work saved by reusing the studio was not recorded",
@@ -1098,9 +1191,9 @@
             "done_zh": "能对比第一部和下一部影片的工时"
           },
           {
-            "points": 4,
-            "why": "No feedback from viewers has been collected",
-            "why_zh": "没有收集观众反馈",
+            "points": 3,
+            "why": "Only one viewer's comment has been used",
+            "why_zh": "只采用过一位观众的意见",
             "fix": "Ask at least 5 viewers to compare the host with a version that shows charts only, for clarity and interest.",
             "fix_zh": "请至少 5 位观众对比有主持人和只有图表的版本，评价是否清楚、是否有吸引力。",
             "done": "The ratings and comments are on this page",
@@ -1111,8 +1204,8 @@
       "improve": [],
       "goal": "Finish an explainer film with a 3D host who speaks naturally beside correct charts.",
       "goal_zh": "完成由 3D 主持人讲解的科普影片，讲话自然，图表正确。",
-      "rule": "Taken from the project's render records. They set no weights, so every measure counts the same.",
-      "rule_zh": "来自项目的渲染记录。原记录没有规定权重，因此各指标同等计分。",
+      "rule": "Taken from the project's render records and the publishing rules for its videos. They set no weights, so every measure counts the same.",
+      "rule_zh": "来自项目的渲染记录和视频发布标准。原规定没有权重，因此各指标同等计分。",
       "metrics": [
         {
           "id": "frames",
@@ -1139,8 +1232,8 @@
           "better": "up",
           "full": 31,
           "value": 31,
-          "evidence": "Film of 5 minutes 46 seconds, finished 9 December 2026",
-          "evidence_zh": "5 分 46 秒影片，2026 年 12 月 9 日完成"
+          "evidence": "Film of 5 minutes 46 seconds, published on YouTube on 9 December 2026",
+          "evidence_zh": "5 分 46 秒影片，2026 年 12 月 9 日在 YouTube 发布"
         },
         {
           "id": "damage",
@@ -1155,6 +1248,20 @@
           "value": 0,
           "evidence": "Pictures checked by eye on 9 December 2026",
           "evidence_zh": "2026 年 12 月 9 日抽帧目视检查"
+        },
+        {
+          "id": "subtitles",
+          "text": "Published videos with subtitles in three languages",
+          "text_zh": "配有三种语言字幕的已发布视频",
+          "target": "2 of 2",
+          "target_zh": "2 / 2",
+          "actual": "2",
+          "actual_zh": "2",
+          "better": "up",
+          "full": 2,
+          "value": 2,
+          "evidence": "English, Chinese and Spanish; required by the publishing rules since 2 December 2026",
+          "evidence_zh": "英文、中文和西班牙语；2026 年 12 月 2 日起的发布标准要求"
         },
         {
           "id": "mouth",
@@ -1270,8 +1377,8 @@
           "text_zh": "测试渲染有日期、帧数和用时，计划的 3 个镜头全部完成。但损坏的画面只能靠人眼发现：曾有 4 个镜头的杯子变黑后才被看到。"
         },
         "Business value": {
-          "text": "A film of 5 minutes 46 seconds was finished with this host and studio. Only a 13-second sample can be seen on this page, so it earns 10 of the 12 points for use and result. Benefit and feedback have not been recorded.",
-          "text_zh": "用这套主持人和演播室完成了一部 5 分 46 秒的影片。但本页只能看到 13 秒样片，因此“使用和成果”的 12 分得 10 分。好处和反馈都没有记录。"
+          "text": "Two complete films with this host are public on YouTube, published on 4 and 9 December 2026. That earns the full 12 points for use and result. One viewer pointed out an unclear figure and a correction was published, which earns 1 of the 4 points for feedback. The work saved has not been measured.",
+          "text_zh": "由这位主持人讲解的两部完整影片已在 YouTube 公开，分别发布于 2026 年 12 月 4 日和 9 日，因此“使用和成果”得满 12 分。一位观众指出一处数字说得不清楚，已公开更正，因此反馈的 4 分得 1 分。节省的工作还没有测量。"
         },
         "Security": {
           "text": "The privacy check of 22 December 2026 found nothing on this page. The rights are stated, and the voice, host and film are all made on a local computer.",
@@ -1281,6 +1388,26 @@
           "text": "The host and studio were built once and used again, and the next steps are listed. There is no changelog or version number, so an older look cannot be traced or restored with certainty.",
           "text_zh": "主持人和演播室做好后可以重复使用，后续步骤也已列出。但没有更新日志和版本号，无法确定某个旧版本的样子或可靠地恢复它。"
         }
+      },
+      "videos": {
+        "text": "Both films are public on YouTube, with the owl as host and subtitles in three languages.",
+        "text_zh": "两部影片都已在 YouTube 公开，由猫头鹰主持，配三种语言的字幕。",
+        "items": [
+          {
+            "id": "h3E_JB4Gw8Q",
+            "date": "2026-12-09",
+            "length": "5:46",
+            "title": "Direct air capture: a very late carbon vacuum",
+            "title_zh": "直接空气捕集：迟到的吸碳工厂"
+          },
+          {
+            "id": "LBnNlxs_KDU",
+            "date": "2026-12-04",
+            "length": "6:03",
+            "title": "Airlines need 200 million carbon credits",
+            "title_zh": "航空公司需要 2 亿碳信用"
+          }
+        ]
       }
     },
     {
@@ -1324,17 +1451,8 @@
         }
       },
       "business": {
-        "points": 10,
+        "points": 12,
         "lost": [
-          {
-            "points": 2,
-            "why": "The owl has been used in only one kind of product",
-            "why_zh": "猫头鹰只用于一类产品",
-            "fix": "Use the same model for a second product, such as a cover or a sticker set.",
-            "fix_zh": "把同一个模型用于第二类产品，例如封面或一套贴纸。",
-            "done": "The second product is shown on this page",
-            "done_zh": "本页展示第二类产品"
-          },
           {
             "points": 4,
             "why": "The benefit over drawing each picture was not measured",
@@ -1529,8 +1647,8 @@
           "text_zh": "渲染有日期和用时（4 分 14 秒），计划的 24 个角度全部完成。但 16 个表情只靠人眼检查，以后修改时可能弄坏某个表情而没有发现。"
         },
         "Business value": {
-          "text": "The owl is the host of the 3D explainer videos, so it is in real use. It has been used in only one kind of product, so it earns 10 of the 12 points for use and result. Benefit and feedback have not been recorded.",
-          "text_zh": "这只猫头鹰是 3D 科普视频的主持人，已实际使用。但只用于一类产品，因此“使用和成果”的 12 分得 10 分。好处和反馈都没有记录。"
+          "text": "The owl hosts two films that are public on YouTube and appears on their covers. That earns the full 12 points for use and result. The benefit over drawing each picture and the opinion of other people have not been recorded.",
+          "text_zh": "这只猫头鹰主持的两部影片已在 YouTube 公开，封面也使用了它，因此“使用和成果”得满 12 分。它比逐张绘制好多少、其他人的意见，都还没有记录。"
         },
         "Security": {
           "text": "The privacy check of 22 December 2026 found nothing on this page. The rights are stated, and both the concept pictures and the model were made on a local computer.",
@@ -1540,6 +1658,26 @@
           "text": "The character was built once and is used again, and the next steps are listed. There is no changelog or version number, although the eyes were already replaced once.",
           "text_zh": "角色建好后可以重复使用，后续步骤也已列出。但没有更新日志和版本号，而眼睛其实已经换过一版。"
         }
+      },
+      "videos": {
+        "text": "The owl hosts both of these public films and also appears on their covers.",
+        "text_zh": "这两部公开影片都由猫头鹰主持，封面上也有它。",
+        "items": [
+          {
+            "id": "h3E_JB4Gw8Q",
+            "date": "2026-12-09",
+            "length": "5:46",
+            "title": "Direct air capture: a very late carbon vacuum",
+            "title_zh": "直接空气捕集：迟到的吸碳工厂"
+          },
+          {
+            "id": "LBnNlxs_KDU",
+            "date": "2026-12-04",
+            "length": "6:03",
+            "title": "Airlines need 200 million carbon credits",
+            "title_zh": "航空公司需要 2 亿碳信用"
+          }
+        ]
       }
     },
     {
@@ -2121,7 +2259,7 @@
       "change": "First version",
       "change_zh": "第一版",
       "approved": null,
-      "rules": "69efc09930e9"
+      "rules": "7d032340afec"
     }
   ],
   "business_rule": {

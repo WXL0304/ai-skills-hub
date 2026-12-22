@@ -6,9 +6,9 @@ Written by `scripts/scorecards.py` from `data/scorecards.json`. See the [evaluat
 |---|---|---:|---:|---:|---:|---|
 | Activity book production | On track | 90 | 92 | 90 | 4 | 2027-01-22 |
 | Local meeting copilot | Attention | 78 | 91 | 85 | 9 | 2027-01-22 |
-| 2D animated explainer video | On track | 83 | 89 | 75 | 4 | 2027-01-22 |
-| 3D host explainer video | Attention | 50 | 73 | 75 | 10 | 2027-01-22 |
-| 3D character creation | Attention | 33 | 73 | 75 | 11 | 2027-01-22 |
+| 2D animated explainer video | On track | 85 | 92 | 75 | 3 | 2027-01-22 |
+| 3D host explainer video | Attention | 57 | 76 | 75 | 9 | 2027-01-22 |
+| 3D character creation | Attention | 33 | 75 | 75 | 10 | 2027-01-22 |
 | Carbon Intelligence | Attention | 99 | 66 | 85 | 10 | 2027-01-22 |
 | Skills hub maintenance | Attention | 84 | 92 | 85 | 3 | 2027-01-22 |
 | AI project manager | Not started | - | - | 80 | - | - |
@@ -115,20 +115,21 @@ Where points were lost, and how to win them back:
 
 ### Project evaluation
 
-**On track. Performance 83, delivery 89, pass line 75** (each out of 100, evaluated 2026-12-22, next 2027-01-22).
+**On track. Performance 85, delivery 92, pass line 75** (each out of 100, evaluated 2026-12-22, next 2027-01-22).
 
 Goal: Turn one storyboard into correct videos in every planned language and format, without paid tools.
 
-Taken from the project's brief and its built-in quality check. The brief sets no weights, so every measure counts the same.
+Taken from the project's brief, its built-in quality check and the publishing rules for its videos. They set no weights, so every measure counts the same.
 
 | Measure | Weight | Target | Measured | Points | Result | Evidence |
 |---|---:|---|---|---:|---|---|
-| Videos completed from one storyboard | 17 | 4 | 4 | 16.7 | Met | Test render, 16 December 2026 |
-| Layout warnings | 17 | 0 | 0 | 16.7 | Met | Automatic report of the same render |
-| Languages rendered | 17 | 2 (English and Chinese) | 2 | 16.7 | Met | Test film, 1 December 2026 |
-| Screen formats rendered | 17 | 3 (wide, vertical and square) | 3 | 16.7 | Met | Test film, 1 December 2026 |
-| Paid services called | 17 | 0 | 0 | 16.7 | Met | All tools run on the local computer |
-| Statements checked against a source | 17 | 100% | - | 0.0 | Not evaluated | No count was kept during the tests |
+| Videos completed from one storyboard | 14 | 4 | 4 | 14.3 | Met | Test render, 16 December 2026 |
+| Layout warnings | 14 | 0 | 0 | 14.3 | Met | Automatic report of the same render |
+| Languages rendered | 14 | 2 (English and Chinese) | 2 | 14.3 | Met | Test film, 1 December 2026 |
+| Screen formats rendered | 14 | 3 (wide, vertical and square) | 3 | 14.3 | Met | Test film, 1 December 2026 |
+| Published videos with subtitles in three languages | 14 | 13 of 13 | 13 | 14.3 | Met | English, Chinese and Spanish; required by the publishing rules since 2 December 2026 |
+| Paid services called | 14 | 0 | 0 | 14.3 | Met | All tools run on the local computer |
+| Statements checked against a source | 14 | 100% | - | 0.0 | Not evaluated | Sources were checked while writing, but the checked statements were not counted |
 
 Gates, which no score can replace:
 
@@ -139,14 +140,14 @@ Gates, which no score can replace:
 |---|---|---|---|---|
 | Accuracy of the statements was not measured | The storyboard has no field for a source | Add a source to every factual line and count them in the check | The report shows 100% of factual lines with a source | Open |
 
-Delivery, 89 of 100:
+Delivery, 92 of 100:
 
 | Area | Score | Reason |
 |---|---:|---|
 | Documentation | 15/15 | The README gives the commands, explains how one storyboard becomes four pages, links to a finished sample, and states that the public version has no sound or MP4 export. |
 | Reproducibility | 20/20 | It needs only Python 3.10. The storyboard and its finished output are both included, and a test confirms that they still match. |
 | Testing | 20/20 | 5 of 5 automated tests passed on 22 December 2026. They build every version and confirm that four kinds of planted error are found. GitHub runs them after every change to the main version. |
-| Business value | 9/20 | It renders finished videos in English and Chinese, and the public demo works. No published topic is recorded for it, so it earns 9 of the 12 points for use and result. Benefit and feedback have not been recorded. |
+| Business value | 12/20 | 13 videos made with the 2D method are public on YouTube, the first on 18 November and the latest on 17 December 2026. That earns the full 12 points for use and result. The time saved and the opinion of viewers have not been recorded. |
 | Security | 15/15 | The privacy check of 22 December 2026 found nothing. The finished pages load no outside files, and text is made safe before it is shown. The license and the automatic tests' read-only access are stated. |
 | Maintainability | 10/10 | Version 1.0.0 is released with a changelog. The contributing notes say which tests to run, and generated files stay out of the repository except for the chosen sample. |
 
@@ -155,27 +156,27 @@ Where points were lost, and how to win them back:
 | Area | Points | Why | Improvement | Done when |
 |---|---:|---|---|---|
 | Business value | -4 | The time saved was not measured | Change one sentence in all four versions, once with this workflow and once in a normal video editor. Time both. | Both times are on this page |
-| Business value | -4 | No feedback from viewers has been collected | Show the video to at least 5 people. Ask each to repeat the main point and name one unclear scene. | The answers and the changes made are recorded |
-| Business value | -3 | No published topic is recorded for this workflow | Choose one topic, give every fact a source, and publish the finished video in both languages. | A public link to the video and its source list |
+| Business value | -4 | No viewer opinion on these videos is recorded | Show the video to at least 5 people. Ask each to repeat the main point and name one unclear scene. | The answers and the changes made are recorded |
 
 ## 3D host explainer video
 
 ### Project evaluation
 
-**Attention. Performance 50, delivery 73, pass line 75** (each out of 100, evaluated 2026-12-22, next 2027-01-22).
+**Attention. Performance 57, delivery 76, pass line 75** (each out of 100, evaluated 2026-12-22, next 2027-01-22).
 
 Goal: Finish an explainer film with a 3D host who speaks naturally beside correct charts.
 
-Taken from the project's render records. They set no weights, so every measure counts the same.
+Taken from the project's render records and the publishing rules for its videos. They set no weights, so every measure counts the same.
 
 | Measure | Weight | Target | Measured | Points | Result | Evidence |
 |---|---:|---|---|---:|---|---|
-| Frames of the sample rendered | 17 | 386 | 386 | 16.7 | Met | Render of 16 December 2026 |
-| Shots of a full film completed | 17 | 31 | 31 | 16.7 | Met | Film of 5 minutes 46 seconds, finished 9 December 2026 |
-| Damaged shots left in the film | 17 | 0 | 0 | 16.7 | Met | Pictures checked by eye on 9 December 2026 |
-| Beak movement matches the sound | 17 | Difference measured in every shot | - | 0.0 | Not evaluated | The beak follows loudness; the difference was never measured |
-| Viewers find the movement natural | 17 | Rated by at least 3 viewers | - | 0.0 | Not evaluated | No viewer has been asked |
-| Render time for one second of the host | 17 | A target must be set first | - | 0.0 | Not evaluated | About 3 minutes; there is no target to compare with |
+| Frames of the sample rendered | 14 | 386 | 386 | 14.3 | Met | Render of 16 December 2026 |
+| Shots of a full film completed | 14 | 31 | 31 | 14.3 | Met | Film of 5 minutes 46 seconds, published on YouTube on 9 December 2026 |
+| Damaged shots left in the film | 14 | 0 | 0 | 14.3 | Met | Pictures checked by eye on 9 December 2026 |
+| Published videos with subtitles in three languages | 14 | 2 of 2 | 2 | 14.3 | Met | English, Chinese and Spanish; required by the publishing rules since 2 December 2026 |
+| Beak movement matches the sound | 14 | Difference measured in every shot | - | 0.0 | Not evaluated | The beak follows loudness; the difference was never measured |
+| Viewers find the movement natural | 14 | Rated by at least 3 viewers | - | 0.0 | Not evaluated | No viewer has been asked |
+| Render time for one second of the host | 14 | A target must be set first | - | 0.0 | Not evaluated | About 3 minutes; there is no target to compare with |
 
 Gates, which no score can replace:
 
@@ -188,14 +189,14 @@ Gates, which no score can replace:
 | No viewer rating | Only the maker has judged the movement | Ask at least 3 viewers to rate the sample | The ratings and the comments are recorded | Open |
 | Render time has no target | It was never set at the start | Set a target, then try fewer light samples | A test meets the target without visible noise | Open |
 
-Delivery, 73 of 100:
+Delivery, 76 of 100:
 
 | Area | Score | Reason |
 |---|---:|---|
 | Documentation | 15/15 | This page explains the five production steps, gives a guide to making your own, records three mistakes with their fixes, and lists three limits. |
 | Reproducibility | 15/20 | The tools are listed, and on 16 December 2026 the saved files produced a new 386-frame sample. Other people cannot repeat it, because no script or scene file is public. |
 | Testing | 14/20 | The test render has a date, a frame count and a time, and all 3 planned shots were finished. Damaged frames are found only by eye: a black cup reached 4 shots before it was noticed. |
-| Business value | 10/20 | A film of 5 minutes 46 seconds was finished with this host and studio. Only a 13-second sample can be seen on this page, so it earns 10 of the 12 points for use and result. Benefit and feedback have not been recorded. |
+| Business value | 13/20 | Two complete films with this host are public on YouTube, published on 4 and 9 December 2026. That earns the full 12 points for use and result. One viewer pointed out an unclear figure and a correction was published, which earns 1 of the 4 points for feedback. The work saved has not been measured. |
 | Security | 15/15 | The privacy check of 22 December 2026 found nothing on this page. The rights are stated, and the voice, host and film are all made on a local computer. |
 | Maintainability | 4/10 | The host and studio were built once and used again, and the next steps are listed. There is no changelog or version number, so an older look cannot be traced or restored with certainty. |
 
@@ -206,8 +207,7 @@ Where points were lost, and how to win them back:
 | Reproducibility | -5 | The scripts and scene are private | Publish a small scene with a plain test figure, one line of speech and the render script, without the private host model. | Another person renders the sample by following the README |
 | Testing | -6 | Damaged frames are found only by eye | After each shot, let a script count the frames, look for black or empty pictures and compare the brightness of fixed props with a correct frame. | The script finds a missing frame and a black cup that were planted on purpose |
 | Business value | -4 | The work saved by reusing the studio was not recorded | For the next film, log the hours for the script, performance, charts and checking apart from the render time. | Hours for the first and the next film can be compared |
-| Business value | -4 | No feedback from viewers has been collected | Ask at least 5 viewers to compare the host with a version that shows charts only, for clarity and interest. | The ratings and comments are on this page |
-| Business value | -2 | Only a 13-second sample can be seen here | Make a complete film of 1 to 2 minutes from public facts and place it on this page. | The film plays on this page with subtitles and sources |
+| Business value | -3 | Only one viewer's comment has been used | Ask at least 5 viewers to compare the host with a version that shows charts only, for clarity and interest. | The ratings and comments are on this page |
 | Maintainability | -3 | Changes are not recorded in one place | Start a changelog. For each change to the host and studio, write the date, what changed and why, beginning with the changes already known. | Every later change has a dated entry |
 | Maintainability | -3 | The studio and host have no version number | Name the current files version 1.0, keep an unchanged copy, and write the version used beside each film. | An old shot can be rendered again with the version it used |
 
@@ -215,7 +215,7 @@ Where points were lost, and how to win them back:
 
 ### Project evaluation
 
-**Attention. Performance 33, delivery 73, pass line 75** (each out of 100, evaluated 2026-12-22, next 2027-01-22).
+**Attention. Performance 33, delivery 75, pass line 75** (each out of 100, evaluated 2026-12-22, next 2027-01-22).
 
 Goal: Build one 3D character that looks the same from every side and can be used in every video.
 
@@ -242,14 +242,14 @@ Gates, which no score can replace:
 | Model structure was not inspected | The work was judged by pictures only | Run Blender's mesh checks | The report shows no broken or overlapping surface | Open |
 | No record for all 16 expressions | There is no automatic render check | Add a script that renders every expression | 16 of 16 pictures are checked | Open |
 
-Delivery, 73 of 100:
+Delivery, 75 of 100:
 
 | Area | Score | Reason |
 |---|---:|---|
 | Documentation | 15/15 | This page explains the six production steps, gives a guide to making your own, records three mistakes with their fixes, and lists three limits. |
 | Reproducibility | 15/20 | The tools are listed, and on 16 December 2026 the saved model script produced all 24 views again. Other people cannot repeat it, because the script is not public. |
 | Testing | 14/20 | The render has a date and a time, 4 minutes 14 seconds, and all 24 planned views were finished. The 16 expressions are checked only by eye, so a later change could break one unnoticed. |
-| Business value | 10/20 | The owl is the host of the 3D explainer videos, so it is in real use. It has been used in only one kind of product, so it earns 10 of the 12 points for use and result. Benefit and feedback have not been recorded. |
+| Business value | 12/20 | The owl hosts two films that are public on YouTube and appears on their covers. That earns the full 12 points for use and result. The benefit over drawing each picture and the opinion of other people have not been recorded. |
 | Security | 15/15 | The privacy check of 22 December 2026 found nothing on this page. The rights are stated, and both the concept pictures and the model were made on a local computer. |
 | Maintainability | 4/10 | The character was built once and is used again, and the next steps are listed. There is no changelog or version number, although the eyes were already replaced once. |
 
@@ -261,7 +261,6 @@ Where points were lost, and how to win them back:
 | Testing | -6 | The expressions are checked only by eye | Write a script that renders all 16 expressions from the same camera and marks any picture that differs from the approved one. | 16 of 16 pictures are compared, and a change made on purpose is found |
 | Business value | -4 | The benefit over drawing each picture was not measured | Make the same 5 poses with the model and with an AI picture tool. Compare the time and count the changed features. | The time and the count for both methods are on this page |
 | Business value | -4 | No opinion from other people has been collected | Show 5 people the happy, sad and surprised faces without labels and ask which feeling they see. | The share of correct answers is recorded, and unclear faces are redrawn |
-| Business value | -2 | The owl has been used in only one kind of product | Use the same model for a second product, such as a cover or a sticker set. | The second product is shown on this page |
 | Maintainability | -3 | Changes are not recorded in one place | Start a changelog. For each change to the character, write the date, what changed and why, beginning with the changes already known. | Every later change has a dated entry |
 | Maintainability | -3 | The versions of the character are not numbered | Number the glass-eye owl 1.0 and the drawn-eye owl 2.0, and keep an unchanged copy of each. | Every new picture names the version it used |
 
