@@ -91,6 +91,8 @@ await on({}, "", async (p) => {
 await on({ reduced: true }, "", async (p) => ok(await p.eval("parseFloat(getComputedStyle(document.querySelector('.shot img')).transitionDuration) === 0"), "reduced motion stops the picture effect"));
 // XL-01, the robot guide in the corner: cube first, unfolds and greets, answers from the site, folds up when left alone.
 const robotReady = "new Promise((r) => { const t = setInterval(() => { if (window.__xl01 || document.querySelector('.xl01')?.dataset.state === 'still') { clearInterval(t); r(true); } }, 50); setTimeout(() => r(false), 15000); })";
+// Without a GPU the robot is drawn in software and its moves take longer, so wait for the state itself, with a limit.
+const robotState = async (p, want, ms = 25000) => { for (const end = Date.now() + ms; Date.now() < end; await sleep(100)) if (await p.eval("__xl01.state") === want) return true; return false; };
 await on({}, "zh/?xl01idle=4", async (p) => {
   ok(await p.eval(robotReady), "XL-01: the 3D robot loads after the page");
   ok(await p.eval("__xl01.state === 'cube' || __xl01.state === 'deploying'"), "XL-01: the first page starts from the cube");
@@ -104,11 +106,10 @@ await on({}, "zh/?xl01idle=4", async (p) => {
   ok(await p.eval("[...document.querySelectorAll('.xl01-msg.bot a')].some((a) => a.getAttribute('href').startsWith('./carbon/'))"), "XL-01: an answer links into the site, in the same language");
   await p.send("Input.dispatchKeyEvent", { type: "keyDown", key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 });
   ok(await p.eval("document.querySelector('.xl01-panel').hidden"), "XL-01: Escape closes the guide");
-  await sleep(4000 + 4500);
-  ok(await p.eval("__xl01.state") === "cube", "XL-01: left alone, it folds back into the cube");
+  ok(await robotState(p, "cube"), "XL-01: left alone, it folds back into the cube");
   ok(await p.eval("sessionStorage.getItem('xl01.state')") === "cube", "XL-01: the cube is remembered for the next page");
-  await p.eval("document.querySelector('.xl01-pet').click()"); await sleep(3600);
-  ok(await p.eval("__xl01.state") === "deployed", "XL-01: clicking the cube unfolds it");
+  await p.eval("document.querySelector('.xl01-pet').click()");
+  ok(await robotState(p, "deployed"), "XL-01: clicking the cube unfolds it");
 }, 300);
 await on({}, "skills/", async (p) => {
   await p.eval(robotReady);
