@@ -82,14 +82,21 @@ Gates, which no score can replace:
 
 Delivery, 92 of 100:
 
-| Area | Score | Missing |
+| Area | Score | Reason |
 |---|---:|---|
-| Documentation | 15/15 | - |
-| Reproducibility | 20/20 | - |
-| Testing | 20/20 | - |
-| Business value | 12/20 | More evidence of real use 8 |
-| Security | 15/15 | - |
-| Maintainability | 10/10 | - |
+| Documentation | 15/15 | The README explains the site, its five steps and its labels, and links to separate guides for use, maintenance, design and method. Three limits are stated. |
+| Reproducibility | 20/20 | It needs only Python 3.10. The reviewed data is in the repository, so the whole site can be built and tested from these files alone. |
+| Testing | 20/20 | The site's own tests and all 27 skill tests passed on 22 December 2026, together with 155 page views in a real browser. GitHub runs the checks before each deployment. |
+| Business value | 12/20 | It maintains this whole website, which is public and in regular use. That earns the 12 points for real use and a finished result. The time saved has not been measured, and nobody else has set it up. |
+| Security | 15/15 | Private and public data are kept apart, and a changed record is held back until its wording is approved again. The privacy check of 22 December 2026 found nothing. Automatic runs are read-only by default. |
+| Maintainability | 10/10 | Versions 2.0.0 and 3.0.0 are released with a changelog. The contributing notes list the checks to run, and private and generated files stay out of the repository. |
+
+Where points were lost, and how to win them back:
+
+| Area | Points | Why | Improvement | Done when |
+|---|---:|---|---|---|
+| Business value | -4 | The time saved was not measured | Time the next 3 updates, from scan to publication, and one update of the same list by hand. | The 3 times and the manual time are on this page |
+| Business value | -4 | Nobody else has set it up | Ask one person to follow the user guide on another computer. Note every step where they stop. | A second person builds the site, and the guide is corrected |
 
 [How projects are evaluated](https://wxl0304.github.io/projects/#self-check)
 <!-- self-check:end -->

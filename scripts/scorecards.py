@@ -48,15 +48,18 @@ def total(data, card):
     return sum(a[1] for a in areas(data, card))
 
 
-def improvements(data, card):
-    """Lost delivery points first, largest gain first, then what would help without changing the score."""
-    lost = sorted((c for a in areas(data, card) for c in a[4]), key=lambda c: -c[2])
-    return [(f"{card['missed'][c[0]][0]} (+{c[2]})", f"{card['missed'][c[0]][1]}（+{c[2]}）") for c in lost] + [tuple(i) for i in card["improve"]]
+def deductions(data, card):
+    """[(area, points lost, {why, fix, done})], in the order of the areas, largest loss first."""
+    out = []
+    for area, _, _, _, bad in areas(data, card):
+        lost = card["business"]["lost"] if area == "Business value" else [{"points": c[2], **card["missed"][c[0]]} for c in bad]
+        out += [(area, x["points"], x) for x in sorted(lost, key=lambda x: -x["points"])]
+    return out
 
 
-def open_actions(card):
-    """Corrective actions still open, plus delivery checks still missing."""
-    return sum(a["status"] == "Open" for a in card["actions"]) + len(card["missed"])
+def open_actions(data, card):
+    """Corrective actions still open, plus delivery points still to win back."""
+    return sum(a["status"] == "Open" for a in card["actions"]) + len(deductions(data, card))
 
 
 # Performance: targets against measured values
@@ -146,8 +149,11 @@ def card_problems(data, card):
     out = metric_problems(who, card["metrics"])
     if set(card["missed"]) - keys:
         out.append(f"{who}: unknown check")
-    if not 0 <= card["business"]["points"] <= AREAS["Business value"]:
-        out.append(f"{who}: business value is out of range")
+    if card["business"]["points"] < 0 or card["business"]["points"] + sum(x["points"] for x in card["business"]["lost"]) != AREAS["Business value"]:
+        out.append(f"{who}: business value points and deductions do not add up to {AREAS['Business value']}")
+    out += [f"{who}: {area} needs a reason for its score in both languages" for area in AREAS if not all(card["reasons"].get(area, {}).get(k) for k in ("text", "text_zh"))]
+    out += [f"{who}: a deduction needs a cause, an improvement and a finish test in both languages" for x in [*card["missed"].values(), *card["business"]["lost"]]
+            if not all(x.get(k + z) for k in ("why", "fix", "done") for z in ("", "_zh"))]
     if not all(card.get(k) for k in ("goal", "rule", "gates", "evaluated", "next")):
         out.append(f"{who}: needs a goal, the origin of its rules, gates and evaluation dates")
     fixed = {a["metric"] for a in card["actions"]}
@@ -158,7 +164,7 @@ def card_problems(data, card):
 def rules(data):
     """A fingerprint of everything that decides a score, but not the measured values."""
     pick = lambda c: [c.get("id", c["name"]), c.get("line"), c.get("raise"), [[m.get(k) for k in ("id", "text", "target", "better", "full", "need", "max", "weight")] for m in c["metrics"]], [g["text"] for g in c.get("gates", [])]]
-    return sha([data["base"], data["factors"], data["checklists"], AREAS, [pick(c) for c in data["projects"] + data["planned"]]])[:12]
+    return sha([data["base"], data["business_rule"], data["factors"], data["checklists"], AREAS, [pick(c) for c in data["projects"] + data["planned"]]])[:12]
 
 
 def snapshot(data, card, today=None):
@@ -232,10 +238,11 @@ def markdown(data, card, heading="##"):
         out.append(f"| {cell(m['text'])} | {f'{x:.0f}' if x else '-'} | {cell(m['target'])} | {cell(m['actual'] or '-')} | {f'{x * share(m):.1f}' if x else '-'} | {metric_status(m)} | {cell(m['evidence'])} |")
     out += ["", "Gates, which no score can replace:", ""] + [f"- {'Not evaluated' if g['ok'] is None else 'Met' if g['ok'] else 'Not met'}: {g['text']}. {g['proof']}." for g in card["gates"]]
     out += ["", "| Gap | Cause | Corrective action | Done when | Status |", "|---|---|---|---|---|"] + ["| " + " | ".join(cell(a[k]) for k in ("issue", "cause", "action", "done_when", "status")) + " |" for a in card["actions"]]
-    out += ["", f"Delivery, {r['delivery']} of 100:", "", "| Area | Score | Missing |", "|---|---:|---|"]
-    for area, points, top, _, bad in areas(data, card):
-        miss = f"More evidence of real use {top - points}" if area == "Business value" else ", ".join(f"{c[3]} {c[2]}" for c in bad)
-        out.append(f"| {area} | {points}/{top} | {miss or '-'} |")
+    out += ["", f"Delivery, {r['delivery']} of 100:", "", "| Area | Score | Reason |", "|---|---:|---|"]
+    for area, points, top, _, _ in areas(data, card):
+        out.append(f"| {area} | {points}/{top} | {cell(card['reasons'][area]['text'])} |")
+    out += ["", "Where points were lost, and how to win them back:", "", "| Area | Points | Why | Improvement | Done when |", "|---|---:|---|---|---|"]
+    out += [f"| {area} | -{points} | " + " | ".join(cell(x[k]) for k in ("why", "fix", "done")) + " |" for area, points, x in deductions(data, card)]
     return "\n".join(out)
 
 
@@ -249,7 +256,7 @@ def register(data):
            "| Project | Status | Performance | Delivery | Pass line | Open actions | Next evaluation |", "|---|---|---:|---:|---:|---:|---|"]
     for c in data["projects"]:
         r = evaluate(data, c)
-        out.append(f"| {c['name']} | {r['status']} | {r['performance']} | {r['delivery']} | {r['line']} | {open_actions(c)} | {c['next']} |")
+        out.append(f"| {c['name']} | {r['status']} | {r['performance']} | {r['delivery']} | {r['line']} | {open_actions(data, c)} | {c['next']} |")
     out += [f"| {c['name']} | Not started | - | - | {c['line']} | - | - |" for c in data["planned"]]
     for c in data["projects"]:
         out += ["", f"## {c['name']}", "", markdown(data, c, "###")]
@@ -268,7 +275,7 @@ def place(text, block, before=("## Limits", "## License")):
 
 def blank(ident):
     """An unfinished scorecard. It fails the checks until every field is filled in."""
-    return {"id": ident, "name": "", "name_zh": "", "kind": "repo", "raise": [], "missed": {}, "business": {"points": 0, "text": "", "text_zh": ""}, "improve": [], "why": "", "why_zh": "",
+    return {"id": ident, "name": "", "name_zh": "", "kind": "repo", "raise": [], "missed": {}, "reasons": {}, "business": {"points": 0, "lost": []}, "improve": [],
             "goal": "", "goal_zh": "", "rule": "", "rule_zh": "", "metrics": [], "gates": [], "actions": [], "published": None, "evaluated": "", "next": ""}
 
 

@@ -4,13 +4,13 @@ Written by `scripts/scorecards.py` from `data/scorecards.json`. See the [evaluat
 
 | Project | Status | Performance | Delivery | Pass line | Open actions | Next evaluation |
 |---|---|---:|---:|---:|---:|---|
-| Activity book production | On track | 90 | 92 | 90 | 2 | 2027-01-22 |
-| Local meeting copilot | Attention | 78 | 91 | 85 | 6 | 2027-01-22 |
-| 2D animated explainer video | On track | 83 | 89 | 75 | 1 | 2027-01-22 |
-| 3D host explainer video | Attention | 50 | 73 | 75 | 7 | 2027-01-22 |
-| 3D character creation | Attention | 33 | 73 | 75 | 8 | 2027-01-22 |
-| Carbon Intelligence | Attention | 99 | 66 | 85 | 8 | 2027-01-22 |
-| Skills hub maintenance | Attention | 84 | 92 | 85 | 1 | 2027-01-22 |
+| Activity book production | On track | 90 | 92 | 90 | 4 | 2027-01-22 |
+| Local meeting copilot | Attention | 78 | 91 | 85 | 9 | 2027-01-22 |
+| 2D animated explainer video | On track | 83 | 89 | 75 | 4 | 2027-01-22 |
+| 3D host explainer video | Attention | 50 | 73 | 75 | 10 | 2027-01-22 |
+| 3D character creation | Attention | 33 | 73 | 75 | 11 | 2027-01-22 |
+| Carbon Intelligence | Attention | 99 | 66 | 85 | 10 | 2027-01-22 |
+| Skills hub maintenance | Attention | 84 | 92 | 85 | 3 | 2027-01-22 |
 | AI project manager | Not started | - | - | 80 | - | - |
 | Book production skill | Not started | - | - | 90 | - | - |
 
@@ -42,14 +42,21 @@ Gates, which no score can replace:
 
 Delivery, 92 of 100:
 
-| Area | Score | Missing |
+| Area | Score | Reason |
 |---|---:|---|
-| Documentation | 15/15 | - |
-| Reproducibility | 20/20 | - |
-| Testing | 20/20 | - |
-| Business value | 12/20 | More evidence of real use 8 |
-| Security | 15/15 | - |
-| Maintainability | 10/10 | - |
+| Documentation | 15/15 | The README names the problem, gives four commands with their expected output, explains the method in four steps and lists three limits. A new reader can run it without asking. |
+| Reproducibility | 20/20 | It needs only Python 3.10, with nothing to install. A sample book file is included, and the same input gives the same PDF, byte for byte. |
+| Testing | 20/20 | 5 of 5 automated tests passed on 22 December 2026. They cover the print rules, the shape counts, overlapping shapes, repeat builds and bad input. GitHub runs them after every change to the main version. |
+| Business value | 12/20 | The work was used for a real product: Little Bear's Sweet Surprise is on sale on Amazon. That earns the 12 points for real use and a finished result. The benefit has not been measured, and no reader feedback has been collected. |
+| Security | 15/15 | The privacy check of 22 December 2026 found nothing. The license and the way to report a problem are stated, and the automatic tests can only read the files. |
+| Maintainability | 10/10 | Version 1.0.0 is released with a changelog. The contributing notes say which tests to run, and generated files stay out of the repository. |
+
+Where points were lost, and how to win them back:
+
+| Area | Points | Why | Improvement | Done when |
+|---|---:|---|---|---|
+| Business value | -4 | The time and cost of one book were not recorded | For the next book, log the hours for design, art, layout and checks. Compare them with one puzzle page and answer made by hand. | The time for each stage and the comparison are on this page |
+| Business value | -4 | No feedback from readers has been collected | Ask at least 3 families to try the book. Record which objects were hard to find and whether pens showed through the paper. | A dated summary of the feedback and the changes made |
 
 ## Local meeting copilot
 
@@ -87,14 +94,22 @@ Gates, which no score can replace:
 
 Delivery, 91 of 100:
 
-| Area | Score | Missing |
+| Area | Score | Reason |
 |---|---:|---|
-| Documentation | 15/15 | - |
-| Reproducibility | 20/20 | - |
-| Testing | 20/20 | - |
-| Business value | 11/20 | More evidence of real use 9 |
-| Security | 15/15 | - |
-| Maintainability | 10/10 | - |
+| Documentation | 15/15 | The README gives the commands and a sample answer, explains the five steps from question to answer, and states four limits, including that live audio is not part of the public version. |
+| Reproducibility | 20/20 | It needs only Python 3.10. The answer cards and test questions are included, so anyone can repeat the result of 39 out of 45. |
+| Testing | 20/20 | 5 of 5 automated tests passed on 22 December 2026. One of them fails if the measured accuracy drops. GitHub runs them after every change to the main version. |
+| Business value | 11/20 | The private version was used in a real Google Meet call, and a working public version exists. One call is not regular use, so it earns 11 of the 12 points for use and result. Benefit and feedback have not been recorded. |
+| Security | 15/15 | Every card and question in the public version is invented, so no meeting content can leak. The privacy check of 22 December 2026 found nothing, and the automatic tests can only read the files. |
+| Maintainability | 10/10 | Version 1.0.0 is released with a changelog. The contributing notes ask for a test with each change and allow invented data only. |
+
+Where points were lost, and how to win them back:
+
+| Area | Points | Why | Improvement | Done when |
+|---|---:|---|---|---|
+| Business value | -4 | The benefit during a call was not measured | For each call, count the questions, the answers used, the answers corrected and the time to the first sentence. | Totals for at least 3 calls are on this page |
+| Business value | -4 | Nobody else has tried it | Ask 2 people to install the public version and ask it 10 questions of their own. | Their results and problems are recorded, and the wrong answers are added to the tests |
+| Business value | -1 | It has been used in only one real call | Use it in at least 3 more calls, with the other side's consent, and note each suggested answer that was used. | A log of 3 dated calls, without private content |
 
 ## 2D animated explainer video
 
@@ -126,14 +141,22 @@ Gates, which no score can replace:
 
 Delivery, 89 of 100:
 
-| Area | Score | Missing |
+| Area | Score | Reason |
 |---|---:|---|
-| Documentation | 15/15 | - |
-| Reproducibility | 20/20 | - |
-| Testing | 20/20 | - |
-| Business value | 9/20 | More evidence of real use 11 |
-| Security | 15/15 | - |
-| Maintainability | 10/10 | - |
+| Documentation | 15/15 | The README gives the commands, explains how one storyboard becomes four pages, links to a finished sample, and states that the public version has no sound or MP4 export. |
+| Reproducibility | 20/20 | It needs only Python 3.10. The storyboard and its finished output are both included, and a test confirms that they still match. |
+| Testing | 20/20 | 5 of 5 automated tests passed on 22 December 2026. They build every version and confirm that four kinds of planted error are found. GitHub runs them after every change to the main version. |
+| Business value | 9/20 | It renders finished videos in English and Chinese, and the public demo works. No published topic is recorded for it, so it earns 9 of the 12 points for use and result. Benefit and feedback have not been recorded. |
+| Security | 15/15 | The privacy check of 22 December 2026 found nothing. The finished pages load no outside files, and text is made safe before it is shown. The license and the automatic tests' read-only access are stated. |
+| Maintainability | 10/10 | Version 1.0.0 is released with a changelog. The contributing notes say which tests to run, and generated files stay out of the repository except for the chosen sample. |
+
+Where points were lost, and how to win them back:
+
+| Area | Points | Why | Improvement | Done when |
+|---|---:|---|---|---|
+| Business value | -4 | The time saved was not measured | Change one sentence in all four versions, once with this workflow and once in a normal video editor. Time both. | Both times are on this page |
+| Business value | -4 | No feedback from viewers has been collected | Show the video to at least 5 people. Ask each to repeat the main point and name one unclear scene. | The answers and the changes made are recorded |
+| Business value | -3 | No published topic is recorded for this workflow | Choose one topic, give every fact a source, and publish the finished video in both languages. | A public link to the video and its source list |
 
 ## 3D host explainer video
 
@@ -167,14 +190,26 @@ Gates, which no score can replace:
 
 Delivery, 73 of 100:
 
-| Area | Score | Missing |
+| Area | Score | Reason |
 |---|---:|---|
-| Documentation | 15/15 | - |
-| Reproducibility | 15/20 | Script or sample files public 5 |
-| Testing | 14/20 | An automatic check after every render 6 |
-| Business value | 10/20 | More evidence of real use 10 |
-| Security | 15/15 | - |
-| Maintainability | 4/10 | Changelog 3, Versioned release 3 |
+| Documentation | 15/15 | This page explains the five production steps, gives a guide to making your own, records three mistakes with their fixes, and lists three limits. |
+| Reproducibility | 15/20 | The tools are listed, and on 16 December 2026 the saved files produced a new 386-frame sample. Other people cannot repeat it, because no script or scene file is public. |
+| Testing | 14/20 | The test render has a date, a frame count and a time, and all 3 planned shots were finished. Damaged frames are found only by eye: a black cup reached 4 shots before it was noticed. |
+| Business value | 10/20 | A film of 5 minutes 46 seconds was finished with this host and studio. Only a 13-second sample can be seen on this page, so it earns 10 of the 12 points for use and result. Benefit and feedback have not been recorded. |
+| Security | 15/15 | The privacy check of 22 December 2026 found nothing on this page. The rights are stated, and the voice, host and film are all made on a local computer. |
+| Maintainability | 4/10 | The host and studio were built once and used again, and the next steps are listed. There is no changelog or version number, so an older look cannot be traced or restored with certainty. |
+
+Where points were lost, and how to win them back:
+
+| Area | Points | Why | Improvement | Done when |
+|---|---:|---|---|---|
+| Reproducibility | -5 | The scripts and scene are private | Publish a small scene with a plain test figure, one line of speech and the render script, without the private host model. | Another person renders the sample by following the README |
+| Testing | -6 | Damaged frames are found only by eye | After each shot, let a script count the frames, look for black or empty pictures and compare the brightness of fixed props with a correct frame. | The script finds a missing frame and a black cup that were planted on purpose |
+| Business value | -4 | The work saved by reusing the studio was not recorded | For the next film, log the hours for the script, performance, charts and checking apart from the render time. | Hours for the first and the next film can be compared |
+| Business value | -4 | No feedback from viewers has been collected | Ask at least 5 viewers to compare the host with a version that shows charts only, for clarity and interest. | The ratings and comments are on this page |
+| Business value | -2 | Only a 13-second sample can be seen here | Make a complete film of 1 to 2 minutes from public facts and place it on this page. | The film plays on this page with subtitles and sources |
+| Maintainability | -3 | Changes are not recorded in one place | Start a changelog. For each change to the host and studio, write the date, what changed and why, beginning with the changes already known. | Every later change has a dated entry |
+| Maintainability | -3 | The studio and host have no version number | Name the current files version 1.0, keep an unchanged copy, and write the version used beside each film. | An old shot can be rendered again with the version it used |
 
 ## 3D character creation
 
@@ -209,14 +244,26 @@ Gates, which no score can replace:
 
 Delivery, 73 of 100:
 
-| Area | Score | Missing |
+| Area | Score | Reason |
 |---|---:|---|
-| Documentation | 15/15 | - |
-| Reproducibility | 15/20 | Script or sample files public 5 |
-| Testing | 14/20 | An automatic check after every render 6 |
-| Business value | 10/20 | More evidence of real use 10 |
-| Security | 15/15 | - |
-| Maintainability | 4/10 | Changelog 3, Versioned release 3 |
+| Documentation | 15/15 | This page explains the six production steps, gives a guide to making your own, records three mistakes with their fixes, and lists three limits. |
+| Reproducibility | 15/20 | The tools are listed, and on 16 December 2026 the saved model script produced all 24 views again. Other people cannot repeat it, because the script is not public. |
+| Testing | 14/20 | The render has a date and a time, 4 minutes 14 seconds, and all 24 planned views were finished. The 16 expressions are checked only by eye, so a later change could break one unnoticed. |
+| Business value | 10/20 | The owl is the host of the 3D explainer videos, so it is in real use. It has been used in only one kind of product, so it earns 10 of the 12 points for use and result. Benefit and feedback have not been recorded. |
+| Security | 15/15 | The privacy check of 22 December 2026 found nothing on this page. The rights are stated, and both the concept pictures and the model were made on a local computer. |
+| Maintainability | 4/10 | The character was built once and is used again, and the next steps are listed. There is no changelog or version number, although the eyes were already replaced once. |
+
+Where points were lost, and how to win them back:
+
+| Area | Points | Why | Improvement | Done when |
+|---|---:|---|---|---|
+| Reproducibility | -5 | The model script is private | Publish a simple version that builds the body, glasses and one expression, without the finished owl's exact design. | Another person builds the figure by following the README |
+| Testing | -6 | The expressions are checked only by eye | Write a script that renders all 16 expressions from the same camera and marks any picture that differs from the approved one. | 16 of 16 pictures are compared, and a change made on purpose is found |
+| Business value | -4 | The benefit over drawing each picture was not measured | Make the same 5 poses with the model and with an AI picture tool. Compare the time and count the changed features. | The time and the count for both methods are on this page |
+| Business value | -4 | No opinion from other people has been collected | Show 5 people the happy, sad and surprised faces without labels and ask which feeling they see. | The share of correct answers is recorded, and unclear faces are redrawn |
+| Business value | -2 | The owl has been used in only one kind of product | Use the same model for a second product, such as a cover or a sticker set. | The second product is shown on this page |
+| Maintainability | -3 | Changes are not recorded in one place | Start a changelog. For each change to the character, write the date, what changed and why, beginning with the changes already known. | Every later change has a dated entry |
+| Maintainability | -3 | The versions of the character are not numbered | Number the glass-eye owl 1.0 and the drawn-eye owl 2.0, and keep an unchanged copy of each. | Every new picture names the version it used |
 
 ## Carbon Intelligence
 
@@ -248,18 +295,33 @@ Gates, which no score can replace:
 
 | Gap | Cause | Corrective action | Done when | Status |
 |---|---|---|---|---|
-| 1 of 30 records differs from the register | The source counts some credits twice while they move between registries | Keep the source figure and mark the amount that may be counted twice | The source corrects the record, or every affected project is marked | Open |
+| 1 of 30 records differs from the register | The source counts some credits twice while they move between registries | Keep the source figure and mark the amount that may be counted twice | The source corrects the record, or every affected project is marked | Done |
 
 Delivery, 66 of 100:
 
-| Area | Score | Missing |
+| Area | Score | Reason |
 |---|---:|---|
-| Documentation | 15/15 | - |
-| Reproducibility | 15/20 | Sample input data included 5 |
-| Testing | 14/20 | Tests run on GitHub 6 |
-| Business value | 10/20 | More evidence of real use 10 |
-| Security | 10/15 | Security policy 2, Read-only workflow permissions by default 3 |
-| Maintainability | 2/10 | Changelog 3, Versioned release 3, Contributing notes 2 |
+| Documentation | 15/15 | The README gives the start steps, the commands, the sources with credit and what is not supported. This page explains the method in five steps and lists four limits. |
+| Reproducibility | 15/20 | The required packages are listed, and the tests passed from a clean copy of the code on 22 December 2026. No sample input is included, so a new user must first download the original files. |
+| Testing | 14/20 | 84 automated tests passed on Linux on 19 December 2026. They still have to be started by hand, so a change could be saved without being tested. |
+| Business value | 10/20 | The first version passed its acceptance list, and all six pages work with real data. It is not yet part of regular research, so it earns 10 of the 12 points for use and result. The comparison with manual work was dropped, and there is no reader feedback. |
+| Security | 10/15 | The public page and demo contain no secrets or private terms, and the terms of use are recorded for each source. There is no written way to report a problem, and no automatic run with limited permissions. |
+| Maintainability | 2/10 | Downloaded data and generated files stay out of the repository. There is no changelog, version number or note on how to change the code, so progress is hard to follow. |
+
+Where points were lost, and how to win them back:
+
+| Area | Points | Why | Improvement | Done when |
+|---|---:|---|---|---|
+| Reproducibility | -5 | The tool cannot be tried without the original files | Add a small invented data set for supply, prices and policy, clearly marked as invented, with one command to load it. | All six pages open on a new computer without any download |
+| Testing | -6 | The tests must be started by hand | Add a GitHub workflow that installs the packages and runs all tests after every change, with test files that may be stored there. | A change with an error is stopped by a failed check |
+| Business value | -4 | There is no measured benefit; the comparison with manual work was dropped | Over 4 weeks of use, count the errors the source check stops and the figures found without opening the original files. | Both counts are on this page; no time saving is claimed |
+| Business value | -4 | No feedback from readers has been collected | Send one brief to 3 readers who follow carbon markets. Ask which figure was useful and which source was unclear. | The answers and the changes made are recorded |
+| Business value | -2 | The brief is not yet used in regular research | Draft one brief a week for 4 weeks and use it for real questions. | 4 dated briefs, each with the question it answered |
+| Security | -3 | There is no automatic run, so no limited permission has been set | When the GitHub workflow is added, give it permission to read files only. | The workflow file states read-only access |
+| Security | -2 | There is no written way to report a security problem | Add a short security file: how to report a problem, which data must never be stored, and that the tool runs only on the local computer. | The file is linked from the README |
+| Maintainability | -3 | Changes are not recorded in one place | Start a changelog. For each change to the tool, write the date, what changed and why, beginning with the changes already known. | Every later change has a dated entry |
+| Maintainability | -3 | The finished first version has no number | Mark the accepted code of 20 December 2026 as version 1.0.0 and write the version on each brief. | A brief can be traced to the code that made it |
+| Maintainability | -2 | There is no note on how to change the code | Explain how to add a source: check its terms, add a reader, add a test and compare the totals. | A new source can be added by following the note |
 
 ## Skills hub maintenance
 
@@ -290,14 +352,21 @@ Gates, which no score can replace:
 
 Delivery, 92 of 100:
 
-| Area | Score | Missing |
+| Area | Score | Reason |
 |---|---:|---|
-| Documentation | 15/15 | - |
-| Reproducibility | 20/20 | - |
-| Testing | 20/20 | - |
-| Business value | 12/20 | More evidence of real use 8 |
-| Security | 15/15 | - |
-| Maintainability | 10/10 | - |
+| Documentation | 15/15 | The README explains the site, its five steps and its labels, and links to separate guides for use, maintenance, design and method. Three limits are stated. |
+| Reproducibility | 20/20 | It needs only Python 3.10. The reviewed data is in the repository, so the whole site can be built and tested from these files alone. |
+| Testing | 20/20 | The site's own tests and all 27 skill tests passed on 22 December 2026, together with 155 page views in a real browser. GitHub runs the checks before each deployment. |
+| Business value | 12/20 | It maintains this whole website, which is public and in regular use. That earns the 12 points for real use and a finished result. The time saved has not been measured, and nobody else has set it up. |
+| Security | 15/15 | Private and public data are kept apart, and a changed record is held back until its wording is approved again. The privacy check of 22 December 2026 found nothing. Automatic runs are read-only by default. |
+| Maintainability | 10/10 | Versions 2.0.0 and 3.0.0 are released with a changelog. The contributing notes list the checks to run, and private and generated files stay out of the repository. |
+
+Where points were lost, and how to win them back:
+
+| Area | Points | Why | Improvement | Done when |
+|---|---:|---|---|---|
+| Business value | -4 | The time saved was not measured | Time the next 3 updates, from scan to publication, and one update of the same list by hand. | The 3 times and the manual time are on this page |
+| Business value | -4 | Nobody else has set it up | Ask one person to follow the user guide on another computer. Note every step where they stop. | A second person builds the site, and the guide is corrected |
 
 ## AI project manager
 

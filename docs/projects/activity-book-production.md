@@ -81,14 +81,21 @@ Gates, which no score can replace:
 
 Delivery, 92 of 100:
 
-| Area | Score | Missing |
+| Area | Score | Reason |
 |---|---:|---|
-| Documentation | 15/15 | - |
-| Reproducibility | 20/20 | - |
-| Testing | 20/20 | - |
-| Business value | 12/20 | More evidence of real use 8 |
-| Security | 15/15 | - |
-| Maintainability | 10/10 | - |
+| Documentation | 15/15 | The README names the problem, gives four commands with their expected output, explains the method in four steps and lists three limits. A new reader can run it without asking. |
+| Reproducibility | 20/20 | It needs only Python 3.10, with nothing to install. A sample book file is included, and the same input gives the same PDF, byte for byte. |
+| Testing | 20/20 | 5 of 5 automated tests passed on 22 December 2026. They cover the print rules, the shape counts, overlapping shapes, repeat builds and bad input. GitHub runs them after every change to the main version. |
+| Business value | 12/20 | The work was used for a real product: Little Bear's Sweet Surprise is on sale on Amazon. That earns the 12 points for real use and a finished result. The benefit has not been measured, and no reader feedback has been collected. |
+| Security | 15/15 | The privacy check of 22 December 2026 found nothing. The license and the way to report a problem are stated, and the automatic tests can only read the files. |
+| Maintainability | 10/10 | Version 1.0.0 is released with a changelog. The contributing notes say which tests to run, and generated files stay out of the repository. |
+
+Where points were lost, and how to win them back:
+
+| Area | Points | Why | Improvement | Done when |
+|---|---:|---|---|---|
+| Business value | -4 | The time and cost of one book were not recorded | For the next book, log the hours for design, art, layout and checks. Compare them with one puzzle page and answer made by hand. | The time for each stage and the comparison are on this page |
+| Business value | -4 | No feedback from readers has been collected | Ask at least 3 families to try the book. Record which objects were hard to find and whether pens showed through the paper. | A dated summary of the feedback and the changes made |
 
 [How projects are evaluated](https://wxl0304.github.io/projects/#self-check)
 <!-- self-check:end -->

@@ -17,7 +17,9 @@ A project's own rules come first. Where they set weights, those weights are used
 ## Two scores
 
 - **Performance:** the weight of each measure times the share of its target that was reached. The total is never rounded up.
-- **Delivery:** documentation 15, reproducibility 20, testing 20, business value 20, security 15, maintainability 10.
+- **Delivery:** documentation 15, reproducibility 20, testing 20, business value 20, security 15, maintainability 10. Business value gives up to 12 points for real use and a finished result, 4 for a measured benefit and 4 for feedback from other people.
+
+Every area states the reason for its score, also when it is full. Every lost point states the cause, the improvement and how to tell that it is done.
 
 ## Pass line
 
@@ -42,4 +44,4 @@ A new project may go online only when it is on track. Projects that were online 
 
 ## Automatic checks
 
-`validate_inventory.py` fails when a public project has no scorecard, a planned project has no baseline, weights do not add up to 100, a value is impossible, a missed target has no corrective action, the rules changed without a new version, or the latest result is not in the history. `site_check.py` fails when a page shows a different result from the data. The monthly Quality workflow fails when an evaluation is overdue.
+`validate_inventory.py` fails when a public project has no scorecard, a planned project has no baseline, weights do not add up to 100, a value is impossible, a missed target has no corrective action, a score has no reason, a lost point has no improvement, the rules changed without a new version, or the latest result is not in the history. `site_check.py` fails when a page shows a different result from the data. The monthly Quality workflow fails when an evaluation is overdue.

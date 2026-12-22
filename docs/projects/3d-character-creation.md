@@ -82,14 +82,26 @@ Gates, which no score can replace:
 
 Delivery, 73 of 100:
 
-| Area | Score | Missing |
+| Area | Score | Reason |
 |---|---:|---|
-| Documentation | 15/15 | - |
-| Reproducibility | 15/20 | Script or sample files public 5 |
-| Testing | 14/20 | An automatic check after every render 6 |
-| Business value | 10/20 | More evidence of real use 10 |
-| Security | 15/15 | - |
-| Maintainability | 4/10 | Changelog 3, Versioned release 3 |
+| Documentation | 15/15 | This page explains the six production steps, gives a guide to making your own, records three mistakes with their fixes, and lists three limits. |
+| Reproducibility | 15/20 | The tools are listed, and on 16 December 2026 the saved model script produced all 24 views again. Other people cannot repeat it, because the script is not public. |
+| Testing | 14/20 | The render has a date and a time, 4 minutes 14 seconds, and all 24 planned views were finished. The 16 expressions are checked only by eye, so a later change could break one unnoticed. |
+| Business value | 10/20 | The owl is the host of the 3D explainer videos, so it is in real use. It has been used in only one kind of product, so it earns 10 of the 12 points for use and result. Benefit and feedback have not been recorded. |
+| Security | 15/15 | The privacy check of 22 December 2026 found nothing on this page. The rights are stated, and both the concept pictures and the model were made on a local computer. |
+| Maintainability | 4/10 | The character was built once and is used again, and the next steps are listed. There is no changelog or version number, although the eyes were already replaced once. |
+
+Where points were lost, and how to win them back:
+
+| Area | Points | Why | Improvement | Done when |
+|---|---:|---|---|---|
+| Reproducibility | -5 | The model script is private | Publish a simple version that builds the body, glasses and one expression, without the finished owl's exact design. | Another person builds the figure by following the README |
+| Testing | -6 | The expressions are checked only by eye | Write a script that renders all 16 expressions from the same camera and marks any picture that differs from the approved one. | 16 of 16 pictures are compared, and a change made on purpose is found |
+| Business value | -4 | The benefit over drawing each picture was not measured | Make the same 5 poses with the model and with an AI picture tool. Compare the time and count the changed features. | The time and the count for both methods are on this page |
+| Business value | -4 | No opinion from other people has been collected | Show 5 people the happy, sad and surprised faces without labels and ask which feeling they see. | The share of correct answers is recorded, and unclear faces are redrawn |
+| Business value | -2 | The owl has been used in only one kind of product | Use the same model for a second product, such as a cover or a sticker set. | The second product is shown on this page |
+| Maintainability | -3 | Changes are not recorded in one place | Start a changelog. For each change to the character, write the date, what changed and why, beginning with the changes already known. | Every later change has a dated entry |
+| Maintainability | -3 | The versions of the character are not numbered | Number the glass-eye owl 1.0 and the drawn-eye owl 2.0, and keep an unchanged copy of each. | Every new picture names the version it used |
 
 [How projects are evaluated](https://wxl0304.github.io/projects/#self-check)
 <!-- self-check:end -->

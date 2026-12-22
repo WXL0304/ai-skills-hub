@@ -84,14 +84,22 @@ Gates, which no score can replace:
 
 Delivery, 89 of 100:
 
-| Area | Score | Missing |
+| Area | Score | Reason |
 |---|---:|---|
-| Documentation | 15/15 | - |
-| Reproducibility | 20/20 | - |
-| Testing | 20/20 | - |
-| Business value | 9/20 | More evidence of real use 11 |
-| Security | 15/15 | - |
-| Maintainability | 10/10 | - |
+| Documentation | 15/15 | The README gives the commands, explains how one storyboard becomes four pages, links to a finished sample, and states that the public version has no sound or MP4 export. |
+| Reproducibility | 20/20 | It needs only Python 3.10. The storyboard and its finished output are both included, and a test confirms that they still match. |
+| Testing | 20/20 | 5 of 5 automated tests passed on 22 December 2026. They build every version and confirm that four kinds of planted error are found. GitHub runs them after every change to the main version. |
+| Business value | 9/20 | It renders finished videos in English and Chinese, and the public demo works. No published topic is recorded for it, so it earns 9 of the 12 points for use and result. Benefit and feedback have not been recorded. |
+| Security | 15/15 | The privacy check of 22 December 2026 found nothing. The finished pages load no outside files, and text is made safe before it is shown. The license and the automatic tests' read-only access are stated. |
+| Maintainability | 10/10 | Version 1.0.0 is released with a changelog. The contributing notes say which tests to run, and generated files stay out of the repository except for the chosen sample. |
+
+Where points were lost, and how to win them back:
+
+| Area | Points | Why | Improvement | Done when |
+|---|---:|---|---|---|
+| Business value | -4 | The time saved was not measured | Change one sentence in all four versions, once with this workflow and once in a normal video editor. Time both. | Both times are on this page |
+| Business value | -4 | No feedback from viewers has been collected | Show the video to at least 5 people. Ask each to repeat the main point and name one unclear scene. | The answers and the changes made are recorded |
+| Business value | -3 | No published topic is recorded for this workflow | Choose one topic, give every fact a source, and publish the finished video in both languages. | A public link to the video and its source list |
 
 [How projects are evaluated](https://wxl0304.github.io/projects/#self-check)
 <!-- self-check:end -->

@@ -414,13 +414,13 @@ def self_check(p, d):
     rows = []
     for c in (c for c in data["projects"] if c["id"] in pages):
         r = sc.evaluate(data, c)
-        rows.append((f'<a href="{p.url(pages[c["id"]])}#self-check" data-result="{escape(sc.marker(c, r))}">{p.v(c, "name")}</a>', health(p, r["status"]), r["performance"], r["delivery"], r["line"], sc.open_actions(c), c["next"]))
+        rows.append((f'<a href="{p.url(pages[c["id"]])}#self-check" data-result="{escape(sc.marker(c, r))}">{p.v(c, "name")}</a>', health(p, r["status"]), r["performance"], r["delivery"], r["line"], sc.open_actions(data, c), c["next"]))
     rows += [(p.v(c, "name"), health(p, "Not started"), "—", "—", c["line"], "—", "—") for c in data["planned"]]
     head = (p.t("Project", "项目"), p.t("Status", "状态"), p.t("Performance", "实际表现"), p.t("Delivery", "交付质量"), p.t("Pass line", "及格线"), p.t("Open actions", "待办纠正措施"), p.t("Next evaluation", "下次评估"))
     base = data["base"]
     raises = "; ".join(f"+{f['points']} {f['text']}" for f in data["factors"].values()) if not p.zh else "；".join(f"{f['text_zh']} +{f['points']}" for f in data["factors"].values())
     how = [p.t("Performance compares measured values with the project's own targets. A measure without a value or evidence earns nothing and is marked.", "实际表现：把实测值与项目自己的目标值对比。没有实测值或依据的指标不得分，并会标明。"),
-           p.t("Delivery checks documentation 15, reproducibility 20, testing 20, business value 20, security 15 and maintainability 10.", "交付质量：文档 15、可复现 20、测试 20、业务价值 20、安全 15、可维护 10。"),
+           p.t("Delivery checks documentation 15, reproducibility 20, testing 20, business value 20, security 15 and maintainability 10. Business value gives up to 12 for real use and a finished result, 4 for a measured benefit and 4 for feedback from other people.", "交付质量：文档 15、可复现 20、测试 20、业务价值 20、安全 15、可维护 10。业务价值中，实际使用并有完整成果最多 12 分，实测好处 4 分，他人反馈 4 分。"),
            p.t("Gates are conditions that no score can replace. One failed gate blocks the project.", "关键关卡：任何高分都不能代替的条件。有一项不通过，项目就会被拦截。"),
            p.t(f"Each project has its own pass line. Its own rules come first; otherwise the line starts at {base} and rises with risk: {raises}.", f"每个项目有自己的及格线。项目原有规定优先；没有规定时从 {base} 分起算，按风险提高：{raises}。"),
            p.t("Both scores must reach the line and every gate must pass before a new project is published. Projects that were already online stay, with their gaps shown.", "两项得分都达到及格线，并且所有关卡通过，新项目才能发布。此前已上线的项目继续保留，并公开差距。"),
@@ -443,9 +443,9 @@ def scorecard(p, d, ident):
     metrics = [(p.v(m, "text"), p.v(m, "target"), p.v(m, "actual") if m["actual"] else "—", points(m), health(p, sc.metric_status(m)), p.v(m, "evidence")) for m in c["metrics"]]
     gates = "".join(f'<li>{health(p, "Not evaluated" if g["ok"] is None else "Met" if g["ok"] else "Blocked")} <strong>{p.v(g, "text")}</strong>{p.t(". ", "。")}{p.v(g, "proof")}{p.t(".", "。")}</li>' for g in c["gates"])
     actions = [tuple(p.v(a, k) for k in ("issue", "cause", "action", "done_when")) + (p.t("Open", "待完成") if a["status"] == "Open" else p.t("Done", "已完成"),) for a in c["actions"]]
-    i, sep = 4 if p.zh else 3, p.t(", ", "，")
-    delivery = [(p.t(a, sc.AREAS_ZH[a]), f"{got} / {top}", p.t(f"More evidence of real use {top - got}", f"更多实际使用的依据 {top - got}") if a == "Business value" else sep.join(f"{escape(k[i])} {k[2]}" for k in bad) or "—")
-                for a, got, top, _, bad in sc.areas(data, c)]
+    delivery = [(f'<span class="nowrap">{p.t(a, sc.AREAS_ZH[a])}</span>', f'<span class="nowrap">{got} / {top}</span>', p.v(c["reasons"][a], "text")) for a, got, top, _, _ in sc.areas(data, c)]
+    lost = [(p.t(a, sc.AREAS_ZH[a]), f"−{n}", p.v(x, "why"), p.v(x, "fix"), p.v(x, "done")) for a, n, x in sc.deductions(data, c)]
+    more = f'<h3>{p.t("Other improvements", "其他改进")}</h3>{bullets([zh if p.zh else en for en, zh in c["improve"]])}' if c["improve"] else ""
     past = [(h["date"], h["performance"], h["delivery"], h["line"], health(p, h["status"]), h["version"]) for h in d["scorehistory"] if h["id"] == ident]
     raised = "".join(p.t(f", +{f['points']} because {f['text']}", f"，{f['text_zh']} +{f['points']}") for f in (data["factors"][k] for k in c["raise"]))
     why = p.t("The line of 90 comes from the project's own rules.", "及格线 90 来自项目原有规定。") if c.get("line") else p.t(f"The line starts at {data['base']}{raised}.", f"及格线从 {data['base']} 分起算{raised}。")
@@ -458,8 +458,9 @@ def scorecard(p, d, ident):
             f'<h3>{p.t("Gates", "关键关卡")}</h3><ul>{gates}</ul>'
             f'<h3>{p.t("Gaps and corrective actions", "差距与纠正措施")}</h3>'
             f'{grid(p, p.t("Corrective actions", "纠正措施"), (p.t("Gap", "差距"), p.t("Cause", "原因"), p.t("Corrective action", "纠正措施"), p.t("Done when", "完成标准"), p.t("Status", "状态")), actions, " words wide")}'
-            f'<h3>{p.t("Delivery", "交付质量")}</h3>{grid(p, p.t("Delivery", "交付质量"), (p.t("Area", "维度"), p.t("Score", "得分"), p.t("Missing", "缺少")), delivery, " words")}'
-            f'<h3>{p.t("Improvements", "补强空间")}</h3>{bullets([zh if p.zh else en for en, zh in sc.improvements(data, c)])}'
+            f'<h3>{p.t("Delivery", "交付质量")}</h3>{grid(p, p.t("Delivery", "交付质量"), (p.t("Area", "维度"), p.t("Score", "得分"), p.t("Reason", "评分理由")), delivery, " words")}'
+            f'<h3>{p.t("Points lost and how to win them back", "扣分项与改进方向")}</h3>'
+            f'{grid(p, p.t("Points lost", "扣分项"), (p.t("Area", "维度"), p.t("Points", "扣分"), p.t("Why", "扣分原因"), p.t("Improvement", "改进方向"), p.t("Done when", "完成标准")), lost, " words wide")}{more}'
             f'<h3>{p.t("History", "评估记录")}</h3>{grid(p, p.t("History", "评估记录"), (p.t("Date", "日期"), p.t("Performance", "实际表现"), p.t("Delivery", "交付质量"), p.t("Pass line", "及格线"), p.t("Status", "状态"), p.t("Rules", "规则版本")), past)}'
             f'<p><a href="{p.url("projects/")}#self-check">{p.t("How projects are evaluated", "评估方法说明")}</a>{p.t(". Next evaluation: ", "。下次评估：")}{c["next"]}</p></section>')
 

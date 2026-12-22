@@ -341,6 +341,15 @@ class ProjectEvaluation(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "needs a corrective action"):
             self.result()
 
+    def test_every_score_has_a_reason_and_every_lost_point_an_improvement(self):
+        self.card["reasons"]["Testing"]["text_zh"] = ""
+        with self.assertRaisesRegex(ValueError, "Testing needs a reason"):
+            self.result()
+        self.setUp()
+        self.card["business"]["lost"][0]["fix"] = ""
+        with self.assertRaisesRegex(ValueError, "a deduction needs"):
+            self.result()
+
     def test_section_is_replaced_not_repeated(self):
         once = scorecards.place("# X\n\n## Limits\n\n- a\n", f"{scorecards.START}\nold\n{scorecards.END}")
         twice = scorecards.place(once, f"{scorecards.START}\nnew\n{scorecards.END}")
