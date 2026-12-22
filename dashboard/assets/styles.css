@@ -412,6 +412,8 @@ main > div.wrap.wb { padding-bottom: var(--s9); }
 .capmap { margin-top: var(--s7); border-top: 1px solid var(--line); padding-top: var(--s4); }
 .capmap summary { cursor: pointer; font-weight: 600; min-height: 2.75rem; display: flex; align-items: center; }
 .wb-body section { margin-top: var(--s7); }
+#self-check { scroll-margin-top: 12rem; }
+#self-check th { white-space: nowrap; }
 html:not(.js) :is(.side, .active, .sortby, .views, .wb-bar kbd, .quick) { display: none; }
 
 @media (max-width: 75rem) {

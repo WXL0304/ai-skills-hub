@@ -40,6 +40,22 @@ GitHub Actions never reads my computer. It only sees files in this repository.
 - **Verified** means a real run passed; the test note says what it covered.
 - **Unrated** means there is not enough evidence for a score.
 
+## Project self-check standard (100 points)
+
+I check each public project repository against the same standard. `python scripts/hub.py portfolio` runs the fixed checks; business value is a judgment.
+
+| Area | Points | What is checked |
+|---|---:|---|
+| Documentation | 15 | README 5, quick start 4, architecture or method 3, stated limits 3 |
+| Reproducibility | 20 | Requirements stated 5, sample data 5, tests pass from the repository files alone 10 |
+| Testing | 20 | Tests exist 6, tests pass 8, tests run on GitHub 6 |
+| Business value | 20 | Judged from written evidence of real use; no evidence, no points |
+| Security | 15 | No secrets, personal paths or private terms 7, license 3, security policy 2, read-only workflow permissions 3 |
+| Maintainability | 10 | Changelog 3, versioned release 3, contributing notes 2, `.gitignore` 2 |
+| **Total** | **100** | |
+
+Skills use a separate 100-point standard. Both are in the [method](docs/methodology.md).
+
 ## Quick start
 
 Python 3.10 or later, no packages to install.

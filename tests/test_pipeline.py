@@ -223,6 +223,20 @@ class Site(unittest.TestCase):
         self.assertIn("README", missing)
 
 
+class SelfCheck(unittest.TestCase):
+    def test_published_standard_matches_the_points_the_script_gives(self):
+        self.assertEqual(sum(po.RUBRIC.values()), 100)
+        self.assertEqual(list(site_pages.SELF_CHECK), list(po.RUBRIC))
+        docs = [(po.REPO / f).read_text(encoding="utf-8") for f in ("README.md", "docs/methodology.md")]
+        for area, points in po.RUBRIC.items():
+            zh, *texts = site_pages.SELF_CHECK[area]
+            for doc in docs:
+                self.assertIn(f"| {area} | {points} |", doc)
+            if area != "Business value":
+                for text in texts:
+                    self.assertEqual(sum(map(int, re.findall(r"\d+", text))), points, area)
+
+
 class Story(unittest.TestCase):
     def test_renders_safely_and_numbers_steps_across_pictures(self):
         step = {"type": "steps", "items": [["<b>A", "do", "why"]], "items_zh": [["甲", "做", "因"]]}

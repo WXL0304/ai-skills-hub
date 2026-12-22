@@ -11,6 +11,7 @@ from html import escape
 
 import pixel
 from common import REPO
+from portfolio import RUBRIC
 
 REPO_URL = "https://github.com/WXL0304/ai-skills-hub"
 SITE = "https://wxl0304.github.io/"   # this site; old links to it are written as links inside the site
@@ -388,6 +389,27 @@ def chips(ident, key, label, options):
         f'<button type="button" aria-pressed="{"true" if not v else "false"}" data-{key}="{v}">{t}</button>' for v, t in options) + "</div>"
 
 
+# What each area of the project self-check looks at. The points per area come from portfolio.py, which runs the checks.
+SELF_CHECK = {
+    "Documentation": ("文档完整性", "README 5, quick start 4, architecture or method 3, stated limits 3", "README 5，快速开始 4，架构或方法说明 3，写明局限 3"),
+    "Reproducibility": ("可复现性", "Requirements stated 5, sample data 5, tests pass from the repository files alone 10", "写明运行要求 5，附示例数据 5，只用仓库内的文件就能通过测试 10"),
+    "Testing": ("测试", "Tests exist 6, tests pass 8, tests run on GitHub 6", "有自动测试 6，测试通过 8，在 GitHub 上自动运行 6"),
+    "Business value": ("业务价值", "Judged from written evidence of real use, up to 20. No evidence, no points", "依据实际使用的书面证据判断，最高 20；没有证据计 0 分"),
+    "Security": ("安全", "No secrets, personal paths or private terms 7, license 3, security policy 2, read-only workflow permissions 3", "无密钥、个人路径和隐私词 7，许可证 3，安全说明 2，工作流默认只读权限 3"),
+    "Maintainability": ("可维护性", "Changelog 3, versioned release 3, contributing notes 2, .gitignore 2", "更新日志 3，正式版本 3，贡献说明 2，.gitignore 2"),
+}
+
+
+def self_check(p):
+    head = "".join(f'<th scope="col">{h}</th>' for h in (p.t("Area", "维度"), p.t("Points", "分值"), p.t("What is checked", "检查内容")))
+    rows = "".join(f'<tr><th scope="row">{p.t(k, SELF_CHECK[k][0])}</th><td>{v}</td><td>{p.t(*SELF_CHECK[k][1:])}</td></tr>' for k, v in RUBRIC.items())
+    total = f'<tr><th scope="row"><strong>{p.t("Total", "合计")}</strong></th><td><strong>{sum(RUBRIC.values())}</strong></td><td></td></tr>'
+    lead = p.t("I check each public project repository against the same 100 points. Five areas are fixed checks run by a script. Business value is a judgment and needs written evidence.",
+               "每个公开的项目仓库都按同一套 100 分标准自检。其中五个维度由脚本按固定项目检查，业务价值属于判断，必须有书面证据。")
+    return section(p.t("Project self-check standard (100 points)", "项目自检评分标准（100 分）"),
+                   f'<p>{lead}</p><div class="fit"><table><thead><tr>{head}</tr></thead><tbody>{rows}{total}</tbody></table></div>', "", "self-check")
+
+
 def projects_page(p, d):
     ids, caps, by = capability_ids(d), d["site"].get("capabilities", []), {a["id"]: a for a in d["skills"] + d["workflows"]}
 
@@ -430,6 +452,7 @@ def projects_page(p, d):
            f'<p id="pnone" class="none" hidden>{p.t("No project matches both filters.", "没有同时符合两个筛选条件的项目。")}</p>']
     if caps:
         out.append(f'<details class="capmap"><summary>{p.t("Capability map: projects, skills and business uses for each area", "能力地图：每个方向的项目、技能和业务用途")}</summary>{"".join(map(capability, caps))}</details>')
+    out.append(self_check(p))
     mvp = [r for r in d["site"].get("roadmap", []) if r["status"] == "MVP complete"]
     if mvp:
         out.append(section(p.t("Completed MVPs", "已完成的 MVP"), roadmap(p, mvp)))

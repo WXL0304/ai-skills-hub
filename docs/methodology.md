@@ -30,7 +30,19 @@ Each skill in `skills/` has its own automated tests. `data/evaluations.json` rec
 
 ## Repository score
 
-`hub.py portfolio` gives up to 100 points: documentation 15, reproducibility 20, testing 20, business value 20, security 15 and maintainability 10. All areas except business value are fixed checks on the files. Business value needs written evidence and is zero without it. The score is for planning and is not published.
+`hub.py portfolio` checks each public project repository against this 100-point standard.
+
+| Area | Points | What is checked |
+|---|---:|---|
+| Documentation | 15 | README 5, quick start 4, architecture or method 3, stated limits 3 |
+| Reproducibility | 20 | Requirements stated 5, sample data 5, tests pass from the repository files alone 10 |
+| Testing | 20 | Tests exist 6, tests pass 8, tests run on GitHub 6 |
+| Business value | 20 | Judged from written evidence of real use; no evidence, no points |
+| Security | 15 | No secrets, personal paths or private terms 7, license 3, security policy 2, read-only workflow permissions 3 |
+| Maintainability | 10 | Changelog 3, versioned release 3, contributing notes 2, `.gitignore` 2 |
+| **Total** | **100** | |
+
+All areas except business value are fixed checks on the files, so two runs on the same files give the same score. Business value needs written evidence and is zero without it. The score is for planning and is not published.
 
 ## Duplicates
 

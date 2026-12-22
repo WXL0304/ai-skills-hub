@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 import security_check
-from common import load, private_dir, utf8_stdout
+from common import REPO, load, private_dir, utf8_stdout
 
 RUBRIC = {"Documentation": 15, "Reproducibility": 20, "Testing": 20, "Business value": 20, "Security": 15, "Maintainability": 10}
 
@@ -41,7 +41,7 @@ def has_tag(repo):
     return bool(r.stdout.strip())
 
 
-def audit(repo, value, terms=()):
+def audit(repo, value, terms=(), allow=None):
     """Each check is worth fixed points, so two runs on the same files give the same score."""
     repo = Path(repo)
     readme = (repo / "README.md").read_text(encoding="utf-8") if (repo / "README.md").exists() else ""
@@ -60,7 +60,7 @@ def audit(repo, value, terms=()):
         ("Testing", 6, "tests exist", has("tests")),
         ("Testing", 8, "tests pass", tested),
         ("Testing", 6, "tests run on GitHub", "unittest" in flows),
-        ("Security", 7, "no secrets, personal paths or private terms", not security_check.check([repo], terms)[0]),
+        ("Security", 7, "no secrets, personal paths or private terms", not security_check.check([repo], terms, allow)[0]),
         ("Security", 3, "license", has("LICENSE")),
         ("Security", 2, "security policy", has("SECURITY.md")),
         ("Security", 3, "workflows use read-only permissions by default", "contents: read" in flows),
@@ -100,13 +100,14 @@ def main():
     cfg = load(private / "portfolio.json")
     if cfg is None:
         raise SystemExit(f"Missing {private / 'portfolio.json'}; see docs/user-guide.md.")
-    terms = load(private / "denylist.json", {"terms": []})["terms"]
+    denylist = load(private / "denylist.json", {"terms": []})
+    terms, allow = denylist["terms"], denylist.get("allow")
     today = dt.date.today().isoformat()
     lines = [f"# Portfolio quality report, {today} (private)", "", "| Repository | " + " | ".join(f"{k} /{v}" for k, v in RUBRIC.items()) + " | Total |",
              "|---|" + "---:|" * (len(RUBRIC) + 1)]
     notes = []
     for item in cfg["repositories"]:
-        scores, missing = audit(item["path"], item.get("business_value"), terms)
+        scores, missing = audit(item["path"], item.get("business_value"), terms, allow)
         lines.append(f"| {item['name']} | " + " | ".join(str(scores[k]) for k in RUBRIC) + f" | {sum(scores.values())} |")
         print(f"{item['name']}: {sum(scores.values())}/100")
         notes += ["", f"## {item['name']}", ""] + [f"- Missing: {m}" for m in missing]
