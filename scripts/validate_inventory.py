@@ -5,6 +5,7 @@ Usage: python scripts/validate_inventory.py [data_folder]
 import sys
 from pathlib import Path
 
+import scorecards
 from common import (ASSET_TYPES, DATA, GRADES, PUBLIC_FIELDS, REPO, SOURCES, TEST_STATUSES, WEIGHTS,
                     grade, load, utf8_stdout)
 
@@ -16,7 +17,7 @@ REQUIRED = ["id", "name", "asset_type", "description", "category", "tags", "sour
 
 
 def validate(folder):
-    folder, errors, seen = Path(folder), [], set()
+    folder, errors, seen, projects = Path(folder), [], set(), []
     categories = {c["id"] for c in load(DATA / "categories.json")["categories"]}
     for name in ("skills.public.json", "workflows.public.json"):
         doc = load(folder / name)
@@ -49,8 +50,13 @@ def validate(folder):
                 errors.append(f"{who}: {a['test_status']} needs a test note")
             if a["source_url"] != "Unknown" and not a["source_url"].startswith("https://"):
                 errors.append(f"{who}: source_url must be https")
-            errors += validate_project(who, a["project"]) if a.get("project") else []
-    return errors + validate_site(load(folder / "site.json", {}), seen)
+            if a.get("project"):
+                projects.append(who)
+                errors += validate_project(who, a["project"])
+    site = load(folder / "site.json", {})
+    planned = [r["name"] for r in site.get("roadmap", []) if r["status"] == "Planned"]
+    errors += [f"scorecards.json: {e}" for e in scorecards.problems(load(DATA / "scorecards.json"), load(scorecards.HISTORY, []), projects, planned)]
+    return errors + validate_site(site, seen)
 
 
 def validate_project(who, p):

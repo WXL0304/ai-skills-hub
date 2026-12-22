@@ -53,3 +53,50 @@ Partially Tested. 2026-12-15: every stage ran on real data, including two approv
 Repository: <https://github.com/WXL0304/ai-skills-hub>
 
 Demo: <https://wxl0304.github.io/>
+
+<!-- self-check:start -->
+## Project evaluation
+
+**Attention. Performance 84, delivery 92, pass line 85** (each out of 100, evaluated 2026-12-22, next 2027-01-22).
+
+Goal: Keep this site correct and current without publishing anything private or unapproved.
+
+Taken from the site's own release checks and roadmap. They set no weights, so every measure counts the same.
+
+| Measure | Weight | Target | Measured | Points | Result | Evidence |
+|---|---:|---|---|---:|---|---|
+| Tests of the original skills passed | 20 | 27 of 27 | 27 | 20.0 | Met | Run again on 22 December 2026 |
+| Privacy check findings | 20 | 0 | 0 | 20.0 | Met | Security check, 22 December 2026 |
+| Page and link problems | 20 | 0 | 0 | 20.0 | Met | Site check, 22 December 2026 |
+| Records published without approval | 20 | 0 | 0 | 20.0 | Met | The publishing step exports only approved wording |
+| Most-used official skills tested | 20 | 5 | 1 | 4.0 | Below target | 1 official skill has a recorded, partial test |
+
+Gates, which no score can replace:
+
+- Met: The privacy check has no findings. 0 findings on 22 December 2026.
+- Met: Every public record is approved word by word. A changed record is held back until it is approved again.
+
+| Gap | Cause | Corrective action | Done when | Status |
+|---|---|---|---|---|
+| 4 of the 5 most-used official skills have no test | Original skills were tested first | Run the other 4 on sample files | 5 of 5 have a dated result | Open |
+
+Delivery, 92 of 100:
+
+| Area | Score | Reason |
+|---|---:|---|
+| Documentation | 15/15 | The README explains the site, its five steps and its labels, and links to separate guides for use, maintenance, design and method. Three limits are stated. |
+| Reproducibility | 20/20 | It needs only Python 3.10. The reviewed data is in the repository, so the whole site can be built and tested from these files alone. |
+| Testing | 20/20 | The site's own tests and all 27 skill tests passed on 22 December 2026, together with 155 page views in a real browser. GitHub runs the checks before each deployment. |
+| Business value | 12/20 | It maintains this whole website, which is public and in regular use. That earns the 12 points for real use and a finished result. The time saved has not been measured, and nobody else has set it up. |
+| Security | 15/15 | Private and public data are kept apart, and a changed record is held back until its wording is approved again. The privacy check of 22 December 2026 found nothing. Automatic runs are read-only by default. |
+| Maintainability | 10/10 | Versions 2.0.0 and 3.0.0 are released with a changelog. The contributing notes list the checks to run, and private and generated files stay out of the repository. |
+
+Where points were lost, and how to win them back:
+
+| Area | Points | Why | Improvement | Done when |
+|---|---:|---|---|---|
+| Business value | -4 | The time saved was not measured | Time the next 3 updates, from scan to publication, and one update of the same list by hand. | The 3 times and the manual time are on this page |
+| Business value | -4 | Nobody else has set it up | Ask one person to follow the user guide on another computer. Note every step where they stop. | A second person builds the site, and the guide is corrected |
+
+[How projects are evaluated](https://wxl0304.github.io/projects/#self-check)
+<!-- self-check:end -->

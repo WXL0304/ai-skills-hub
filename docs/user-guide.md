@@ -2,17 +2,18 @@
 
 ## Everyday use
 
-In Claude Code, run `/skills-hub` with one of: `scan`, `update`, `test`, `audit`, `portfolio`, `preview`, `report`, `traffic`, `publish`, `release`. Without Claude, use the scripts directly:
+In Claude Code, run `/skills-hub` with one of: `scan`, `update`, `test`, `audit`, `portfolio`, `preview`, `report`, `traffic`, `sync`, `propose`, `release`. Without Claude, use the scripts directly:
 
 ```
 python scripts/hub.py scan
 python scripts/hub.py update
 python scripts/hub.py preview
 python scripts/hub.py approve
-python scripts/hub.py publish
+python scripts/hub.py add --ids <id>
+python scripts/hub.py propose
 ```
 
-`approve` lists what is waiting. Add `--ids a,b` or `--all` to approve. `publish` is a dry run until you add `--confirm`.
+`approve` lists what is waiting. Add `--ids a,b` or `--all` to approve. `add` copies approved records into `data/` on your branch. `propose` is a dry run until you add `--confirm`; it pushes the branch, and you open the pull request. `sync` copies the wording on GitHub back into the private files. GitHub is the [only source of what is public](cloud-first.md).
 
 On Windows, set `PYTHONUTF8=1` if non-English text looks wrong.
 
@@ -44,13 +45,13 @@ The [maintenance guide](maintenance.md) has the full steps, including what to do
 
 | When | Do |
 |---|---|
-| After adding or changing a skill | `update`, review the wording, `preview`, `publish` |
+| After adding or changing a skill | `update`, review the wording, `preview`, `approve`, `add`, `propose` |
 | Monthly | `scan`, then `report` to look for duplicates and stale items |
 | Monthly | `portfolio` to score the repositories and find projects that are not registered |
-| After publishing a new version | Add it to `CHANGELOG.md`, publish, then `release` |
-| After a failed deployment | Open the Actions tab, fix the first error, run `audit`, publish again |
+| After publishing a new version | Add it to `CHANGELOG.md`, merge it, then `release` |
+| After a failed deployment | Open the Actions tab, fix the first error, run `audit`, open another pull request |
 
-To undo a publication, revert the commit and push. To hide one record, set its `visibility` to `private` in `private/curation.json` and publish. Git history keeps earlier versions, so treat anything once published as public.
+To undo a publication, revert it on GitHub. To hide one record, remove it from `data/` in a pull request. Git history keeps earlier versions, so treat anything once published as public.
 
 ## Optional scheduled scan
 

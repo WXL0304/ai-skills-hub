@@ -28,9 +28,13 @@ Tests use sample data in an isolated folder. Skills that delete files, send mess
 
 Each skill in `skills/` has its own automated tests. `data/evaluations.json` records how many passed, and the build fails if a fresh run differs from that record. Passing tests show that the scripts work as described. They do not show that Claude's written output is good.
 
-## Repository score
+## Project evaluation
 
-`hub.py portfolio` gives up to 100 points: documentation 15, reproducibility 20, testing 20, business value 20, security 15 and maintainability 10. All areas except business value are fixed checks on the files. Business value needs written evidence and is zero without it. The score is for planning and is not published.
+Each project has two scores out of 100. Performance compares measured values with the project's own targets. Delivery checks documentation 15, reproducibility 20, testing 20, business value 20, security 15 and maintainability 10; the checks inside each area depend on the kind of project. Gates must pass whatever the scores say.
+
+The [evaluation process](project-evaluation.md) explains the rules, the status words and when a project may be published. [All scorecards](scorecards.md) are generated from `data/scorecards.json`.
+
+`hub.py portfolio` runs the fixed delivery checks on the public repositories and reports any difference from the published score. The other projects are checked by hand against dated records. Business value is a judgment and is zero without written evidence.
 
 ## Duplicates
 

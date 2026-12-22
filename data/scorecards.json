@@ -1,0 +1,2341 @@
+{
+  "updated": "2026-12-22",
+  "base": 75,
+  "factors": {
+    "paid": {
+      "points": 5,
+      "text": "customers pay for the result",
+      "text_zh": "成果卖给顾客"
+    },
+    "final": {
+      "points": 5,
+      "text": "a mistake is hard to take back",
+      "text_zh": "出错后难以收回"
+    },
+    "private": {
+      "points": 5,
+      "text": "it handles private or restricted information",
+      "text_zh": "处理私密或使用受限的信息"
+    },
+    "facts": {
+      "points": 5,
+      "text": "people may rely on its facts",
+      "text_zh": "别人可能依据其中的事实做判断"
+    },
+    "public": {
+      "points": 5,
+      "text": "it publishes to the public web",
+      "text_zh": "会直接发布到公开网站"
+    }
+  },
+  "checklists": {
+    "repo": [
+      [
+        "readme",
+        "Documentation",
+        5,
+        "README",
+        "README 说明"
+      ],
+      [
+        "start",
+        "Documentation",
+        4,
+        "Quick start",
+        "快速开始"
+      ],
+      [
+        "method",
+        "Documentation",
+        3,
+        "Architecture or method described",
+        "说明架构或方法"
+      ],
+      [
+        "limits",
+        "Documentation",
+        3,
+        "Limits stated",
+        "写明局限"
+      ],
+      [
+        "needs",
+        "Reproducibility",
+        5,
+        "Requirements stated",
+        "写明运行要求"
+      ],
+      [
+        "sample",
+        "Reproducibility",
+        5,
+        "Sample data included",
+        "附示例数据"
+      ],
+      [
+        "alone",
+        "Reproducibility",
+        10,
+        "Tests pass from the repository files alone",
+        "只用仓库内的文件就能通过测试"
+      ],
+      [
+        "tests",
+        "Testing",
+        6,
+        "Automated tests exist",
+        "有自动测试"
+      ],
+      [
+        "pass",
+        "Testing",
+        8,
+        "Automated tests pass",
+        "自动测试通过"
+      ],
+      [
+        "ci",
+        "Testing",
+        6,
+        "Tests run on GitHub",
+        "在 GitHub 上自动运行测试"
+      ],
+      [
+        "clean",
+        "Security",
+        7,
+        "No secrets, personal paths or private terms",
+        "无密钥、个人路径和隐私词"
+      ],
+      [
+        "license",
+        "Security",
+        3,
+        "License",
+        "许可证"
+      ],
+      [
+        "policy",
+        "Security",
+        2,
+        "Security policy",
+        "安全说明"
+      ],
+      [
+        "readonly",
+        "Security",
+        3,
+        "Read-only workflow permissions by default",
+        "工作流默认只读权限"
+      ],
+      [
+        "log",
+        "Maintainability",
+        3,
+        "Changelog",
+        "更新日志"
+      ],
+      [
+        "release",
+        "Maintainability",
+        3,
+        "Versioned release",
+        "正式版本"
+      ],
+      [
+        "contribute",
+        "Maintainability",
+        2,
+        "Contributing notes",
+        "贡献说明"
+      ],
+      [
+        "ignore",
+        "Maintainability",
+        2,
+        ".gitignore",
+        ".gitignore"
+      ]
+    ],
+    "app": [
+      [
+        "readme",
+        "Documentation",
+        5,
+        "README",
+        "README 说明"
+      ],
+      [
+        "start",
+        "Documentation",
+        4,
+        "Steps to start it",
+        "启动步骤"
+      ],
+      [
+        "method",
+        "Documentation",
+        3,
+        "Method described on this site",
+        "在本站说明方法"
+      ],
+      [
+        "limits",
+        "Documentation",
+        3,
+        "Limits stated",
+        "写明局限"
+      ],
+      [
+        "needs",
+        "Reproducibility",
+        5,
+        "Requirements stated",
+        "写明运行要求"
+      ],
+      [
+        "sample",
+        "Reproducibility",
+        5,
+        "Sample input data included",
+        "附示例输入数据"
+      ],
+      [
+        "alone",
+        "Reproducibility",
+        10,
+        "Tests pass from a clean copy of the code",
+        "只用一份干净的代码就能通过测试"
+      ],
+      [
+        "tests",
+        "Testing",
+        6,
+        "Automated tests exist",
+        "有自动测试"
+      ],
+      [
+        "pass",
+        "Testing",
+        8,
+        "Automated tests pass",
+        "自动测试通过"
+      ],
+      [
+        "ci",
+        "Testing",
+        6,
+        "Tests run on GitHub",
+        "在 GitHub 上自动运行测试"
+      ],
+      [
+        "clean",
+        "Security",
+        7,
+        "No secrets or private terms in the public page and demo",
+        "公开页面和演示中无密钥和隐私词"
+      ],
+      [
+        "terms",
+        "Security",
+        3,
+        "Terms of use recorded for each data source",
+        "记录每个数据来源的使用条款"
+      ],
+      [
+        "policy",
+        "Security",
+        2,
+        "Security policy",
+        "安全说明"
+      ],
+      [
+        "readonly",
+        "Security",
+        3,
+        "Read-only workflow permissions by default",
+        "工作流默认只读权限"
+      ],
+      [
+        "log",
+        "Maintainability",
+        3,
+        "Changelog",
+        "更新日志"
+      ],
+      [
+        "release",
+        "Maintainability",
+        3,
+        "Versioned release",
+        "正式版本"
+      ],
+      [
+        "contribute",
+        "Maintainability",
+        2,
+        "Contributing notes",
+        "贡献说明"
+      ],
+      [
+        "ignore",
+        "Maintainability",
+        2,
+        ".gitignore",
+        ".gitignore"
+      ]
+    ],
+    "media": [
+      [
+        "steps",
+        "Documentation",
+        5,
+        "Every production step explained",
+        "说明每个制作步骤"
+      ],
+      [
+        "repeat",
+        "Documentation",
+        4,
+        "Guide to making your own",
+        "附自己动手的方法"
+      ],
+      [
+        "wrong",
+        "Documentation",
+        3,
+        "Mistakes and fixes recorded",
+        "记录出过的问题和改法"
+      ],
+      [
+        "limits",
+        "Documentation",
+        3,
+        "Limits stated",
+        "写明局限"
+      ],
+      [
+        "needs",
+        "Reproducibility",
+        5,
+        "Tools listed",
+        "列出所用工具"
+      ],
+      [
+        "source",
+        "Reproducibility",
+        5,
+        "Script or sample files public",
+        "公开脚本或示例文件"
+      ],
+      [
+        "again",
+        "Reproducibility",
+        10,
+        "A new render from the saved files completed",
+        "用保存的文件重新渲染并完成"
+      ],
+      [
+        "measured",
+        "Testing",
+        6,
+        "A dated, measured test render",
+        "有注明日期和用时的测试渲染"
+      ],
+      [
+        "complete",
+        "Testing",
+        8,
+        "Every planned view or frame rendered",
+        "计划的画面全部渲染完成"
+      ],
+      [
+        "auto",
+        "Testing",
+        6,
+        "An automatic check after every render",
+        "每次渲染后自动检查"
+      ],
+      [
+        "clean",
+        "Security",
+        7,
+        "No secrets, personal paths or private terms on the page",
+        "页面无密钥、个人路径和隐私词"
+      ],
+      [
+        "license",
+        "Security",
+        3,
+        "Rights stated",
+        "写明版权"
+      ],
+      [
+        "local",
+        "Security",
+        5,
+        "Made on a local computer",
+        "在本地电脑上制作"
+      ],
+      [
+        "log",
+        "Maintainability",
+        3,
+        "Changelog",
+        "更新日志"
+      ],
+      [
+        "release",
+        "Maintainability",
+        3,
+        "Versioned release",
+        "正式版本"
+      ],
+      [
+        "reuse",
+        "Maintainability",
+        2,
+        "Built once and used again",
+        "一次制作，重复使用"
+      ],
+      [
+        "next",
+        "Maintainability",
+        2,
+        "Next steps listed",
+        "列出下一步"
+      ]
+    ]
+  },
+  "projects": [
+    {
+      "id": "wf-activity-book-production",
+      "name": "Activity book production",
+      "name_zh": "活动书制作",
+      "repo": "ai-publishing-pipeline",
+      "kind": "repo",
+      "raise": [
+        "paid",
+        "final"
+      ],
+      "missed": {},
+      "business": {
+        "points": 12,
+        "lost": [
+          {
+            "points": 4,
+            "why": "The time and cost of one book were not recorded",
+            "why_zh": "没有记录制作一本书的时间和成本",
+            "fix": "For the next book, log the hours for design, art, layout and checks. Compare them with one puzzle page and answer made by hand.",
+            "fix_zh": "制作下一本书时，分别记录设计、出图、排版和检查的工时，并手工制作一页谜题和答案作对比。",
+            "done": "The time for each stage and the comparison are on this page",
+            "done_zh": "本页写出各阶段用时和对比结果"
+          },
+          {
+            "points": 4,
+            "why": "No feedback from readers has been collected",
+            "why_zh": "没有收集读者反馈",
+            "fix": "Ask at least 3 families to try the book. Record which objects were hard to find and whether pens showed through the paper.",
+            "fix_zh": "请至少 3 个家庭试用，记录哪些目标难找，以及画笔是否渗到背面。",
+            "done": "A dated summary of the feedback and the changes made",
+            "done_zh": "有带日期的反馈摘要和相应修改"
+          }
+        ]
+      },
+      "improve": [
+        [
+          "Scope: support a second book format",
+          "范围：支持第二种书籍规格"
+        ]
+      ],
+      "line": 90,
+      "goal": "Produce a print-ready picture-puzzle book whose art, checklists and answers all match.",
+      "goal_zh": "做出可以直接印刷的找物活动书，插画、清单和答案完全一致。",
+      "rule": "The book's own production rules: 8 weighted criteria for each illustration, a line of 90, and faults that stop a book whatever its score.",
+      "rule_zh": "沿用图书原有的制作规范：每幅插画按 8 个加权维度评分，及格线 90；另有一票否决项，不论总分。",
+      "metrics": [
+        {
+          "id": "art",
+          "text": "Lowest score among the 24 illustrations. Criteria: style 20, characters 15, composition 15, puzzle accuracy 15, lines and coloring 10, story 10, hand-drawn feel 10, print 5",
+          "text_zh": "24 幅插画中的最低分。维度：美术风格 20、角色一致 15、构图 15、寻找目标准确 15、线条与涂色 10、故事 10、手绘感 10、印刷 5",
+          "target": "At least 90 on every page",
+          "target_zh": "每页至少 90",
+          "actual": "90 (pages range from 90 to 94)",
+          "actual_zh": "90（各页 90 至 94）",
+          "better": "up",
+          "full": 100,
+          "value": 90,
+          "evidence": "Page-by-page quality report, 6 December 2026. The AI that made the art also scored it, so this is not an independent review.",
+          "evidence_zh": "2026 年 12 月 6 日逐页质量报告。评分的 AI 也是制作者，不是独立审核。",
+          "weight": 100,
+          "max": 100,
+          "need": 90
+        }
+      ],
+      "gates": [
+        {
+          "ok": true,
+          "text": "Every object to find is in the picture, once, and can be recognized",
+          "text_zh": "每个寻找目标都在画面中、只出现一次且能辨认",
+          "proof": "144 of 144 objects located in the final art",
+          "proof_zh": "144 个目标全部在最终插画上定位"
+        },
+        {
+          "ok": true,
+          "text": "Answers match the art",
+          "text_zh": "答案与插画一致",
+          "proof": "Icons and answer circles are cut from the same final picture",
+          "proof_zh": "图标和答案圈取自同一张最终插画"
+        },
+        {
+          "ok": true,
+          "text": "The interior follows the print rules",
+          "text_zh": "内页符合印刷规则",
+          "proof": "The 64-page interior of Little Bear's Sweet Surprise passed",
+          "proof_zh": "Little Bear's Sweet Surprise 的 64 页内页通过检查"
+        },
+        {
+          "ok": true,
+          "text": "A person approved the final version",
+          "text_zh": "最终版本经过人工批准",
+          "proof": "On sale on Amazon on 16 December 2026",
+          "proof_zh": "2026 年 12 月 16 日已在 Amazon 上架"
+        }
+      ],
+      "actions": [
+        {
+          "metric": "art",
+          "issue": "Some pages only just reach the line",
+          "issue_zh": "部分页面刚好达到 90",
+          "cause": "Busy backgrounds and small objects",
+          "cause_zh": "背景偏密、部分目标偏小",
+          "action": "Redraw the pages that scored 90 when the book is next revised",
+          "action_zh": "下次修订时重画得 90 分的页面",
+          "done_when": "Every redrawn page scores above 90 in a review by someone who did not make it",
+          "done_when_zh": "重画的页面由非制作者审核，得分高于 90",
+          "status": "Open"
+        },
+        {
+          "metric": "print",
+          "issue": "12 images print below 300 DPI",
+          "issue_zh": "12 张图片低于 300 DPI",
+          "cause": "The image tool's largest picture is smaller than the print size",
+          "cause_zh": "出图工具的最大尺寸小于印刷尺寸",
+          "action": "Replace or redraw the 12 images",
+          "action_zh": "替换或重画这 12 张图片",
+          "done_when": "The print check flags no image",
+          "done_when_zh": "印刷检查不再标出图片",
+          "status": "Open"
+        }
+      ],
+      "published": "2026-12-16",
+      "evaluated": "2026-12-22",
+      "next": "2027-01-22",
+      "reasons": {
+        "Documentation": {
+          "text": "The README names the problem, gives four commands with their expected output, explains the method in four steps and lists three limits. A new reader can run it without asking.",
+          "text_zh": "README 说明了要解决的问题，给出四条命令和预期输出，用四步讲清方法，并列出三条局限。新读者不用提问就能运行。"
+        },
+        "Reproducibility": {
+          "text": "It needs only Python 3.10, with nothing to install. A sample book file is included, and the same input gives the same PDF, byte for byte.",
+          "text_zh": "只需要 Python 3.10，不用安装其他软件。附有示例书数据，同样的输入会得到逐字节相同的 PDF。"
+        },
+        "Testing": {
+          "text": "5 of 5 automated tests passed on 22 December 2026. They cover the print rules, the shape counts, overlapping shapes, repeat builds and bad input. GitHub runs them after every change to the main version.",
+          "text_zh": "2026 年 12 月 22 日 5 项自动测试全部通过，覆盖印刷规则、图形数量、图形重叠、重复生成和错误输入。主版本每次修改后，GitHub 都会自动运行。"
+        },
+        "Business value": {
+          "text": "The work was used for a real product: Little Bear's Sweet Surprise is on sale on Amazon. That earns the 12 points for real use and a finished result. The benefit has not been measured, and no reader feedback has been collected.",
+          "text_zh": "成果用于真实产品：Little Bear's Sweet Surprise 已在 Amazon 上架，因此得到“实际使用并有完整成果”的 12 分。但没有测量带来的好处，也没有收集读者反馈。"
+        },
+        "Security": {
+          "text": "The privacy check of 22 December 2026 found nothing. The license and the way to report a problem are stated, and the automatic tests can only read the files.",
+          "text_zh": "2026 年 12 月 22 日隐私检查没有发现问题。写明了许可证和问题报告方式，自动测试只有读取文件的权限。"
+        },
+        "Maintainability": {
+          "text": "Version 1.0.0 is released with a changelog. The contributing notes say which tests to run, and generated files stay out of the repository.",
+          "text_zh": "已发布 1.0.0 正式版本并附更新日志。贡献说明写明修改前要运行哪些测试，生成的文件不会进入仓库。"
+        }
+      }
+    },
+    {
+      "id": "wf-local-meeting-copilot",
+      "name": "Local meeting copilot",
+      "name_zh": "本地会议助手",
+      "repo": "local-meeting-copilot",
+      "kind": "repo",
+      "raise": [
+        "private",
+        "facts"
+      ],
+      "missed": {},
+      "business": {
+        "points": 11,
+        "lost": [
+          {
+            "points": 1,
+            "why": "It has been used in only one real call",
+            "why_zh": "只在一次真实会议中使用过",
+            "fix": "Use it in at least 3 more calls, with the other side's consent, and note each suggested answer that was used.",
+            "fix_zh": "征得对方同意后，再用于至少 3 场会议，并记下每次采用了哪些建议。",
+            "done": "A log of 3 dated calls, without private content",
+            "done_zh": "有 3 场带日期的会议记录，不含私密内容"
+          },
+          {
+            "points": 4,
+            "why": "The benefit during a call was not measured",
+            "why_zh": "没有测量会议中的实际帮助",
+            "fix": "For each call, count the questions, the answers used, the answers corrected and the time to the first sentence.",
+            "fix_zh": "每场会议统计提问数、采用的回答数、需要更正的回答数和首句用时。",
+            "done": "Totals for at least 3 calls are on this page",
+            "done_zh": "本页写出至少 3 场会议的合计"
+          },
+          {
+            "points": 4,
+            "why": "Nobody else has tried it",
+            "why_zh": "没有其他人试用过",
+            "fix": "Ask 2 people to install the public version and ask it 10 questions of their own.",
+            "fix_zh": "请 2 个人安装公开版本，并各提 10 个自己的问题。",
+            "done": "Their results and problems are recorded, and the wrong answers are added to the tests",
+            "done_zh": "记录他们的结果和问题，并把答错的问题加入测试"
+          }
+        ]
+      },
+      "improve": [
+        [
+          "Caution: 1 of 5 questions without an answer card was not declined",
+          "谨慎度：5 个没有对应卡片的问题中，有 1 个没有婉拒"
+        ]
+      ],
+      "goal": "Give a useful, approved answer during a live meeting without sending the conversation to a cloud service.",
+      "goal_zh": "在会议进行中给出可用、经过批准的回答，会议内容不发往云端。",
+      "rule": "The project plan's own score table: 6 weighted criteria, each marked from 1 to 5.",
+      "rule_zh": "沿用项目规划中的评分表：6 个加权维度，每项 1 至 5 分。",
+      "metrics": [
+        {
+          "id": "capture",
+          "text": "Google Meet capture, and telling the speakers apart",
+          "text_zh": "Google Meet 采集与发言人区分",
+          "target": "5 of 5",
+          "target_zh": "5 / 5",
+          "actual": "4",
+          "actual_zh": "4",
+          "better": "up",
+          "full": 5,
+          "value": 4,
+          "evidence": "Real call, 10 December 2026: 11 of 11 sentences from the other side were labeled correctly; 1 lost its beginning",
+          "evidence_zh": "2026 年 12 月 10 日真实会议：对方 11 句全部标对，其中 1 句开头被截",
+          "weight": 25,
+          "max": 5
+        },
+        {
+          "id": "speed",
+          "text": "Time to the first sentence",
+          "text_zh": "首句延迟",
+          "target": "5 of 5; typical time of 3 seconds or less",
+          "target_zh": "5 / 5；中位延迟不超过 3 秒",
+          "actual": "4 (2 to 2.4 seconds)",
+          "actual_zh": "4（2 至 2.4 秒）",
+          "better": "up",
+          "full": 5,
+          "value": 4,
+          "evidence": "Two simulations of about 28 minutes, 11 December 2026, with synthetic speech; the slowest took about 5 seconds",
+          "evidence_zh": "2026 年 12 月 11 日两轮各约 28 分钟的模拟，使用合成语音；最慢约 5 秒",
+          "weight": 20,
+          "max": 5
+        },
+        {
+          "id": "answers",
+          "text": "Quality of answers and transitions",
+          "text_zh": "回答与过渡质量",
+          "target": "5 of 5",
+          "target_zh": "5 / 5",
+          "actual": "4",
+          "actual_zh": "4",
+          "better": "up",
+          "full": 5,
+          "value": 4,
+          "evidence": "59 answers in the last simulation: none invented, 4 that needed care",
+          "evidence_zh": "最近一次模拟 59 个回答：没有编造，4 个需要留意",
+          "weight": 20,
+          "max": 5
+        },
+        {
+          "id": "knowledge",
+          "text": "Uses the approved answer cards",
+          "text_zh": "能使用已批准的卡片",
+          "target": "5 of 5",
+          "target_zh": "5 / 5",
+          "actual": "4",
+          "actual_zh": "4",
+          "better": "up",
+          "full": 5,
+          "value": 4,
+          "evidence": "The right card ranked first for 39 of 45 questions in the public test",
+          "evidence_zh": "公开测试 45 题中，39 题的正确卡片排第一",
+          "weight": 15,
+          "max": 5
+        },
+        {
+          "id": "chinese",
+          "text": "Chinese and mixed-language meetings",
+          "text_zh": "中文与混合语言",
+          "target": "5 of 5",
+          "target_zh": "5 / 5",
+          "actual": "3",
+          "actual_zh": "3",
+          "better": "up",
+          "full": 5,
+          "value": 3,
+          "evidence": "Chinese search and answers worked in a replay; no real Chinese meeting has been tested",
+          "evidence_zh": "中文检索和回答在回放中可用；尚未测试真实中文会议",
+          "weight": 10,
+          "max": 5
+        },
+        {
+          "id": "private",
+          "text": "Privacy and stability",
+          "text_zh": "隐私与稳定",
+          "target": "5 of 5; 30 minutes without a crash",
+          "target_zh": "5 / 5；连续 30 分钟不崩溃",
+          "actual": "4",
+          "actual_zh": "4",
+          "better": "up",
+          "full": 5,
+          "value": 4,
+          "evidence": "The app stayed open for more than an hour through two simulations without a crash; no outside connection was seen",
+          "evidence_zh": "程序连续开启一个多小时，两轮模拟均未崩溃；未发现对外连接",
+          "weight": 10,
+          "max": 5
+        }
+      ],
+      "gates": [
+        {
+          "ok": true,
+          "text": "The other side's words arrive without copying",
+          "text_zh": "对方发言自动进入，无需手动复制",
+          "proof": "Shown in a real Google Meet call on 10 December 2026",
+          "proof_zh": "2026 年 12 月 10 日真实 Google Meet 会议已验证"
+        },
+        {
+          "ok": true,
+          "text": "The typical first sentence takes 3 seconds or less",
+          "text_zh": "首句中位延迟不超过 3 秒",
+          "proof": "2 to 2.4 seconds, with synthetic speech",
+          "proof_zh": "2 至 2.4 秒，使用合成语音"
+        },
+        {
+          "ok": true,
+          "text": "No invented facts in the latest simulation",
+          "text_zh": "最近一次模拟中没有编造事实",
+          "proof": "0 in 59 answers",
+          "proof_zh": "59 个回答中为 0"
+        }
+      ],
+      "actions": [
+        {
+          "metric": "capture",
+          "issue": "One sentence lost its beginning",
+          "issue_zh": "有 1 句开头被截",
+          "cause": "The microphone also picked up the speakers during the test",
+          "cause_zh": "测试时麦克风串入了扬声器声音",
+          "action": "Repeat the test in a real call with a headset",
+          "action_zh": "戴耳机在真实会议中重测",
+          "done_when": "Every sentence is complete and has the right speaker",
+          "done_when_zh": "每句完整且发言人正确",
+          "status": "Open"
+        },
+        {
+          "metric": "speed",
+          "issue": "Measured only with synthetic speech",
+          "issue_zh": "只用合成语音测过",
+          "cause": "No timed real call since the last changes",
+          "cause_zh": "最近一次修改后没有做过计时的真实会议",
+          "action": "Time a real 30-minute call",
+          "action_zh": "对一场 30 分钟的真实会议计时",
+          "done_when": "Typical time is 3 seconds or less in a real call",
+          "done_when_zh": "真实会议的中位延迟不超过 3 秒",
+          "status": "Open"
+        },
+        {
+          "metric": "answers",
+          "issue": "4 of 59 answers needed care",
+          "issue_zh": "59 个回答中有 4 个需留意",
+          "cause": "A small local model overstates some points",
+          "cause_zh": "本地小模型有时说得过满",
+          "action": "Add these cases to the output checks and test again",
+          "action_zh": "把这些情况加入输出检查后重测",
+          "done_when": "A new simulation has none that need care",
+          "done_when_zh": "新一轮模拟中没有需留意的回答",
+          "status": "Open"
+        },
+        {
+          "metric": "knowledge",
+          "issue": "6 of 45 questions missed the right card",
+          "issue_zh": "45 题中有 6 题没找到正确卡片",
+          "cause": "The search matches words, not meaning",
+          "cause_zh": "检索按词匹配，不按含义",
+          "action": "Add more ways of asking and compare a search by meaning",
+          "action_zh": "补充问法，并对比按含义检索",
+          "done_when": "At least 43 of 45 rank the right card first",
+          "done_when_zh": "45 题中至少 43 题的正确卡片排第一",
+          "status": "Open"
+        },
+        {
+          "metric": "chinese",
+          "issue": "No real Chinese meeting tested",
+          "issue_zh": "没有测试真实中文会议",
+          "cause": "The Chinese wording is still a draft",
+          "cause_zh": "中文口径仍是草稿",
+          "action": "Have a person confirm the Chinese cards, then test a real call",
+          "action_zh": "人工确认中文卡片，再做真实会议测试",
+          "done_when": "The cards are approved and one real call is recorded",
+          "done_when_zh": "卡片获批准，并有一次真实会议记录",
+          "status": "Open"
+        },
+        {
+          "metric": "private",
+          "issue": "Outgoing traffic was only sampled",
+          "issue_zh": "对外连接只做了抽样检查",
+          "cause": "No full network recording was made",
+          "cause_zh": "没有完整抓包",
+          "action": "Record all network traffic during one simulation",
+          "action_zh": "在一轮模拟中记录全部网络流量",
+          "done_when": "No meeting content leaves the computer",
+          "done_when_zh": "没有会议内容离开电脑",
+          "status": "Open"
+        }
+      ],
+      "published": "2026-12-16",
+      "evaluated": "2026-12-22",
+      "next": "2027-01-22",
+      "reasons": {
+        "Documentation": {
+          "text": "The README gives the commands and a sample answer, explains the five steps from question to answer, and states four limits, including that live audio is not part of the public version.",
+          "text_zh": "README 给出命令和示例回答，讲清从提问到回答的五个步骤，并写明四条局限，包括公开版本不含实时语音。"
+        },
+        "Reproducibility": {
+          "text": "It needs only Python 3.10. The answer cards and test questions are included, so anyone can repeat the result of 39 out of 45.",
+          "text_zh": "只需要 Python 3.10。答案资料和测试问题都已附上，任何人都能重复得出 45 题中 39 题正确的结果。"
+        },
+        "Testing": {
+          "text": "5 of 5 automated tests passed on 22 December 2026. One of them fails if the measured accuracy drops. GitHub runs them after every change to the main version.",
+          "text_zh": "2026 年 12 月 22 日 5 项自动测试全部通过，其中一项会在准确度下降时报错。主版本每次修改后，GitHub 都会自动运行。"
+        },
+        "Business value": {
+          "text": "The private version was used in a real Google Meet call, and a working public version exists. One call is not regular use, so it earns 11 of the 12 points for use and result. Benefit and feedback have not been recorded.",
+          "text_zh": "私有版本在一次真实的 Google Meet 会议中使用过，也有可运行的公开版本。只用过一次还不算经常使用，因此“使用和成果”的 12 分得 11 分。好处和反馈都没有记录。"
+        },
+        "Security": {
+          "text": "Every card and question in the public version is invented, so no meeting content can leak. The privacy check of 22 December 2026 found nothing, and the automatic tests can only read the files.",
+          "text_zh": "公开版本的资料和问题全部是虚构的，不会泄露会议内容。2026 年 12 月 22 日隐私检查没有发现问题，自动测试只有读取文件的权限。"
+        },
+        "Maintainability": {
+          "text": "Version 1.0.0 is released with a changelog. The contributing notes ask for a test with each change and allow invented data only.",
+          "text_zh": "已发布 1.0.0 正式版本并附更新日志。贡献说明要求每次修改都加测试，并且只能使用虚构数据。"
+        }
+      }
+    },
+    {
+      "id": "wf-animated-explainer-video",
+      "name": "2D animated explainer video",
+      "name_zh": "2D 动画科普视频",
+      "repo": "ai-explainer-studio",
+      "kind": "repo",
+      "raise": [],
+      "missed": {},
+      "business": {
+        "points": 13,
+        "lost": [
+          {
+            "points": 4,
+            "why": "The time saved was not measured",
+            "why_zh": "没有测量节省的时间",
+            "fix": "Change one sentence in all four versions, once with this workflow and once in a normal video editor. Time both.",
+            "fix_zh": "同样修改四个版本中的一句话，分别用这套流程和普通剪辑软件完成，并计时。",
+            "done": "Both times are on this page",
+            "done_zh": "本页写出两种方法的用时"
+          },
+          {
+            "points": 3,
+            "why": "Only one viewer has written a comment",
+            "why_zh": "只有一位观众写过评论",
+            "fix": "Show the video to at least 5 people. Ask each to repeat the main point and name one unclear scene.",
+            "fix_zh": "请至少 5 人观看，让他们复述要点，并指出一个不清楚的画面。",
+            "done": "The answers and the changes made are recorded",
+            "done_zh": "记录回答和相应修改"
+          }
+        ]
+      },
+      "improve": [
+        [
+          "Demo: add sound and MP4 export to the public version",
+          "演示：为公开版本增加声音和 MP4 导出"
+        ],
+        [
+          "Content: add maps and timelines",
+          "内容：增加地图和时间线"
+        ]
+      ],
+      "goal": "Publish correct explainer videos that people choose to open and keep watching, without paid tools.",
+      "goal_zh": "不用付费工具，发布内容正确、观众愿意点开并看下去的科普视频。",
+      "rule": "The YouTube records of the published videos are the standard. The three measures count the same. Production checks are gates.",
+      "rule_zh": "以已发布视频的 YouTube 记录为评分标准，三项指标同等计分；制作检查列为关卡。",
+      "metrics": [
+        {
+          "id": "yt_views",
+          "text": "Views for each video",
+          "text_zh": "平均每支视频的观看次数",
+          "target": "100",
+          "target_zh": "100",
+          "actual": "35.5",
+          "actual_zh": "35.5",
+          "better": "up",
+          "full": 100,
+          "value": 35.5,
+          "evidence": "462 views of 13 videos. The target is the point from which YouTube calls the opening rate more stable",
+          "evidence_zh": "13 支视频共 462 次观看。YouTube 说明观看少于 100 次时点击率波动较大，因此以 100 为目标"
+        },
+        {
+          "id": "yt_watched",
+          "text": "Share of a video that was watched",
+          "text_zh": "平均观看比例",
+          "target": "40%",
+          "target_zh": "40%",
+          "actual": "42.2%",
+          "actual_zh": "42.2%",
+          "better": "up",
+          "full": 40,
+          "value": 42.2,
+          "evidence": "Average percentage viewed, weighted by views and length. An industry guide suggests about 30% for videos of 6 to 9 minutes and more for shorter ones",
+          "evidence_zh": "平均观看百分比，按观看次数和片长加权。行业参考为 6 至 9 分钟视频约 30%，更短的视频应更高"
+        },
+        {
+          "id": "yt_opened",
+          "text": "How often a shown cover was opened",
+          "text_zh": "封面点击率",
+          "target": "3.5%",
+          "target_zh": "3.5%",
+          "actual": "5.1%",
+          "actual_zh": "5.1%",
+          "better": "up",
+          "full": 3.5,
+          "value": 5.1,
+          "evidence": "3,031 times shown. The target is the channel's own result of November 2026; YouTube gives 2% to 10% as usual",
+          "evidence_zh": "共展示 3,031 次。目标是频道 2026 年 11 月的实际水平；YouTube 给出的常见范围为 2% 至 10%"
+        }
+      ],
+      "gates": [
+        {
+          "ok": true,
+          "text": "No layout or timing warning is left",
+          "text_zh": "没有遗留的排版或时间警告",
+          "proof": "0 warnings in the render of 16 December 2026",
+          "proof_zh": "2026 年 12 月 16 日的渲染为 0 个警告"
+        },
+        {
+          "ok": true,
+          "text": "Planted errors are caught",
+          "text_zh": "能发现故意植入的错误",
+          "proof": "4 of 4 kinds found in the tests",
+          "proof_zh": "测试中 4 类错误全部发现"
+        },
+        {
+          "ok": true,
+          "text": "Every published video has subtitles in three languages",
+          "text_zh": "每支已发布视频都有三种语言字幕",
+          "proof": "13 of 13: English, Chinese and Spanish",
+          "proof_zh": "13 支全部有英文、中文和西班牙语字幕"
+        },
+        {
+          "ok": true,
+          "text": "One storyboard gives every planned version",
+          "text_zh": "一份分镜能生成所有计划的版本",
+          "proof": "4 of 4 videos on 16 December 2026",
+          "proof_zh": "2026 年 12 月 16 日生成 4 个视频"
+        }
+      ],
+      "actions": [
+        {
+          "metric": "yt_views",
+          "issue": "35.5 views for each video, below 100",
+          "issue_zh": "平均每支 35.5 次观看，低于 100",
+          "cause": "The covers were shown only 3,031 times; three videos have fewer than 13 views",
+          "cause_zh": "封面总共只展示 3,031 次；有 3 支视频不到 13 次观看",
+          "action": "Give the five least viewed videos a title that answers a search question, link them from the most viewed one, and compare after 28 days",
+          "action_zh": "为观看最少的 5 支视频改用能回答搜索问题的标题，并从观看最多的视频链接过去，28 天后对比",
+          "done_when": "The average reaches 100 views",
+          "done_when_zh": "平均观看次数达到 100",
+          "status": "Open"
+        },
+        {
+          "metric": "facts",
+          "issue": "Accuracy of the statements was not measured",
+          "issue_zh": "没有测量陈述的准确性",
+          "cause": "The storyboard has no field for a source",
+          "cause_zh": "分镜中没有来源字段",
+          "action": "Add a source to every factual line and count them in the check",
+          "action_zh": "为每句事实陈述添加来源，并纳入检查计数",
+          "done_when": "The report shows 100% of factual lines with a source",
+          "done_when_zh": "报告显示 100% 的事实陈述有来源",
+          "status": "Open"
+        }
+      ],
+      "published": "2026-12-16",
+      "evaluated": "2026-12-22",
+      "next": "2027-01-22",
+      "reasons": {
+        "Documentation": {
+          "text": "The README gives the commands, explains how one storyboard becomes four pages, links to a finished sample, and states that the public version has no sound or MP4 export.",
+          "text_zh": "README 给出命令，讲清一份分镜怎样变成四个页面，附完成的示例，并写明公开版本没有声音，也不能导出 MP4。"
+        },
+        "Reproducibility": {
+          "text": "It needs only Python 3.10. The storyboard and its finished output are both included, and a test confirms that they still match.",
+          "text_zh": "只需要 Python 3.10。分镜和生成结果都已附上，并有测试确认两者一致。"
+        },
+        "Testing": {
+          "text": "5 of 5 automated tests passed on 22 December 2026. They build every version and confirm that four kinds of planted error are found. GitHub runs them after every change to the main version.",
+          "text_zh": "2026 年 12 月 22 日 5 项自动测试全部通过，会生成所有版本，并确认能发现四类故意植入的错误。主版本每次修改后，GitHub 都会自动运行。"
+        },
+        "Business value": {
+          "text": "13 videos made with the 2D method are public on YouTube, published from 18 November to 17 December 2026. That earns the full 12 points for use and result. One viewer wrote that a video was useful, which earns 1 of the 4 points for feedback. The time saved has not been measured.",
+          "text_zh": "用 2D 方法制作的 13 支视频已在 YouTube 公开，发布于 2026 年 11 月 18 日至 12 月 17 日，因此“使用和成果”得满 12 分。一位观众留言说内容有用，反馈的 4 分得 1 分。节省的时间还没有测量。"
+        },
+        "Security": {
+          "text": "The privacy check of 22 December 2026 found nothing. The finished pages load no outside files, and text is made safe before it is shown. The license and the automatic tests' read-only access are stated.",
+          "text_zh": "2026 年 12 月 22 日隐私检查没有发现问题。生成的页面不加载外部文件，文字显示前会做安全处理。许可证已写明，自动测试只有读取权限。"
+        },
+        "Maintainability": {
+          "text": "Version 1.0.0 is released with a changelog. The contributing notes say which tests to run, and generated files stay out of the repository except for the chosen sample.",
+          "text_zh": "已发布 1.0.0 正式版本并附更新日志。贡献说明写明要运行哪些测试；除选定的示例外，生成的文件不进入仓库。"
+        }
+      },
+      "videos": {
+        "text": "These 13 videos are public on YouTube. They use the 2D method: a written script, a computer voice and flat pictures that move. Each one has its own scene files, so they do not come from the single-storyboard tool shown above.",
+        "text_zh": "这 13 支视频已在 YouTube 公开，用的是 2D 方法：先写脚本，再加电脑配音和会动的平面画面。每支都有自己的场景文件，不是由上面的“一份分镜”工具生成。",
+        "items": [
+          {
+            "id": "Y8dny1hTnD0",
+            "date": "2026-12-17",
+            "length": "3:30",
+            "title": "Blue carbon: why mangrove credits cost more",
+            "title_zh": "蓝碳：红树林碳信用为什么更贵",
+            "views": 5,
+            "watched": 59.9,
+            "shown": 25,
+            "opened": 4.0,
+            "likes": 1,
+            "comments": 0
+          },
+          {
+            "id": "4vkdjvkf3wg",
+            "date": "2026-11-26",
+            "length": "3:57",
+            "title": "Biochar: the fire that stores carbon",
+            "title_zh": "生物炭：把碳存起来的火",
+            "views": 12,
+            "watched": 31.6,
+            "shown": 88,
+            "opened": 3.4,
+            "likes": 0,
+            "comments": 0
+          },
+          {
+            "id": "9m_-ToDUrvM",
+            "date": "2026-11-26",
+            "length": "0:43",
+            "title": "Biochar in short, for phones",
+            "title_zh": "生物炭短片，手机竖屏",
+            "views": 38,
+            "watched": 66.6,
+            "shown": 149,
+            "opened": 1.3,
+            "likes": 3,
+            "comments": 0
+          },
+          {
+            "id": "vCN1N9F1X7w",
+            "date": "2026-11-26",
+            "length": "0:36",
+            "title": "Introduction to the series",
+            "title_zh": "系列介绍",
+            "views": 27,
+            "watched": 79.1,
+            "shown": 99,
+            "opened": 2.0,
+            "likes": 1,
+            "comments": 0
+          },
+          {
+            "id": "9Ylm649nnsg",
+            "date": "2026-11-25",
+            "length": "3:54",
+            "title": "The gas that leaks from closed coal mines",
+            "title_zh": "关闭煤矿泄漏的气体",
+            "views": 35,
+            "watched": 51.3,
+            "shown": 218,
+            "opened": 4.1,
+            "likes": 1,
+            "comments": 0
+          },
+          {
+            "id": "UP_TN3bm6T0",
+            "date": "2026-11-25",
+            "length": "4:00",
+            "title": "Rice methane: how farmers cut emissions",
+            "title_zh": "水稻甲烷：农民怎样减排",
+            "views": 40,
+            "watched": 46.9,
+            "shown": 228,
+            "opened": 8.8,
+            "likes": 3,
+            "comments": 0
+          },
+          {
+            "id": "S5G1y99rnPs",
+            "date": "2026-11-24",
+            "length": "3:16",
+            "title": "Reforestation: from coal mine to forest",
+            "title_zh": "造林：从煤矿到森林",
+            "views": 14,
+            "watched": 26.1,
+            "shown": 224,
+            "opened": 2.7,
+            "likes": 0,
+            "comments": 0
+          },
+          {
+            "id": "7toDc5vO0iE",
+            "date": "2026-11-23",
+            "length": "3:07",
+            "title": "REDD+: paying to keep rainforests",
+            "title_zh": "REDD+：为保住雨林付费",
+            "views": 11,
+            "watched": 62.5,
+            "shown": 109,
+            "opened": 5.5,
+            "likes": 1,
+            "comments": 0
+          },
+          {
+            "id": "4UOlJzviggU",
+            "date": "2026-11-21",
+            "length": "3:05",
+            "title": "Small hydropower and carbon credits",
+            "title_zh": "小水电与碳信用",
+            "views": 14,
+            "watched": 40.5,
+            "shown": 290,
+            "opened": 2.1,
+            "likes": 2,
+            "comments": 0
+          },
+          {
+            "id": "hkopAF2pPps",
+            "date": "2026-11-21",
+            "length": "3:34",
+            "title": "Clean cookstoves and carbon credits",
+            "title_zh": "清洁炉灶与碳信用",
+            "views": 23,
+            "watched": 29.7,
+            "shown": 218,
+            "opened": 3.2,
+            "likes": 3,
+            "comments": 0
+          },
+          {
+            "id": "rCmOOwy8jSA",
+            "date": "2026-11-20",
+            "length": "3:55",
+            "title": "Coal mine methane",
+            "title_zh": "煤矿甲烷",
+            "views": 166,
+            "watched": 40.9,
+            "shown": 733,
+            "opened": 8.9,
+            "likes": 2,
+            "comments": 1
+          },
+          {
+            "id": "5_TCqVAbdCk",
+            "date": "2026-11-19",
+            "length": "3:44",
+            "title": "Can rock dust remove carbon?",
+            "title_zh": "岩石粉末能去除碳吗？",
+            "views": 24,
+            "watched": 28.5,
+            "shown": 439,
+            "opened": 2.1,
+            "likes": 2,
+            "comments": 0
+          },
+          {
+            "id": "9CJYMe7TnIQ",
+            "date": "2026-11-18",
+            "length": "2:17",
+            "title": "What is a carbon market?",
+            "title_zh": "什么是碳市场？",
+            "views": 53,
+            "watched": 43.1,
+            "shown": 211,
+            "opened": 8.1,
+            "likes": 2,
+            "comments": 0
+          }
+        ],
+        "asof": "2026-12-21"
+      }
+    },
+    {
+      "id": "wf-3d-host-explainer-video",
+      "name": "3D host explainer video",
+      "name_zh": "3D 主持人科普视频",
+      "kind": "media",
+      "raise": [],
+      "missed": {
+        "source": {
+          "why": "The scripts and scene are private",
+          "why_zh": "脚本和场景没有公开",
+          "fix": "Publish a small scene with a plain test figure, one line of speech and the render script, without the private host model.",
+          "fix_zh": "公开一个小场景，包含简单的测试角色、一句台词和渲染脚本，不含私有主持人模型。",
+          "done": "Another person renders the sample by following the README",
+          "done_zh": "别人按 README 能渲染出示例"
+        },
+        "auto": {
+          "why": "Damaged frames are found only by eye",
+          "why_zh": "损坏的画面只能靠人眼发现",
+          "fix": "After each shot, let a script count the frames, look for black or empty pictures and compare the brightness of fixed props with a correct frame.",
+          "fix_zh": "每个镜头渲染后，用脚本核对帧数、查找全黑或空白画面，并把固定道具的亮度与正确画面对比。",
+          "done": "The script finds a missing frame and a black cup that were planted on purpose",
+          "done_zh": "脚本能发现故意植入的缺帧和黑杯子"
+        },
+        "log": {
+          "why": "Changes are not recorded in one place",
+          "why_zh": "修改没有集中记录",
+          "fix": "Start a changelog. For each change to the host and studio, write the date, what changed and why, beginning with the changes already known.",
+          "fix_zh": "建立更新日志，从已知的修改开始，写明主持人和演播室每次修改的日期、内容和原因。",
+          "done": "Every later change has a dated entry",
+          "done_zh": "以后每次修改都有带日期的记录"
+        },
+        "release": {
+          "why": "The studio and host have no version number",
+          "why_zh": "演播室和主持人没有版本号",
+          "fix": "Name the current files version 1.0, keep an unchanged copy, and write the version used beside each film.",
+          "fix_zh": "把当前文件定为 1.0 版并保留一份不再改动的副本，每部影片注明所用版本。",
+          "done": "An old shot can be rendered again with the version it used",
+          "done_zh": "旧镜头能用当时的版本重新渲染"
+        }
+      },
+      "business": {
+        "points": 13,
+        "lost": [
+          {
+            "points": 4,
+            "why": "The work saved by reusing the studio was not recorded",
+            "why_zh": "没有记录重复使用演播室节省的工作",
+            "fix": "For the next film, log the hours for the script, performance, charts and checking apart from the render time.",
+            "fix_zh": "制作下一部影片时，分别记录脚本、表演、图表和检查的工时，渲染时间单独计算。",
+            "done": "Hours for the first and the next film can be compared",
+            "done_zh": "能对比第一部和下一部影片的工时"
+          },
+          {
+            "points": 3,
+            "why": "Only one viewer's comment has been used",
+            "why_zh": "只采用过一位观众的意见",
+            "fix": "Ask at least 5 viewers to compare the host with a version that shows charts only, for clarity and interest.",
+            "fix_zh": "请至少 5 位观众对比有主持人和只有图表的版本，评价是否清楚、是否有吸引力。",
+            "done": "The ratings and comments are on this page",
+            "done_zh": "本页写出评分和意见"
+          }
+        ]
+      },
+      "improve": [],
+      "goal": "Publish films with a 3D host that people choose to open and keep watching.",
+      "goal_zh": "发布由 3D 主持人讲解、观众愿意点开并看下去的影片。",
+      "rule": "The YouTube records of the published videos are the standard. The three measures count the same. Production checks are gates.",
+      "rule_zh": "以已发布视频的 YouTube 记录为评分标准，三项指标同等计分；制作检查列为关卡。",
+      "metrics": [
+        {
+          "id": "yt_views",
+          "text": "Views for each video",
+          "text_zh": "平均每支视频的观看次数",
+          "target": "100",
+          "target_zh": "100",
+          "actual": "19.0",
+          "actual_zh": "19.0",
+          "better": "up",
+          "full": 100,
+          "value": 19.0,
+          "evidence": "38 views of 2 videos. The target is the point from which YouTube calls the opening rate more stable",
+          "evidence_zh": "2 支视频共 38 次观看。YouTube 说明观看少于 100 次时点击率波动较大，因此以 100 为目标"
+        },
+        {
+          "id": "yt_watched",
+          "text": "Share of a video that was watched",
+          "text_zh": "平均观看比例",
+          "target": "40%",
+          "target_zh": "40%",
+          "actual": "47.9%",
+          "actual_zh": "47.9%",
+          "better": "up",
+          "full": 40,
+          "value": 47.9,
+          "evidence": "Average percentage viewed, weighted by views and length. An industry guide suggests about 30% for videos of 6 to 9 minutes and more for shorter ones",
+          "evidence_zh": "平均观看百分比，按观看次数和片长加权。行业参考为 6 至 9 分钟视频约 30%，更短的视频应更高"
+        },
+        {
+          "id": "yt_opened",
+          "text": "How often a shown cover was opened",
+          "text_zh": "封面点击率",
+          "target": "3.5%",
+          "target_zh": "3.5%",
+          "actual": "5.9%",
+          "actual_zh": "5.9%",
+          "better": "up",
+          "full": 3.5,
+          "value": 5.9,
+          "evidence": "240 times shown. The target is the channel's own result of November 2026; YouTube gives 2% to 10% as usual",
+          "evidence_zh": "共展示 240 次。目标是频道 2026 年 11 月的实际水平；YouTube 给出的常见范围为 2% 至 10%"
+        }
+      ],
+      "gates": [
+        {
+          "ok": true,
+          "text": "The sample is complete, with voice and charts",
+          "text_zh": "样片完整，包含配音和图表",
+          "proof": "3 shots, 386 frames, 13 seconds",
+          "proof_zh": "3 个镜头、386 帧、13 秒"
+        },
+        {
+          "ok": true,
+          "text": "Damaged shots are replaced",
+          "text_zh": "有问题的镜头已重做",
+          "proof": "4 shots with a black cup were rendered again",
+          "proof_zh": "杯子变黑的 4 个镜头已重新渲染"
+        },
+        {
+          "ok": true,
+          "text": "Every shot of the film is complete and undamaged",
+          "text_zh": "影片的每个镜头都完整、没有损坏",
+          "proof": "31 of 31 shots, checked by eye on 9 December 2026",
+          "proof_zh": "31 个镜头全部完成，2026 年 12 月 9 日抽帧目视检查"
+        },
+        {
+          "ok": true,
+          "text": "Every published film has subtitles in three languages",
+          "text_zh": "每部已发布影片都有三种语言字幕",
+          "proof": "2 of 2: English, Chinese and Spanish",
+          "proof_zh": "2 部全部有英文、中文和西班牙语字幕"
+        }
+      ],
+      "actions": [
+        {
+          "metric": "yt_views",
+          "issue": "19.0 views for each video, below 100",
+          "issue_zh": "平均每支 19.0 次观看，低于 100",
+          "cause": "Only two films are public, and their covers were shown 240 times",
+          "cause_zh": "只有两部公开影片，封面共展示 240 次",
+          "action": "Cut one vertical short of under 60 seconds from each film, link it to the full film, and compare after 28 days",
+          "action_zh": "从每部影片剪一支 60 秒以内的竖屏短片并链接到完整影片，28 天后对比",
+          "done_when": "The average reaches 100 views",
+          "done_when_zh": "平均观看次数达到 100",
+          "status": "Open"
+        },
+        {
+          "metric": "mouth",
+          "issue": "Beak timing was not measured",
+          "issue_zh": "没有测量口型误差",
+          "cause": "The method uses loudness only",
+          "cause_zh": "方法只使用音量",
+          "action": "Compare the beak opening with the sound in each shot",
+          "action_zh": "逐个镜头对比张嘴时间与声音",
+          "done_when": "A difference is recorded for every shot",
+          "done_when_zh": "每个镜头都有误差记录",
+          "status": "Open"
+        },
+        {
+          "metric": "natural",
+          "issue": "No viewer rating",
+          "issue_zh": "没有观众评分",
+          "cause": "Only the maker has judged the movement",
+          "cause_zh": "目前只有制作者自己判断",
+          "action": "Ask at least 3 viewers to rate the sample",
+          "action_zh": "请至少 3 位观众给样片评分",
+          "done_when": "The ratings and the comments are recorded",
+          "done_when_zh": "评分和意见已记录",
+          "status": "Open"
+        },
+        {
+          "metric": "time",
+          "issue": "Render time has no target",
+          "issue_zh": "渲染时间没有目标值",
+          "cause": "It was never set at the start",
+          "cause_zh": "立项时没有设定",
+          "action": "Set a target, then try fewer light samples",
+          "action_zh": "设定目标，再尝试减少光线采样",
+          "done_when": "A test meets the target without visible noise",
+          "done_when_zh": "测试达到目标且画面没有明显噪点",
+          "status": "Open"
+        }
+      ],
+      "published": "2026-12-16",
+      "evaluated": "2026-12-22",
+      "next": "2027-01-22",
+      "reasons": {
+        "Documentation": {
+          "text": "This page explains the five production steps, gives a guide to making your own, records three mistakes with their fixes, and lists three limits.",
+          "text_zh": "本页说明了五个制作步骤，附自己动手的方法，记录了三个问题及改法，并列出三条局限。"
+        },
+        "Reproducibility": {
+          "text": "The tools are listed, and on 16 December 2026 the saved files produced a new 386-frame sample. Other people cannot repeat it, because no script or scene file is public.",
+          "text_zh": "已列出所用工具，2026 年 12 月 16 日用保存的文件重新渲染出 386 帧样片。但没有公开脚本或场景文件，别人无法重复。"
+        },
+        "Testing": {
+          "text": "The test render has a date, a frame count and a time, and all 3 planned shots were finished. Damaged frames are found only by eye: a black cup reached 4 shots before it was noticed.",
+          "text_zh": "测试渲染有日期、帧数和用时，计划的 3 个镜头全部完成。但损坏的画面只能靠人眼发现：曾有 4 个镜头的杯子变黑后才被看到。"
+        },
+        "Business value": {
+          "text": "Two complete films with this host are public on YouTube, published on 4 and 9 December 2026. That earns the full 12 points for use and result. One viewer pointed out an unclear figure and a correction was published, which earns 1 of the 4 points for feedback. The work saved has not been measured.",
+          "text_zh": "由这位主持人讲解的两部完整影片已在 YouTube 公开，分别发布于 2026 年 12 月 4 日和 9 日，因此“使用和成果”得满 12 分。一位观众指出一处数字说得不清楚，已公开更正，因此反馈的 4 分得 1 分。节省的工作还没有测量。"
+        },
+        "Security": {
+          "text": "The privacy check of 22 December 2026 found nothing on this page. The rights are stated, and the voice, host and film are all made on a local computer.",
+          "text_zh": "2026 年 12 月 22 日检查，本页没有隐私问题。版权已写明，配音、主持人和影片都在本机制作。"
+        },
+        "Maintainability": {
+          "text": "The host and studio were built once and used again, and the next steps are listed. There is no changelog or version number, so an older look cannot be traced or restored with certainty.",
+          "text_zh": "主持人和演播室做好后可以重复使用，后续步骤也已列出。但没有更新日志和版本号，无法确定某个旧版本的样子或可靠地恢复它。"
+        }
+      },
+      "videos": {
+        "text": "Both films are public on YouTube, with the owl as host and subtitles in three languages.",
+        "text_zh": "两部影片都已在 YouTube 公开，由猫头鹰主持，配三种语言的字幕。",
+        "items": [
+          {
+            "id": "h3E_JB4Gw8Q",
+            "date": "2026-12-09",
+            "length": "5:46",
+            "title": "Direct air capture: a very late carbon vacuum",
+            "title_zh": "直接空气捕集：迟到的吸碳工厂",
+            "views": 24,
+            "watched": 55.4,
+            "shown": 158,
+            "opened": 5.1,
+            "likes": 1,
+            "comments": 2
+          },
+          {
+            "id": "LBnNlxs_KDU",
+            "date": "2026-12-04",
+            "length": "6:03",
+            "title": "Airlines need 200 million carbon credits",
+            "title_zh": "航空公司需要 2 亿碳信用",
+            "views": 14,
+            "watched": 35.7,
+            "shown": 82,
+            "opened": 7.3,
+            "likes": 1,
+            "comments": 0
+          }
+        ],
+        "asof": "2026-12-21"
+      }
+    },
+    {
+      "id": "wf-3d-character-creation",
+      "name": "3D character creation",
+      "name_zh": "3D 角色创立",
+      "kind": "media",
+      "raise": [],
+      "missed": {
+        "source": {
+          "why": "The model script is private",
+          "why_zh": "建模脚本没有公开",
+          "fix": "Publish a simple version that builds the body, glasses and one expression, without the finished owl's exact design.",
+          "fix_zh": "公开一个简化版，能生成身体、眼镜和一个表情，不含成品猫头鹰的具体设计。",
+          "done": "Another person builds the figure by following the README",
+          "done_zh": "别人按 README 能生成角色"
+        },
+        "auto": {
+          "why": "The expressions are checked only by eye",
+          "why_zh": "表情只靠人眼检查",
+          "fix": "Write a script that renders all 16 expressions from the same camera and marks any picture that differs from the approved one.",
+          "fix_zh": "编写脚本，用同一机位渲染全部 16 个表情，并标出与确认版本不同的图片。",
+          "done": "16 of 16 pictures are compared, and a change made on purpose is found",
+          "done_zh": "16 张图片全部完成对比，并能发现故意做的改动"
+        },
+        "log": {
+          "why": "Changes are not recorded in one place",
+          "why_zh": "修改没有集中记录",
+          "fix": "Start a changelog. For each change to the character, write the date, what changed and why, beginning with the changes already known.",
+          "fix_zh": "建立更新日志，从已知的修改开始，写明角色每次修改的日期、内容和原因。",
+          "done": "Every later change has a dated entry",
+          "done_zh": "以后每次修改都有带日期的记录"
+        },
+        "release": {
+          "why": "The versions of the character are not numbered",
+          "why_zh": "角色的各个版本没有编号",
+          "fix": "Number the glass-eye owl 1.0 and the drawn-eye owl 2.0, and keep an unchanged copy of each.",
+          "fix_zh": "把玻璃眼版本定为 1.0、手绘眼版本定为 2.0，各保留一份不再改动的副本。",
+          "done": "Every new picture names the version it used",
+          "done_zh": "每张新图都注明所用版本"
+        }
+      },
+      "business": {
+        "points": 12,
+        "lost": [
+          {
+            "points": 4,
+            "why": "The benefit over drawing each picture was not measured",
+            "why_zh": "没有测量它比逐张绘制好多少",
+            "fix": "Make the same 5 poses with the model and with an AI picture tool. Compare the time and count the changed features.",
+            "fix_zh": "用模型和 AI 绘图工具各做同样的 5 个姿势，对比用时，并统计走样的特征数。",
+            "done": "The time and the count for both methods are on this page",
+            "done_zh": "本页写出两种方法的用时和走样数量"
+          },
+          {
+            "points": 4,
+            "why": "No opinion from other people has been collected",
+            "why_zh": "没有收集其他人的意见",
+            "fix": "Show 5 people the happy, sad and surprised faces without labels and ask which feeling they see.",
+            "fix_zh": "请 5 个人看没有标注的开心、难过和惊讶表情，说出看到的情绪。",
+            "done": "The share of correct answers is recorded, and unclear faces are redrawn",
+            "done_zh": "记录答对的比例，并重画不清楚的表情"
+          }
+        ]
+      },
+      "improve": [],
+      "goal": "Build one 3D character that looks the same from every side and can be used in every video.",
+      "goal_zh": "建立一个各角度外观一致、可用于每部视频的 3D 角色。",
+      "rule": "Taken from the project's test records. They set no weights, so every measure counts the same.",
+      "rule_zh": "来自项目的测试记录。原记录没有规定权重，因此各指标同等计分。",
+      "metrics": [
+        {
+          "id": "views",
+          "text": "Views rendered around the character",
+          "text_zh": "角色四周完成渲染的角度",
+          "target": "24",
+          "target_zh": "24",
+          "actual": "24",
+          "actual_zh": "24",
+          "better": "up",
+          "full": 24,
+          "value": 24,
+          "evidence": "Rendered again on 16 December 2026",
+          "evidence_zh": "2026 年 12 月 16 日重新渲染"
+        },
+        {
+          "id": "speaks",
+          "text": "Speaking test completed",
+          "text_zh": "完成说话测试",
+          "target": "1",
+          "target_zh": "1",
+          "actual": "1",
+          "actual_zh": "1",
+          "better": "up",
+          "full": 1,
+          "value": 1,
+          "evidence": "First test on 3 December 2026",
+          "evidence_zh": "2026 年 12 月 3 日首次测试"
+        },
+        {
+          "id": "faults",
+          "text": "Known faults visible from the side",
+          "text_zh": "从侧面能看到的已知问题",
+          "target": "0",
+          "target_zh": "0",
+          "actual": "2",
+          "actual_zh": "2",
+          "better": "down",
+          "full": 0,
+          "value": 2,
+          "evidence": "The bow tie floats in front of the fur, and the faces look flat",
+          "evidence_zh": "领结浮在羽毛前面；表情看起来是平的"
+        },
+        {
+          "id": "likeness",
+          "text": "Matches the approved concept picture",
+          "text_zh": "与确认的概念图一致",
+          "target": "Every listed feature present",
+          "target_zh": "列出的特征全部具备",
+          "actual": null,
+          "actual_zh": null,
+          "better": "up",
+          "full": null,
+          "value": null,
+          "evidence": "No feature list was written or checked",
+          "evidence_zh": "没有写出特征清单并核对"
+        },
+        {
+          "id": "model",
+          "text": "Model structure is sound",
+          "text_zh": "模型结构合格",
+          "target": "No broken or overlapping surfaces",
+          "target_zh": "没有破面或重叠面",
+          "actual": null,
+          "actual_zh": null,
+          "better": "up",
+          "full": null,
+          "value": null,
+          "evidence": "The structure has not been inspected",
+          "evidence_zh": "没有检查过模型结构"
+        },
+        {
+          "id": "faces",
+          "text": "Every expression renders without a fault",
+          "text_zh": "每个表情都能正确渲染",
+          "target": "16 of 16",
+          "target_zh": "16 / 16",
+          "actual": null,
+          "actual_zh": null,
+          "better": "up",
+          "full": null,
+          "value": null,
+          "evidence": "Expressions exist, but no check of all 16 was recorded",
+          "evidence_zh": "表情已做好，但没有逐个检查的记录"
+        }
+      ],
+      "gates": [
+        {
+          "ok": true,
+          "text": "The model renders from every side",
+          "text_zh": "模型的每个角度都能渲染",
+          "proof": "24 of 24 views",
+          "proof_zh": "24 个角度全部完成"
+        },
+        {
+          "ok": true,
+          "text": "The character can speak",
+          "text_zh": "角色可以说话",
+          "proof": "First speaking test on 3 December 2026",
+          "proof_zh": "2026 年 12 月 3 日完成首次说话测试"
+        }
+      ],
+      "actions": [
+        {
+          "metric": "faults",
+          "issue": "Two faults are visible from the side",
+          "issue_zh": "侧面有两处明显问题",
+          "cause": "The bow tie is not attached to the body, and the faces were drawn for a front view",
+          "cause_zh": "领结没有固定到身体；表情只按正面绘制",
+          "action": "Attach the bow tie and draw side views",
+          "action_zh": "固定领结，补画侧面表情",
+          "done_when": "The 24 views show no fault",
+          "done_when_zh": "24 个角度都没有问题",
+          "status": "Open"
+        },
+        {
+          "metric": "likeness",
+          "issue": "Likeness was not checked",
+          "issue_zh": "没有核对相似度",
+          "cause": "The approved features were not written down",
+          "cause_zh": "没有写下确认过的特征",
+          "action": "List the features and compare them with the renders",
+          "action_zh": "列出特征并与渲染图对比",
+          "done_when": "Every feature is marked as present or fixed",
+          "done_when_zh": "每项特征都标为具备或已修正",
+          "status": "Open"
+        },
+        {
+          "metric": "model",
+          "issue": "Model structure was not inspected",
+          "issue_zh": "没有检查模型结构",
+          "cause": "The work was judged by pictures only",
+          "cause_zh": "之前只看画面判断",
+          "action": "Run Blender's mesh checks",
+          "action_zh": "运行 Blender 的网格检查",
+          "done_when": "The report shows no broken or overlapping surface",
+          "done_when_zh": "报告显示没有破面或重叠面",
+          "status": "Open"
+        },
+        {
+          "metric": "faces",
+          "issue": "No record for all 16 expressions",
+          "issue_zh": "16 个表情没有完整检查记录",
+          "cause": "There is no automatic render check",
+          "cause_zh": "没有自动渲染检查",
+          "action": "Add a script that renders every expression",
+          "action_zh": "增加脚本，渲染每个表情",
+          "done_when": "16 of 16 pictures are checked",
+          "done_when_zh": "16 张图片全部检查",
+          "status": "Open"
+        }
+      ],
+      "published": "2026-12-16",
+      "evaluated": "2026-12-22",
+      "next": "2027-01-22",
+      "reasons": {
+        "Documentation": {
+          "text": "This page explains the six production steps, gives a guide to making your own, records three mistakes with their fixes, and lists three limits.",
+          "text_zh": "本页说明了六个制作步骤，附自己动手的方法，记录了三个问题及改法，并列出三条局限。"
+        },
+        "Reproducibility": {
+          "text": "The tools are listed, and on 16 December 2026 the saved model script produced all 24 views again. Other people cannot repeat it, because the script is not public.",
+          "text_zh": "已列出所用工具，2026 年 12 月 16 日用保存的建模脚本重新渲染出全部 24 个角度。但脚本没有公开，别人无法重复。"
+        },
+        "Testing": {
+          "text": "The render has a date and a time, 4 minutes 14 seconds, and all 24 planned views were finished. The 16 expressions are checked only by eye, so a later change could break one unnoticed.",
+          "text_zh": "渲染有日期和用时（4 分 14 秒），计划的 24 个角度全部完成。但 16 个表情只靠人眼检查，以后修改时可能弄坏某个表情而没有发现。"
+        },
+        "Business value": {
+          "text": "The owl hosts two films that are public on YouTube and appears on their covers. That earns the full 12 points for use and result. The benefit over drawing each picture and the opinion of other people have not been recorded.",
+          "text_zh": "这只猫头鹰主持的两部影片已在 YouTube 公开，封面也使用了它，因此“使用和成果”得满 12 分。它比逐张绘制好多少、其他人的意见，都还没有记录。"
+        },
+        "Security": {
+          "text": "The privacy check of 22 December 2026 found nothing on this page. The rights are stated, and both the concept pictures and the model were made on a local computer.",
+          "text_zh": "2026 年 12 月 22 日检查，本页没有隐私问题。版权已写明，概念图和模型都在本机制作。"
+        },
+        "Maintainability": {
+          "text": "The character was built once and is used again, and the next steps are listed. There is no changelog or version number, although the eyes were already replaced once.",
+          "text_zh": "角色建好后可以重复使用，后续步骤也已列出。但没有更新日志和版本号，而眼睛其实已经换过一版。"
+        }
+      },
+      "videos": {
+        "text": "The owl hosts both of these public films and also appears on their covers.",
+        "text_zh": "这两部公开影片都由猫头鹰主持，封面上也有它。",
+        "items": [
+          {
+            "id": "h3E_JB4Gw8Q",
+            "date": "2026-12-09",
+            "length": "5:46",
+            "title": "Direct air capture: a very late carbon vacuum",
+            "title_zh": "直接空气捕集：迟到的吸碳工厂",
+            "views": 24,
+            "watched": 55.4,
+            "shown": 158,
+            "opened": 5.1,
+            "likes": 1,
+            "comments": 2
+          },
+          {
+            "id": "LBnNlxs_KDU",
+            "date": "2026-12-04",
+            "length": "6:03",
+            "title": "Airlines need 200 million carbon credits",
+            "title_zh": "航空公司需要 2 亿碳信用",
+            "views": 14,
+            "watched": 35.7,
+            "shown": 82,
+            "opened": 7.3,
+            "likes": 1,
+            "comments": 0
+          }
+        ],
+        "asof": "2026-12-21"
+      }
+    },
+    {
+      "id": "wf-carbon-intelligence",
+      "name": "Carbon Intelligence",
+      "name_zh": "碳市场情报",
+      "kind": "repo",
+      "raise": [
+        "private",
+        "facts"
+      ],
+      "missed": {
+        "sample": {
+          "why": "The tool cannot be tried without the original files",
+          "why_zh": "没有原始文件就无法试用",
+          "fix": "Add a small invented data set for supply, prices and policy, clearly marked as invented, with one command to load it.",
+          "fix_zh": "增加一小份虚构的供给、价格和政策数据，明确标为虚构，并提供一条导入命令。",
+          "done": "All six pages open on a new computer without any download",
+          "done_zh": "在新电脑上不用下载数据就能打开全部六个页面"
+        },
+        "ci": {
+          "why": "The tests must be started by hand",
+          "why_zh": "测试需要手动运行",
+          "fix": "Add a GitHub workflow that installs the packages and runs all tests after every change, with test files that may be stored there.",
+          "fix_zh": "增加 GitHub 工作流，每次修改后自动安装软件包并运行全部测试；测试文件只用允许存放的内容。",
+          "done": "A change with an error is stopped by a failed check",
+          "done_zh": "有错误的修改会因检查失败而被拦下"
+        },
+        "policy": {
+          "why": "There is no written way to report a security problem",
+          "why_zh": "没有写明怎样报告安全问题",
+          "fix": "Add a short security file: how to report a problem, which data must never be stored, and that the tool runs only on the local computer.",
+          "fix_zh": "增加一份简短的安全说明：怎样报告问题、哪些数据不能存放，以及工具只在本机运行。",
+          "done": "The file is linked from the README",
+          "done_zh": "README 中有该文件的链接"
+        },
+        "readonly": {
+          "why": "There is no automatic run, so no limited permission has been set",
+          "why_zh": "还没有自动运行，因此也没有限定权限",
+          "fix": "When the GitHub workflow is added, give it permission to read files only.",
+          "fix_zh": "增加 GitHub 工作流时，只给它读取文件的权限。",
+          "done": "The workflow file states read-only access",
+          "done_zh": "工作流文件写明只读权限"
+        },
+        "log": {
+          "why": "Changes are not recorded in one place",
+          "why_zh": "修改没有集中记录",
+          "fix": "Start a changelog. For each change to the tool, write the date, what changed and why, beginning with the changes already known.",
+          "fix_zh": "建立更新日志，从已知的修改开始，写明工具每次修改的日期、内容和原因。",
+          "done": "Every later change has a dated entry",
+          "done_zh": "以后每次修改都有带日期的记录"
+        },
+        "release": {
+          "why": "The finished first version has no number",
+          "why_zh": "完成的第一版没有版本号",
+          "fix": "Mark the accepted code of 20 December 2026 as version 1.0.0 and write the version on each brief.",
+          "fix_zh": "把 2026 年 12 月 20 日通过验收的代码标为 1.0.0 版，并在每份简报上注明版本。",
+          "done": "A brief can be traced to the code that made it",
+          "done_zh": "能从简报查到生成它的代码版本"
+        },
+        "contribute": {
+          "why": "There is no note on how to change the code",
+          "why_zh": "没有写明怎样修改代码",
+          "fix": "Explain how to add a source: check its terms, add a reader, add a test and compare the totals.",
+          "fix_zh": "说明怎样增加一个数据来源：核实条款、编写读取程序、增加测试并核对总数。",
+          "done": "A new source can be added by following the note",
+          "done_zh": "按说明就能增加一个新来源"
+        },
+        "license": {
+          "why": "The code is public, but the repository does not say how others may use it",
+          "why_zh": "代码已公开，但仓库没有写明别人可以怎样使用",
+          "fix": "Choose a license and add the file. To keep all rights, say so in the README.",
+          "fix_zh": "选定许可证并加入文件；如果保留全部权利，就在 README 中写明。",
+          "done": "The repository page shows the terms of use",
+          "done_zh": "仓库页面能看到使用条件"
+        },
+        "clean": {
+          "why": "The privacy check asks for two lines in the planning notes to be reworded",
+          "why_zh": "隐私检查提示，规划文档中有两行需要改写",
+          "fix": "Merge the corrected wording, then run the privacy check on every file in the repository.",
+          "fix_zh": "合并改写后的内容，再对仓库的全部文件运行一次隐私检查。",
+          "done": "The check finds nothing",
+          "done_zh": "检查结果为 0 项"
+        }
+      },
+      "business": {
+        "points": 10,
+        "lost": [
+          {
+            "points": 2,
+            "why": "The brief is not yet used in regular research",
+            "why_zh": "简报还没有用于日常研究",
+            "fix": "Draft one brief a week for 4 weeks and use it for real questions.",
+            "fix_zh": "连续 4 周每周生成一份简报，并用来回答真实问题。",
+            "done": "4 dated briefs, each with the question it answered",
+            "done_zh": "有 4 份带日期的简报，并注明各自回答的问题"
+          },
+          {
+            "points": 4,
+            "why": "There is no measured benefit; the comparison with manual work was dropped",
+            "why_zh": "没有测量带来的好处；与手工制作的对比已免去",
+            "fix": "Over 4 weeks of use, count the errors the source check stops and the figures found without opening the original files.",
+            "fix_zh": "试用 4 周，统计来源检查拦下的错误数，以及不用打开原始文件就能查到的数字。",
+            "done": "Both counts are on this page; no time saving is claimed",
+            "done_zh": "本页写出两项数量，不声称节省时间"
+          },
+          {
+            "points": 4,
+            "why": "No feedback from readers has been collected",
+            "why_zh": "没有收集读者反馈",
+            "fix": "Send one brief to 3 readers who follow carbon markets. Ask which figure was useful and which source was unclear.",
+            "fix_zh": "把一份简报发给 3 位关注碳市场的读者，询问哪个数字有用、哪个来源不清楚。",
+            "done": "The answers and the changes made are recorded",
+            "done_zh": "记录回答和相应修改"
+          }
+        ]
+      },
+      "improve": [
+        [
+          "Coverage: check the terms for Puro.earth data",
+          "覆盖范围：核实 Puro.earth 数据的使用条款"
+        ]
+      ],
+      "goal": "Bring supply, prices and policy together, with a source for every figure.",
+      "goal_zh": "汇总供给、价格和政策，每个数字都有来源。",
+      "rule": "The project plan's acceptance list. It sets pass conditions but no weights, so every measure counts the same.",
+      "rule_zh": "沿用项目计划书的验收清单。清单规定了通过条件，没有规定权重，因此各指标同等计分。",
+      "metrics": [
+        {
+          "id": "pages",
+          "text": "Pages that work with real data",
+          "text_zh": "能用真实数据运行的页面",
+          "target": "6",
+          "target_zh": "6",
+          "actual": "6",
+          "actual_zh": "6",
+          "better": "up",
+          "full": 6,
+          "value": 6,
+          "evidence": "Opened one by one on Windows, 20 December 2026",
+          "evidence_zh": "2026 年 12 月 20 日在 Windows 上逐页打开"
+        },
+        {
+          "id": "trace",
+          "text": "Figures in the brief with a source",
+          "text_zh": "简报中有来源的数字",
+          "target": "100%",
+          "target_zh": "100%",
+          "actual": "100%",
+          "actual_zh": "100%",
+          "better": "up",
+          "full": 100,
+          "value": 100,
+          "evidence": "The program writes no brief when a figure does not match",
+          "evidence_zh": "数字不符时程序不生成简报"
+        },
+        {
+          "id": "sample",
+          "text": "Sampled records that match the source register",
+          "text_zh": "与登记处一致的抽查记录",
+          "target": "30 of 30",
+          "target_zh": "30 / 30",
+          "actual": "29",
+          "actual_zh": "29",
+          "better": "up",
+          "full": 30,
+          "value": 29,
+          "evidence": "Reviewed on 19 and 20 December 2026: 26 matched in a second AI's check, 3 were checked by hand, 1 differed",
+          "evidence_zh": "2026 年 12 月 19 至 20 日核对：另一个 AI 核对 26 条一致，人工核对 3 条一致，1 条不同"
+        },
+        {
+          "id": "totals",
+          "text": "Totals that match a separate calculation",
+          "text_zh": "与独立计算一致的总数",
+          "target": "At least 10",
+          "target_zh": "至少 10",
+          "actual": "12",
+          "actual_zh": "12",
+          "better": "up",
+          "full": 10,
+          "value": 12,
+          "evidence": "12 of 12 matched",
+          "evidence_zh": "12 项全部一致"
+        },
+        {
+          "id": "tests",
+          "text": "Automated tests passed",
+          "text_zh": "通过的自动测试",
+          "target": "At least 25",
+          "target_zh": "至少 25",
+          "actual": "84",
+          "actual_zh": "84",
+          "better": "up",
+          "full": 25,
+          "value": 84,
+          "evidence": "All passed on Linux",
+          "evidence_zh": "在 Linux 上全部通过"
+        },
+        {
+          "id": "repeat",
+          "text": "New records after importing the same file twice",
+          "text_zh": "重复导入同一文件后新增的记录",
+          "target": "0",
+          "target_zh": "0",
+          "actual": "0",
+          "actual_zh": "0",
+          "better": "down",
+          "full": 0,
+          "value": 0,
+          "evidence": "Covered by an automated test",
+          "evidence_zh": "由自动测试覆盖"
+        },
+        {
+          "id": "filter",
+          "text": "Time to filter, for 95 of 100 tries",
+          "text_zh": "筛选用时（95% 的情况）",
+          "target": "3 seconds or less",
+          "target_zh": "不超过 3 秒",
+          "actual": "0.05 seconds",
+          "actual_zh": "0.05 秒",
+          "better": "down",
+          "full": 3,
+          "value": 0.05,
+          "evidence": "60 tries, without the browser's drawing time",
+          "evidence_zh": "测试 60 次，不含浏览器绘图时间"
+        },
+        {
+          "id": "draft",
+          "text": "Time to draft the brief",
+          "text_zh": "生成简报草稿的用时",
+          "target": "10 minutes or less",
+          "target_zh": "不超过 10 分钟",
+          "actual": "0.42 seconds",
+          "actual_zh": "0.42 秒",
+          "better": "down",
+          "full": 600,
+          "value": 0.42,
+          "evidence": "Middle value of 5 runs, with the data already imported",
+          "evidence_zh": "5 次的中位数，数据已导入"
+        },
+        {
+          "id": "manual",
+          "text": "Comparison with making the brief by hand",
+          "text_zh": "与手工制作简报对比",
+          "target": "3 timed tries",
+          "target_zh": "计时 3 次",
+          "actual": null,
+          "actual_zh": null,
+          "better": "up",
+          "full": null,
+          "value": null,
+          "evidence": "Dropped on 20 December 2026, so no time saving is claimed",
+          "evidence_zh": "2026 年 12 月 20 日决定免去，因此不声称节省时间",
+          "waived": true
+        }
+      ],
+      "gates": [
+        {
+          "ok": true,
+          "text": "No source, no figure",
+          "text_zh": "没有来源就不写数字",
+          "proof": "One mismatch stops the brief",
+          "proof_zh": "只要有一处不符，就不生成简报"
+        },
+        {
+          "ok": true,
+          "text": "No restricted data in the public demo",
+          "text_zh": "公开演示不含受限数据",
+          "proof": "Only totals are shown, and the public code holds no data files",
+          "proof_zh": "只展示汇总数字，公开代码中不含数据文件"
+        },
+        {
+          "ok": true,
+          "text": "The acceptance list was approved",
+          "text_zh": "验收清单已获批准",
+          "proof": "Approved on 20 December 2026",
+          "proof_zh": "2026 年 12 月 20 日批准"
+        }
+      ],
+      "actions": [
+        {
+          "metric": "sample",
+          "issue": "1 of 30 records differs from the register",
+          "issue_zh": "30 条中有 1 条与登记处不同",
+          "cause": "The source counts some credits twice while they move between registries",
+          "cause_zh": "信用在登记处之间转移时，来源重复计算了一部分",
+          "action": "Keep the source figure and mark the amount that may be counted twice",
+          "action_zh": "保留来源数字，并标出可能重复的数量",
+          "done_when": "The source corrects the record, or every affected project is marked",
+          "done_when_zh": "来源更正记录，或所有受影响项目都已标注",
+          "status": "Done"
+        }
+      ],
+      "published": "2026-12-20",
+      "evaluated": "2026-12-22",
+      "next": "2027-01-22",
+      "reasons": {
+        "Documentation": {
+          "text": "The README gives the start steps, the commands, the sources with credit and what is not supported. This page explains the method in five steps and lists four limits.",
+          "text_zh": "README 写明启动步骤、命令、数据来源及署名，以及不支持的内容。本页用五步说明方法，并列出四条局限。"
+        },
+        "Reproducibility": {
+          "text": "The required packages are listed, and the tests passed from a clean copy of the code on 22 December 2026. No sample input is included, so a new user must first download the original files.",
+          "text_zh": "已列出所需软件包，2026 年 12 月 22 日用一份干净的代码通过了测试。但没有附示例输入，新用户必须先下载原始文件。"
+        },
+        "Testing": {
+          "text": "84 automated tests passed on Linux on 19 December 2026. They still have to be started by hand, so a change could be saved without being tested.",
+          "text_zh": "2026 年 12 月 19 日 84 项自动测试在 Linux 上全部通过。但仍需手动运行，修改后可能没测试就保存。"
+        },
+        "Business value": {
+          "text": "The first version passed its acceptance list, and all six pages work with real data. It is not yet part of regular research, so it earns 10 of the 12 points for use and result. The comparison with manual work was dropped, and there is no reader feedback.",
+          "text_zh": "第一版通过了验收清单，六个页面都能用真实数据运行。但还没有用于日常研究，因此“使用和成果”的 12 分得 10 分。与手工制作的对比已免去，也没有读者反馈。"
+        },
+        "Security": {
+          "text": "The code is public since 22 December 2026. It holds no secrets and no downloaded data, but the privacy check asks for two lines to be reworded. There is no license, no written way to report a problem, and no automatic run with limited permissions.",
+          "text_zh": "代码于 2026 年 12 月 22 日公开，其中没有密钥，也没有下载的数据，但隐私检查提示有两行需要改写。没有许可证，没有写明怎样报告安全问题，也没有限定权限的自动运行。"
+        },
+        "Maintainability": {
+          "text": "Downloaded data and generated files stay out of the repository. There is no changelog, version number or note on how to change the code, so progress is hard to follow.",
+          "text_zh": "下载的数据和生成的文件不会进入仓库。但没有更新日志、版本号和修改说明，难以追踪变化。"
+        }
+      }
+    },
+    {
+      "id": "wf-skills-hub-maintenance",
+      "name": "Skills hub maintenance",
+      "name_zh": "技能库维护",
+      "repo": "ai-skills-hub",
+      "kind": "repo",
+      "raise": [
+        "private",
+        "public"
+      ],
+      "missed": {},
+      "business": {
+        "points": 12,
+        "lost": [
+          {
+            "points": 4,
+            "why": "The time saved was not measured",
+            "why_zh": "没有测量节省的时间",
+            "fix": "Time the next 3 updates, from scan to publication, and one update of the same list by hand.",
+            "fix_zh": "对接下来 3 次更新（从扫描到发布）计时，再手工更新一次同样的清单作对比。",
+            "done": "The 3 times and the manual time are on this page",
+            "done_zh": "本页写出 3 次用时和手工用时"
+          },
+          {
+            "points": 4,
+            "why": "Nobody else has set it up",
+            "why_zh": "没有其他人安装使用过",
+            "fix": "Ask one person to follow the user guide on another computer. Note every step where they stop.",
+            "fix_zh": "请一个人在另一台电脑上按使用说明安装，记下每个卡住的步骤。",
+            "done": "A second person builds the site, and the guide is corrected",
+            "done_zh": "第二个人成功生成网站，并据此修正说明"
+          }
+        ]
+      },
+      "improve": [],
+      "goal": "Keep this site correct and current without publishing anything private or unapproved.",
+      "goal_zh": "保持网站内容正确、及时，不发布任何隐私或未经批准的内容。",
+      "rule": "Taken from the site's own release checks and roadmap. They set no weights, so every measure counts the same.",
+      "rule_zh": "来自网站自己的发布检查和路线图。原规则没有规定权重，因此各指标同等计分。",
+      "metrics": [
+        {
+          "id": "skills",
+          "text": "Tests of the original skills passed",
+          "text_zh": "原创技能的测试通过数",
+          "target": "27 of 27",
+          "target_zh": "27 / 27",
+          "actual": "27",
+          "actual_zh": "27",
+          "better": "up",
+          "full": 27,
+          "value": 27,
+          "evidence": "Run again on 22 December 2026",
+          "evidence_zh": "2026 年 12 月 22 日重新运行"
+        },
+        {
+          "id": "privacy",
+          "text": "Privacy check findings",
+          "text_zh": "隐私检查发现的问题",
+          "target": "0",
+          "target_zh": "0",
+          "actual": "0",
+          "actual_zh": "0",
+          "better": "down",
+          "full": 0,
+          "value": 0,
+          "evidence": "Security check, 22 December 2026",
+          "evidence_zh": "2026 年 12 月 22 日安全检查"
+        },
+        {
+          "id": "pages",
+          "text": "Page and link problems",
+          "text_zh": "页面和链接问题",
+          "target": "0",
+          "target_zh": "0",
+          "actual": "0",
+          "actual_zh": "0",
+          "better": "down",
+          "full": 0,
+          "value": 0,
+          "evidence": "Site check, 22 December 2026",
+          "evidence_zh": "2026 年 12 月 22 日网站检查"
+        },
+        {
+          "id": "approval",
+          "text": "Records published without approval",
+          "text_zh": "未经批准就发布的记录",
+          "target": "0",
+          "target_zh": "0",
+          "actual": "0",
+          "actual_zh": "0",
+          "better": "down",
+          "full": 0,
+          "value": 0,
+          "evidence": "The publishing step exports only approved wording",
+          "evidence_zh": "发布步骤只导出已批准的文字"
+        },
+        {
+          "id": "official",
+          "text": "Most-used official skills tested",
+          "text_zh": "已测试的常用官方技能",
+          "target": "5",
+          "target_zh": "5",
+          "actual": "1",
+          "actual_zh": "1",
+          "better": "up",
+          "full": 5,
+          "value": 1,
+          "evidence": "1 official skill has a recorded, partial test",
+          "evidence_zh": "1 个官方技能有部分测试记录"
+        }
+      ],
+      "gates": [
+        {
+          "ok": true,
+          "text": "The privacy check has no findings",
+          "text_zh": "隐私检查没有发现问题",
+          "proof": "0 findings on 22 December 2026",
+          "proof_zh": "2026 年 12 月 22 日检查，0 个问题"
+        },
+        {
+          "ok": true,
+          "text": "Every public record is approved word by word",
+          "text_zh": "每条公开记录都经过逐字批准",
+          "proof": "A changed record is held back until it is approved again",
+          "proof_zh": "记录一经修改，重新批准前不会发布"
+        }
+      ],
+      "actions": [
+        {
+          "metric": "official",
+          "issue": "4 of the 5 most-used official skills have no test",
+          "issue_zh": "5 个常用官方技能中有 4 个没有测试",
+          "cause": "Original skills were tested first",
+          "cause_zh": "之前优先测试原创技能",
+          "action": "Run the other 4 on sample files",
+          "action_zh": "用示例文件运行其余 4 个",
+          "done_when": "5 of 5 have a dated result",
+          "done_when_zh": "5 个都有带日期的结果",
+          "status": "Open"
+        }
+      ],
+      "published": "2026-12-16",
+      "evaluated": "2026-12-22",
+      "next": "2027-01-22",
+      "reasons": {
+        "Documentation": {
+          "text": "The README explains the site, its five steps and its labels, and links to separate guides for use, maintenance, design and method. Three limits are stated.",
+          "text_zh": "README 说明了网站用途、五个步骤和各种标签的含义，并链接到使用、维护、设计和方法说明。写明了三条局限。"
+        },
+        "Reproducibility": {
+          "text": "It needs only Python 3.10. The reviewed data is in the repository, so the whole site can be built and tested from these files alone.",
+          "text_zh": "只需要 Python 3.10。审核过的数据就在仓库中，只用这些文件就能生成并测试整个网站。"
+        },
+        "Testing": {
+          "text": "The site's own tests and all 27 skill tests passed on 22 December 2026, together with 155 page views in a real browser. GitHub runs the checks before each deployment.",
+          "text_zh": "2026 年 12 月 22 日，网站自身的测试和 27 项技能测试全部通过，并在真实浏览器中检查了 155 次页面。GitHub 每次部署前都会运行这些检查。"
+        },
+        "Business value": {
+          "text": "It maintains this whole website, which is public and in regular use. That earns the 12 points for real use and a finished result. The time saved has not been measured, and nobody else has set it up.",
+          "text_zh": "整个网站都由它维护，已公开并经常使用，因此得到“实际使用并有完整成果”的 12 分。但没有测量节省的时间，也没有其他人安装使用过。"
+        },
+        "Security": {
+          "text": "Private and public data are kept apart, and a changed record is held back until its wording is approved again. The privacy check of 22 December 2026 found nothing. Automatic runs are read-only by default.",
+          "text_zh": "私有数据和公开数据分开保存，记录修改后，文字重新批准前不会发布。2026 年 12 月 22 日隐私检查没有发现问题。自动运行默认只有读取权限。"
+        },
+        "Maintainability": {
+          "text": "Versions 2.0.0 and 3.0.0 are released with a changelog. The contributing notes list the checks to run, and private and generated files stay out of the repository.",
+          "text_zh": "已发布 2.0.0 和 3.0.0 正式版本并附更新日志。贡献说明列出要运行的检查，私有文件和生成的文件不进入仓库。"
+        }
+      }
+    }
+  ],
+  "rule_date": "2026-12-22",
+  "planned": [
+    {
+      "name": "AI project manager",
+      "name_zh": "AI 项目经理",
+      "line": 80,
+      "goal": "Keep plans, meeting actions and risks in one place.",
+      "goal_zh": "把计划、会议行动项和风险集中管理。",
+      "metrics": [
+        {
+          "id": "actions",
+          "text": "Meeting actions with an owner and a date",
+          "text_zh": "有负责人和日期的会议行动项",
+          "target": "100%",
+          "target_zh": "100%",
+          "better": "up",
+          "full": 100
+        },
+        {
+          "id": "risks",
+          "text": "Risks with a score and an owner",
+          "text_zh": "有评分和负责人的风险",
+          "target": "100%",
+          "target_zh": "100%",
+          "better": "up",
+          "full": 100
+        },
+        {
+          "id": "fixes",
+          "text": "Missed targets with a corrective action",
+          "text_zh": "未达标项目中有纠正措施的比例",
+          "target": "100%",
+          "target_zh": "100%",
+          "better": "up",
+          "full": 100
+        },
+        {
+          "id": "source",
+          "text": "Figures without a source",
+          "text_zh": "没有来源的数字",
+          "target": "0",
+          "target_zh": "0",
+          "better": "down",
+          "full": 0
+        }
+      ]
+    },
+    {
+      "name": "Book production skill",
+      "name_zh": "图书制作技能",
+      "line": 90,
+      "goal": "Let another book be made without touching private files.",
+      "goal_zh": "不接触私有文件也能制作另一本书。",
+      "metrics": [
+        {
+          "id": "private",
+          "text": "Private settings left in the scripts",
+          "text_zh": "脚本中遗留的私有设置",
+          "target": "0",
+          "target_zh": "0",
+          "better": "down",
+          "full": 0
+        },
+        {
+          "id": "settings",
+          "text": "Sample books made by changing only the settings file",
+          "text_zh": "只改设置文件就做出的示例书",
+          "target": "1",
+          "target_zh": "1",
+          "better": "up",
+          "full": 1
+        },
+        {
+          "id": "art",
+          "text": "Lowest illustration score, by the same 8 criteria",
+          "text_zh": "插画最低分，沿用相同的 8 个维度",
+          "target": "At least 90 on every page",
+          "target_zh": "每页至少 90",
+          "better": "up",
+          "full": 100,
+          "max": 100,
+          "need": 90
+        },
+        {
+          "id": "answers",
+          "text": "Puzzles whose answers match the art",
+          "text_zh": "答案与插画一致的谜题",
+          "target": "100%",
+          "target_zh": "100%",
+          "better": "up",
+          "full": 100
+        }
+      ]
+    }
+  ],
+  "versions": [
+    {
+      "version": "1.0",
+      "date": "2026-12-22",
+      "change": "First version",
+      "change_zh": "第一版",
+      "approved": "2026-12-22",
+      "rules": "70961303c816"
+    }
+  ],
+  "business_rule": {
+    "use": 12,
+    "benefit": 4,
+    "feedback": 4
+  },
+  "waiting": [
+    {
+      "id": "wf-linkedin-weekly",
+      "name": "LinkedIn weekly: Carbon Intelligence",
+      "name_zh": "LinkedIn周报",
+      "by": "2027-01-05",
+      "reason": "This page was added on 22 December 2026, the day the evaluation started. Its targets have not been agreed and its results have not been checked, so no score is shown.",
+      "reason_zh": "本页于 2026 年 12 月 22 日加入，与项目评估同日启用。目标值尚未商定，结果也未核对，因此暂不显示得分。"
+    }
+  ]
+}

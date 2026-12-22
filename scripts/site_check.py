@@ -8,7 +8,8 @@ import sys
 from html.parser import HTMLParser
 from pathlib import Path
 
-from common import REPO, load, utf8_stdout
+import scorecards
+from common import DATA, REPO, load, utf8_stdout
 
 MAX_HTML, MAX_IMAGE = 200_000, 150_000   # bytes
 
@@ -97,7 +98,8 @@ def check(folder):
 def main(argv=None):
     utf8_stdout()
     argv = sys.argv[1:] if argv is None else argv
-    problems = check(argv[0] if argv else REPO / "dist")
+    folder = Path(argv[0] if argv else REPO / "dist")
+    problems = check(folder) + scorecards.page_problems(folder, load(DATA / "scorecards.json"))
     for p in problems:
         print("PROBLEM", p)
     print(f"Site check: {len(problems)} problem(s).")

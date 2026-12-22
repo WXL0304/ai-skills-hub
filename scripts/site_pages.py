@@ -11,6 +11,7 @@ from datetime import date
 from html import escape
 
 import pixel
+import scorecards as sc
 from common import REPO
 
 REPO_URL = "https://github.com/WXL0304/ai-skills-hub"
@@ -389,6 +390,97 @@ def chips(ident, key, label, options):
         f'<button type="button" aria-pressed="{"true" if not v else "false"}" data-{key}="{v}">{t}</button>' for v, t in options) + "</div>"
 
 
+# Project evaluation: the method and all results on the Projects page, the full scorecard on each project's own page
+
+def health(p, value):
+    kind = {"On track": "released", "Met": "released", "Attention": "working", "Below target": "working", "Waived": "planned"}.get(value, "planned" if value.startswith("Not") else "stopped")
+    return f'<span class="status s-{kind}">{p.t(value, sc.STATUS_ZH[value])}</span>'
+
+
+def grid(p, label, head, rows, cls=""):
+    cols = "".join(f'<th scope="col">{h}</th>' for h in head)
+    return (f'<div class="fit" tabindex="0" role="region" aria-label="{label}"><table class="score{cls}"><thead><tr>{cols}</tr></thead><tbody>'
+            + "".join(f'<tr><th scope="row">{r[0]}</th>' + "".join(f"<td>{c}</td>" for c in r[1:]) + "</tr>" for r in rows) + "</tbody></table></div>")
+
+
+def result(d, ident):
+    """(card, evaluation) of a project, or (None, None)."""
+    c = next((c for c in d["scorecards"]["projects"] if c["id"] == ident), None)
+    return (c, sc.evaluate(d["scorecards"], c)) if c else (None, None)
+
+
+def self_check(p, d):
+    """The overview of all projects, then how the evaluation works."""
+    data, pages = d["scorecards"], {w["id"]: f"projects/{slug(w)}/" for w in d["cases"]}
+    rows = []
+    for c in (c for c in data["projects"] if c["id"] in pages):
+        r = sc.evaluate(data, c)
+        rows.append((f'<a href="{p.url(pages[c["id"]])}#self-check" data-result="{escape(sc.marker(c, r))}">{p.v(c, "name")}</a>', health(p, r["status"]), r["performance"], r["delivery"], r["line"], sc.open_actions(data, c), c["next"]))
+    rows += [(f'<a href="{p.url(pages[c["id"]])}#self-check">{p.v(c, "name")}</a>', health(p, "Not evaluated"), "—", "—", "—", "—", c["by"]) for c in data.get("waiting", []) if c["id"] in pages]
+    rows += [(p.v(c, "name"), health(p, "Not started"), "—", "—", c["line"], "—", "—") for c in data["planned"]]
+    head = (p.t("Project", "项目"), p.t("Status", "状态"), p.t("Performance", "实际表现"), p.t("Delivery", "交付质量"), p.t("Pass line", "及格线"), p.t("Open actions", "待办纠正措施"), p.t("Next evaluation", "下次评估"))
+    base = data["base"]
+    raises = "; ".join(f"+{f['points']} {f['text']}" for f in data["factors"].values()) if not p.zh else "；".join(f"{f['text_zh']} +{f['points']}" for f in data["factors"].values())
+    how = [p.t("Performance compares measured values with the project's own targets. A measure without a value or evidence earns nothing and is marked.", "实际表现：把实测值与项目自己的目标值对比。没有实测值或依据的指标不得分，并会标明。"),
+           p.t("Delivery checks documentation 15, reproducibility 20, testing 20, business value 20, security 15 and maintainability 10. Business value gives up to 12 for real use and a finished result, 4 for a measured benefit and 4 for feedback from other people.", "交付质量：文档 15、可复现 20、测试 20、业务价值 20、安全 15、可维护 10。业务价值中，实际使用并有完整成果最多 12 分，实测好处 4 分，他人反馈 4 分。"),
+           p.t("Gates are conditions that no score can replace. One failed gate blocks the project.", "关键关卡：任何高分都不能代替的条件。有一项不通过，项目就会被拦截。"),
+           p.t(f"Each project has its own pass line. Its own rules come first; otherwise the line starts at {base} and rises with risk: {raises}.", f"每个项目有自己的及格线。项目原有规定优先；没有规定时从 {base} 分起算，按风险提高：{raises}。"),
+           p.t("Both scores must reach the line and every gate must pass before a new project is published. Projects that were already online stay, with their gaps shown.", "两项得分都达到及格线，并且所有关卡通过，新项目才能发布。此前已上线的项目继续保留，并公开差距。"),
+           p.t("Every gap has a cause, a corrective action and a test for when it is done. Then the project is evaluated again.", "每个差距都写明原因、纠正措施和完成标准，完成后重新评估。")]
+    baselines = "".join(f'<h4>{p.v(c, "name")}</h4><p>{p.v(c, "goal")}</p>' + grid(p, p.v(c, "name"), (p.t("Measure", "指标"), p.t("Target", "目标值")), [(p.v(m, "text"), p.v(m, "target")) for m in c["metrics"]], " words") for c in data["planned"])
+    return section(p.t("Project evaluation", "项目评估"),
+                   f'<p>{p.t("Is each project doing what it was meant to do? Two scores out of 100 answer that, together with gates that must pass.", "每个项目是否按预期运行？由两项百分制得分和必须通过的关卡共同判断。")}</p>'
+                   f'{grid(p, p.t("Results of all projects", "全部项目的评估结果"), head, rows, " wide")}'
+                   f'<h3>{p.t("How it works", "评估方法")}</h3>{bullets(how)}'
+                   f'<h3>{p.t("Targets for projects that have not started", "未开始项目的评估基准")}</h3>{baselines}', "", "self-check")
+
+
+def scorecard(p, d, ident):
+    """One project's full scorecard, or why it has none yet."""
+    data, (c, r) = d["scorecards"], result(d, ident)
+    if c is None:
+        c = next((c for c in data.get("waiting", []) if c["id"] == ident), None)
+        return (f'<section id="self-check"><h2>{p.t("Project evaluation", "项目评估")}</h2><p class="points">{health(p, "Not evaluated")}</p><p>{p.v(c, "reason")}</p>'
+                f'<p><a href="{p.url("projects/")}#self-check">{p.t("How projects are evaluated", "评估方法说明")}</a>{p.t(". First evaluation by ", "。首次评估不晚于 ")}{c["by"]}</p></section>') if c else ""
+    w, names = sc.weights(c), {m["id"]: p.v(m, "text") for m in c["metrics"]}
+    points = lambda m: f'<span class="nowrap">{w[m["id"]] * sc.share(m):.1f} / {w[m["id"]]:.1f}</span>'.replace(".0", "") if m["id"] in w else "—"
+    metrics = [(p.v(m, "text"), p.v(m, "target"), p.v(m, "actual") if m["actual"] else "—", points(m), health(p, sc.metric_status(m)), p.v(m, "evidence")) for m in c["metrics"]]
+    gates = "".join(f'<li>{health(p, "Not evaluated" if g["ok"] is None else "Met" if g["ok"] else "Blocked")} <strong>{p.v(g, "text")}</strong>{p.t(". ", "。")}{p.v(g, "proof")}{p.t(".", "。")}</li>' for g in c["gates"])
+    actions = [tuple(p.v(a, k) for k in ("issue", "cause", "action", "done_when")) + (p.t("Open", "待完成") if a["status"] == "Open" else p.t("Done", "已完成"),) for a in c["actions"]]
+    delivery = [(f'<span class="nowrap">{p.t(a, sc.AREAS_ZH[a])}</span>', f'<span class="nowrap">{got} / {top}</span>', p.v(c["reasons"][a], "text")) for a, got, top, _, _ in sc.areas(data, c)]
+    lost = [(p.t(a, sc.AREAS_ZH[a]), f"−{n}", p.v(x, "why"), p.v(x, "fix"), p.v(x, "done")) for a, n, x in sc.deductions(data, c)]
+    more = f'<h3>{p.t("Other improvements", "其他改进")}</h3>{bullets([zh if p.zh else en for en, zh in c["improve"]])}' if c["improve"] else ""
+    past = [(h["date"], h["performance"], h["delivery"], h["line"], health(p, h["status"]), h["version"]) for h in {h["date"]: h for h in d["scorehistory"] if h["id"] == ident}.values()]   # the last result of each day
+    raised = "".join(p.t(f", +{f['points']} because {f['text']}", f"，{f['text_zh']} +{f['points']}") for f in (data["factors"][k] for k in c["raise"]))
+    why = p.t("The line of 90 comes from the project's own rules.", "及格线 90 来自项目原有规定。") if c.get("line") else p.t(f"The line starts at {data['base']}{raised}.", f"及格线从 {data['base']} 分起算{raised}。")
+    note = p.t(f" {r['missing']} not evaluated yet.", f"其中 {r['missing']} 项尚未评估。") if r["missing"] else ""
+    return (f'<section id="self-check" data-result="{escape(sc.marker(c, r))}"><h2>{p.t("Project evaluation", "项目评估")}</h2>'
+            f'<p class="points">{health(p, r["status"])}<span><strong>{r["performance"]}</strong> {p.t("Performance", "实际表现")}</span><span><strong>{r["delivery"]}</strong> {p.t("Delivery", "交付质量")}</span><span><strong>{r["line"]}</strong> {p.t("Pass line", "及格线")}</span></p>'
+            f'<p>{p.v(c, "goal")}</p><p>{p.v(c, "rule")}{p.t(" ", "")}{why}</p>'
+            f'<h3>{p.t("Performance: target and measured value", "实际表现：目标值与实测值")}</h3><p>{p.t("Points are the weight times the share of the target that was reached.", "得分 = 权重 × 目标达成比例。")}{note}</p>'
+            f'{grid(p, p.t("Performance", "实际表现"), (p.t("Measure", "指标"), p.t("Target", "目标值"), p.t("Measured", "实测值"), p.t("Points", "得分"), p.t("Result", "结果"), p.t("Evidence", "依据")), metrics, " words wide")}'
+            f'<h3>{p.t("Gates", "关键关卡")}</h3><ul>{gates}</ul>'
+            f'<h3>{p.t("Gaps and corrective actions", "差距与纠正措施")}</h3>'
+            f'{grid(p, p.t("Corrective actions", "纠正措施"), (p.t("Gap", "差距"), p.t("Cause", "原因"), p.t("Corrective action", "纠正措施"), p.t("Done when", "完成标准"), p.t("Status", "状态")), actions, " words wide")}'
+            f'<h3>{p.t("Delivery", "交付质量")}</h3>{grid(p, p.t("Delivery", "交付质量"), (p.t("Area", "维度"), p.t("Score", "得分"), p.t("Reason", "评分理由")), delivery, " words")}'
+            f'<h3>{p.t("Points lost and how to win them back", "扣分项与改进方向")}</h3>'
+            f'{grid(p, p.t("Points lost", "扣分项"), (p.t("Area", "维度"), p.t("Points", "扣分"), p.t("Why", "扣分原因"), p.t("Improvement", "改进方向"), p.t("Done when", "完成标准")), lost, " words wide")}{more}'
+            f'<h3>{p.t("History", "评估记录")}</h3>{grid(p, p.t("History", "评估记录"), (p.t("Date", "日期"), p.t("Performance", "实际表现"), p.t("Delivery", "交付质量"), p.t("Pass line", "及格线"), p.t("Status", "状态"), p.t("Rules", "规则版本")), past)}'
+            f'<p><a href="{p.url("projects/")}#self-check">{p.t("How projects are evaluated", "评估方法说明")}</a>{p.t(". Next evaluation: ", "。下次评估：")}{c["next"]}</p></section>')
+
+
+def published_videos(p, d, w):
+    """The project's own videos on YouTube: plain links, so nothing loads from outside this site."""
+    v = (result(d, w["id"])[0] or {}).get("videos")
+    if not v:
+        return ""
+    asof = v["asof"]
+    rows = [(p.out(sc.YOUTUBE + x["id"], p.v(x, "title"), f"video/{slug(w)}"), x["length"], f'<span class="nowrap">{x["date"]}</span>', x["views"], f'{x["watched"]}%', f'{x["opened"]}%') for x in v["items"]]
+    return (f'<section id="videos"><h2>{p.t("Published on YouTube", "已在 YouTube 发布")}</h2><p>{p.v(v, "text")}</p>'
+            f'{grid(p, p.t("Published on YouTube", "已在 YouTube 发布"), (p.t("Video", "视频"), p.t("Length", "时长"), p.t("Date", "发布日期"), p.t("Views", "观看次数"), p.t("Watched", "观看比例"), p.t("Cover opened", "封面点击率")), rows, " words wide")}'
+            f'<p class="meta">{p.t(f"YouTube Studio records up to {asof}. Videos with few views change quickly.", f"YouTube Studio 记录，截至 {asof}。观看次数少时，比例变化较大。")}</p></section>')
+
+
 def projects_page(p, d):
     ids, caps, by = capability_ids(d), d["site"].get("capabilities", []), {a["id"]: a for a in d["skills"] + d["workflows"]}
 
@@ -409,14 +501,15 @@ def projects_page(p, d):
         pr, link = w["project"], p.url(f"projects/{slug(w)}/")
         names = ", ".join(p.v(c, "name") for c in caps if w["id"] in c["projects"]) or "—"
         code = p.out(pr["repo"], "GitHub", f"github/{slug(w)}") if pr.get("repo") else "—"
+        r = result(d, w["id"])[1]
         return (f'<tr data-caps="{caps_of(w)}" data-status="{escape(pr.get("status", "In development"))}"><th scope="row"><a href="{link}">{p.v(w, "name")}</a></th>'
-                f'<td>{status(p, pr.get("status", "In development"))}</td><td class="proof">{p.v(pr, "headline")}</td><td>{names}</td>'
+                f'<td>{status(p, pr.get("status", "In development"))}</td><td>{health(p, r["status"]) if r else "—"}</td><td>{" / ".join(str(r[k]) for k in ("performance", "delivery", "line")) if r else "—"}</td><td class="proof">{p.v(pr, "headline")}</td><td>{names}</td>'
                 f'<td>{escape(", ".join(w["dependencies"])) or "—"}</td><td>{code}</td></tr>')
     cases = d["cases"]
     states = [s for s in ["Released", "Working prototype", "In development"] if any(w["project"].get("status", "In development") == s for w in cases)]
     cards = "".join(f'<article class="project" data-caps="{caps_of(w)}" data-status="{escape(w["project"].get("status", "In development"))}">'
                     + project_card(p, w, "", "h2").split(">", 1)[1] for w in cases)
-    head = [p.t(en, zh) for en, zh in (("Project", "项目"), ("Status", "状态"), ("Measured result", "实测结果"), ("Capability", "能力方向"), ("Built with", "使用技术"), ("Code", "代码"))]
+    head = [p.t(en, zh) for en, zh in (("Project", "项目"), ("Stage", "阶段"), ("Evaluation", "评估状态"), ("Performance / delivery / line", "表现 / 交付 / 及格线"), ("Measured result", "实测结果"), ("Capability", "能力方向"), ("Built with", "使用技术"), ("Code", "代码"))]
     table = (f'<div class="compare-wrap"><table class="compare"><caption class="sr">{p.t("All projects side by side", "全部项目对比")}</caption><thead><tr>'
              + "".join(f'<th scope="col">{h}</th>' for h in head) + f'</tr></thead><tbody>{"".join(map(row, cases))}</tbody></table></div>')
     bar = (f'<div class="wb-bar"><div class="wrap"><h1>{p.t("Projects", "项目")}</h1>'
@@ -431,6 +524,7 @@ def projects_page(p, d):
            f'<p id="pnone" class="none" hidden>{p.t("No project matches both filters.", "没有同时符合两个筛选条件的项目。")}</p>']
     if caps:
         out.append(f'<details class="capmap"><summary>{p.t("Capability map: projects, skills and business uses for each area", "能力地图：每个方向的项目、技能和业务用途")}</summary>{"".join(map(capability, caps))}</details>')
+    out.append(self_check(p, d))
     mvp = [r for r in d["site"].get("roadmap", []) if r["status"] == "MVP complete"]
     if mvp:
         out.append(section(p.t("Completed MVPs", "已完成的 MVP"), roadmap(p, mvp)))
@@ -502,7 +596,7 @@ def number_steps(sections):
 def story(p, pr, name):
     """The long case study: (contents list, sections)."""
     starts = dict(number_steps(pr["story"]))
-    contents = "".join(f'<li><a href="#{s["id"]}">{p.v(s, "title")}</a></li>' for s in pr["story"])
+    contents = "".join(f'<li><a href="#{s["id"]}">{p.v(s, "title")}</a></li>' for s in pr["story"]) + f'<li><a href="#self-check">{p.t("Project evaluation", "项目评估")}</a></li>'
     body = "".join(f'<section id="{s["id"]}"><h2>{p.v(s, "title")}</h2>' + "".join(story_block(p, {**b, "start": starts.get(id(b), 1)}, name) for b in s["blocks"]) + "</section>" for s in pr["story"])
     return f'<nav class="contents" aria-label="{p.t("On this page", "本页内容")}"><strong>{p.t("On this page", "本页内容")}</strong><ol>{contents}</ol></nav>', body
 
@@ -555,6 +649,9 @@ def project_page(p, d, w):
         buttons += p.out(pr["demo"], p.t("Open the demo", "打开演示"), f"demo/{name}", "button")
     if pr.get("repo"):
         buttons += p.out(pr["repo"], p.t("View on GitHub", "在 GitHub 查看"), f"github/{name}", "button quiet")
+    videos = published_videos(p, d, w)
+    if videos:
+        buttons += f'<a class="button{" quiet" if buttons else ""}" href="#videos">{p.t("Watch on YouTube", "在 YouTube 观看")}</a>'
     if buttons:
         buttons = f'<p class="actions">{buttons}</p>'
     if pr.get("demo"):
@@ -581,6 +678,9 @@ def project_page(p, d, w):
              (p.t("Next steps", "后续改进"), bullets(p.raw(pr, "future")))]
     hero = clip(p, {**media[0], "src": media[0]["clip"], "src_zh": ""}) if media and media[0].get("clip") else picture(p, media[0], True, "") if media else ""
     contents, body = story(p, pr, name) if pr.get("story") else ("", "".join(f"<section><h2>{a}</h2>{b}</section>" for a, b in parts if b))
+    if videos:   # right after the first section, and second in the contents list
+        body = body.replace("</section>", "</section>" + videos, 1)
+        contents = contents.replace("</li>", f'</li><li><a href="#videos">{p.t("Published on YouTube", "已在 YouTube 发布")}</a></li>', 1)
     if name in STUDIO:
         top = studio_hero(p, w, buttons)
     else:
@@ -591,7 +691,7 @@ def project_page(p, d, w):
               f'<a href="{p.url(f"projects/{slug(later)}/")}">{p.t("Next", "下一个")}: {p.v(later, "name")}</a>'
               f'<a href="{p.url("about/")}#contact">{p.t("Get in touch", "联系我")}</a></nav>')
     return (top +
-            f'<div class="wrap case"><aside><dl>{"".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in facts)}</dl>{contents}</aside><div{attr("class", "story" if contents else "")}>{body}{comments(p, d, name) if contents else ""}{ending}</div></div>')
+            f'<div class="wrap case"><aside><dl>{"".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in facts)}</dl>{contents}</aside><div{attr("class", "story" if contents else "")}>{body}{scorecard(p, d, w["id"])}{comments(p, d, name) if contents else ""}{ending}</div></div>')
 
 
 # Workflows, research, activity, about

@@ -23,8 +23,9 @@ The request is: `$ARGUMENTS`. With no argument, run `scan` and summarize what ch
 | `report` | `python scripts/hub.py report`, then summarize the file it names |
 | `traffic` | `python scripts/hub.py traffic`, then summarize the private report. Never call stars or clones views |
 | `releases` | `python scripts/hub.py releases` refreshes the release list for the activity page |
-| `publish` | Follow "Publish" below |
-| `release` | After a publish: `python scripts/hub.py release`, show the notes, and add `--confirm` only after a yes |
+| `sync` | `python scripts/hub.py sync` copies the public wording on GitHub into the private files, after a backup |
+| `publish` or `propose` | Follow "Publish" below |
+| `release` | After the merge: `python scripts/hub.py release`, show the notes, and add `--confirm` only after a yes |
 
 ## Refresh the snapshots
 A script cannot see skills that exist only inside Claude. Compare the skills, commands and connectors available in this session with `private/sources/*.json`. Edit `items` and `captured` only where something really changed. Record names only for connectors, never their configuration.
@@ -40,11 +41,13 @@ The report scores each registered repository, lists gaps on GitHub, and names pr
 For a new project, write its case in `private/curation.json`: problem, solution, architecture, workflow, results, impact, limitations and future improvements. Use only measured results. Write "Not measured yet" where there is no measurement.
 
 ## Publish
-1. Run `update`, `audit` and `preview`, then `node tests/browser/quality.mjs ../private/preview-site` if pages or styles changed. Stop if a check fails.
+GitHub decides what is public. Never rebuild `data/` from the private files and never push to `main`.
+
+1. Fetch and merge `origin/main`, then work on a branch. Run `update`, `audit` and `preview`, then `node tests/browser/quality.mjs ../private/preview-site` if pages or styles changed. Stop if a check fails.
 2. Run `python scripts/hub.py approve` and show the user every waiting record with its exact wording.
-3. After the user says yes to named records, run `python scripts/hub.py approve --ids <those ids>`. Use `--all` only if they approved everything shown.
-4. Run `python scripts/hub.py publish` and show the file summary.
-5. Run it again with `--confirm` only after the user agrees to push. Then check that the workflow passed and the site loads.
+3. After the user says yes to named records, run `python scripts/hub.py approve --ids <those ids>`. Use `--all` only if they approved everything shown. Then run `python scripts/hub.py add --ids <those ids>`.
+4. Run `python scripts/hub.py propose` and show the file summary.
+5. Run it again with `--confirm` only after the user agrees to push. Open a pull request. After it is merged, check that the workflow passed and the site loads, then run `sync`.
 
 ## Rules
 - Scanning is read-only. Never delete, move or overwrite a user's skill. Merging or removing one needs a separate yes.
