@@ -6074,6 +6074,282 @@
           }
         ]
       }
+    },
+    {
+      "id": "wf-linkedin-benchmark",
+      "name": "LinkedIn Benchmark: What High-Engagement Carbon Posts Do Differently",
+      "name_zh": "LinkedIn 爆款基准：碳市场高互动帖子的评分标准",
+      "asset_type": "Workflow",
+      "description": "Three carbon-market posts, 118–126 reactions each, torn down into a fixed 100-point standard: Theme 35, Text 40, Visuals 25.",
+      "description_zh": "拆解三篇各有 118–126 个反应的碳市场帖子，定成固定的 100 分标准：主题 35、文字 40、画面 25。",
+      "category": "F",
+      "tags": [
+        "Carbon Markets",
+        "LinkedIn",
+        "Benchmark",
+        "Scoring"
+      ],
+      "source": "Custom",
+      "author": "XLWave Labs",
+      "scope": "Project",
+      "command": "Benchmark scoring workflow",
+      "use_cases": [
+        "Post scoring",
+        "Content quality gate",
+        "Engagement analysis"
+      ],
+      "input": "High-engagement carbon-market LinkedIn posts and each new draft",
+      "input_zh": "碳市场高互动 LinkedIn 帖子，以及每一期新稿",
+      "output": "A 100-point score sheet per draft, with the weakest dimension named",
+      "output_zh": "每期稿子一份 100 分评分表，并指出最弱的维度",
+      "dependencies": [
+        "LinkedIn"
+      ],
+      "version": "Unknown",
+      "license": "All rights reserved",
+      "quality": {
+        "score": null,
+        "grade": "Unrated"
+      },
+      "test_status": "Partially Tested",
+      "test_note": "The standard was derived from three posts verified on 22 December 2026 (118–126 reactions) and applied retrospectively to Carbon Intelligence No.005, which scored 66.",
+      "test_note_zh": "标准来自 2026 年 12 月 22 日核实的三篇帖子（118–126 个反应），并已回溯用于 Carbon Intelligence No.005，得分 66。",
+      "last_updated": "2026-12-22",
+      "documentation": "https://www.linkedin.com/in/xuanliangwang/",
+      "source_url": "https://github.com/WXL0304/carbon-intelligence",
+      "project": {
+        "status": "Released",
+        "repo": "https://github.com/WXL0304/carbon-intelligence",
+        "headline": "Theme 35 · Text 40 · Visuals 25 — scored before publishing",
+        "headline_zh": "主题 35 · 文字 40 · 画面 25——发布前先评分",
+        "problem": "A sourced, accurate post can still be invisible. Without a fixed standard, each issue is judged by feel, and weak hooks or missing discussion triggers slip through.",
+        "problem_zh": "有来源、准确的帖子也可能没人看。没有固定标准，每期只能凭感觉判断，弱钩子、缺讨论触发点就会漏过去。",
+        "solution": "Three carbon-market posts with 118–126 reactions each were torn down by theme, text and visuals. What they share became a fixed 100-point standard that every Carbon Intelligence draft is scored against before publishing.",
+        "solution_zh": "拆解三篇各有 118–126 个反应的碳市场帖子，按主题、文字、画面归因。它们的共同点定成固定的 100 分标准，每期 Carbon Intelligence 稿子发布前都先按它评分。",
+        "architecture": "A fixed rubric (Theme 35, Text 40, Visuals 25), a publish threshold, a strengthening loop for the weakest dimension, and engagement recorded a week after each issue to check prediction against outcome.",
+        "architecture_zh": "一套固定量表（主题 35、文字 40、画面 25）、一个发布门槛、针对最弱维度的补强循环，以及每期发布一周后记录互动，核对预测与结果。",
+        "workflow": [
+          "Score the draft item by item",
+          "Name the weakest dimension",
+          "Strengthen it, then re-score",
+          "Publish only at or above the threshold",
+          "Record engagement after one week"
+        ],
+        "workflow_zh": [
+          "逐项给稿子打分",
+          "指出最弱的维度",
+          "补强后再评分",
+          "达到门槛才发布",
+          "一周后记录互动数据"
+        ],
+        "results": [
+          "Sample: 126 reactions, pure text, about 50 words",
+          "Sample: 118 reactions, 13 reposts, infographic",
+          "Sample: 122 reactions, 39 comments, position piece",
+          "Carbon Intelligence No.005 scored 66 under the standard"
+        ],
+        "results_zh": [
+          "样本：126 个反应，纯文本，约 50 词",
+          "样本：118 个反应、13 次转发，含信息图",
+          "样本：122 个反应、39 条评论，立场型帖子",
+          "Carbon Intelligence No.005 按此标准得分 66"
+        ],
+        "impact": "Every issue now faces the same bar, so quality rises issue by issue instead of depending on feel. The benchmark average also feeds the project scorecard as a quality metric.",
+        "impact_zh": "每期面对同一把尺子，水准逐期提高，不再凭感觉。基准分平均值同时作为质量指标进入项目评分卡。",
+        "limitations": [
+          "Three samples set a starting standard, not a law; engagement also reflects author audience size",
+          "Weights are re-derived as new samples accumulate",
+          "Benchmark points never override the figure-by-figure source check"
+        ],
+        "limitations_zh": [
+          "三篇样本只是起步标准，不是定律；互动量也受作者受众规模影响",
+          "样本积累后重新推导权重",
+          "基准分永远不凌驾于数字逐项核对之上"
+        ],
+        "future": [
+          "Apply the standard to the next four issues at a threshold of 75",
+          "Raise the threshold to 80 after four issues",
+          "Re-derive weights after every 10 new samples"
+        ],
+        "future_zh": [
+          "接下来四期按 75 分门槛执行",
+          "四期后门槛升到 80",
+          "每积累 10 篇新样本重新推导权重"
+        ],
+        "layers": [
+          [
+            "Theme",
+            "35 points"
+          ],
+          [
+            "Text",
+            "40 points"
+          ],
+          [
+            "Visuals",
+            "25 points"
+          ],
+          [
+            "Gate",
+            "75, then 80"
+          ],
+          [
+            "Verify",
+            "Engagement after one week"
+          ]
+        ],
+        "layers_zh": [
+          [
+            "主题",
+            "35 分"
+          ],
+          [
+            "文字",
+            "40 分"
+          ],
+          [
+            "画面",
+            "25 分"
+          ],
+          [
+            "门槛",
+            "先 75，后 80"
+          ],
+          [
+            "核对",
+            "一周后看互动"
+          ]
+        ],
+        "media": [
+          {
+            "src": "linkedin-benchmark.svg",
+            "alt": "LinkedIn benchmark standard: Theme 35, Text 40, Visuals 25",
+            "alt_zh": "LinkedIn 爆款基准标准：主题 35、文字 40、画面 25",
+            "size": [
+              1200,
+              750
+            ]
+          }
+        ],
+        "story": [
+          {
+            "id": "overview",
+            "title": "The short version",
+            "title_zh": "先看结论",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Three carbon-market posts, 118–126 reactions each, three different formats: a 50-word text-only reveal, a 430-word numbered argument with an infographic, and a 280-word position piece that drew 39 comments.",
+                "text_zh": "三篇碳市场帖子，各有 118–126 个反应，三种不同形态：一篇约 50 词的纯文本揭晓、一篇 430 词带信息图的编号论证、一篇引来 39 条评论的 280 词立场帖。"
+              },
+              {
+                "type": "text",
+                "text": "What they share: a claim or reveal in the first two lines, specific numbers and named actors early, a point of view readers can argue with, and a structure that scans in the feed. None of them is a neutral summary.",
+                "text_zh": "它们的共同点：头两行就有主张或揭晓，具体数字和具名主体靠前，有可供读者争论的观点，结构能在信息流里快速扫读。没有一篇是中立摘要。"
+              }
+            ]
+          },
+          {
+            "id": "standard",
+            "title": "The standard — 100 points",
+            "title_zh": "标准——100 分",
+            "blocks": [
+              {
+                "type": "table",
+                "head": [
+                  "Dimension",
+                  "Items"
+                ],
+                "head_zh": [
+                  "维度",
+                  "条目"
+                ],
+                "rows": [
+                  [
+                    "Theme (35)",
+                    "Counterintuitive claim or hidden actor 10 · concrete stakes 8 · timeliness 6 · audience relevance 6 · clear position 5"
+                  ],
+                  [
+                    "Text (40)",
+                    "Hook in the first two lines 10 · numbers and names early 7 · scannable structure 7 · point of view 6 · discussion trigger 6 · length discipline 4"
+                  ],
+                  [
+                    "Visuals (25)",
+                    "Native visual 7 · carries information 7 · one idea, readable at feed size 6 · series identity and source 5"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "主题（35）",
+                    "反直觉主张或隐藏主角 10 · 具体利害 8 · 时效 6 · 受众相关性 6 · 立场清晰 5"
+                  ],
+                  [
+                    "文字（40）",
+                    "头两行钩子 10 · 数字与具名主体靠前 7 · 可扫读结构 7 · 有观点 6 · 讨论触发点 6 · 篇幅克制 4"
+                  ],
+                  [
+                    "画面（25）",
+                    "原生视觉 7 · 承载信息 7 · 一个想法、信息流尺寸可读 6 · 系列识别与来源 5"
+                  ]
+                ]
+              },
+              {
+                "type": "image",
+                "src": "linkedin-benchmark.svg",
+                "alt": "LinkedIn benchmark standard: Theme 35, Text 40, Visuals 25",
+                "alt_zh": "LinkedIn 爆款基准标准：主题 35、文字 40、画面 25",
+                "caption": "Theme 35 · Text 40 · Visuals 25.",
+                "caption_zh": "主题 35 · 文字 40 · 画面 25。"
+              }
+            ]
+          },
+          {
+            "id": "gate",
+            "title": "How each issue uses it",
+            "title_zh": "每期怎么用",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Every Carbon Intelligence issue is scored against this standard before publishing: at least 75 for the first four issues, then at least 80, with no dimension below 60% of its maximum. Below the threshold, the weakest dimension gets strengthened and the draft is re-scored. Engagement is recorded a week after each issue, and the standard is re-derived as new samples accumulate.",
+                "text_zh": "每期 Carbon Intelligence 发布前都按此标准评分：前四期至少 75 分，之后至少 80 分，且任一维度不低于满分的 60%。低于门槛时，补强最弱维度后重新评分。每期发布一周后记录互动，样本积累后重新推导标准。"
+              },
+              {
+                "type": "list",
+                "items": [
+                  "The rolling four-issue benchmark average feeds the project scorecard as a quality metric",
+                  "A benchmark average of 75 maps to a Performance score of 92.5; 65 maps to the pass line of 85",
+                  "Benchmark points never override checking every figure against its source"
+                ],
+                "items_zh": [
+                  "滚动四期基准平均分作为质量指标进入项目评分卡",
+                  "基准平均 75 对应表现分 92.5；65 对应合格线 85",
+                  "基准分永远不凌驾于每个数字与原文核对之上"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "limits",
+            "title": "What it does not do",
+            "title_zh": "它不做什么",
+            "blocks": [
+              {
+                "type": "list",
+                "items": [
+                  "It does not copy other authors' posts; it scores craft, not content",
+                  "It does not treat three samples as a law — audience size also drives engagement",
+                  "It does not publish anything below the threshold"
+                ],
+                "items_zh": [
+                  "不复制他人帖子；评的是手艺，不是内容",
+                  "不把三篇样本当定律——受众规模同样影响互动",
+                  "低于门槛不发布"
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

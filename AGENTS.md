@@ -10,6 +10,8 @@ Read this file before working in this repository.
 4. No self-explanatory text on pages: visitor-facing content only. Internal notes never go on a page.
 5. Brand: XLWave / XLWave Labs. Hero is brand-first, no personal name. Never fabricate numbers, clients, revenue, stars, or credentials. Company content: "the company page" only; no internal information, no client names.
 
+6. Score before publishing: check every publish against the project scorecard; publish only at 90 or above. Below 90, fill the gaps first, then re-score.
+
 ## Error log
 
 ### 2026-12-22 — In-page component misjudged as site-wide conflict

@@ -71,11 +71,12 @@
     {
       "name": "Sustainability and carbon markets",
       "name_zh": "可持续发展与碳市场",
-      "summary": "One research tool, one research skill, one published note and a weekly LinkedIn column.",
-      "summary_zh": "一个研究工具、一个研究技能、一篇研究笔记和一个 LinkedIn 周更栏目。",
+      "summary": "One research tool, one research skill, one published note, a weekly LinkedIn column and a benchmark scoring standard.",
+      "summary_zh": "一个研究工具、一个研究技能、一篇研究笔记、一个 LinkedIn 周更栏目和一套爆款评分标准。",
       "projects": [
         "wf-carbon-intelligence",
-        "wf-linkedin-weekly"
+        "wf-linkedin-weekly",
+        "wf-linkedin-benchmark"
       ],
       "skills": [
         "skill-carbon-market-research"
@@ -83,12 +84,14 @@
       "uses": [
         "Market briefs",
         "Source checking",
-        "Weekly column"
+        "Weekly column",
+        "Benchmark scoring"
       ],
       "uses_zh": [
         "市场简报",
         "来源核对",
-        "周更栏目"
+        "周更栏目",
+        "爆款评分"
       ]
     }
   ],
@@ -225,4 +228,3 @@
     "text_zh": "34 秒无声演示，展示三个公开演示项目。所有画面均为使用虚构数据的真实输出。"
   }
 }
-

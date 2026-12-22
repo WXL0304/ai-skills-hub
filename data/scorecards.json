@@ -2336,6 +2336,14 @@
       "by": "2027-01-05",
       "reason": "This page was added on 22 December 2026, the day the evaluation started. Its targets have not been agreed and its results have not been checked, so no score is shown.",
       "reason_zh": "本页于 2026 年 12 月 22 日加入，与项目评估同日启用。目标值尚未商定，结果也未核对，因此暂不显示得分。"
+    },
+    {
+      "id": "wf-linkedin-benchmark",
+      "name": "LinkedIn Benchmark: What High-Engagement Carbon Posts Do Differently",
+      "name_zh": "LinkedIn 爆款基准：碳市场高互动帖子的评分标准",
+      "by": "2027-01-05",
+      "reason": "This page was added on 22 December 2026. Its targets have not been agreed and its results have not been checked, so no score is shown.",
+      "reason_zh": "本页于 2026 年 12 月 22 日加入。目标值尚未商定，结果也未核对，因此暂不显示得分。"
     }
   ]
 }
