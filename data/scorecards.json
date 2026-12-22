@@ -2084,13 +2084,13 @@
           "text_zh": "已测试的常用官方技能",
           "target": "5",
           "target_zh": "5",
-          "actual": "1",
-          "actual_zh": "1",
+          "actual": "3",
+          "actual_zh": "3",
           "better": "up",
           "full": 5,
-          "value": 1,
-          "evidence": "1 official skill has a recorded, partial test",
-          "evidence_zh": "1 个官方技能有部分测试记录"
+          "value": 3,
+          "evidence": "dataviz, xlsx and pdf each have a dated, partial test. The skills were chosen by hand, because use is not counted",
+          "evidence_zh": "dataviz、xlsx 和 pdf 各有一份带日期的部分测试记录。因为没有统计使用次数，这些技能是人工选定的"
         }
       ],
       "gates": [
@@ -2112,14 +2112,14 @@
       "actions": [
         {
           "metric": "official",
-          "issue": "4 of the 5 most-used official skills have no test",
-          "issue_zh": "5 个常用官方技能中有 4 个没有测试",
-          "cause": "Original skills were tested first",
-          "cause_zh": "之前优先测试原创技能",
-          "action": "Run the other 4 on sample files",
-          "action_zh": "用示例文件运行其余 4 个",
-          "done_when": "5 of 5 have a dated result",
-          "done_when_zh": "5 个都有带日期的结果",
+          "issue": "2 more official skills need a test to reach the target of 5",
+          "issue_zh": "还差 2 个官方技能的测试，才能达到 5 个的目标",
+          "cause": "The next ones need programs that are not installed on this computer",
+          "cause_zh": "接下来的技能需要这台电脑还没有安装的程序",
+          "action": "Test docx and pptx on sample files",
+          "action_zh": "用示例文件测试 docx 和 pptx",
+          "done_when": "5 official skills have a dated result",
+          "done_when_zh": "5 个官方技能都有带日期的结果",
           "status": "Open"
         }
       ],

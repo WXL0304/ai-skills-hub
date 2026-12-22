@@ -57,7 +57,7 @@ Demo: <https://wxl0304.github.io/>
 <!-- self-check:start -->
 ## Project evaluation
 
-**Attention. Performance 84, delivery 92, pass line 85** (each out of 100, evaluated 2026-12-22, next 2027-01-22).
+**On track. Performance 92, delivery 92, pass line 85** (each out of 100, evaluated 2026-12-22, next 2027-01-22).
 
 Goal: Keep this site correct and current without publishing anything private or unapproved.
 
@@ -69,7 +69,7 @@ Taken from the site's own release checks and roadmap. They set no weights, so ev
 | Privacy check findings | 20 | 0 | 0 | 20.0 | Met | Security check, 22 December 2026 |
 | Page and link problems | 20 | 0 | 0 | 20.0 | Met | Site check, 22 December 2026 |
 | Records published without approval | 20 | 0 | 0 | 20.0 | Met | The publishing step exports only approved wording |
-| Most-used official skills tested | 20 | 5 | 1 | 4.0 | Below target | 1 official skill has a recorded, partial test |
+| Most-used official skills tested | 20 | 5 | 3 | 12.0 | Below target | dataviz, xlsx and pdf each have a dated, partial test. The skills were chosen by hand, because use is not counted |
 
 Gates, which no score can replace:
 
@@ -78,7 +78,7 @@ Gates, which no score can replace:
 
 | Gap | Cause | Corrective action | Done when | Status |
 |---|---|---|---|---|
-| 4 of the 5 most-used official skills have no test | Original skills were tested first | Run the other 4 on sample files | 5 of 5 have a dated result | Open |
+| 2 more official skills need a test to reach the target of 5 | The next ones need programs that are not installed on this computer | Test docx and pptx on sample files | 5 official skills have a dated result | Open |
 
 Delivery, 92 of 100:
 
