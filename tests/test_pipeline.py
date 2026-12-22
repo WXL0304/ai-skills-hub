@@ -166,6 +166,30 @@ class Site(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             self.assertEqual(site_check.check(ge.build(DATA, Path(d) / "out")), [])
 
+    def test_robot_guide_links_and_files(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = ge.build(DATA, Path(d) / "out")
+            guide = json.loads((out / "data" / "guide.json").read_text(encoding="utf-8"))
+            for lang in ("en", "zh"):
+                g = guide[lang]
+                links = [l for e in g["entries"] for l in e["links"]] + g["fallback"]
+                self.assertTrue(g["entries"] and g["suggest"] and g["note"])
+                for l in links:
+                    url = l["url"]
+                    if url.startswith("https://"):
+                        continue
+                    path, _, anchor = url.partition("#")
+                    page = out / ("zh" if lang == "zh" else "") / path / "index.html"
+                    self.assertTrue(page.is_file(), url)
+                    if anchor:
+                        self.assertIn(f'id="{anchor}"', page.read_text(encoding="utf-8"), url)
+            stage = re.search(r'data-stage="\.\./assets/([^"]+)"', (out / "zh" / "index.html").read_text(encoding="utf-8")).group(1)
+            folder = (out / "assets" / stage).parent.parent
+            for f in folder.rglob("*.js"):   # every module the robot imports is there
+                for imp in re.findall(r'from "(\.[^"]+)"', f.read_text(encoding="utf-8")):
+                    self.assertTrue((f.parent / imp).resolve().is_file(), f"{f.name} -> {imp}")
+            self.assertNotIn("collision", " ".join(p.name for p in folder.rglob("*")))   # Lab-only tools stay out
+
     def test_install_command_only_for_published_mit_skills(self):
         skills = {a["name"]: a for a in load(DATA / "skills.public.json")["assets"]}
         self.assertIn("skills/kdp-quality-control", site_pages.install_command(skills["kdp-quality-control"]))

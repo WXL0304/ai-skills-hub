@@ -1,8 +1,9 @@
 # XL-01 mascot (Mascot Lab, P1 blockout + part of P2)
 
 An original eco robot desk pet for the site, built to the XL-01 brief V1.0 with **01-approved-appearance-v3.1** as the only visual reference.
-This folder is **not part of the built site**: `scripts/generate_dashboard.py` copies only `dashboard/`, so nothing here reaches wxl0304.github.io
-until a later, approved P4 step wires it in.
+On the site (P4, docs/site.zh.md): `scripts/generate_dashboard.py` copies the run-time files (`src/` without the Lab-only
+checkers, `vendor/three.js`, `vendor/rounded-box.js`, `site/stage.js`) into `assets/xl01-<hash>/`; `dashboard/assets/xl01.js` puts the robot
+in the corner of every page as the site guide. The Lab (`lab/`) and its tools stay out of the site.
 
 ## Open the Lab
 
@@ -33,6 +34,7 @@ A single-file copy for review (no server needed) is produced by bundling `lab/la
 | `vendor/` | three.js r187 subset (MIT), RoundedBoxGeometry and OBB from three's examples (MIT). See `THREE-LICENSE.txt`. |
 | `tools/vendor-three.mjs` | Rebuilds `vendor/three.js` with only the parts used (run by hand when the three.js version changes). |
 | `tools/genbook.py`, `tools/route-book.mjs`, `tools/book-tube.json` | Generate the two-handed reading clip (v4, docs/flex-arm.zh.md) into `src/clips.js`, plan its tube routes, and the saved plan. |
+| `site/stage.js` | The robot on the website: transparent stage, fixed camera, stays on its spot, draws nothing while it rests as a cube. |
 | `src/readcheck.js` | Reading review: per frame, finger tips against the book and the pinched sheet, who holds the book, gaze error, arm reach, screen clearance. |
 | `tests/` | `logic.test.mjs` (Node, no browser) and `lab.browser.mjs` (installed Chrome, same helper as the site tests). |
 
@@ -60,4 +62,5 @@ then inline `lab.css` and `lab.bundle.js` into `lab/index.html` (and drop its CS
 
 ## Roll back
 
-Everything lives in this folder on the `mascot-lab` branch. Deleting the folder (or the branch) removes it; `main` and the site are untouched.
+On the site: drop the `xl01(...)` line from `render()` in `scripts/site_pages.py` (or `copy_robot` in `generate_dashboard.py`) and the robot is gone
+from every page; the pages never depend on it. The Lab itself lives only in this folder.

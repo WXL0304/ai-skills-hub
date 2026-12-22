@@ -9,6 +9,7 @@ import { tmpdir } from "node:os";
 import { extname, join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { launch } from "./browser.mjs";
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const args = process.argv.slice(2), root = args.find((a) => !a.startsWith("--")) || "dist", BASE = "/";
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".webp": "image/webp", ".png": "image/png", ".woff2": "font/woff2", ".mp4": "video/mp4", ".json": "application/json", ".xml": "text/xml" };
@@ -88,6 +89,44 @@ await on({}, "", async (p) => {
   ok(await p.eval("document.activeElement.className") === "skip", "the first Tab stop is the skip link");
 });
 await on({ reduced: true }, "", async (p) => ok(await p.eval("parseFloat(getComputedStyle(document.querySelector('.shot img')).transitionDuration) === 0"), "reduced motion stops the picture effect"));
+// XL-01, the robot guide in the corner: cube first, unfolds and greets, answers from the site, folds up when left alone.
+const robotReady = "new Promise((r) => { const t = setInterval(() => { if (window.__xl01 || document.querySelector('.xl01')?.dataset.state === 'still') { clearInterval(t); r(true); } }, 50); setTimeout(() => r(false), 15000); })";
+await on({}, "zh/?xl01idle=4", async (p) => {
+  ok(await p.eval(robotReady), "XL-01: the 3D robot loads after the page");
+  ok(await p.eval("__xl01.state === 'cube' || __xl01.state === 'deploying'"), "XL-01: the first page starts from the cube");
+  await sleep(4200);
+  ok(await p.eval("__xl01.state") === "deployed", "XL-01: it unfolds by itself");
+  ok(await p.eval("!document.querySelector('.xl01-bubble').hidden && document.querySelector('.xl01-bubble').textContent.includes('XL-01')"), "XL-01: it says hello");
+  await p.eval("document.querySelector('.xl01-pet').click()");
+  ok(await p.eval("!document.querySelector('.xl01-panel').hidden && document.activeElement.id === 'xl01-q'"), "XL-01: clicking it opens the guide");
+  await p.eval("xl01q = document.querySelector('#xl01-q'); xl01q.value = '碳市场'; document.querySelector('.xl01-form').requestSubmit()");
+  await sleep(200);
+  ok(await p.eval("[...document.querySelectorAll('.xl01-msg.bot a')].some((a) => a.getAttribute('href').startsWith('./carbon/'))"), "XL-01: an answer links into the site, in the same language");
+  await p.send("Input.dispatchKeyEvent", { type: "keyDown", key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 });
+  ok(await p.eval("document.querySelector('.xl01-panel').hidden"), "XL-01: Escape closes the guide");
+  await sleep(4000 + 4500);
+  ok(await p.eval("__xl01.state") === "cube", "XL-01: left alone, it folds back into the cube");
+  ok(await p.eval("sessionStorage.getItem('xl01.state')") === "cube", "XL-01: the cube is remembered for the next page");
+  await p.eval("document.querySelector('.xl01-pet').click()"); await sleep(3600);
+  ok(await p.eval("__xl01.state") === "deployed", "XL-01: clicking the cube unfolds it");
+}, 300);
+await on({}, "skills/", async (p) => {
+  await p.eval(robotReady);
+  const answers = await p.eval("Promise.all(['who are you', 'which skills can I install', 'zzzz qqq'].map((q) => __xl01dock.ask(q))).then((a) => JSON.stringify(a))");
+  const [who, skills, none] = JSON.parse(answers);
+  ok(who.text.includes("XL-01") && skills.links.some((l) => l.url === "skills/") && none.links.length >= 3, "XL-01: answers, and a fallback with links when it does not know");
+  await p.eval("document.querySelector('.xl01-hide').click()");
+  ok(await p.eval("document.querySelector('.xl01').classList.contains('away') && !document.querySelector('.xl01-tab').hidden"), "XL-01: it can be put away");
+});
+await on({}, "projects/", async (p) => {
+  ok(await p.eval("document.querySelector('.xl01').classList.contains('away') && !window.__xl01"), "XL-01: put away stays put away, and the 3D robot is not even downloaded");
+  await p.eval("document.querySelector('.xl01-tab').click()"); ok(await p.eval(robotReady), "XL-01: it can be brought back");
+  await p.eval("localStorage.removeItem('xl01.away')");
+}, 1500);
+await on({ reduced: true }, "", async (p) => {
+  await p.eval(robotReady);
+  ok(await p.eval("__xl01.state") === "deployed", "XL-01: with reduced motion it starts unfolded and does not animate the change");
+});
 { // With scripts off, the page can only be judged from its source and its picture, so read the DOM through the protocol.
   const p = await browser.page({ js: false });
   await p.goto(site + "skills/", 300);

@@ -772,6 +772,15 @@ def structured(p, path, desc, d):
     return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", **data}, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
 
 
+def xl01(p, robot):
+    """XL-01, the robot guide in the corner (assets/xl01.js). The page works the same without it."""
+    if not robot.get("stage"):
+        return ""
+    return (f'<link rel="stylesheet" href="{p.asset("xl01.css")}">\n'
+            f'<script src="{p.asset("xl01.js")}" data-stage="{p.root}assets/{robot["stage"]}" data-guide="{p.root}data/guide.json?v={p.version}" '
+            f'data-home="{p.url("")}" data-lang="{"zh" if p.zh else "en"}"{attr("data-agent", escape(robot.get("agent", "")))} defer></script>\n')
+
+
 def render(d, page, lang, base, version, analytics=""):
     path, title, desc, body, image = page
     p = Page(lang, path, base, version)
@@ -783,7 +792,9 @@ def render(d, page, lang, base, version, analytics=""):
     showcase = "" if path else f'<link rel="stylesheet" href="{p.asset("showcase.css")}">\n<script src="{p.asset("showcase.js")}" defer></script>\n'
     if any(path == f"projects/{n}/" for n in STUDIO):
         showcase = f'<link rel="stylesheet" href="{p.asset("studio.css")}">\n<script src="{p.asset("studio.js")}" defer></script>\n'
-    csp = "default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'" + (f"; connect-src 'self' {analytics}" if analytics else "")
+    robot = d.get("xl01") or {}
+    connect = " ".join(x for x in (analytics, robot.get("agent", "")) if x)
+    csp = "default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'" + (f"; connect-src 'self' {connect}" if connect else "")
     if 'id="load-comments"' in content:
         csp = csp.replace("style-src 'self'; script-src 'self'", f"style-src 'self' {COMMENTS_HOST}; script-src 'self' {COMMENTS_HOST}; frame-src {COMMENTS_HOST}")
     preview = f'<p class="notice wrap">{p.t("Private preview. This content has not been approved for publication.", "私有预览：以下内容尚未批准公开。")}</p>' if d["preview"] else ""
@@ -816,7 +827,7 @@ def render(d, page, lang, base, version, analytics=""):
 <link rel="stylesheet" href="{p.asset('styles.css')}">
 <script src="{p.asset('theme.js')}"></script>
 <script src="{p.asset('app.js')}" defer></script>
-{showcase}{structured(p, path, desc[0], d)}
+{showcase}{xl01(p, robot)}{structured(p, path, desc[0], d)}
 </head>
 <body{attr('class', 'showcase' if not path else 'workbench')}>
 <a class="skip" href="#main">{p.t('Skip to content', '跳到正文')}</a>

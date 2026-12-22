@@ -10,6 +10,7 @@ import shutil
 from pathlib import Path
 
 import site_pages
+import xl01_guide
 from classify_skills import stats
 from common import DATA, REPO, dumps, load, sha, utf8_stdout
 
@@ -29,6 +30,21 @@ def write(path, text):
     path.write_text(text, encoding="utf-8", newline="\n")
 
 
+# XL-01, the robot guide: its run-time files from mascot/ (no build step, plain ES modules), in a folder named by
+# their content, so a page never loads half of one release and half of another.
+ROBOT = ["src/" + n for n in ("behavior.js", "clips.js", "expressions.js", "face.js", "flexarm.js", "motion.js", "palette.js", "pet.js", "pose.js", "rig.js", "transform.js")] \
+    + ["vendor/three.js", "vendor/rounded-box.js", "vendor/THREE-LICENSE.txt", "site/stage.js"]
+
+
+def copy_robot(assets):
+    src = REPO / "mascot"
+    tag = sha("".join(sha((src / f).read_bytes()) for f in ROBOT))[:10]
+    for f in ROBOT:
+        (assets / f"xl01-{tag}" / f).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src / f, assets / f"xl01-{tag}" / f)
+    return f"xl01-{tag}/site/stage.js"
+
+
 def build(data, out):
     data, out = Path(data), Path(out)
     if out.exists():
@@ -45,6 +61,7 @@ def build(data, out):
         write(out / "data" / name, dumps(value))
     shutil.copytree(REPO / "dashboard" / "assets", out / "assets")
     shutil.copytree(REPO / "dashboard" / "demos", out / "demos")
+    robot = copy_robot(out / "assets")
     version = sha("".join(sha(f.read_bytes()) for f in sorted((out / "assets").rglob("*")) if f.is_file()))[:10]
     releases, site = public["releases.json"], public["site.json"]
     order = site.get("featured", [])
@@ -53,6 +70,8 @@ def build(data, out):
          "evaluations": public["evaluations.json"]["results"], "lab": load(REPO / "content" / "lab.json"), "changelog": public["changelog.json"], "categories": public["categories.json"]["categories"],
          "preview": skills["preview"] or workflows["preview"], "stats": stats(skills["assets"] + workflows["assets"]),
          "updated": max([skills["updated"], workflows["updated"]] + [r["date"] for r in releases])}
+    d["xl01"] = {"stage": robot, "agent": config.get("agent_endpoint", "")}
+    write(out / "data" / "guide.json", dumps(xl01_guide.guide(d)))
     pages = site_pages.page_list(d)
     for page in pages:
         for lang, folder in (("en", out), ("zh", out / "zh")):
