@@ -9,7 +9,7 @@ Written by `scripts/scorecards.py` from `data/scorecards.json`. See the [evaluat
 | 2D animated explainer video | On track | 78 | 93 | 75 | 4 | 2027-01-22 |
 | 3D host explainer video | Attention | 73 | 76 | 75 | 10 | 2027-01-22 |
 | 3D character creation | Attention | 33 | 75 | 75 | 10 | 2027-01-22 |
-| Carbon Intelligence | Attention | 99 | 68 | 85 | 9 | 2027-01-22 |
+| Carbon Intelligence | On track | 99 | 85 | 85 | 4 | 2027-01-22 |
 | Skills hub maintenance | Attention | 84 | 92 | 85 | 3 | 2027-01-22 |
 | LinkedIn weekly: Carbon Intelligence | Not evaluated | - | - | - | - | 2027-01-05 |
 | LinkedIn Benchmark: What High-Engagement Carbon Posts Do Differently | Not evaluated | - | - | - | - | 2027-01-05 |
@@ -268,7 +268,7 @@ Where points were lost, and how to win them back:
 
 ### Project evaluation
 
-**Attention. Performance 99, delivery 68, pass line 85** (each out of 100, evaluated 2026-12-22, next 2027-01-22).
+**On track. Performance 99, delivery 85, pass line 85** (each out of 100, evaluated 2026-12-22, next 2027-01-22).
 
 Goal: Bring supply, prices and policy together, with a source for every figure.
 
@@ -280,7 +280,7 @@ The project plan's acceptance list. It sets pass conditions but no weights, so e
 | Figures in the brief with a source | 12 | 100% | 100% | 12.5 | Met | The program writes no brief when a figure does not match |
 | Sampled records that match the source register | 12 | 30 of 30 | 29 | 12.1 | Below target | Reviewed on 19 and 20 December 2026: 26 matched in a second AI's check, 3 were checked by hand, 1 differed |
 | Totals that match a separate calculation | 12 | At least 10 | 12 | 12.5 | Met | 12 of 12 matched |
-| Automated tests passed | 12 | At least 25 | 84 | 12.5 | Met | All passed on Linux |
+| Automated tests passed | 12 | At least 25 | 87 | 12.5 | Met | All passed on Linux and Windows on 22 December 2026; 1 more was skipped because it needs an original report |
 | New records after importing the same file twice | 12 | 0 | 0 | 12.5 | Met | Covered by an automated test |
 | Time to filter, for 95 of 100 tries | 12 | 3 seconds or less | 0.05 seconds | 12.5 | Met | 60 tries, without the browser's drawing time |
 | Time to draft the brief | 12 | 10 minutes or less | 0.42 seconds | 12.5 | Met | Middle value of 5 runs, with the data already imported |
@@ -296,30 +296,25 @@ Gates, which no score can replace:
 |---|---|---|---|---|
 | 1 of 30 records differs from the register | The source counts some credits twice while they move between registries | Keep the source figure and mark the amount that may be counted twice | The source corrects the record, or every affected project is marked | Done |
 
-Delivery, 68 of 100:
+Delivery, 85 of 100:
 
 | Area | Score | Reason |
 |---|---:|---|
 | Documentation | 15/15 | The README gives the start steps, the commands, the sources with credit and what is not supported. This page explains the method in five steps and lists four limits. |
-| Reproducibility | 15/20 | The required packages are listed, and the tests passed from a clean copy of the code on 22 December 2026. No sample input is included, so a new user must first download the original files. |
-| Testing | 14/20 | 84 automated tests passed on Linux on 19 December 2026. They still have to be started by hand, so a change could be saved without being tested. |
+| Reproducibility | 15/20 | The required packages are listed, and the tests pass on GitHub from the repository files alone. No sample input is included, so a new user must first download the original files. |
+| Testing | 20/20 | 87 automated tests pass on Linux and Windows, and GitHub runs them after every change. One more test is skipped there, because it needs an original report. |
 | Business value | 10/20 | The first version passed its acceptance list, and all six pages work with real data. It is not yet part of regular research, so it earns 10 of the 12 points for use and result. The comparison with manual work was dropped, and there is no reader feedback. |
-| Security | 7/15 | The code is public since 22 December 2026. It holds no secrets, private terms or downloaded data, and the terms of each source are written down. There is no license, no written way to report a security problem, and no automatic run with limited permissions. |
-| Maintainability | 7/10 | There is a changelog and a note on how to contribute, and downloaded data and generated files stay out of the repository. No versioned release is published yet. |
+| Security | 15/15 | The code holds no secrets, private terms or downloaded data. It has the MIT license, a security note and written terms for each source, and the automatic runs may only read the repository. |
+| Maintainability | 10/10 | Version 0.2.0 is published with a changelog and a note on how to contribute, and every brief states the version that made it. |
 
 Where points were lost, and how to win them back:
 
 | Area | Points | Why | Improvement | Done when |
 |---|---:|---|---|---|
 | Reproducibility | -5 | The tool cannot be tried without the original files | Add a small invented data set for supply, prices and policy, clearly marked as invented, with one command to load it. | All six pages open on a new computer without any download |
-| Testing | -6 | The tests must be started by hand | Add a GitHub workflow that installs the packages and runs all tests after every change, with test files that may be stored there. | A change with an error is stopped by a failed check |
 | Business value | -4 | There is no measured benefit; the comparison with manual work was dropped | Over 4 weeks of use, count the errors the source check stops and the figures found without opening the original files. | Both counts are on this page; no time saving is claimed |
 | Business value | -4 | No feedback from readers has been collected | Send one brief to 3 readers who follow carbon markets. Ask which figure was useful and which source was unclear. | The answers and the changes made are recorded |
 | Business value | -2 | The brief is not yet used in regular research | Draft one brief a week for 4 weeks and use it for real questions. | 4 dated briefs, each with the question it answered |
-| Security | -3 | The code is public, but the repository does not say how others may use it | Choose a license and add the file. To keep all rights, say so in the README. | The repository page shows the terms of use |
-| Security | -3 | There is no automatic run, so no limited permission has been set | When the GitHub workflow is added, give it permission to read files only. | The workflow file states read-only access |
-| Security | -2 | There is no written way to report a security problem | Add a short security file: how to report a problem, which data must never be stored, and that the tool runs only on the local computer. | The file is linked from the README |
-| Maintainability | -3 | The code says version 0.2.0, but no release is published | Publish 0.2.0 as a release on GitHub and write the version on each brief. | A brief can be traced to the code that made it |
 
 ## Skills hub maintenance
 

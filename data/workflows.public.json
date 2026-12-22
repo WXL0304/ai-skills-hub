@@ -3425,16 +3425,16 @@
         "DuckDB",
         "Streamlit"
       ],
-      "version": "Unknown",
-      "license": "All rights reserved",
+      "version": "0.2.0",
+      "license": "MIT",
       "quality": {
         "score": null,
         "grade": "Unrated"
       },
       "test_status": "Partially Tested",
-      "test_note": "2026-12-19 to 20: 84 automated tests passed on Linux, and all six pages were opened with real data on Windows.",
-      "test_note_zh": "2026-12-19 至 20：84 项自动测试在 Linux 上通过，并在 Windows 上用真实数据打开了全部六个页面。",
-      "last_updated": "2026-12-20",
+      "test_note": "2026-12-22: 87 automated tests passed on Linux and Windows. 2026-12-20: all six pages were opened with real data on Windows.",
+      "test_note_zh": "2026-12-22：87 项自动测试在 Linux 和 Windows 上通过。2026-12-20：在 Windows 上用真实数据打开了全部六个页面。",
+      "last_updated": "2026-12-22",
       "documentation": "Unknown",
       "source_url": "https://github.com/WXL0304/carbon-intelligence",
       "project": {
@@ -3466,13 +3466,13 @@
           "人工审核"
         ],
         "results": [
-          "84 automated tests passed on Linux",
+          "87 automated tests passed on Linux and Windows",
           "12 totals recalculated separately, all matched",
           "52 auction records match the official summary",
           "30 sampled records reviewed by a second AI; I checked the 3 it could not open"
         ],
         "results_zh": [
-          "84 项自动测试在 Linux 上通过",
+          "87 项自动测试在 Linux 和 Windows 上通过",
           "独立重算 12 个总数，全部一致",
           "52 条拍卖记录与官方汇总一致",
           "第二个 AI 抽查 30 条记录，打不开的 3 条由我手工核对"
@@ -3799,7 +3799,7 @@
                 "rows": [
                   [
                     "Automated tests",
-                    "84 tests on Linux",
+                    "87 tests on Linux and Windows, 22 December 2026",
                     "All passed"
                   ],
                   [
@@ -3825,13 +3825,13 @@
                   [
                     "Windows",
                     "All six pages opened with real data",
-                    "Worked; the automated tests were not run there"
+                    "Worked"
                   ]
                 ],
                 "rows_zh": [
                   [
                     "自动测试",
-                    "84 项，在 Linux 上运行",
+                    "87 项，2026 年 12 月 22 日在 Linux 和 Windows 上运行",
                     "全部通过"
                   ],
                   [
@@ -3857,7 +3857,7 @@
                   [
                     "Windows",
                     "用真实数据打开全部六个页面",
-                    "可以使用；自动测试没有在上面运行"
+                    "可以使用"
                   ]
                 ]
               }
