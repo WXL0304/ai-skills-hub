@@ -3,7 +3,7 @@
 Private inputs: inventory.raw.json, curation.json (reviewed wording), assessments.json (score evidence),
 approvals.json (what the owner agreed to publish, by content fingerprint).
 
-Usage: python scripts/classify_skills.py            export approved records to data/
+Usage: python scripts/classify_skills.py            refresh the private inventory and compare it with data/, which GitHub owns
        python scripts/classify_skills.py --preview  export every candidate to <private>/preview-data/
 """
 import argparse
@@ -147,6 +147,38 @@ def write_public(folder, assets, preview, today):
     return changed
 
 
+def public_assets():
+    """Everything that is public now, as it stands in this copy of the repository."""
+    return [a for name in ("skills", "workflows") for a in load(DATA / f"{name}.public.json", {"assets": []})["assets"]]
+
+
+def differences(cloud, local):
+    """Ids whose public record is missing on one side or worded differently."""
+    a, b = ({r["id"]: r for r in side} for side in (cloud, local))
+    return sorted(i for i in a.keys() | b.keys() if a.get(i) != b.get(i))
+
+
+def adopt(public, record, curation, assessments):
+    """Make the private entry of one record produce exactly the public one. Notes that are private stay."""
+    entry = curation.setdefault(public["id"], {})
+    entry["visibility"] = "candidate"
+    own = ("id", "quality", "test_status", "test_note")
+    now = public_record(record) if record else {}
+    for k in PUBLIC_FIELDS:
+        if k not in own and (k in entry or public.get(k) != now.get(k)):
+            entry[k] = public.get(k, "")
+    note = assessments.setdefault(public["id"], {})
+    note.update(test_status=public["test_status"], test_note=public.get("test_note", ""))
+    if public["quality"]["score"] is None:
+        note.pop("dimensions", None)
+
+
+def propose(cloud, local, ids):
+    """The public records with only the named ones replaced or added. Nothing else can change or disappear."""
+    chosen = {r["id"]: r for r in local if r["id"] in ids}
+    return [chosen.pop(r["id"], r) for r in cloud] + list(chosen.values())
+
+
 def main(argv=None):
     utf8_stdout()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -162,27 +194,19 @@ def main(argv=None):
     save_if_changed(private / "duplicates.json", duplicates(records))
     approvals = load(private / "approvals.json", {})
     assets, withheld = export(records, approvals, args.preview)
-    if not args.preview:
-        # Cloud-first guard: data/ on GitHub is authoritative. Never let a stale
-        # local private inventory silently drop records added in the cloud.
-        cloud_ids = set()
-        for name in ("skills.public.json", "workflows.public.json"):
-            cloud_ids |= {a["id"] for a in (load(DATA / name) or {}).get("assets", [])}
-        dropped = sorted(cloud_ids - {a["id"] for a in assets})
-        if dropped:
-            raise SystemExit(
-                "Refusing to overwrite cloud data: these public records are missing "
-                f"from the local private inventory: {', '.join(dropped)}. "
-                "Sync them into the private inventory/curation first (see docs/cloud-first.md), "
-                "or edit data/ in the cloud instead.")
-    folder = private / "preview-data" if args.preview else DATA
     site, site_withheld = export_site(load(private / "site.json"), approvals, args.preview)
     withheld += site_withheld
+    if not args.preview:   # cloud-first: a local run never writes data/ (see docs/cloud-first.md)
+        differ = differences(public_assets(), assets) + ([SITE_ID] if site and site != load(DATA / "site.json") else [])
+        print(f"{len(records)} records classified; {len(withheld)} waiting for approval. data/ was not changed.")
+        if differ:
+            print("Different from GitHub: " + ", ".join(differ) + ". Run hub.py sync to take the GitHub wording, or hub.py add to propose the local one.")
+        return bool(differ)
+    folder = private / "preview-data"
     if site:
         save_if_changed(folder / "site.json", site)
     changed = write_public(folder, assets, args.preview, dt.date.today().isoformat())
-    print(f"{len(records)} records classified; {len(assets)} exported to "
-          f"{'the private preview' if args.preview else 'data/'}; {len(withheld)} waiting for approval.")
+    print(f"{len(records)} records classified; {len(assets)} exported to the private preview; {len(withheld)} waiting for approval.")
     return changed
 
 

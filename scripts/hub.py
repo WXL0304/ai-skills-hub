@@ -1,7 +1,9 @@
 """One entry point for everyday maintenance (used by the /skills-hub skill).
 
   python scripts/hub.py scan       read-only scan, then list what changed
-  python scripts/hub.py update     scan, classify, and refresh data/ with approved records only
+  python scripts/hub.py update     scan, classify, and compare the private inventory with data/ (data/ is not written)
+  python scripts/hub.py sync       copy the public wording on GitHub into the private files, after a backup
+  python scripts/hub.py add        copy approved private records into data/ on a branch: --ids a,b
   python scripts/hub.py audit      validate data, check for secrets and private terms, run the tests
   python scripts/hub.py test       run every skill's tests and record the results
   python scripts/hub.py portfolio  score the registered repositories and list unregistered projects
@@ -11,13 +13,15 @@
   python scripts/hub.py preview    build the private preview (every candidate) and serve it locally
   python scripts/hub.py report     write the private inventory report
   python scripts/hub.py approve    show what is waiting; add --ids a,b or --all to approve it
-  python scripts/hub.py publish    show what would be published; add --confirm to commit and push
+  python scripts/hub.py propose    check this branch and show the changes; add --confirm to push it for a pull request
   python scripts/hub.py release    show the next release; add --confirm to tag and publish it
 """
 import argparse
 import collections
+import datetime as dt
 import functools
 import http.server
+import shutil
 import subprocess
 import sys
 import unittest
@@ -157,7 +161,7 @@ def release(confirm):
     if tag in git("tag").split():
         sys.exit(f"{tag} already exists. Add a new version to CHANGELOG.md first.")
     if git("status", "--porcelain") or git("rev-parse", "HEAD") != git("rev-parse", "@{u}"):
-        sys.exit("Publish first: the release must match what is on GitHub.")
+        sys.exit("Merge first: the release must match what is on GitHub.")
     if audit():
         sys.exit("Nothing was released.")
     notes = "\n".join(f"- {c}" for c in log["changes"])
@@ -171,72 +175,92 @@ def release(confirm):
 
 
 def cloud_guard():
-    """Cloud-first: refuse to publish from a clone that is behind GitHub main."""
-    git("fetch", "-q", "origin", check=False)
-    behind = git("rev-list", "--count", "HEAD..@{u}", check=False)
-    if behind.isdigit() and int(behind):
-        sys.exit(f"Local clone is {behind} commit(s) behind GitHub. Pull first "
-                 "(git pull --ff-only); the cloud copy is authoritative. See docs/cloud-first.md.")
+    """Cloud-first: stop when this copy lacks something that is already on GitHub main."""
+    git("fetch", "-q", "origin", "main")
+    behind = int(git("rev-list", "--count", "HEAD..origin/main"))
+    if behind:
+        sys.exit(f"This copy is {behind} commit(s) behind GitHub. Pull or merge origin/main first; the GitHub version wins. See docs/cloud-first.md.")
 
 
-def publish(confirm, message=None):
+def sync():
+    """Copy the public wording on GitHub into the private files, which are only a backup and a drafting place."""
     cloud_guard()
+    private = private_dir()
+    names = ("curation.json", "assessments.json", "approvals.json", "site.json", "sources/workflows.json")
+    folder = private / f"backup-{dt.datetime.now():%Y-%m-%d-%H%M%S}-sync"
+    for name in names:
+        if (private / name).is_file():
+            (folder / name).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(private / name, folder / name)
+    cloud = classify_skills.public_assets()
+    known = {r["id"] for r in load(private / "inventory.json", [])}
+    listed = load(private / "sources" / "workflows.json", {"items": []})
+    for r in cloud:
+        if r["id"] not in known and r["asset_type"] == "Workflow":
+            listed["items"].append({"name": r["id"].removeprefix("wf-").replace("-", " "), "last_updated": r["last_updated"]})
+    save_if_changed(private / "sources" / "workflows.json", listed)
+    scan_skills.main()
+    records = {r["id"]: r for r in load(private / "inventory.raw.json")["records"]}
+    curation, assessments, approvals = (load(private / f"{n}.json", {}) for n in ("curation", "assessments", "approvals"))
+    before = {r["id"]: r for r in classify_skills.classify([{**r, "raw_description": r["description"]} for r in records.values()], curation, assessments)}
+    for r in cloud:
+        if r["id"] in before and classify_skills.public_record(before[r["id"]]) != r:
+            classify_skills.adopt(r, before[r["id"]], curation, assessments)
+        approvals[r["id"]] = sha(r)
+    site = load(DATA / "site.json")
+    approvals[classify_skills.SITE_ID] = sha(site)
+    for name, value in (("curation", curation), ("assessments", assessments), ("approvals", dict(sorted(approvals.items()))), ("site", site)):
+        save_if_changed(private / f"{name}.json", value)
+    print(f"Backup of the earlier private files: {folder.name}")
+    return classify_skills.main([])
+
+
+def add(ids):
+    """Copy the named approved records into data/, on a branch. Every other public record stays as it is on GitHub."""
+    cloud_guard()
+    private = private_dir()
+    local, _ = classify_skills.export(load(private / "inventory.json", []), load(private / "approvals.json", {}), False)
+    missing = set(ids) - {r["id"] for r in local}
+    if missing or not ids:
+        sys.exit("Name records that are approved: " + (", ".join(sorted(missing)) or "--ids a,b"))
+    classify_skills.write_public(DATA, classify_skills.propose(classify_skills.public_assets(), local, ids), False, dt.date.today().isoformat())
+    print("Copied to data/: " + ", ".join(ids))
+
+
+def propose(confirm, message=None):
+    """Check this branch and push it. The site changes only when its pull request is merged on GitHub."""
+    cloud_guard()
+    branch = git("branch", "--show-current")
+    if branch in ("", "main"):
+        sys.exit("Work on a branch: git switch -c <name>. main changes only through a pull request.")
     releases.main()
-    update()
     cases()
     if audit():
-        sys.exit("Nothing was published.")
+        sys.exit("Nothing was pushed.")
     git("add", "--", *[p for p in PUBLISHED if (REPO / p).exists()])
-    diff = git("diff", "--cached", "--stat")
-    if not diff:
-        print("No changes to publish.")
-        return
-    print(diff)
+    print(git("diff", "--cached", "--stat") or "No uncommitted changes.")
     rules = load(DATA / "scorecards.json")["versions"][-1]
     if confirm and not rules["approved"]:
         git("reset", "-q", check=False)
-        sys.exit(f"Scoring rules {rules['version']} are not approved yet. Nothing was published.")
+        sys.exit(f"Scoring rules {rules['version']} are not approved yet. Nothing was pushed.")
     if not confirm:
         git("reset", "-q", check=False)
-        print("Dry run. Review the changes, then run again with --confirm to commit and push.")
+        print("Dry run. Review the changes, then run again with --confirm to commit and push this branch.")
         return
-    if not git("remote"):
-        sys.exit("No remote is configured yet; see docs/user-guide.md.")
-    total = classify_skills.stats(load(DATA / "skills.public.json")["assets"])["total_skills"]
-    git("commit", "-m", message or f"Update public skills data ({total} skills)")
-    git("push", "-u", "origin", "HEAD")
-    print("Pushed. GitHub Actions validates the data and deploys the site.")
-    point_site()
-
-
-SITE_REPO = REPO.parent / "wxl0304.github.io"   # a clone of the repository that serves wxl0304.github.io
-
-
-def point_site():
-    """The root site is built from this repository at the commit named in the site repository's HUB_VERSION. Move it to HEAD."""
-    head = git("rev-parse", "HEAD")
-    if not (SITE_REPO / ".git").is_dir():
-        sys.exit(f"Clone https://github.com/WXL0304/wxl0304.github.io to {SITE_REPO}, then run publish --confirm again to update the site.")
-    site = lambda *a: subprocess.run(["git", "-C", str(SITE_REPO), *a], capture_output=True, text=True, encoding="utf-8", check=True).stdout.strip()
-    site("pull", "--ff-only", "-q")
-    (SITE_REPO / "HUB_VERSION").write_text(head + "\n", encoding="utf-8", newline="\n")
-    if not site("status", "--porcelain"):
-        print("wxl0304.github.io already builds this version.")
-        return
-    site("add", "HUB_VERSION")
-    site("commit", "-m", f"Build ai-skills-hub {head[:7]}")
-    site("push", "-q", "origin", "HEAD")
-    print("wxl0304.github.io will rebuild from this version in a few minutes.")
+    if git("diff", "--cached", "--name-only"):
+        git("commit", "-m", message or "Update public data")
+    git("push", "-u", "origin", branch)
+    print("Pushed. Open a pull request on GitHub. The site rebuilds from main after it is merged.")
 
 
 def main():
     utf8_stdout()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["scan", "update", "audit", "test", "portfolio", "cases", "releases", "traffic", "preview", "report", "approve", "publish", "release"])
+    ap.add_argument("command", choices=["scan", "update", "audit", "test", "portfolio", "cases", "releases", "traffic", "preview", "report", "approve", "sync", "add", "propose", "release"])
     ap.add_argument("--ids", default="")
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--confirm", action="store_true")
-    ap.add_argument("--message", help="publish: commit message")
+    ap.add_argument("--message", help="propose: commit message")
     ap.add_argument("--port", type=int, default=8787)
     ap.add_argument("--build-only", action="store_true", help="preview: build without serving")
     a = ap.parse_args()
@@ -267,8 +291,12 @@ def main():
         report()
     elif a.command == "approve":
         approve([i for i in a.ids.split(",") if i], a.all)
-    elif a.command == "publish":
-        publish(a.confirm, a.message)
+    elif a.command == "sync":
+        sync()
+    elif a.command == "add":
+        add([i for i in a.ids.split(",") if i])
+    elif a.command == "propose":
+        propose(a.confirm, a.message)
 
 
 if __name__ == "__main__":

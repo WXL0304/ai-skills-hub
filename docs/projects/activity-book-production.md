@@ -25,13 +25,13 @@ Structured puzzle data, image prompts, line-art vectorization, a ReportLab layou
 
 ## Test results
 
-- Little Bear's Sweet Surprise was on sale on Amazon.com at $9.99 on 16 December 2026
+- Little Bear's Sweet Surprise is on sale on Amazon.com at $7.99 (price of 22 December 2026)
 - Its 64-page interior passed the print-rule check, with 12 images flagged under 300 DPI
 - The public demo builds a 26-page book that passes the same checks
 
 ## Business impact
 
-Estimated royalty is $3.15 per copy.
+Estimated royalty is $1.16 per copy.
 
 ## Limitations
 

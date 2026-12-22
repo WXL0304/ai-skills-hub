@@ -52,7 +52,7 @@ The first row that applies is the status.
 | Attention | A score is below the pass line |
 | On track | Both scores reach the line and every gate passes |
 
-A new project may go online only when it is on track. Projects that were online before 22 December 2026 stay online with their gaps shown.
+A new project may go online only when it is on track. Projects that were online before 22 December 2026 stay online with their gaps shown. A project that went online on that day is listed under `waiting`, with the reason and a date for its first evaluation. Its page says that it is not evaluated and shows no score.
 
 ## Automatic checks
 

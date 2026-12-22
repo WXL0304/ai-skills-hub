@@ -214,7 +214,10 @@ def problems(data, history=None, projects=None, planned=None):
         out += metric_problems(card["name"], card["metrics"])
         if any("value" in m for m in card["metrics"]):
             out.append(f"{card['name']}: has not started, so it cannot have results")
-    out += [f"{i}: has no scorecard" for i in sorted(set(projects or []) - {c["id"] for c in data["projects"]})]
+    waiting = {c["id"] for c in data.get("waiting", [])}
+    out += [f"{c['id']}: waits for its first evaluation and needs a reason in both languages and a date" for c in data.get("waiting", []) if not all(c.get(k) for k in ("name", "name_zh", "reason", "reason_zh", "by"))]
+    out += [f"{i}: has a scorecard, so it is no longer waiting" for i in sorted(waiting & {c["id"] for c in data["projects"]})]
+    out += [f"{i}: has no scorecard" for i in sorted(set(projects or []) - {c["id"] for c in data["projects"]} - waiting)]
     out += [f"{n}: is planned but has no evaluation baseline" for n in sorted(set(planned or []) - {c["name"] for c in data["planned"]})]
     if data["versions"][-1]["rules"] != rules(data):
         out.append("the scoring rules changed: add a new entry to versions, with the reason, and have it approved")
@@ -277,9 +280,12 @@ def register(data):
     for c in data["projects"]:
         r = evaluate(data, c)
         out.append(f"| {c['name']} | {r['status']} | {r['performance']} | {r['delivery']} | {r['line']} | {open_actions(data, c)} | {c['next']} |")
+    out += [f"| {c['name']} | Not evaluated | - | - | - | - | {c['by']} |" for c in data.get("waiting", [])]
     out += [f"| {c['name']} | Not started | - | - | {c['line']} | - | - |" for c in data["planned"]]
     for c in data["projects"]:
         out += ["", f"## {c['name']}", "", markdown(data, c, "###")]
+    for c in data.get("waiting", []):
+        out += ["", f"## {c['name']}", "", f"Not evaluated yet. {c['reason']} First evaluation by {c['by']}."]
     for c in data["planned"]:
         out += ["", f"## {c['name']}", "", f"Not started, so there is no score. Pass line {c['line']}. Goal: {c['goal']}", "", "| Measure | Target |", "|---|---|"] + [f"| {m['text']} | {m['target']} |" for m in c["metrics"]]
     return "\n".join(out) + "\n"
@@ -314,6 +320,7 @@ def main(argv=None):
         return 0
     if "--due" in args:
         late = [c["name"] for c in data["projects"] if evaluate(data, c)["status"] == "Evaluation overdue"]
+        late += [c["name"] for c in data.get("waiting", []) if c["by"] < str(dt.date.today())]
         print("Overdue: " + ", ".join(late) if late else "No evaluation is overdue.")
         return int(bool(late))
     files = [(REPO / "docs" / "scorecards.md", lambda old: register(data))]

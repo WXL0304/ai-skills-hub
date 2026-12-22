@@ -10,17 +10,19 @@ in the cloud; any local clone is only a backup/working copy.
 2. Prefer a branch + pull request for anything beyond a small data edit.
    CI (`validate.yml`) runs the same checks as the deploy build.
 3. `data/` in this repository is authoritative. Records added in the cloud
-   must not be dropped by a local run: `classify_skills.py` refuses to
-   overwrite public data when the local private inventory is missing public
-   record ids, and `hub.py publish` refuses to run from a clone that is
-   behind GitHub.
+   must not be dropped or reworded by a local run, so no local command
+   regenerates it. `hub.py update` only reports differences, and the old
+   `hub.py publish` is gone.
 4. The private inventory (`../private`, outside this repo) stays private.
    It is an input for local curation only; it no longer defines what is
-   published. To retire a cloud record, remove it from `data/` in a PR.
+   published. `hub.py sync` copies the public wording into it, after a backup.
+   To propose a locally approved record, use a branch and
+   `hub.py add --ids <id>`: it changes the named records and nothing else.
+   To retire a cloud record, remove it from `data/` in a PR.
 5. Publishing is automatic: `wxl0304.github.io` builds from this
    repository's `main` (see `HUB_VERSION` there; `main` = follow HEAD,
-   a commit SHA = pinned rollback). No local `publish` run is needed for
-   the site to update.
+   a commit SHA = pinned rollback). `hub.py propose --confirm` checks a branch
+   and pushes it; the site changes only after its pull request is merged.
 
 ## Rollback
 

@@ -1608,7 +1608,7 @@
         "solution_zh": "以谜题数据为唯一来源，图标和答案圈直接取自最终插图，保证一致。",
         "architecture": "Structured puzzle data, image prompts, line-art vectorization, a ReportLab layout engine, then a human approval gate for each book.",
         "results": [
-          "Little Bear's Sweet Surprise was on sale on Amazon.com at $9.99 on 16 December 2026",
+          "Little Bear's Sweet Surprise is on sale on Amazon.com at $7.99 (price of 22 December 2026)",
           "Its 64-page interior passed the print-rule check, with 12 images flagged under 300 DPI",
           "The public demo builds a 26-page book that passes the same checks"
         ],
@@ -1630,12 +1630,12 @@
           "准备上传文件包"
         ],
         "results_zh": [
-          "2026 年 12 月 16 日，Little Bear's Sweet Surprise 在 Amazon.com 有售，售价 $9.99",
+          "Little Bear's Sweet Surprise 在 Amazon.com 有售，售价 $7.99（2026 年 12 月 22 日的价格）",
           "该书 64 页内页通过印刷规则检查，另提示 12 张图片低于 300 DPI",
           "公开演示可生成一本通过相同检查的 26 页图书"
         ],
-        "impact": "Estimated royalty is $3.15 per copy.",
-        "impact_zh": "预计每本版税 $3.15。",
+        "impact": "Estimated royalty is $1.16 per copy.",
+        "impact_zh": "预计每本版税 $1.16。",
         "limitations": [
           "Art needs a person to check every page",
           "Some art is enlarged and prints below 300 DPI",
@@ -1656,8 +1656,8 @@
         ],
         "repo": "https://github.com/WXL0304/ai-publishing-pipeline",
         "status": "Released",
-        "headline": "Little Bear's Sweet Surprise, 64 pages, is on sale on Amazon at $9.99",
-        "headline_zh": "64 页的 Little Bear's Sweet Surprise 已在 Amazon 上架，售价 $9.99",
+        "headline": "Little Bear's Sweet Surprise, 64 pages, is on sale on Amazon at $7.99",
+        "headline_zh": "64 页的 Little Bear's Sweet Surprise 已在 Amazon 上架，售价 $7.99",
         "layers": [
           [
             "Plan",
@@ -1723,18 +1723,18 @@
             "blocks": [
               {
                 "type": "text",
-                "text": "This is a small AI project with a real product at the end. It turns a story idea into a 64-page children's activity book: children read a short scene, find hidden objects, then color the page. The example here, Little Bear's Sweet Surprise, is on sale on Amazon for $9.99.",
-                "text_zh": "这是一个做出了真实商品的小型 AI 项目。它把一个故事想法变成 64 页的儿童活动书：孩子先读一小段故事，再找出藏起来的物品，最后给画面涂色。本页的例子 Little Bear's Sweet Surprise 已在 Amazon 上架，售价 $9.99。"
+                "text": "This is a small AI project with a real product at the end. It turns a story idea into a 64-page children's activity book: children read a short scene, find hidden objects, then color the page. The example here, Little Bear's Sweet Surprise, is on sale on Amazon for $7.99.",
+                "text_zh": "这是一个做出了真实商品的小型 AI 项目。它把一个故事想法变成 64 页的儿童活动书：孩子先读一小段故事，再找出藏起来的物品，最后给画面涂色。本页的例子 Little Bear's Sweet Surprise 已在 Amazon 上架，售价 $7.99。"
               },
               {
                 "type": "list",
                 "items": [
                   "24 story scenes, 144 things to find, and answer pages at the back",
-                  "About $3.15 estimated royalty for each copy sold on Amazon.com"
+                  "About $1.16 estimated royalty for each copy sold on Amazon.com"
                 ],
                 "items_zh": [
                   "24 个故事场景、144 个要找的物品，书后附答案",
-                  "在 Amazon.com 每卖出一本，预计版税约 $3.15"
+                  "在 Amazon.com 每卖出一本，预计版税约 $1.16"
                 ]
               },
               {
@@ -1982,13 +1982,19 @@
                 ],
                 "rows": [
                   [
+                    "$7.99 (current)",
+                    "50%",
+                    "$2.84",
+                    "$1.16"
+                  ],
+                  [
                     "$8.99",
                     "50%",
                     "$2.84",
                     "$1.66"
                   ],
                   [
-                    "$9.99 (chosen)",
+                    "$9.99",
                     "60%",
                     "$2.84",
                     "$3.15"
@@ -2002,13 +2008,19 @@
                 ],
                 "rows_zh": [
                   [
+                    "$7.99（现价）",
+                    "50%",
+                    "$2.84",
+                    "$1.16"
+                  ],
+                  [
                     "$8.99",
                     "50%",
                     "$2.84",
                     "$1.66"
                   ],
                   [
-                    "$9.99（实际定价）",
+                    "$9.99",
                     "60%",
                     "$2.84",
                     "$3.15"
@@ -2024,13 +2036,13 @@
               {
                 "type": "list",
                 "items": [
-                  "Price: $9.99 is the lowest price that gets the 60% rate. One dollar more than $8.99 almost doubles the royalty.",
-                  "Market: on 16 December 2026, five similar children's books advertised on this book's Amazon page cost between $6.95 and $11.99, so $9.99 is not unusual.",
+                  "Price: the book started at $9.99 and is $7.99 since 22 December 2026. Below $9.99 the royalty rate is 50%, not 60%, so each copy earns $1.16 instead of $3.15.",
+                  "Market: on 16 December 2026, five similar children's books advertised on this book's Amazon page cost between $6.95 and $11.99, so $7.99 is in the lower part of that range.",
                   "Reuse: the scripts, page design and characters already exist, so the next book should cost less to make."
                 ],
                 "items_zh": [
-                  "定价：$9.99 是能拿到 60% 版税率的最低价。比 $8.99 只贵 1 美元，版税却接近翻倍。",
-                  "市场：2026 年 12 月 16 日，这本书的 Amazon 页面上有五本同类童书广告，价格在 $6.95 到 $11.99 之间，$9.99 属于正常水平。",
+                  "定价：最初为 $9.99，2026 年 12 月 22 日起为 $7.99。低于 $9.99 时版税率是 50%，不是 60%，所以每本版税从 $3.15 变为 $1.16。",
+                  "市场：2026 年 12 月 16 日，这本书的 Amazon 页面上有五本同类童书广告，价格在 $6.95 到 $11.99 之间，$7.99 处于偏低的位置。",
                   "复用：脚本、版式和角色已经做好，下一本书的制作成本应该更低。"
                 ]
               },
@@ -2047,36 +2059,36 @@
                 "rows": [
                   [
                     "$20",
-                    "7 copies"
+                    "18 copies"
                   ],
                   [
                     "$100",
-                    "32 copies"
+                    "87 copies"
                   ],
                   [
                     "$300",
-                    "96 copies"
+                    "260 copies"
                   ]
                 ],
                 "rows_zh": [
                   [
                     "$20",
-                    "7 本"
+                    "18 本"
                   ],
                   [
                     "$100",
-                    "32 本"
+                    "87 本"
                   ],
                   [
                     "$300",
-                    "96 本"
+                    "260 本"
                   ]
                 ]
               },
               {
                 "type": "text",
-                "text": "These are estimates at $3.15 per copy, before tax, returns and the value of my time.",
-                "text_zh": "以上按每本 $3.15 估算，未计税费、退货和我的时间成本。"
+                "text": "These are estimates at $1.16 per copy, before tax, returns and the value of my time.",
+                "text_zh": "以上按每本 $1.16 估算，未计税费、退货和我的时间成本。"
               }
             ]
           },
@@ -2313,8 +2325,8 @@
                   ],
                   [
                     "Set the price",
-                    "Choose the territories and enter $9.99. Compare the royalty on screen with your own calculation.",
-                    "At $9.98 the royalty rate falls from 60% to 50%."
+                    "Choose the territories and enter the price, here $7.99. Compare the royalty on screen with your own calculation.",
+                    "Below $9.99 the royalty rate falls from 60% to 50%."
                   ],
                   [
                     "Submit, wait, then check the store page",
@@ -2335,8 +2347,8 @@
                   ],
                   [
                     "设置价格",
-                    "选择销售地区，填入 $9.99，并把页面显示的版税和自己的计算对照。",
-                    "定价 $9.98 时，版税率会从 60% 降到 50%。"
+                    "选择销售地区，填入价格（这本书为 $7.99），并把页面显示的版税和自己的计算对照。",
+                    "定价低于 $9.99 时，版税率会从 60% 降到 50%。"
                   ],
                   [
                     "提交、等待，再检查商品页",
@@ -2357,8 +2369,8 @@
                 "src": "book-listing.webp",
                 "alt": "The Amazon page of Little Bear's Sweet Surprise, in stock at 9.99 dollars",
                 "alt_zh": "Little Bear's Sweet Surprise 的 Amazon 页面，有货，售价 9.99 美元",
-                "caption": "The store page on 16 December 2026. The author name and delivery address are covered.",
-                "caption_zh": "2026 年 12 月 16 日的商品页。作者名和收货地址已遮盖。"
+                "caption": "The store page on 16 December 2026, when the price was $9.99. It is $7.99 now. The author name and delivery address are covered.",
+                "caption_zh": "2026 年 12 月 16 日的商品页，当时售价 $9.99，现价 $7.99。作者名和收货地址已遮盖。"
               },
               {
                 "type": "table",
@@ -2373,7 +2385,11 @@
                 "rows": [
                   [
                     "Store page, 16 December 2026",
-                    "In stock at $9.99"
+                    "In stock"
+                  ],
+                  [
+                    "Price, 22 December 2026",
+                    "$7.99"
                   ],
                   [
                     "Objects inside the picture frame",
@@ -2387,7 +2403,11 @@
                 "rows_zh": [
                   [
                     "商品页，2026 年 12 月 16 日",
-                    "有货，售价 $9.99"
+                    "有货"
+                  ],
+                  [
+                    "售价，2026 年 12 月 22 日",
+                    "$7.99"
                   ],
                   [
                     "物品在画框内",
@@ -3416,9 +3436,10 @@
       "test_note_zh": "2026-12-19 至 20：84 项自动测试在 Linux 上通过，并在 Windows 上用真实数据打开了全部六个页面。",
       "last_updated": "2026-12-20",
       "documentation": "Unknown",
-      "source_url": "Unknown",
+      "source_url": "https://github.com/WXL0304/carbon-intelligence",
       "project": {
         "status": "MVP complete",
+        "repo": "https://github.com/WXL0304/carbon-intelligence",
         "demo": "https://wxl0304.github.io/demos/carbon.html",
         "headline": "No source, no figure: one mismatch stops the brief",
         "headline_zh": "没有来源就不用：一个数字对不上，周报就不生成",
@@ -3547,13 +3568,13 @@
                   "12,015 projects from six registries, with data to 31 October 2026",
                   "26 California and Quebec auctions, from August 2020 to November 2026",
                   "10 policy records, each linked to an official page",
-                  "The method, results and sources are public. The code and the data files are not."
+                  "The code, method, results and sources are public. The data files are not."
                 ],
                 "items_zh": [
                   "六个登记处的 12,015 个项目，数据截至 2026 年 10 月 31 日",
                   "26 次加州和魁北克拍卖，从 2020 年 8 月到 2026 年 11 月",
                   "10 条政策记录，每条都链接到官方页面",
-                  "方法、成果和资料来源公开，代码和数据文件不公开"
+                  "代码、方法、成果和资料来源公开，数据文件不公开"
                 ]
               },
               {
@@ -5723,8 +5744,8 @@
                   ],
                   [
                     "Approve and publish",
-                    "Run python scripts/hub.py approve to see what is waiting, then python scripts/hub.py publish.",
-                    "Publish only shows a plan until you add --confirm."
+                    "Run python scripts/hub.py approve to see what is waiting, then python scripts/hub.py propose.",
+                    "Propose only shows a plan until you add --confirm. Then open a pull request on GitHub."
                   ]
                 ],
                 "items_zh": [
@@ -5745,8 +5766,8 @@
                   ],
                   [
                     "批准并发布",
-                    "运行 python scripts/hub.py approve 查看待批准内容，再运行 python scripts/hub.py publish。",
-                    "不加 --confirm 时，publish 只显示计划。"
+                    "运行 python scripts/hub.py approve 查看待批准内容，再运行 python scripts/hub.py propose。",
+                    "不加 --confirm 时，propose 只显示计划。确认后在 GitHub 上发起合并请求。"
                   ]
                 ]
               },

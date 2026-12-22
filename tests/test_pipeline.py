@@ -140,6 +140,22 @@ class Classify(unittest.TestCase):
             self.assertEqual(len(load(Path(d) / "history.json")), 1)
 
 
+    def test_a_local_run_cannot_drop_or_reword_other_public_records(self):
+        cloud = [{"id": "a", "name": "cloud"}, {"id": "b", "name": "cloud"}]
+        local = [{"id": "a", "name": "old"}, {"id": "c", "name": "new"}]
+        self.assertEqual(cl.propose(cloud, local, ["c"]), [*cloud, local[1]])
+        self.assertEqual(cl.propose(cloud, local, ["a"]), [local[0], cloud[1]])
+        self.assertEqual(cl.differences(cloud, local), ["a", "b", "c"])
+
+    def test_a_synced_record_is_exactly_the_public_one(self):
+        cloud = cl.public_assets()
+        raw = [{**{k: "Unknown" for k in ("version", "license", "last_updated", "description", "scope")}, "id": a["id"], "name": "old", "asset_type": a["asset_type"], "source": a["source"], "status": "active"} for a in cloud]
+        curation, notes = {}, {a["id"]: {"dimensions": {k: {"points": n, "evidence": "x"} for k, n in a["quality"]["dimensions"].items()}} for a in cloud if a["quality"]["score"] is not None}
+        notes = {i: {**n, "test_status": "Verified"} for i, n in notes.items()}
+        for a, r in zip(cloud, cl.classify(raw, curation, notes)):
+            cl.adopt(a, r, curation, notes)
+        self.assertEqual(cl.differences(cloud, cl.export(cl.classify(raw, curation, notes), {}, True)[0]), [])
+
 class Site(unittest.TestCase):
     def build(self, preview=False):
         recs = cl.classify([record()], {"skill-x": {"visibility": "candidate", "category": "A", "description": "<b>Does x</b>"}}, {})
@@ -282,6 +298,16 @@ class ProjectEvaluation(unittest.TestCase):
         self.assertIn("New idea: is planned but has no evaluation baseline", scorecards.problems(self.data, planned=["New idea"]))
         self.data["projects"].append(scorecards.blank("wf-new"))
         self.assertTrue(any(e.startswith("wf-new") for e in scorecards.problems(self.data)))
+
+    def test_a_waiting_project_needs_a_reason_and_a_date(self):
+        waiting = {"id": "wf-new", "name": "New", "name_zh": "新", "by": "2027-01-05", "reason": "x", "reason_zh": "x"}
+        self.data["waiting"] = [waiting]
+        self.assertEqual([e for e in scorecards.problems(self.data, projects=["wf-new"]) if "wf-new" in e], [])
+        self.assertIn("Not evaluated yet. x", scorecards.register(self.data))
+        self.data["waiting"] = [{**waiting, "reason": ""}]
+        self.assertTrue(any("needs a reason" in e for e in scorecards.problems(self.data)))
+        self.data["waiting"] = [{**waiting, "id": self.card["id"]}]
+        self.assertTrue(any("no longer waiting" in e for e in scorecards.problems(self.data)))
 
     def test_tc009_evaluating_again_keeps_the_earlier_result(self):
         self.data["projects"][0].update(evaluated="2027-01-20", next="2027-02-20")

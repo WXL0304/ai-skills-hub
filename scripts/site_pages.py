@@ -416,6 +416,7 @@ def self_check(p, d):
     for c in (c for c in data["projects"] if c["id"] in pages):
         r = sc.evaluate(data, c)
         rows.append((f'<a href="{p.url(pages[c["id"]])}#self-check" data-result="{escape(sc.marker(c, r))}">{p.v(c, "name")}</a>', health(p, r["status"]), r["performance"], r["delivery"], r["line"], sc.open_actions(data, c), c["next"]))
+    rows += [(f'<a href="{p.url(pages[c["id"]])}#self-check">{p.v(c, "name")}</a>', health(p, "Not evaluated"), "—", "—", "—", "—", c["by"]) for c in data.get("waiting", []) if c["id"] in pages]
     rows += [(p.v(c, "name"), health(p, "Not started"), "—", "—", c["line"], "—", "—") for c in data["planned"]]
     head = (p.t("Project", "项目"), p.t("Status", "状态"), p.t("Performance", "实际表现"), p.t("Delivery", "交付质量"), p.t("Pass line", "及格线"), p.t("Open actions", "待办纠正措施"), p.t("Next evaluation", "下次评估"))
     base = data["base"]
@@ -435,10 +436,12 @@ def self_check(p, d):
 
 
 def scorecard(p, d, ident):
-    """One project's full scorecard, or nothing when it has none."""
+    """One project's full scorecard, or why it has none yet."""
     data, (c, r) = d["scorecards"], result(d, ident)
     if c is None:
-        return ""
+        c = next((c for c in data.get("waiting", []) if c["id"] == ident), None)
+        return (f'<section id="self-check"><h2>{p.t("Project evaluation", "项目评估")}</h2><p class="points">{health(p, "Not evaluated")}</p><p>{p.v(c, "reason")}</p>'
+                f'<p><a href="{p.url("projects/")}#self-check">{p.t("How projects are evaluated", "评估方法说明")}</a>{p.t(". First evaluation by ", "。首次评估不晚于 ")}{c["by"]}</p></section>') if c else ""
     w, names = sc.weights(c), {m["id"]: p.v(m, "text") for m in c["metrics"]}
     points = lambda m: f'<span class="nowrap">{w[m["id"]] * sc.share(m):.1f} / {w[m["id"]]:.1f}</span>'.replace(".0", "") if m["id"] in w else "—"
     metrics = [(p.v(m, "text"), p.v(m, "target"), p.v(m, "actual") if m["actual"] else "—", points(m), health(p, sc.metric_status(m)), p.v(m, "evidence")) for m in c["metrics"]]

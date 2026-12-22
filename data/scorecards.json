@@ -1729,7 +1729,7 @@
       "id": "wf-carbon-intelligence",
       "name": "Carbon Intelligence",
       "name_zh": "碳市场情报",
-      "kind": "app",
+      "kind": "repo",
       "raise": [
         "private",
         "facts"
@@ -1790,6 +1790,22 @@
           "fix_zh": "说明怎样增加一个数据来源：核实条款、编写读取程序、增加测试并核对总数。",
           "done": "A new source can be added by following the note",
           "done_zh": "按说明就能增加一个新来源"
+        },
+        "license": {
+          "why": "The code is public, but the repository does not say how others may use it",
+          "why_zh": "代码已公开，但仓库没有写明别人可以怎样使用",
+          "fix": "Choose a license and add the file. To keep all rights, say so in the README.",
+          "fix_zh": "选定许可证并加入文件；如果保留全部权利，就在 README 中写明。",
+          "done": "The repository page shows the terms of use",
+          "done_zh": "仓库页面能看到使用条件"
+        },
+        "clean": {
+          "why": "The privacy check asks for two lines in the planning notes to be reworded",
+          "why_zh": "隐私检查提示，规划文档中有两行需要改写",
+          "fix": "Merge the corrected wording, then run the privacy check on every file in the repository.",
+          "fix_zh": "合并改写后的内容，再对仓库的全部文件运行一次隐私检查。",
+          "done": "The check finds nothing",
+          "done_zh": "检查结果为 0 项"
         }
       },
       "business": {
@@ -1975,8 +1991,8 @@
           "ok": true,
           "text": "No restricted data in the public demo",
           "text_zh": "公开演示不含受限数据",
-          "proof": "Only totals are shown",
-          "proof_zh": "只展示汇总数字"
+          "proof": "Only totals are shown, and the public code holds no data files",
+          "proof_zh": "只展示汇总数字，公开代码中不含数据文件"
         },
         {
           "ok": true,
@@ -2021,8 +2037,8 @@
           "text_zh": "第一版通过了验收清单，六个页面都能用真实数据运行。但还没有用于日常研究，因此“使用和成果”的 12 分得 10 分。与手工制作的对比已免去，也没有读者反馈。"
         },
         "Security": {
-          "text": "The public page and demo contain no secrets or private terms, and the terms of use are recorded for each source. There is no written way to report a problem, and no automatic run with limited permissions.",
-          "text_zh": "公开页面和演示中没有密钥或隐私词，每个数据来源都记录了使用条款。但没有写明怎样报告安全问题，也没有限定权限的自动运行。"
+          "text": "The code is public since 22 December 2026. It holds no secrets and no downloaded data, but the privacy check asks for two lines to be reworded. There is no license, no written way to report a problem, and no automatic run with limited permissions.",
+          "text_zh": "代码于 2026 年 12 月 22 日公开，其中没有密钥，也没有下载的数据，但隐私检查提示有两行需要改写。没有许可证，没有写明怎样报告安全问题，也没有限定权限的自动运行。"
         },
         "Maintainability": {
           "text": "Downloaded data and generated files stay out of the repository. There is no changelog, version number or note on how to change the code, so progress is hard to follow.",
@@ -2303,7 +2319,7 @@
       "date": "2026-12-22",
       "change": "First version",
       "change_zh": "第一版",
-      "approved": null,
+      "approved": "2026-12-22",
       "rules": "70961303c816"
     }
   ],
@@ -2311,5 +2327,15 @@
     "use": 12,
     "benefit": 4,
     "feedback": 4
-  }
+  },
+  "waiting": [
+    {
+      "id": "wf-linkedin-weekly",
+      "name": "LinkedIn weekly: Carbon Intelligence",
+      "name_zh": "LinkedIn周报",
+      "by": "2027-01-05",
+      "reason": "This page was added on 22 December 2026, the day the evaluation started. Its targets have not been agreed and its results have not been checked, so no score is shown.",
+      "reason_zh": "本页于 2026 年 12 月 22 日加入，与项目评估同日启用。目标值尚未商定，结果也未核对，因此暂不显示得分。"
+    }
+  ]
 }
