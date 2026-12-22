@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "preview": false,
-  "updated": "2026-12-20",
+  "updated": "2026-12-22",
   "assets": [
     {
       "id": "wf-3d-character-creation",
@@ -4022,6 +4022,245 @@
                 "type": "text",
                 "text": "Research only. This is not investment advice.",
                 "text_zh": "仅供研究，不构成投资建议。"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "wf-linkedin-weekly",
+      "name": "LinkedIn weekly: Carbon Intelligence",
+      "name_zh": "LinkedIn周报",
+      "asset_type": "Workflow",
+      "description": "A weekly English LinkedIn column on carbon markets and carbon finance. Every figure is checked against its original source before publishing.",
+      "description_zh": "每周一期的英文 LinkedIn 碳市场与碳金融栏目。发布前，每个数字都与原文逐项核对。",
+      "category": "F",
+      "tags": [
+        "Carbon Markets",
+        "LinkedIn",
+        "Research",
+        "Weekly Column"
+      ],
+      "source": "Custom",
+      "author": "XLWave Labs",
+      "scope": "Project",
+      "command": "Weekly editorial workflow",
+      "use_cases": [
+        "Carbon market briefs",
+        "Source checking"
+      ],
+      "input": "Original reports, policy texts and market data from authoritative sources",
+      "input_zh": "权威来源的原始报告、政策文件和市场数据",
+      "output": "One English LinkedIn post a week, with a visual summary",
+      "output_zh": "每周一篇英文 LinkedIn 帖子，附配图摘要",
+      "dependencies": [
+        "LinkedIn",
+        "ChatGPT (visuals)"
+      ],
+      "version": "Unknown",
+      "license": "All rights reserved",
+      "quality": {
+        "score": null,
+        "grade": "Unrated"
+      },
+      "test_status": "Partially Tested",
+      "test_note": "Issues No.002 to No.005 were published on 1, 8, 15 and 22 December 2026, each after a figure-by-figure check against the original source.",
+      "test_note_zh": "No.002 至 No.005 已于 2026 年 12 月 1、8、15、22 日发布，每期发布前都把数字与原文逐项核对。",
+      "last_updated": "2026-12-22",
+      "documentation": "https://www.linkedin.com/in/xuanliangwang/",
+      "source_url": "https://github.com/WXL0304/carbon-intelligence",
+      "project": {
+        "status": "Released",
+        "repo": "https://github.com/WXL0304/carbon-intelligence",
+        "headline": "Research · Markets · Policy · Finance, one sourced insight a week",
+        "headline_zh": "Research · Markets · Policy · Finance，每周一个有来源的洞察",
+        "problem": "Carbon market news is plentiful, but figures are often repeated without the original source, date or limits, so readers cannot tell what is established and what is still pending.",
+        "problem_zh": "碳市场资讯很多，但数字常被转述时丢掉原文出处、日期和局限，读者分不清哪些已经确定、哪些仍在推进中。",
+        "solution": "Carbon Intelligence is a weekly English LinkedIn column. Each issue takes one authoritative source, explains what it means for the industry, and checks every figure against the original text before publishing.",
+        "solution_zh": "Carbon Intelligence 是每周一期的英文 LinkedIn 栏目。每期选一个权威来源，解读它对行业意味着什么，并在发布前把每个数字与原文逐项核对。",
+        "architecture": "A fixed weekly workflow: scored topic selection from primary sources, drafting in English, an independent figure-by-figure check, a visual summary, and human approval before anything is published.",
+        "architecture_zh": "固定的周流程：从一手来源中按评分选选题、英文成稿、独立逐项核对数字、制作配图摘要，发布前必须经人工确认。",
+        "workflow": [
+          "Score candidate topics from primary sources",
+          "Read the original source in full",
+          "Draft the English post",
+          "Check every figure against the source",
+          "Make the visual summary",
+          "Approve, then publish on LinkedIn"
+        ],
+        "workflow_zh": [
+          "从一手来源中按评分筛选选题",
+          "通读原文",
+          "撰写英文帖子",
+          "把每个数字与原文核对",
+          "制作配图摘要",
+          "人工确认后发布到 LinkedIn"
+        ],
+        "results": [
+          "No.002, 1 December 2026: Article 6 supply and contracted volume",
+          "No.003, 8 December 2026: the EU CRCF Buyers' Club first purchases",
+          "No.004, 15 December 2026: Singapore's international carbon credit channel",
+          "No.005, 22 December 2026: Carbon at Risk (Nature Climate Change)"
+        ],
+        "results_zh": [
+          "No.002，2026 年 12 月 1 日：Article 6 供给与已签约量",
+          "No.003，2026 年 12 月 8 日：欧盟 CRCF Buyers' Club 首批采购",
+          "No.004，2026 年 12 月 15 日：新加坡国际碳信用抵扣渠道",
+          "No.005，2026 年 12 月 22 日：Carbon at Risk（Nature Climate Change）"
+        ],
+        "impact": "A public, dated record of carbon market analysis that readers can trace back to the original source of every figure. Audience size has not been measured here.",
+        "impact_zh": "形成一份公开、带日期的碳市场分析记录，读者可以把每个数字追溯到原文出处。这里没有测量读者规模。",
+        "limitations": [
+          "No.001 was produced but not published",
+          "Post links are not listed here yet; the column lives on LinkedIn",
+          "Analysis stays within what the original source supports; it is not investment advice"
+        ],
+        "limitations_zh": [
+          "No.001 已制作但未发布",
+          "这里暂未列出帖子链接，栏目本体在 LinkedIn 上",
+          "分析不超出原文依据，不构成投资建议"
+        ],
+        "future": [
+          "Publish No.006 in the next weekly cycle",
+          "Add direct links to each published issue"
+        ],
+        "future_zh": [
+          "在下一个周周期发布 No.006",
+          "补上每期已发布帖子的直达链接"
+        ],
+        "layers": [
+          [
+            "Select",
+            "Primary sources, scored"
+          ],
+          [
+            "Read",
+            "Original text in full"
+          ],
+          [
+            "Check",
+            "Every figure traced to source"
+          ],
+          [
+            "Show",
+            "Post plus visual summary"
+          ],
+          [
+            "Publish",
+            "Only after human approval"
+          ]
+        ],
+        "layers_zh": [
+          [
+            "选题",
+            "一手来源，按评分筛选"
+          ],
+          [
+            "阅读",
+            "通读原文"
+          ],
+          [
+            "核对",
+            "每个数字追溯到出处"
+          ],
+          [
+            "呈现",
+            "帖子加配图摘要"
+          ],
+          [
+            "发布",
+            "人工确认后才发"
+          ]
+        ],
+        "media": [
+          {
+            "src": "linkedin-weekly.svg",
+            "alt": "Carbon Intelligence column card: Research, Markets, Policy, Finance, issues No.002 to No.005",
+            "alt_zh": "Carbon Intelligence 栏目卡：Research、Markets、Policy、Finance，No.002 至 No.005",
+            "size": [
+              1200,
+              750
+            ]
+          }
+        ],
+        "story": [
+          {
+            "id": "overview",
+            "title": "The short version",
+            "title_zh": "先看结论",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Carbon Intelligence is a weekly English column on LinkedIn about carbon markets and carbon finance, subtitled Research · Markets · Policy · Finance. Four issues have been published, No.002 to No.005, in December 2026.",
+                "text_zh": "Carbon Intelligence 是 LinkedIn 上每周一期的英文栏目，主题是碳市场与碳金融，副标题为 Research · Markets · Policy · Finance。2026 年 12 月已发布四期，No.002 至 No.005。"
+              },
+              {
+                "type": "list",
+                "items": [
+                  "No.002: Article 6 supply and contracted volume",
+                  "No.003: the EU CRCF Buyers' Club first purchases",
+                  "No.004: Singapore's international carbon credit channel",
+                  "No.005: Carbon at Risk (Nature Climate Change)"
+                ],
+                "items_zh": [
+                  "No.002：Article 6 供给与已签约量",
+                  "No.003：欧盟 CRCF Buyers' Club 首批采购",
+                  "No.004：新加坡国际碳信用抵扣渠道",
+                  "No.005：Carbon at Risk（Nature Climate Change）"
+                ]
+              },
+              {
+                "type": "link",
+                "url": "https://www.linkedin.com/in/xuanliangwang/",
+                "label": "Read it on LinkedIn",
+                "label_zh": "在 LinkedIn 上阅读"
+              },
+              {
+                "type": "link",
+                "url": "https://github.com/WXL0304/carbon-intelligence",
+                "label": "Carbon Intelligence repository",
+                "label_zh": "Carbon Intelligence 仓库"
+              }
+            ]
+          },
+          {
+            "id": "how",
+            "title": "How each issue is made",
+            "title_zh": "每期怎么做",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Topics are scored before selection, with primary sources preferred. The post is drafted from the original text, then checked independently: every figure must match a specific sentence or table in the source. Nothing is published without human approval.",
+                "text_zh": "选题先评分再选定，优先一手来源。帖子基于原文撰写，随后独立核验：每个数字都必须对到原文的具体句子或表格。没有人工确认，不发布任何内容。"
+              },
+              {
+                "type": "image",
+                "src": "linkedin-weekly.svg",
+                "alt": "Carbon Intelligence column card: Research, Markets, Policy, Finance, issues No.002 to No.005",
+                "alt_zh": "Carbon Intelligence 栏目卡：Research、Markets、Policy、Finance，No.002 至 No.005",
+                "caption": "The column card. Issues No.002 to No.005 were published in December 2026; No.001 was produced but not published.",
+                "caption_zh": "栏目卡。No.002 至 No.005 于 2026 年 12 月发布；No.001 已制作但未发布。"
+              }
+            ]
+          },
+          {
+            "id": "limits",
+            "title": "What it does not do",
+            "title_zh": "它不做什么",
+            "blocks": [
+              {
+                "type": "list",
+                "items": [
+                  "It does not give investment advice",
+                  "It does not name clients or use company-internal information",
+                  "It does not publish figures that cannot be traced to an original source"
+                ],
+                "items_zh": [
+                  "不给投资建议",
+                  "不点名客户，不使用公司内部信息",
+                  "不发布无法追溯到原文出处的数字"
+                ]
               }
             ]
           }
