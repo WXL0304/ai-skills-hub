@@ -1,5 +1,11 @@
 [
   {
+    "repo": "carbon-intelligence",
+    "tag": "v0.2.0",
+    "date": "2026-12-22",
+    "url": "https://github.com/WXL0304/carbon-intelligence/releases/tag/v0.2.0"
+  },
+  {
     "repo": "ai-skills-hub",
     "tag": "v3.0.0",
     "date": "2026-12-16",
