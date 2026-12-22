@@ -17,22 +17,36 @@ const OPEN = 1.2;   // each book half turns up to 1.2 rad about its hinge (about
 const easeIO = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
 
 // A loose sheet of the book at turn progress u (0 = lying on the right half, 1 = on the left half): the sheet turns
-// about the spine and bends, the top outer corner leading, as if pulled by that corner. Book frame.
-export function sheetGeom(u, a, i, B) {
+// about the spine and bends, the bottom outer corner (the one the right claw pinches) leading. `peel` (0..1) lifts that
+// corner off the page block toward the reader, as the lower finger slides under it. Book frame.
+const PEEL = 0.085, smooth01 = (t) => easeIO(Math.min(1, Math.max(0, t)));
+export function sheetGeom(u, a, i, B, peel = 0) {
   const W = B.W - 0.014, H = B.H - 0.016, e = easeIO(u);
   const offR = (B.sheets - i) * 0.0009, offL = (i + 1) * 0.0009, inner = B.T / 2 - 0.0015;   // inner face of a page block, from its hinge
   const bR = new THREE.Vector3(-(inner + offR), 0, 0).applyAxisAngle(_Y, -a).add(new THREE.Vector3(B.T / 2, 0, 0));
   const bL = new THREE.Vector3(inner + offL, 0, 0).applyAxisAngle(_Y, a).add(new THREE.Vector3(-B.T / 2, 0, 0));
   const base = bR.lerp(bL, e), psi = lerp(-a, a, e), k = 1.15 * Math.sin(Math.PI * u);
-  const theta = (d, y) => psi + k * Math.pow(d / W, 1.5) * (0.55 + 0.45 * (y / H + 0.5));
-  const lift = 0.16 * Math.sin(Math.PI * u);                // the pinched corner is pulled up over the top edge
+  const theta = (d, y) => psi + k * Math.pow(d / W, 1.5) * (0.55 + 0.45 * (0.5 - y / H));
+  const drop = 0.05 * Math.sin(Math.PI * u), pk = PEEL * peel;   // the pinched corner is pulled out a little over the bottom edge
   const point = (d, y, out = new THREE.Vector3()) => {      // integrate along the sheet from the spine
-    const n = 12, h = d / n; out.set(base.x, y + lift * Math.pow(d / W, 2) * Math.max(0, y / H + 0.5) ** 2, base.z);
+    const n = 12, h = d / n, fy = Math.max(0, 0.5 - y / H); out.set(base.x, y - drop * (d / W) ** 2 * fy * fy, base.z);
     for (let j = 0; j < n; j++) { const t = theta((j + 0.5) * h, y); out.x += -Math.sin(t) * h; out.z += -Math.cos(t) * h; }
+    if (pk > 0) {                                           // peel: the corner region bends off toward the sheet's front
+      const w = smooth01((d - (W - 0.1)) / 0.1) * smooth01((-y - (H / 2 - 0.1)) / 0.1), t = theta(d, y);
+      out.x -= Math.cos(t) * pk * w; out.z += Math.sin(t) * pk * w;
+    }
     return out;
   };
   return { W, H, theta, point };
 }
+// Where the right claw pinches a sheet: 2.5 cm in from the bottom outer corner (sheet frame: along, up).
+export const PINCH = { d: -0.025, y: 0.025 };
+// Points on the two printed pages (book frame), for the reading gaze: page "L" or "R", d from the spine, y up.
+export function pagePoint(side, d, y, a, B, out = new THREE.Vector3()) {
+  const sx = side === "R" ? 1 : -1, face = B.T / 2 - (B.cover + (B.T / 2 - B.cover - 0.002) + 0.0006);
+  return out.set(sx * face, y, -d).sub(new THREE.Vector3(sx * B.T / 2, 0, 0)).applyAxisAngle(_Y, -sx * a).add(new THREE.Vector3(sx * B.T / 2, 0, 0));
+}
+export const GAZE = { x: 0.42, y: 0.95 };   // radians of eye turn for gaze 1 (face.js moves the eyes 26 px / 18 px)
 
 const HALF_TRACK = DIM.track.x;
 
@@ -80,6 +94,7 @@ export class Pet {
   #event(type, data, clip) {
     if (type === "face") this.face.set(data);
     if (type === "blush") this.blush = data;
+    if (type === "blink") this.face.blink();
     if (type === "gaze") { this.face.clipGazeTo = { x: data[0], y: data[1] }; this.gazeClip = clip; }
     this.#emit("clip-event", `${clip}: ${type} ${data}`);
   }
@@ -137,9 +152,21 @@ export class Pet {
     if (this.prop) { const p = this.prop; p.t = Math.min(1, p.t + dt / 0.2); const s = smooth(p.t); p.obj.position.lerpVectors(p.from, p.to, s); p.obj.quaternion.slerpQuaternions(p.fromQ, p.toQ, s); if (p.t >= 1) this.prop = null; }
     // face (a clip's gaze ends with the clip)
     if (this.gazeClip && !this.motion.playing.includes(this.gazeClip)) { this.face.clipGazeTo = { x: 0, y: 0 }; this.gazeClip = null; }
-    const e = this.face.update(dt); e.blush = Math.max(e.blush, this.blush);
     this.#applyPose(pose, dt);
+    this.#readGaze(pose);
+    const e = this.face.update(dt); e.blush = Math.max(e.blush, this.blush);
     const ctx = this.rig.faceCanvas.getContext("2d"); drawFace(ctx, e, { time: this.time }); this.rig.faceTex.needsUpdate = true;
+  }
+
+  // Eyes on the page: aim from the middle of the face screen at the reading point, in the head's own frame.
+  #readGaze(P) {
+    const R = this.rig, f = this.face;
+    if (P.readOn <= 0) { f.read.w = 0; this.readTarget = null; return; }
+    const t = this.readPoint(P).applyMatrix4(R.book.matrixWorld);
+    const eye = new THREE.Vector3(0, -0.01, DIM.head.d / 2), d = t.clone().applyMatrix4(R.nodes.head.matrixWorld.clone().invert()).sub(eye);
+    const yaw = Math.atan2(d.x, d.z), down = Math.atan2(-d.y, Math.hypot(d.x, d.z));
+    f.read.x = Math.max(-1, Math.min(1, yaw / GAZE.x)); f.read.y = Math.max(-1, Math.min(1, down / GAZE.y)); f.read.w = P.readOn;
+    this.readTarget = t;
   }
 
   #act(d, world) {
@@ -212,7 +239,7 @@ export class Pet {
     if (this.held) { b.position.set(P.bookX, P.bookY, P.bookZ); quatOf(P.bookPitch, P.bookYaw, P.bookRoll, 0, b.quaternion); }
     ud.halves.R.hinge.rotation.y = -a; ud.halves.L.hinge.rotation.y = a;
     ud.sheets.forEach((m, i) => {
-      const u = Math.min(1, Math.max(0, P.pageTurn - i)), g = sheetGeom(u, a, i, B), pos = m.geometry.attributes.position, v = new THREE.Vector3();
+      const u = Math.min(1, Math.max(0, P.pageTurn - i)), g = sheetGeom(u, a, i, B, i === Math.round(P.rPageIdx) ? P.pagePeel : 0), pos = m.geometry.attributes.position, v = new THREE.Vector3();
       if (!m.userData.grid) { m.userData.grid = []; for (let j = 0; j < pos.count; j++) m.userData.grid.push([pos.getX(j) + 0.5, pos.getY(j)]); }
       m.userData.grid.forEach(([fx, fy], j) => { g.point(fx * g.W, fy * g.H, v); pos.setXYZ(j, v.x, v.y, v.z); });
       pos.needsUpdate = true; m.geometry.computeVertexNormals(); m.geometry.computeBoundingBox();
@@ -227,13 +254,36 @@ export class Pet {
     pos.set(P[k + "Cx"], P[k + "Cy"], P[k + "Cz"]).sub(hinge).applyAxisAngle(_Y, phi).add(hinge);
     quatOf(P[k + "Cpitch"], P[k + "Cyaw"], P[k + "Croll"], 0, quat).premultiply(new THREE.Quaternion().setFromAxisAngle(_Y, phi));
   }
-  #pageCorner(P, pos, quat) {
-    const B = DIM.book, i = Math.round(P.rPageIdx), u = Math.min(1, Math.max(0, P.pageTurn - i)), g = sheetGeom(u, P.bookOpen * OPEN, i, B);
-    const d = g.W - 0.03, y = g.H / 2 - 0.022; g.point(d, y, pos);
-    // pinch across the sheet; the cuff leans up and out to the right, where this arm comes from
-    const t = g.theta(d, y), X = new THREE.Vector3(Math.cos(t), 0, -Math.sin(t)), v = new THREE.Vector3(0.75, 1, 0.15);
-    const Yv = v.sub(X.clone().multiplyScalar(v.dot(X))).normalize(), Zv = new THREE.Vector3().crossVectors(X, Yv);
+  // The right claw's target on a sheet, all from the sheet's current shape: the pinch point near the bottom outer corner,
+  // jaws across the sheet, the cuff in the sheet's plane, standing off rPageOff along the cuff. rPageU says where along the sheet's turn the claw is.
+  #pageCorner(P, pos, quat, sock) {
+    const B = DIM.book, i = Math.round(P.rPageIdx), a = P.bookOpen * OPEN, u = P.rPageU;
+    const g = sheetGeom(u, a, i, B, P.pagePeel), g0 = P.pagePeel > 0 ? sheetGeom(u, a, i, B) : g;
+    const d = g.W + PINCH.d, y = -g.H / 2 + PINCH.y, c = g.point(d, y);
+    // jaws across the (peeled) sheet; the cuff's lean comes from the flat sheet, so peeling does not swing the arm
+    const n = c.clone().sub(g.point(d - 0.01, y)).cross(g.point(d, y + 0.01).sub(c)).normalize();
+    const c0 = g0.point(d, y), T = c0.clone().sub(g0.point(d - 0.01, y)).normalize(), U = g0.point(d, y + 0.01).sub(c0).normalize();
+    // cuff: toward a point just outside the front corner of the body on the way to the right socket (the shortest
+    // way back for the tube that clears the body), tipped out past the corner while the sheet
+    // lies on the block so it never lies over the page; once the sheet lifts, the arm follows it from behind
+    const Yv = sock.clone().sub(c0).normalize().addScaledVector(T, 0.7 * (1 - smooth01(u / 0.3))).addScaledVector(U, -0.25).normalize();
+    { const nf = T.clone().cross(U).normalize(), yn = Yv.dot(nf), yp = Yv.clone().addScaledVector(nf, -yn), lim = 1.5 * yp.length();   // at most ~56° off the sheet,
+      if (Math.abs(yn) > lim) Yv.copy(yp).addScaledVector(nf, Math.sign(yn) * lim).normalize(); }                               // so the jaws stay across it
+    const X = n.sub(Yv.clone().multiplyScalar(n.dot(Yv))).normalize(), Zv = new THREE.Vector3().crossVectors(X, Yv);
     quat.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, Yv, Zv));
+    pos.copy(c).addScaledVector(Yv, 0.03 + P.rPageOff);   // finger tips sit 3 cm below the hand origin
+  }
+  // Reading gaze target (book frame): a point on the line being read, or on the sheet being turned.
+  readPoint(P, out = new THREE.Vector3()) {
+    const B = DIM.book, a = P.bookOpen * OPEN, y = lerp(B.H / 2 - 0.045, -B.H / 2 + 0.045, P.readLine);
+    const l = pagePoint("L", lerp(B.W - 0.03, 0.03, P.readX), y, a, B), r = pagePoint("R", lerp(0.03, B.W - 0.03, P.readX), y, a, B);
+    out.copy(l).lerp(r, P.readPage);
+    if (P.readTurn > 0) {
+      const i = Math.min(B.sheets - 1, Math.floor(P.pageTurn)), u = Math.min(1, Math.max(0, P.pageTurn - i));
+      const g = sheetGeom(u, a, i, B, i === Math.round(P.rPageIdx) ? P.pagePeel : 0);
+      out.lerp(g.point(g.W * 0.6, 0), P.readTurn);
+    }
+    return out;
   }
   #applyArm(P, side) {
     const R = this.rig, D = DIM, a = R.arms[side], s = a.s, k = side.toLowerCase();
@@ -245,7 +295,7 @@ export class Pet {
       const M = this.#bookFrame(new THREE.Matrix4()), cp = new THREE.Vector3(), cq = new THREE.Quaternion(), mq = new THREE.Quaternion().setFromRotationMatrix(M);
       const toArm = (p, q) => { p.applyMatrix4(M).sub(a.root.position); q.premultiply(mq); };
       if (att > 0) { this.#contact(P, k, side, cp, cq); toArm(cp, cq); pos.lerp(cp, att); quat.slerp(cq, att); }
-      if (pg > 0) { this.#pageCorner(P, cp, cq); toArm(cp, cq); pos.lerp(cp, pg); quat.slerp(cq, pg); }
+      if (pg > 0) { this.#pageCorner(P, cp, cq, a.root.position.clone().add(new THREE.Vector3(s * 0.35, 0, 0.55)).applyMatrix4(M.clone().invert())); toArm(cp, cq); pos.lerp(cp, pg); quat.slerp(cq, pg); }
     }
     a.hand.position.copy(pos); a.hand.quaternion.copy(quat);
     const ey = P[k + "ExitYaw"], ep = P[k + "ExitPitch"];

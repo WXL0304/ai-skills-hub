@@ -32,14 +32,15 @@ A single-file copy for review (no server needed) is produced by bundling `lab/la
 | `lab/` | The Mascot Lab page (brief 9.1). |
 | `vendor/` | three.js r187 subset (MIT), RoundedBoxGeometry and OBB from three's examples (MIT). See `THREE-LICENSE.txt`. |
 | `tools/vendor-three.mjs` | Rebuilds `vendor/three.js` with only the parts used (run by hand when the three.js version changes). |
-| `tools/genbook.py`, `tools/route-book.mjs`, `tools/book-tube.json` | Generate the two-handed reading clip into `src/clips.js`, plan its tube routes, and the saved plan. |
+| `tools/genbook.py`, `tools/route-book.mjs`, `tools/book-tube.json` | Generate the two-handed reading clip (v4, docs/flex-arm.zh.md) into `src/clips.js`, plan its tube routes, and the saved plan. |
+| `src/readcheck.js` | Reading review: per frame, finger tips against the book and the pinched sheet, who holds the book, gaze error, arm reach, screen clearance. |
 | `tests/` | `logic.test.mjs` (Node, no browser) and `lab.browser.mjs` (installed Chrome, same helper as the site tests). |
 
 ## Tests
 
 ```
-node --test mascot/tests/logic.test.mjs      # 19 logic tests
-node mascot/tests/lab.browser.mjs            # 25 browser checks, needs Chrome (CHROME_PATH to override)
+node --test mascot/tests/logic.test.mjs      # 20 logic tests
+node mascot/tests/lab.browser.mjs            # 34 browser checks, needs Chrome (CHROME_PATH to override)
 ```
 
 ## Rules this code keeps

@@ -102,6 +102,20 @@ test("motion: book clip takes the book out of the open drawer, reads with it clo
   for (const s of ["l", "r"]) assert.ok(sample(c.keys[s + "Attach"], (up + down) / 2) > 0.99, s + " claw is on the book while it is held");
 });
 
+test("motion: reading v4 never turns the book, only tilts it into the reading slope; the claw rides the sheet while pinched", () => {
+  const c = CLIPS.book;
+  assert.ok(!c.keys.bookYaw && !c.keys.bookRoll, "no yaw or roll keys: the book is never spun");
+  const pitches = c.keys.bookPitch.map(([, v]) => v);
+  assert.ok(Math.max(...pitches) <= 0.9 + 1e-9 && Math.max(...pitches) >= 0.85, "reading slope about 52°");
+  // while the claw is closed on a sheet its turn equals the sheet's own turn (same keys), so the claw cannot slip
+  for (let t = 0; t < c.dur; t += 0.05) {
+    if (sample(c.keys.rClaw, t) < 0.35 && sample(c.keys.rPage, t) > 0.99) {
+      const i = Math.round(sample(c.keys.rPageIdx, t));
+      assert.ok(Math.abs(sample(c.keys.pageTurn, t) - i - sample(c.keys.rPageU, t)) < 1e-6, "claw and sheet together at " + t.toFixed(2));
+    }
+  }
+});
+
 test("behaviour: same seed, same decisions", () => {
   const go = (seed) => { const b = new Behavior({ seed }); const out = []; for (let i = 0; i < 6000; i++) { const d = b.update(1 / 30, { busy: false, pointer: { present: i > 3000, x: 1, z: 1, dist: 1.5, speed: 0, approaching: false } }); if (d) out.push(d.do); } return out.join(","); };
   assert.equal(go(42), go(42)); assert.notEqual(go(42), go(43));

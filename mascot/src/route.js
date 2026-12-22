@@ -30,7 +30,7 @@ export function tubeCost(pet, side, ctx) {
     if (Math.abs(b.x) < 0.5 && b.y > 1.0 && b.y < 1.75 && b.z > 0.2) face++;   // hanging in front of the screen
     if (b.y > 1.75) high++;
   }
-  return hits * 20 + near * 20 + face * 1.5 + high * 0.6 + arm.length * 0.4;
+  return hits * 20 + near * 20 + face * 6 + high * 0.6 + arm.length * 1.0;   // short arcs, never in front of the screen
 }
 
 function frameCtx(pet) {

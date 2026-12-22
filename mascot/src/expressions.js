@@ -47,7 +47,7 @@ export function withIntensity(e, k) {
 export class FaceState {
   constructor(rand = Math.random) {
     this.rand = rand; this.from = { ...PRESETS.neutral, symbolAlpha: 1 }; this.to = PRESETS.neutral; this.name = "neutral";
-    this.t = 1; this.dur = 0.25; this.intensity = 1; this.gaze = { x: 0, y: 0 }; this.clipGaze = { x: 0, y: 0 }; this.clipGazeTo = { x: 0, y: 0 }; this.blinkIn = 3 + rand() * 4; this.blinkT = -1; this.current = this.from;
+    this.t = 1; this.dur = 0.25; this.intensity = 1; this.gaze = { x: 0, y: 0 }; this.clipGaze = { x: 0, y: 0 }; this.clipGazeTo = { x: 0, y: 0 }; this.read = { x: 0, y: 0, w: 0 }; this.blinkIn = 3 + rand() * 4; this.blinkT = -1; this.current = this.from;
   }
   set(name, dur = 0.25) {
     if (!PRESETS[name]) throw new Error("unknown expression " + name);
@@ -67,6 +67,8 @@ export class FaceState {
     // gaze: the pointer's (set every frame by the page) plus a clip's (eased, e.g. reading along the lines)
     const g = this.clipGaze, k = 1 - Math.exp(-dt * 6); g.x += (this.clipGazeTo.x - g.x) * k; g.y += (this.clipGazeTo.y - g.y) * k;
     e.gx = Math.max(-1, Math.min(1, e.gx + this.gaze.x + g.x)); e.gy = Math.max(-1, Math.min(1, e.gy + this.gaze.y + g.y));
+    // reading: the eyes follow a point on the page (set by the pet every frame), over everything else
+    const r = this.read; if (r.w > 0) { e.gx += (r.x - e.gx) * r.w; e.gy += (r.y - e.gy) * r.w; }
     this.current = e;
     return e;
   }

@@ -15,7 +15,7 @@ export const DIM = {
   face: { w: 0.8, h: 0.44 },
   pocket: { w: 0.8, h: 0.42, depth: 0.24, y: 0.17 },  // top seam at about 1/3 from the top, as in V3.1; skirts are stored below it
   arm: { shoulderY: 0.8, socketX: 0.535, socketZ: 0.02 },  // flex arm socket centre (body frame, x mirrored)
-  book: { W: 0.25, H: 0.3, T: 0.06, cover: 0.008, sheets: 2 },
+  book: { W: 0.2, H: 0.3, T: 0.06, cover: 0.008, sheets: 2 },   // 2:3 hardcover; stands spine-out in the 0.24 m deep drawer
   // side shrouds: three stacked C-shaped sections (outer wall + front/back walls), stored as the lower corners of the body
   shroud: { out: 0.12, h: 0.5, wall: 0.03, edge: 0.022, nest: 0.004, inner: 0.505 },
   // front/back skirts: three nested plates stored behind the lower front/back panel, dropped down in front of the track ends
@@ -261,7 +261,7 @@ export function buildRobot(opts = {}) {
     sheets.push(m);
   }
   book.userData = { halves, sheets };
-  book.position.set(B.W / 2, 0.025 + B.H / 2 + 0.004, -0.085 - B.T / 2); book.rotation.y = Math.PI / 2; tray.add(book);   // front cover out, spine right
+  book.position.set(0, 0.025 + B.H / 2 + 0.004, -0.032); tray.add(book);   // spine out, like on a shelf: lifting it out and tilting it back gives the reading pose, no turning
   const bookHome = { parent: tray, position: book.position.clone(), quaternion: book.quaternion.clone() };
 
   return { root, nodes, parts, tracks, arms, leaves, shrouds, skirts, faceCanvas, faceTex, book, bookHome, mats };

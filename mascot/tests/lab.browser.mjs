@@ -55,18 +55,30 @@ try {
     const far = a.length, hand = a.hand.position.clone(), socket = a.root.position.equals(sock);
     pet.manual = {}; L.step(1/60, 2); return { far: +far.toFixed(2), rest: +a.length.toFixed(2), hand: hand.toArray().map((v) => +v.toFixed(3)), socket, rings: a.rings.count }; })()`);
   ok(fa.far > 2 && fa.rest < 1 && fa.socket && Math.abs(fa.hand[0] - 1.6) < 1e-6, "flex arm: claw reaches any target, tube stretches from the fixed socket", JSON.stringify(fa));
-  // Reading: both claws take the book out of the drawer, open it, the L claw holds the spine, the R claw turns two
-  // pages, both close it and put it back. While it is out, at least one closed claw holds it in every frame.
+  // Reading v4: both claws press the book's two covers in the drawer and lift it out, tilt it back into a reading
+  // slope (no turning), open it together; the L claw pinches the spine from below, the R claw turns two single sheets
+  // in six steps computed from the sheet; both close it and put it back.
   const bk = await p.eval(`(() => { __lab.resetPet(1); const pet = __lab.pet; pet.autonomous = false; const home = pet.rig.book.parent.name, v = new __lab.THREE.Vector3(); pet.play("book");
-    let held = false, lifted = false, opened = false, pages = 0, unsupported = 0, spine = false;
-    for (let i = 0; i < 30 * 23.5; i++) { pet.update(1/30); const P = pet.pose; if (pet.held) { held = true;
-        const l = P.lAttach > 0.99 && P.lClaw < 0.5, r = P.rAttach > 0.99 && P.rClaw < 0.5 && P.rPage < 0.01; if (!l && !r) unsupported++;
-        if (P.lAttach > 0.99 && Math.abs(P.lCy + 0.154) < 0.01 && P.lClaw < 0.5) spine = true; }
-      pet.rig.book.getWorldPosition(v); if (v.y > 1.2) lifted = true; if (P.bookOpen > 0.99) opened = true; pages = Math.max(pages, P.pageTurn); }
-    return { held, lifted, opened, pages, spine, unsupported, back: pet.rig.book.parent.name === home, pocket: pet.pose.pocket }; })()`);
+    let lifted = false, opened = false, pages = 0, spine = false, steps = new Set();
+    for (let i = 0; i < 30 * 38; i++) { pet.update(1/30); const P = pet.pose;
+      pet.rig.book.getWorldPosition(v); if (v.y > 1.2) lifted = true; if (P.bookOpen > 0.99) opened = true; pages = Math.max(pages, P.pageTurn);
+      if (P.lAttach > 0.99 && Math.abs(P.lClaw - 0.5008) < 0.01) spine = true;
+      if (P.rPage > 0.99) { if (P.rPageOff > 0.001 && P.rPageOff < 0.069 && P.rClaw > 0.5) steps.add(P.pageTurn % 1 > 0.3 ? "release" : "approach"); if (P.rClaw < 0.35 && P.pageTurn % 1 < 0.005) steps.add("pinch");
+        if (P.rClaw < 0.35 && P.pageTurn % 1 > 0.01 && P.pageTurn % 1 < 0.12) steps.add("lift"); if (P.rClaw < 0.35 && P.pageTurn % 1 > 0.2) steps.add("flip"); if (P.rPageU > 0.01 && P.rClaw > 0.5 && P.rPageOff > 0.069) steps.add("reset"); } }
+    return { lifted, opened, pages, spine, steps: [...steps].sort().join(","), back: pet.rig.book.parent.name === home, pocket: pet.pose.pocket }; })()`);
+  ok(bk.lifted && bk.opened && bk.pages > 1.99 && bk.spine && bk.back && bk.pocket < 1e-6 && bk.steps === "approach,flip,lift,pinch,release,reset",
+    "book: out with both claws, opened, spine held from below, two sheets turned in six steps, put back, drawer closed", JSON.stringify(bk));
   const bkRev = await p.eval(`(() => { __lab.resetPet(1); return __lab.clipReview("book"); })()`);
   ok(bkRev.overlaps.length === 0, `book clip: tubes, cuffs, claws and book never pass through body, head, drawer or each other (${bkRev.frames} frames)`, JSON.stringify(bkRev.overlaps));
-  ok(bk.held && bk.lifted && bk.opened && bk.pages > 1.99 && bk.spine && bk.unsupported === 0 && bk.back && bk.pocket < 1e-6, "book: out with both claws, opened, spine held from below, two pages turned, always held, put back, drawer closed", JSON.stringify(bk));
+  const rr = await p.eval(`(() => { __lab.resetPet(1); return __lab.readingReview(); })()`);
+  ok(rr.unsupported === 0 && rr.held > 900, "book: something holds it in every frame it is out (finger tips within 4 mm of the book)", JSON.stringify({ held: rr.held, unsupported: rr.unsupportedAt }));
+  ok(rr.fingerIn <= 0.003, "claw fingers never go into the book (sphere-swept fingers vs covers, spine, page blocks; 3 mm tolerance)", JSON.stringify({ fingerIn: rr.fingerIn, at: rr.fingerInAt }));
+  ok(rr.pressGap[1] <= 0.004 && rr.spineGap[1] <= 0.002, "grip points: pressing tips 0-4 mm off the cover, spine pinch tips touch both faces (opening set by thickness)", JSON.stringify({ press: rr.pressGap, spine: rr.spineGap }));
+  ok(rr.pinchFrames > 60 && rr.pinchErr < 0.003 && rr.pinchSides, "page contact: while pinched the sheet sits between the two finger tips, one on each side", JSON.stringify({ frames: rr.pinchFrames, err: rr.pinchErr }));
+  ok(rr.gazeClamped === 0 && rr.gazeErr < 0.01 && rr.lineBreaks >= 30 && rr.blinks >= 4, "reading gaze: eyes on the line being read (ray error < 1 cm), line breaks, blinks", JSON.stringify({ err: rr.gazeErr, breaks: rr.lineBreaks, blinks: rr.blinks }));
+  ok(rr.holds.length === 3 && rr.holds.every((h) => h >= 3 && h <= 5), "reads 3-5 s after opening and after each page turn", JSON.stringify(rr.holds));
+  ok(rr.screen === 0 && rr.maxTube < 1.6 && rr.maxDetour < 1.8, "arms: never in front of the face screen, tube at most 1.6 m and at most 1.8x the straight distance", JSON.stringify({ screen: rr.screen, tube: rr.maxTube, detour: rr.maxDetour }));
+  ok(rr.bookTurn === 0 && rr.pitch[0] >= 0.6 - 1e-6 && rr.pitch[1] <= 0.9 + 1e-6 && rr.sheetJump < 0.05 && rr.handJump < 0.08, "no book spin (yaw, roll 0; only tilts 0.6-0.9 rad), no paper or claw jumps", JSON.stringify({ pitch: rr.pitch, sheet: rr.sheetJump, hand: rr.handJump }));
   const others = await p.eval(`(() => { const o = {}; for (const n of ["wave", "startle", "peek", "celebrate", "spin", "inspect"]) { __lab.resetPet(1); o[n] = __lab.clipReview(n).overlaps.length; } return o; })()`);
   ok(Object.values(others).every((n) => n === 0), "arm clips: no tube or claw passes through the body", JSON.stringify(others));
   // A05: all MVP expressions and clips trigger

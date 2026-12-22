@@ -25,8 +25,12 @@ export const REST = Object.freeze({
   ...armRest("l"), ...armRest("r"),
   // Morph Arm (P2): right hand tool, 0 claw .. 1 magnifier (the claw head turns half a turn into the cuff, the magnifier out)
   rTool: 0,
-  // right claw on a page corner (0..1) and which page (0, 1)
-  rPage: 0, rPageIdx: 0,
+  // right claw on a page corner (0..1): which sheet, where along that sheet's turn the claw is (0..1, equal to the
+  // sheet's own turn while pinched), and how far the claw stands off the corner (m). pagePeel lifts the pinched corner.
+  rPage: 0, rPageIdx: 0, rPageU: 0, rPageOff: 0, pagePeel: 0,
+  // reading gaze (pet.js turns it into eye direction): on 0..1, page 0 = L page .. 1 = R page, line 0 top .. 1 bottom,
+  // x 0 = start .. 1 = end of the line, turn 0..1 = follow the turning sheet instead
+  readOn: 0, readPage: 0.5, readLine: 0.5, readX: 0.5, readTurn: 0,
   // the book: held (0 = resting in the drawer, 1 = at the keyed pose in the body frame), pose, cover opening, pages turned
   bookHeld: 0, bookX: 0, bookY: 0, bookZ: 0, bookPitch: 0, bookYaw: 0, bookRoll: 0, bookOpen: 0, pageTurn: 0,
   // M07 tilt-out pocket, hinge at the bottom: 0 closed flush, 40° normal, 60° max
@@ -37,7 +41,7 @@ export const REST = Object.freeze({
 
 export const LIMITS = {
   headPitch: [-0.35, 0.35], headRoll: [-0.26, 0.26], pocket: [0, 1.05],
-  lClaw: [0, 1], rClaw: [0, 1], rTool: [0, 1], lAttach: [0, 1], rAttach: [0, 1], lHinge: [0, 1], rHinge: [0, 1], rPage: [0, 1], bookHeld: [0, 1], bookOpen: [0, 1], pageTurn: [0, 2],
+  lClaw: [0, 1], rClaw: [0, 1], rTool: [0, 1], lAttach: [0, 1], rAttach: [0, 1], lHinge: [0, 1], rHinge: [0, 1], rPage: [0, 1], rPageU: [0, 1], rPageOff: [0, 0.3], pagePeel: [0, 1], readOn: [0, 1], readPage: [0, 1], readLine: [0, 1], readX: [0, 1], readTurn: [0, 1], bookHeld: [0, 1], bookOpen: [0, 1], pageTurn: [0, 2],
   lBend: [0.2, 2.5], rBend: [0.2, 2.5],
 };
 
