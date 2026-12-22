@@ -420,7 +420,11 @@ main > div.wrap.wb { padding-bottom: var(--s9); }
 .points { font-size: 1.15rem; }
 .case > div, .case section { min-width: 0; }
 .points strong { font: 600 2.4rem var(--font-head); }
-.points span { margin-left: var(--s4); }
+.points { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s2) var(--s5); }
+.score.words :is(tbody th, td, td:nth-child(n)) { white-space: normal; min-width: 5rem; }
+.score .nowrap { white-space: nowrap; }
+.score .status { white-space: nowrap; }
+.status.s-stopped::before { background: currentColor; border-radius: 0; }
 #self-check h3 { margin-top: var(--s5); }
 html:not(.js) :is(.side, .active, .sortby, .views, .wb-bar kbd, .quick) { display: none; }
 

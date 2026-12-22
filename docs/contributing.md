@@ -6,6 +6,7 @@ Before opening a pull request, run:
 
 ```
 python scripts/validate_inventory.py
+python scripts/scorecards.py --check
 python scripts/security_check.py
 python -m unittest discover tests
 python scripts/run_evaluations.py --check

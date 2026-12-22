@@ -57,37 +57,46 @@ Partially Tested. 2026-12-19 to 20: 84 automated tests passed on Linux, and all 
 Demo: <https://wxl0304.github.io/demos/carbon.html>
 
 <!-- self-check:start -->
-## Self-check
+## Project evaluation
 
-**66 of 100. Pass line: 85. Below the line** (checked 2026-12-22).
+**Attention. Performance 99, delivery 66, pass line 85** (each out of 100, evaluated 2026-12-22, next 2027-01-22).
 
-Readers may rely on its figures, and some data sources limit how they may be used. The line starts at 75 for every project, +5 because it handles private or restricted information, +5 because people may rely on its facts.
+Goal: Bring supply, prices and policy together, with a source for every figure.
 
-| Area | Score | Met | Missing |
-|---|---:|---|---|
-| Documentation | 15/15 | README 5, Steps to start it 4, Method described on this site 3, Limits stated 3 | - |
-| Reproducibility | 15/20 | Requirements stated 5, Tests pass from a clean copy of the code 10 | Sample input data included 5 |
-| Testing | 14/20 | Automated tests exist 6, Automated tests pass 8 | Tests run on GitHub 6 |
-| Business value | 10/20 | The MVP passed its acceptance list, and all six pages work with real data. | More evidence of real use 10 |
-| Security | 10/15 | No secrets or private terms in the public page and demo 7, Terms of use recorded for each data source 3 | Security policy 2, Read-only workflow permissions by default 3 |
-| Maintainability | 2/10 | .gitignore 2 | Changelog 3, Versioned release 3, Contributing notes 2 |
+The project plan's acceptance list. It sets pass conditions but no weights, so every measure counts the same.
 
-Must pass, whatever the total:
+| Measure | Weight | Target | Measured | Points | Result | Evidence |
+|---|---:|---|---|---:|---|---|
+| Pages that work with real data | 12 | 6 | 6 | 12.5 | Met | Opened one by one on Windows, 20 December 2026 |
+| Figures in the brief with a source | 12 | 100% | 100% | 12.5 | Met | The program writes no brief when a figure does not match |
+| Sampled records that match the source register | 12 | 30 of 30 | 29 | 12.1 | Below target | Reviewed on 19 and 20 December 2026: 26 matched in a second AI's check, 3 were checked by hand, 1 differed |
+| Totals that match a separate calculation | 12 | At least 10 | 12 | 12.5 | Met | 12 of 12 matched |
+| Automated tests passed | 12 | At least 25 | 84 | 12.5 | Met | All passed on Linux |
+| New records after importing the same file twice | 12 | 0 | 0 | 12.5 | Met | Covered by an automated test |
+| Time to filter, for 95 of 100 tries | 12 | 3 seconds or less | 0.05 seconds | 12.5 | Met | 60 tries, without the browser's drawing time |
+| Time to draft the brief | 12 | 10 minutes or less | 0.42 seconds | 12.5 | Met | Middle value of 5 runs, with the data already imported |
+| Comparison with making the brief by hand | - | 3 timed tries | - | - | Waived | Dropped on 20 December 2026, so no time saving is claimed |
+
+Gates, which no score can replace:
 
 - Met: No source, no figure. One mismatch stops the brief.
-- Met: Totals match a separate calculation. 12 of 12 totals matched.
+- Met: No restricted data in the public demo. Only totals are shown.
+- Met: The acceptance list was approved. Approved on 20 December 2026.
 
-Room to improve:
+| Gap | Cause | Corrective action | Done when | Status |
+|---|---|---|---|---|
+| 1 of 30 records differs from the register | The source counts some credits twice while they move between registries | Keep the source figure and mark the amount that may be counted twice | The source corrects the record, or every affected project is marked | Open |
 
-- Run the tests on GitHub after every change (+6)
-- Add a small invented data set, so the tool can be tried without the original files (+5)
-- Set read-only permissions when the GitHub tests are added (+3)
-- Start a changelog (+3)
-- Mark the finished MVP as version 1 (+3)
-- Add a security policy (+2)
-- Add notes on how to change the code (+2)
-- Business value: use the brief in regular research and collect feedback from readers
-- Coverage: check the terms for Puro.earth data
+Delivery, 66 of 100:
 
-[How projects are scored](https://wxl0304.github.io/projects/#self-check)
+| Area | Score | Missing |
+|---|---:|---|
+| Documentation | 15/15 | - |
+| Reproducibility | 15/20 | Sample input data included 5 |
+| Testing | 14/20 | Tests run on GitHub 6 |
+| Business value | 10/20 | More evidence of real use 10 |
+| Security | 10/15 | Security policy 2, Read-only workflow permissions by default 3 |
+| Maintainability | 2/10 | Changelog 3, Versioned release 3, Contributing notes 2 |
+
+[How projects are evaluated](https://wxl0304.github.io/projects/#self-check)
 <!-- self-check:end -->

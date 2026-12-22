@@ -28,13 +28,13 @@ Tests use sample data in an isolated folder. Skills that delete files, send mess
 
 Each skill in `skills/` has its own automated tests. `data/evaluations.json` records how many passed, and the build fails if a fresh run differs from that record. Passing tests show that the scripts work as described. They do not show that Claude's written output is good.
 
-## Repository score
+## Project evaluation
 
-Every project is checked against 100 points: documentation 15, reproducibility 20, testing 20, business value 20, security 15 and maintainability 10. The checks inside each area depend on the kind of project: a public repository, a private application or rendered media. `data/scorecards.json` lists them all.
+Each project has two scores out of 100. Performance compares measured values with the project's own targets. Delivery checks documentation 15, reproducibility 20, testing 20, business value 20, security 15 and maintainability 10; the checks inside each area depend on the kind of project. Gates must pass whatever the scores say.
 
-The pass line starts at 75. It rises by 5 for each of these: customers pay for the result, a mistake is hard to take back, it handles private or restricted information, people may rely on its facts, or it publishes to the public web. A project passes when it reaches its line and meets its must-pass checks. The rule is to publish only what passes. A project below its line lists what to improve. Projects that were online before this rule stay online with their gaps shown.
+The [evaluation process](project-evaluation.md) explains the rules, the status words and when a project may be published. [All scorecards](scorecards.md) are generated from `data/scorecards.json`.
 
-`hub.py portfolio` runs the fixed checks on the public repositories and reports any difference from the published score. The other projects are checked by hand against dated records. Business value is a judgment and is zero without written evidence. `python scripts/scorecards.py` writes each score into the project's README.
+`hub.py portfolio` runs the fixed delivery checks on the public repositories and reports any difference from the published score. The other projects are checked by hand against dated records. Business value is a judgment and is zero without written evidence.
 
 ## Duplicates
 

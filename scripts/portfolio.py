@@ -111,7 +111,7 @@ def main():
         scores, missing = audit(item["path"], item.get("business_value"), terms, allow)
         lines.append(f"| {item['name']} | " + " | ".join(str(scores[k]) for k in RUBRIC) + f" | {sum(scores.values())} |")
         print(f"{item['name']}: {sum(scores.values())}/100")
-        if shown.get(item["name"]) != sum(scores.values()):
+        if shown.get(item["name"], sum(scores.values())) != sum(scores.values()):
             print(f"  The published scorecard says {shown.get(item['name'])}; update data/scorecards.json.")
         notes += ["", f"## {item['name']}", ""] + [f"- Missing: {m}" for m in missing]
         notes += [f"- Business value evidence: {item['business_value']['evidence']}"] if item.get("business_value") else []

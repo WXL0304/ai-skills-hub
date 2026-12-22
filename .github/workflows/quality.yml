@@ -19,3 +19,5 @@ jobs:
           node-version: "24"
       - run: python scripts/generate_dashboard.py
       - run: node tests/browser/quality.mjs dist --lighthouse
+      - run: python scripts/scorecards.py --due
+        if: always()

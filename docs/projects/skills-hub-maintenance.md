@@ -55,30 +55,41 @@ Repository: <https://github.com/WXL0304/ai-skills-hub>
 Demo: <https://wxl0304.github.io/>
 
 <!-- self-check:start -->
-## Self-check
+## Project evaluation
 
-**92 of 100. Pass line: 85. Passed** (checked 2026-12-22).
+**Attention. Performance 84, delivery 92, pass line 85** (each out of 100, evaluated 2026-12-22, next 2027-01-22).
 
-It reads private records and publishes to the public web, so a leak is the main risk. The line starts at 75 for every project, +5 because it handles private or restricted information, +5 because it publishes to the public web.
+Goal: Keep this site correct and current without publishing anything private or unapproved.
 
-| Area | Score | Met | Missing |
-|---|---:|---|---|
-| Documentation | 15/15 | README 5, Quick start 4, Architecture or method described 3, Limits stated 3 | - |
-| Reproducibility | 20/20 | Requirements stated 5, Sample data included 5, Tests pass from the repository files alone 10 | - |
-| Testing | 20/20 | Automated tests exist 6, Automated tests pass 8, Tests run on GitHub 6 | - |
-| Business value | 12/20 | It maintains this whole website and its public records. | More evidence of real use 8 |
-| Security | 15/15 | No secrets, personal paths or private terms 7, License 3, Security policy 2, Read-only workflow permissions by default 3 | - |
-| Maintainability | 10/10 | Changelog 3, Versioned release 3, Contributing notes 2, .gitignore 2 | - |
+Taken from the site's own release checks and roadmap. They set no weights, so every measure counts the same.
 
-Must pass, whatever the total:
+| Measure | Weight | Target | Measured | Points | Result | Evidence |
+|---|---:|---|---|---:|---|---|
+| Tests of the original skills passed | 20 | 27 of 27 | 27 | 20.0 | Met | Run again on 22 December 2026 |
+| Privacy check findings | 20 | 0 | 0 | 20.0 | Met | Security check, 22 December 2026 |
+| Page and link problems | 20 | 0 | 0 | 20.0 | Met | Site check, 22 December 2026 |
+| Records published without approval | 20 | 0 | 0 | 20.0 | Met | The publishing step exports only approved wording |
+| Most-used official skills tested | 20 | 5 | 1 | 4.0 | Below target | 1 official skill has a recorded, partial test |
+
+Gates, which no score can replace:
 
 - Met: The privacy check has no findings. 0 findings on 22 December 2026.
 - Met: Every public record is approved word by word. A changed record is held back until it is approved again.
 
-Room to improve:
+| Gap | Cause | Corrective action | Done when | Status |
+|---|---|---|---|---|
+| 4 of the 5 most-used official skills have no test | Original skills were tested first | Run the other 4 on sample files | 5 of 5 have a dated result | Open |
 
-- Business value: record how long an update takes, and let another person set it up
-- Coverage: test the official skills used most
+Delivery, 92 of 100:
 
-[How projects are scored](https://wxl0304.github.io/projects/#self-check)
+| Area | Score | Missing |
+|---|---:|---|
+| Documentation | 15/15 | - |
+| Reproducibility | 20/20 | - |
+| Testing | 20/20 | - |
+| Business value | 12/20 | More evidence of real use 8 |
+| Security | 15/15 | - |
+| Maintainability | 10/10 | - |
+
+[How projects are evaluated](https://wxl0304.github.io/projects/#self-check)
 <!-- self-check:end -->

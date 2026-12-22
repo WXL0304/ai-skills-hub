@@ -1,22 +1,36 @@
-"""The project self-check: scores, pass lines and the text of each project's section in its repository.
+"""Project evaluation: is each project doing what it was meant to do?
 
-data/scorecards.json holds what was judged and found. Everything that can be calculated is calculated here, so a
-page can never show a total that differs from its parts.
+data/scorecards.json holds each project's goal, targets, measured values, evidence, gates and corrective actions.
+Everything that can be calculated is calculated here, so a page can never show a result that differs from its data.
+Two scores are kept apart: performance (targets against measured values) and delivery (how well the work is documented,
+tested and secured). data/scorecard_history.json keeps every evaluation.
 
-Usage: python scripts/scorecards.py [--check]     write the sections in the READMEs, or only check them
+Usage: python scripts/scorecards.py            write the README sections and docs/scorecards.md
+       python scripts/scorecards.py --check    only check that they are up to date
+       python scripts/scorecards.py --record   add today's evaluation to the history, once for each change
+       python scripts/scorecards.py --due      fail when an evaluation is overdue
+       python scripts/scorecards.py --new ID   print an empty scorecard for a new project
 """
+import datetime as dt
+import re
 import sys
 
-from common import DATA, REPO, load, utf8_stdout
+from common import DATA, REPO, dumps, load, save_if_changed, sha, utf8_stdout
 
 AREAS = {"Documentation": 15, "Reproducibility": 20, "Testing": 20, "Business value": 20, "Security": 15, "Maintainability": 10}
 AREAS_ZH = {"Documentation": "文档完整性", "Reproducibility": "可复现性", "Testing": "测试", "Business value": "业务价值", "Security": "安全", "Maintainability": "可维护性"}
 START, END = "<!-- self-check:start -->", "<!-- self-check:end -->"
 SITE = "https://wxl0304.github.io/"
+HISTORY = DATA / "scorecard_history.json"
+STATUS_ZH = {"On track": "符合预期", "Attention": "需要关注", "Blocked": "已拦截", "Blocked: review again": "已拦截，需重新评审", "Unverified": "缺少依据",
+             "Not evaluated": "尚未评估", "Evaluation overdue": "评估已过期", "Not started": "尚未开始", "Met": "达标", "Below target": "未达标", "Waived": "已免去"}
 
+
+# Delivery: the 100-point project check
 
 def line(data, card):
-    return data["base"] + sum(data["factors"][f]["points"] for f in card["raise"])
+    """A line set by the project's own rules wins; otherwise the shared base plus the risks that apply."""
+    return card.get("line") or data["base"] + sum(data["factors"][f]["points"] for f in card["raise"])
 
 
 def areas(data, card):
@@ -34,45 +48,214 @@ def total(data, card):
     return sum(a[1] for a in areas(data, card))
 
 
-def passed(data, card):
-    """The total reaches the line and every must-pass check is met: a high total cannot hide a failed one."""
-    return total(data, card) >= line(data, card) and all(m["ok"] for m in card["must"])
-
-
 def improvements(data, card):
-    """Lost points first, largest gain first, then what would make the project better without changing the score."""
+    """Lost delivery points first, largest gain first, then what would help without changing the score."""
     lost = sorted((c for a in areas(data, card) for c in a[4]), key=lambda c: -c[2])
     return [(f"{card['missed'][c[0]][0]} (+{c[2]})", f"{card['missed'][c[0]][1]}（+{c[2]}）") for c in lost] + [tuple(i) for i in card["improve"]]
 
 
-def problems(data):
+def open_actions(card):
+    """Corrective actions still open, plus delivery checks still missing."""
+    return sum(a["status"] == "Open" for a in card["actions"]) + len(card["missed"])
+
+
+# Performance: targets against measured values
+
+def share(m):
+    """How much of the target was reached, from 0 to 1. Without a value or evidence nothing is earned."""
+    if m.get("value") is None or not m.get("evidence"):
+        return 0
+    if m["better"] == "down":
+        return 1 if m["value"] <= m["full"] else m["full"] / m["value"]
+    return min(1, m["value"] / m["full"])
+
+
+def metric_status(m):
+    if m.get("waived"):
+        return "Waived"
+    if m.get("value") is None:
+        return "Not evaluated"
+    if not m.get("evidence"):
+        return "Unverified"
+    met = m["value"] >= m["need"] if "need" in m else share(m) == 1   # need: the target, where full marks lie above it
+    return "Met" if met else "Below target"
+
+
+def weights(card):
+    """{metric: weight}, adding up to 100. A waived metric has none; metrics without weights count the same."""
+    active = [m for m in card["metrics"] if not m.get("waived")]
+    whole = sum(m.get("weight", 1) for m in active)
+    return {m["id"]: 100 * m.get("weight", 1) / whole for m in active}
+
+
+def performance(card):
+    w = weights(card)
+    return int(sum(w[m["id"]] * share(m) for m in card["metrics"] if m["id"] in w) + 1e-6)   # never rounded up
+
+
+def evaluate(data, card, today=None):
+    """The one result shown everywhere. Invalid data is refused, never scored."""
+    if "metrics" not in card or not any("value" in m for m in card["metrics"]):
+        return {"status": "Not started", "line": card.get("line")}
+    bad = card_problems(data, card)
+    if bad:
+        raise ValueError("; ".join(bad))
+    today = str(today or dt.date.today())
+    states = [metric_status(m) for m in card["metrics"]]
+    got, made, need = performance(card), total(data, card), line(data, card)
+    if any(g["ok"] is False for g in card["gates"]):
+        status = "Blocked: review again" if card.get("published") else "Blocked"
+    elif card["next"] < today:
+        status = "Evaluation overdue"
+    elif all(s in ("Not evaluated", "Waived") for s in states) or any(g["ok"] is None for g in card["gates"]):
+        status = "Not evaluated"
+    elif "Unverified" in states or any(not g["proof"] for g in card["gates"]):
+        status = "Unverified"
+    else:
+        status = "On track" if min(got, made) >= need else "Attention"
+    return {"status": status, "performance": got, "delivery": made, "line": need, "missing": states.count("Not evaluated"), "measured": len(states) - states.count("Not evaluated") - states.count("Waived")}
+
+
+def may_publish(data, card, today=None):
+    """Only a project that is on track may go online. Projects online before the rule stay, with their gaps shown."""
+    return bool(card.get("published") and card["published"] < data["rule_date"]) or evaluate(data, card, today)["status"] == "On track"
+
+
+# Checks
+
+def metric_problems(who, metrics):
+    out, ids = [], [m["id"] for m in metrics]
+    given = [m["weight"] for m in metrics if "weight" in m]
+    if not metrics:
+        return [f"{who}: no metrics"]
+    if len(set(ids)) != len(ids):
+        out.append(f"{who}: a metric is used twice")
+    if given and (len(given) != len(metrics) or sum(given) != 100 or min(given) <= 0):
+        out.append(f"{who}: weights do not add up to 100")
+    for m in metrics:
+        if not all(m.get(k) for k in ("text", "text_zh", "target", "target_zh")):
+            out.append(f"{who}: {m['id']} needs a text and a target in both languages")
+        v = m.get("value")
+        if v is not None and (v < 0 or m["better"] not in ("up", "down") or m.get("full") is None or (m["better"] == "up" and m["full"] <= 0) or v > m.get("max", v)):
+            out.append(f"{who}: {m['id']} has an impossible value")
+    return out
+
+
+def card_problems(data, card):
+    who, keys = card.get("id", card["name"]), {c[0] for c in data["checklists"][card["kind"]]}
+    out = metric_problems(who, card["metrics"])
+    if set(card["missed"]) - keys:
+        out.append(f"{who}: unknown check")
+    if not 0 <= card["business"]["points"] <= AREAS["Business value"]:
+        out.append(f"{who}: business value is out of range")
+    if not all(card.get(k) for k in ("goal", "rule", "gates", "evaluated", "next")):
+        out.append(f"{who}: needs a goal, the origin of its rules, gates and evaluation dates")
+    fixed = {a["metric"] for a in card["actions"]}
+    out += [f"{who}: {m['id']} missed its target and needs a corrective action" for m in card["metrics"] if metric_status(m) in ("Below target", "Not evaluated", "Unverified") and m["id"] not in fixed]
+    return out
+
+
+def rules(data):
+    """A fingerprint of everything that decides a score, but not the measured values."""
+    pick = lambda c: [c.get("id", c["name"]), c.get("line"), c.get("raise"), [[m.get(k) for k in ("id", "text", "target", "better", "full", "need", "max", "weight")] for m in c["metrics"]], [g["text"] for g in c.get("gates", [])]]
+    return sha([data["base"], data["factors"], data["checklists"], AREAS, [pick(c) for c in data["projects"] + data["planned"]]])[:12]
+
+
+def snapshot(data, card, today=None):
+    r = evaluate(data, card, today)
+    return {"id": card["id"], "date": card["evaluated"], "version": data["versions"][-1]["version"], **{k: r[k] for k in ("performance", "delivery", "line", "status")},
+            "values": {m["id"]: m.get("value") for m in card["metrics"]}}
+
+
+def record(data, history):
+    """Add an evaluation only when it differs from the project's last one. Older entries are never changed."""
+    added = []
+    for card in data["projects"]:
+        entry = snapshot(data, card, card["evaluated"])
+        if entry != next((h for h in reversed(history) if h["id"] == card["id"]), None):
+            added.append(entry)
+    return history + added
+
+
+def problems(data, history=None, projects=None, planned=None):
+    """projects and planned: the ids and names that need a scorecard before they may exist."""
     out = []
     for kind, checks in data["checklists"].items():
         for area, top in AREAS.items():
             if area != "Business value" and sum(c[2] for c in checks if c[1] == area) != top:
                 out.append(f"{kind}: {area} does not add up to {top}")
     for card in data["projects"]:
-        keys = {c[0] for c in data["checklists"][card["kind"]]}
-        if set(card["missed"]) - keys:
-            out.append(f"{card['id']}: unknown check")
-        if not 0 <= card["business"]["points"] <= AREAS["Business value"] or not card["must"] or not card["improve"]:
-            out.append(f"{card['id']}: incomplete")
+        bad = card_problems(data, card)
+        out += bad
+        if not bad and not may_publish(data, card, card["evaluated"]):
+            out.append(f"{card['id']}: is below its line and may not be published yet")
+    for card in data["planned"]:
+        out += metric_problems(card["name"], card["metrics"])
+        if any("value" in m for m in card["metrics"]):
+            out.append(f"{card['name']}: has not started, so it cannot have results")
+    out += [f"{i}: has no scorecard" for i in sorted(set(projects or []) - {c["id"] for c in data["projects"]})]
+    out += [f"{n}: is planned but has no evaluation baseline" for n in sorted(set(planned or []) - {c["name"] for c in data["planned"]})]
+    if data["versions"][-1]["rules"] != rules(data):
+        out.append("the scoring rules changed: add a new entry to versions, with the reason, and have it approved")
+    if history is not None and record(data, history) != history:
+        out.append("the latest evaluation is not in the history: run scorecards.py --record")
     return out
 
 
-def markdown(data, card):
-    got, need, ok = total(data, card), line(data, card), passed(data, card)
-    raised = "".join(f", +{data['factors'][f]['points']} because {data['factors'][f]['text']}" for f in card["raise"])
-    out = [START, "## Self-check", "", f"**{got} of 100. Pass line: {need}. {'Passed' if ok else 'Below the line'}** (checked {data['updated']}).", "",
-           f"{card['why']} The line starts at {data['base']} for every project{raised}.", "",
-           "| Area | Score | Met | Missing |", "|---|---:|---|---|"]
-    for area, points, top, good, bad in areas(data, card):
-        met = card["business"]["text"] if area == "Business value" else ", ".join(f"{c[3]} {c[2]}" for c in good)
+def marker(card, r):
+    return f'{card["id"]}/{r["performance"]}/{r["delivery"]}/{r["line"]}/{r["status"]}'
+
+
+def page_problems(folder, data):
+    """Every project page and the overview show exactly what the data says."""
+    out = []
+    for lang in ("", "zh/"):
+        for card in data["projects"]:
+            want = marker(card, evaluate(data, card))
+            for page in (f"{lang}projects/index.html", f"{lang}projects/{card['id'].removeprefix('wf-')}/index.html"):
+                f = folder / page
+                shown = re.findall(rf'data-result="({re.escape(card["id"])}/[^"]*)"', f.read_text(encoding="utf-8")) if f.is_file() else []
+                if not shown or set(shown) != {want}:
+                    out.append(f"{page}: shows {shown or 'no result'} but the data says {want}")
+    return out
+
+
+# Markdown for the READMEs and docs/scorecards.md
+
+def markdown(data, card, heading="##"):
+    r, w = evaluate(data, card), weights(card)
+    cell = lambda t: str(t).replace("|", "/")
+    out = [f"{heading} Project evaluation", "", f"**{r['status']}. Performance {r['performance']}, delivery {r['delivery']}, pass line {r['line']}** (each out of 100, evaluated {card['evaluated']}, next {card['next']}).", "",
+           f"Goal: {card['goal']}", "", card["rule"], "", "| Measure | Weight | Target | Measured | Points | Result | Evidence |", "|---|---:|---|---|---:|---|---|"]
+    for m in card["metrics"]:
+        x = w.get(m["id"])
+        out.append(f"| {cell(m['text'])} | {f'{x:.0f}' if x else '-'} | {cell(m['target'])} | {cell(m['actual'] or '-')} | {f'{x * share(m):.1f}' if x else '-'} | {metric_status(m)} | {cell(m['evidence'])} |")
+    out += ["", "Gates, which no score can replace:", ""] + [f"- {'Not evaluated' if g['ok'] is None else 'Met' if g['ok'] else 'Not met'}: {g['text']}. {g['proof']}." for g in card["gates"]]
+    out += ["", "| Gap | Cause | Corrective action | Done when | Status |", "|---|---|---|---|---|"] + ["| " + " | ".join(cell(a[k]) for k in ("issue", "cause", "action", "done_when", "status")) + " |" for a in card["actions"]]
+    out += ["", f"Delivery, {r['delivery']} of 100:", "", "| Area | Score | Missing |", "|---|---:|---|"]
+    for area, points, top, _, bad in areas(data, card):
         miss = f"More evidence of real use {top - points}" if area == "Business value" else ", ".join(f"{c[3]} {c[2]}" for c in bad)
-        out.append(f"| {area} | {points}/{top} | {met or '-'} | {miss or '-'} |")
-    out += ["", "Must pass, whatever the total:", ""] + [f"- {'Met' if m['ok'] else 'Not met'}: {m['text']}. {m['proof']}." for m in card["must"]]
-    out += ["", "Room to improve:", ""] + [f"- {en}" for en, _ in improvements(data, card)]
-    return "\n".join(out + ["", f"[How projects are scored]({SITE}projects/#self-check)", END])
+        out.append(f"| {area} | {points}/{top} | {miss or '-'} |")
+    return "\n".join(out)
+
+
+def section(data, card):
+    return "\n".join([START, markdown(data, card), "", f"[How projects are evaluated]({SITE}projects/#self-check)", END])
+
+
+def register(data):
+    """docs/scorecards.md: every scorecard and every open corrective action in one file."""
+    out = ["# Project scorecards", "", "Written by `scripts/scorecards.py` from `data/scorecards.json`. See the [evaluation process](project-evaluation.md).", "",
+           "| Project | Status | Performance | Delivery | Pass line | Open actions | Next evaluation |", "|---|---|---:|---:|---:|---:|---|"]
+    for c in data["projects"]:
+        r = evaluate(data, c)
+        out.append(f"| {c['name']} | {r['status']} | {r['performance']} | {r['delivery']} | {r['line']} | {open_actions(c)} | {c['next']} |")
+    out += [f"| {c['name']} | Not started | - | - | {c['line']} | - | - |" for c in data["planned"]]
+    for c in data["projects"]:
+        out += ["", f"## {c['name']}", "", markdown(data, c, "###")]
+    for c in data["planned"]:
+        out += ["", f"## {c['name']}", "", f"Not started, so there is no score. Pass line {c['line']}. Goal: {c['goal']}", "", "| Measure | Target |", "|---|---|"] + [f"| {m['text']} | {m['target']} |" for m in c["metrics"]]
+    return "\n".join(out) + "\n"
 
 
 def place(text, block, before=("## Limits", "## License")):
@@ -83,22 +266,46 @@ def place(text, block, before=("## Limits", "## License")):
     return text[:at].rstrip("\n") + f"\n\n{block}\n" + text[at:]
 
 
+def blank(ident):
+    """An unfinished scorecard. It fails the checks until every field is filled in."""
+    return {"id": ident, "name": "", "name_zh": "", "kind": "repo", "raise": [], "missed": {}, "business": {"points": 0, "text": "", "text_zh": ""}, "improve": [], "why": "", "why_zh": "",
+            "goal": "", "goal_zh": "", "rule": "", "rule_zh": "", "metrics": [], "gates": [], "actions": [], "published": None, "evaluated": "", "next": ""}
+
+
 def main(argv=None):
     utf8_stdout()
-    data, check, stale = load(DATA / "scorecards.json"), "--check" in (sys.argv[1:] if argv is None else argv), 0
+    args = sys.argv[1:] if argv is None else argv
+    if "--new" in args:
+        print(dumps(blank(args[args.index("--new") + 1])))
+        return 0
+    data, check, stale = load(DATA / "scorecards.json"), "--check" in args, 0
+    if "--record" in args:
+        old = load(HISTORY, [])
+        new = record(data, old)
+        save_if_changed(HISTORY, new)
+        print(f"{len(new) - len(old)} evaluation(s) added to the history.")
+        return 0
+    if "--due" in args:
+        late = [c["name"] for c in data["projects"] if evaluate(data, c)["status"] == "Evaluation overdue"]
+        print("Overdue: " + ", ".join(late) if late else "No evaluation is overdue.")
+        return int(bool(late))
+    files = [(REPO / "docs" / "scorecards.md", lambda old: register(data))]
     for card in data["projects"]:
-        print(f"{card['name']}: {total(data, card)}/100, line {line(data, card)}, {'passed' if passed(data, card) else 'below'}")
+        r = evaluate(data, card)
+        print(f"{card['name']}: {r['status']}; performance {r['performance']}, delivery {r['delivery']}, line {r['line']}")
         repo = card.get("repo")
         folder = next((f for f in (REPO.parent / "showcase" / str(repo), REPO.parent / str(repo)) if f.is_dir()), None)
-        if not repo or folder is None:
-            continue
-        raw = (folder / "README.md").read_bytes().decode("utf-8")
-        new = place(raw.replace("\r\n", "\n"), markdown(data, card))
-        if new != raw.replace("\r\n", "\n"):
+        if repo and folder:
+            files.append((folder / "README.md", lambda old, card=card: place(old, section(data, card))))
+    for path, make in files:
+        raw = path.read_bytes().decode("utf-8") if path.exists() else ""
+        old = raw.replace("\r\n", "\n")
+        new = make(old)
+        if new != old:
             stale += 1
             if not check:
-                (folder / "README.md").write_bytes((new.replace("\n", "\r\n") if "\r\n" in raw else new).encode("utf-8"))
-    print(f"{stale} README(s) {'out of date' if check else 'updated'}.")
+                path.write_bytes((new.replace("\n", "\r\n") if "\r\n" in raw else new).encode("utf-8"))
+    print(f"{stale} file(s) {'out of date' if check else 'updated'}.")
     return int(check and stale > 0)
 
 

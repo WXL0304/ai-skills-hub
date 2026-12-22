@@ -51,35 +51,45 @@ Python, Blender, Stable Diffusion XL
 Partially Tested. 2026-12-16: the model script was run again and rendered 24 views. Expressions and movements come from the renders of 2026-12-03.
 
 <!-- self-check:start -->
-## Self-check
+## Project evaluation
 
-**73 of 100. Pass line: 75. Below the line** (checked 2026-12-22).
+**Attention. Performance 33, delivery 73, pass line 75** (each out of 100, evaluated 2026-12-22, next 2027-01-22).
 
-A mistake is visible in the picture and can be corrected before the character is used. The line starts at 75 for every project.
+Goal: Build one 3D character that looks the same from every side and can be used in every video.
 
-| Area | Score | Met | Missing |
-|---|---:|---|---|
-| Documentation | 15/15 | Every production step explained 5, Guide to making your own 4, Mistakes and fixes recorded 3, Limits stated 3 | - |
-| Reproducibility | 15/20 | Tools listed 5, A new render from the saved files completed 10 | Script or sample files public 5 |
-| Testing | 14/20 | A dated, measured test render 6, Every planned view or frame rendered 8 | An automatic check after every render 6 |
-| Business value | 10/20 | The owl is the host of the 3D explainer videos. | More evidence of real use 10 |
-| Security | 15/15 | No secrets, personal paths or private terms on the page 7, Rights stated 3, Made on a local computer 5 | - |
-| Maintainability | 4/10 | Built once and used again 2, Next steps listed 2 | Changelog 3, Versioned release 3 |
+Taken from the project's test records. They set no weights, so every measure counts the same.
 
-Must pass, whatever the total:
+| Measure | Weight | Target | Measured | Points | Result | Evidence |
+|---|---:|---|---|---:|---|---|
+| Views rendered around the character | 17 | 24 | 24 | 16.7 | Met | Rendered again on 16 December 2026 |
+| Speaking test completed | 17 | 1 | 1 | 16.7 | Met | First test on 3 December 2026 |
+| Known faults visible from the side | 17 | 0 | 2 | 0.0 | Below target | The bow tie floats in front of the fur, and the faces look flat |
+| Matches the approved concept picture | 17 | Every listed feature present | - | 0.0 | Not evaluated | No feature list was written or checked |
+| Model structure is sound | 17 | No broken or overlapping surfaces | - | 0.0 | Not evaluated | The structure has not been inspected |
+| Every expression renders without a fault | 17 | 16 of 16 | - | 0.0 | Not evaluated | Expressions exist, but no check of all 16 was recorded |
 
-- Met: The model renders from every side. 24 of 24 views on 16 December 2026.
+Gates, which no score can replace:
+
+- Met: The model renders from every side. 24 of 24 views.
 - Met: The character can speak. First speaking test on 3 December 2026.
 
-Room to improve:
+| Gap | Cause | Corrective action | Done when | Status |
+|---|---|---|---|---|
+| Two faults are visible from the side | The bow tie is not attached to the body, and the faces were drawn for a front view | Attach the bow tie and draw side views | The 24 views show no fault | Open |
+| Likeness was not checked | The approved features were not written down | List the features and compare them with the renders | Every feature is marked as present or fixed | Open |
+| Model structure was not inspected | The work was judged by pictures only | Run Blender's mesh checks | The report shows no broken or overlapping surface | Open |
+| No record for all 16 expressions | There is no automatic render check | Add a script that renders every expression | 16 of 16 pictures are checked | Open |
 
-- Add a script that renders every expression and compares it with the approved picture (+6)
-- Publish a simple version of the model script (+5)
-- Start a changelog (+3)
-- Number each version of the character (+3)
-- Business value: use the character in a second kind of product, such as a cover or stickers
-- Model: attach the bow tie to the body
-- Faces: draw side views
+Delivery, 73 of 100:
 
-[How projects are scored](https://wxl0304.github.io/projects/#self-check)
+| Area | Score | Missing |
+|---|---:|---|
+| Documentation | 15/15 | - |
+| Reproducibility | 15/20 | Script or sample files public 5 |
+| Testing | 14/20 | An automatic check after every render 6 |
+| Business value | 10/20 | More evidence of real use 10 |
+| Security | 15/15 | - |
+| Maintainability | 4/10 | Changelog 3, Versioned release 3 |
+
+[How projects are evaluated](https://wxl0304.github.io/projects/#self-check)
 <!-- self-check:end -->

@@ -55,31 +55,40 @@ Partially Tested. Project records, December 2026: complete book packages were pr
 Repository: <https://github.com/WXL0304/ai-publishing-pipeline>
 
 <!-- self-check:start -->
-## Self-check
+## Project evaluation
 
-**92 of 100. Pass line: 85. Passed** (checked 2026-12-22).
+**On track. Performance 90, delivery 92, pass line 90** (each out of 100, evaluated 2026-12-22, next 2027-01-22).
 
-A printed book reaches paying customers and cannot be corrected after it ships. The line starts at 75 for every project, +5 because customers pay for the result, +5 because a mistake is hard to take back.
+Goal: Produce a print-ready picture-puzzle book whose art, checklists and answers all match.
 
-| Area | Score | Met | Missing |
-|---|---:|---|---|
-| Documentation | 15/15 | README 5, Quick start 4, Architecture or method described 3, Limits stated 3 | - |
-| Reproducibility | 20/20 | Requirements stated 5, Sample data included 5, Tests pass from the repository files alone 10 | - |
-| Testing | 20/20 | Automated tests exist 6, Automated tests pass 8, Tests run on GitHub 6 | - |
-| Business value | 12/20 | Little Bear's Sweet Surprise is on sale on Amazon. | More evidence of real use 8 |
-| Security | 15/15 | No secrets, personal paths or private terms 7, License 3, Security policy 2, Read-only workflow permissions by default 3 | - |
-| Maintainability | 10/10 | Changelog 3, Versioned release 3, Contributing notes 2, .gitignore 2 | - |
+The book's own production rules: 8 weighted criteria for each illustration, a line of 90, and faults that stop a book whatever its score.
 
-Must pass, whatever the total:
+| Measure | Weight | Target | Measured | Points | Result | Evidence |
+|---|---:|---|---|---:|---|---|
+| Lowest score among the 24 illustrations. Criteria: style 20, characters 15, composition 15, puzzle accuracy 15, lines and coloring 10, story 10, hand-drawn feel 10, print 5 | 100 | At least 90 on every page | 90 (pages range from 90 to 94) | 90.0 | Met | Page-by-page quality report, 6 December 2026. The AI that made the art also scored it, so this is not an independent review. |
 
-- Met: The interior has no print-rule failures. The 64-page interior of Little Bear's Sweet Surprise passed.
-- Met: Puzzle counts match the answers. 8 of 8 puzzles in the public sample book.
+Gates, which no score can replace:
 
-Room to improve:
+- Met: Every object to find is in the picture, once, and can be recognized. 144 of 144 objects located in the final art.
+- Met: Answers match the art. Icons and answer circles are cut from the same final picture.
+- Met: The interior follows the print rules. The 64-page interior of Little Bear's Sweet Surprise passed.
+- Met: A person approved the final version. On sale on Amazon on 16 December 2026.
 
-- Business value: record how long one book takes with and without this workflow
-- Quality: replace the 12 images printed under 300 DPI
-- Scope: support a second book format
+| Gap | Cause | Corrective action | Done when | Status |
+|---|---|---|---|---|
+| Some pages only just reach the line | Busy backgrounds and small objects | Redraw the pages that scored 90 when the book is next revised | Every redrawn page scores above 90 in a review by someone who did not make it | Open |
+| 12 images print below 300 DPI | The image tool's largest picture is smaller than the print size | Replace or redraw the 12 images | The print check flags no image | Open |
 
-[How projects are scored](https://wxl0304.github.io/projects/#self-check)
+Delivery, 92 of 100:
+
+| Area | Score | Missing |
+|---|---:|---|
+| Documentation | 15/15 | - |
+| Reproducibility | 20/20 | - |
+| Testing | 20/20 | - |
+| Business value | 12/20 | More evidence of real use 8 |
+| Security | 15/15 | - |
+| Maintainability | 10/10 | - |
+
+[How projects are evaluated](https://wxl0304.github.io/projects/#self-check)
 <!-- self-check:end -->

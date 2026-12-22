@@ -7,6 +7,10 @@ Nothing becomes public without a named approval. Commands run from the repositor
 1. `python scripts/hub.py traffic` saves traffic before GitHub drops it.
 2. `python scripts/hub.py scan` lists new or changed skills.
 
+## Every month
+
+The Quality workflow fails when a project evaluation is overdue. Measure again, update `data/scorecards.json`, then follow the [evaluation process](project-evaluation.md).
+
 ## When something changes
 
 | Change | Edit | Then |
@@ -14,6 +18,8 @@ Nothing becomes public without a named approval. Commands run from the repositor
 | A skill or project | `private/curation.json` | `preview`, `approve`, `publish` |
 | Roadmap, capabilities, milestones | `private/site.json` | The same; approve `site-content` |
 | A test was run | `python scripts/hub.py test` | `publish` |
+| A project's results | `data/scorecards.json` | `scorecards.py --record`, `scorecards.py`, then `publish` |
+| A new project | Copy the [project charter](templates/project-charter.md) | Add its scorecard first; the checks fail without one |
 | A new project picture | Run the program, save 1200 × 750 WebP in `dashboard/assets/media`, name it in `media` with a description | Look at it for private details, then the same |
 | Colours, fonts, layout | `dashboard/assets` | Browser checks below |
 | A release on GitHub | Nothing | `publish` reads the releases itself |

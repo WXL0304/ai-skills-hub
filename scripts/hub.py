@@ -144,7 +144,7 @@ def cases():
                 out += [f"{label}: <{p[key]}>", ""]
         card = next((c for c in cards["projects"] if c["id"] == w["id"]), None)
         if card:
-            out += [scorecards.markdown(cards, card), ""]
+            out += [scorecards.section(cards, card), ""]
         wanted[w["id"].removeprefix("wf-") + ".md"] = "\n".join(out)
     for name, text in wanted.items():
         (folder / name).write_text(text, encoding="utf-8", newline="\n")
@@ -182,6 +182,10 @@ def publish(confirm, message=None):
         print("No changes to publish.")
         return
     print(diff)
+    rules = load(DATA / "scorecards.json")["versions"][-1]
+    if confirm and not rules["approved"]:
+        git("reset", "-q", check=False)
+        sys.exit(f"Scoring rules {rules['version']} are not approved yet. Nothing was published.")
     if not confirm:
         git("reset", "-q", check=False)
         print("Dry run. Review the changes, then run again with --confirm to commit and push.")
