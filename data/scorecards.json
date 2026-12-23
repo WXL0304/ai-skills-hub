@@ -2140,6 +2140,195 @@
           "text_zh": "已发布 2.0.0 和 3.0.0 正式版本并附更新日志。贡献说明列出要运行的检查，私有文件和生成的文件不进入仓库。"
         }
       }
+    },
+    {
+      "id": "wf-linkedin-weekly",
+      "name": "LinkedIn weekly: Carbon Intelligence",
+      "name_zh": "LinkedIn周报",
+      "kind": "app",
+      "raise": [
+        "facts",
+        "public"
+      ],
+      "missed": {
+        "ignore": {
+          "why": "No .gitignore is recorded for this workflow",
+          "why_zh": "该流程没有记录 .gitignore",
+          "fix": "Add a .gitignore when the manual is published",
+          "fix_zh": "公开手册时增加 .gitignore",
+          "done": "Generated and private files stay out of the repository",
+          "done_zh": "生成文件和私有文件不进入仓库"
+        }
+      },
+      "business": {
+        "points": 14,
+        "lost": [
+          {
+            "points": 2,
+            "why": "Engagement baseline is recorded, but the trend over time is not yet measured",
+            "why_zh": "已记录互动基线，但尚未测量随时间的变化趋势",
+            "fix": "Record likes, comments and views one week after each issue for 4 weeks",
+            "fix_zh": "连续 4 周在每期发布一周后记录点赞、评论和播放量",
+            "done": "4 dated weekly engagement records show the trend",
+            "done_zh": "有 4 期带日期的周互动记录并呈现趋势"
+          },
+          {
+            "points": 4,
+            "why": "No reader feedback has been collected",
+            "why_zh": "没有收集读者反馈",
+            "fix": "Ask 3 readers which figure was useful and which source was unclear",
+            "fix_zh": "请 3 位读者指出哪个数字有用、哪个来源不清楚",
+            "done": "The answers and changes made are recorded",
+            "done_zh": "记录回答和相应修改"
+          }
+        ]
+      },
+      "improve": [
+        [
+          "Engagement trend: record likes, comments and views weekly",
+          "互动趋势：每周记录点赞、评论和播放量"
+        ]
+      ],
+      "goal": "Publish one sourced English insight on carbon markets and finance every week.",
+      "goal_zh": "每周发布一篇有来源的英文碳市场与碳金融洞察。",
+      "rule": "The column's own rules: topics scored out of 100 from primary sources, every figure checked against the original text, human approval before publishing.",
+      "rule_zh": "沿用栏目自身规则：从一手来源按 100 分制评分选题，每个数字与原文核对，发布前人工批准。",
+      "metrics": [
+        {
+          "id": "cadence",
+          "text": "Issues published in the weekly cycle",
+          "text_zh": "按周周期发布的期数",
+          "target": "4 of 4",
+          "target_zh": "4 / 4",
+          "actual": "4",
+          "actual_zh": "4",
+          "better": "up",
+          "full": 4,
+          "value": 4,
+          "evidence": "No.002 to No.005 published on 1, 8, 15 and 22 December 2026",
+          "evidence_zh": "No.002 至 No.005 于 2026 年 12 月 1、8、15、22 日发布"
+        },
+        {
+          "id": "checked",
+          "text": "Issues with every figure checked against the source before publishing",
+          "text_zh": "发布前每个数字都与原文核对的期数",
+          "target": "4 of 4",
+          "target_zh": "4 / 4",
+          "actual": "4",
+          "actual_zh": "4",
+          "better": "up",
+          "full": 4,
+          "value": 4,
+          "evidence": "Project record: each of No.002 to No.005 was checked figure by figure before publishing",
+          "evidence_zh": "项目记录：No.002 至 No.005 每期发布前都逐项核对数字"
+        },
+        {
+          "id": "audience",
+          "text": "Issues with recorded audience engagement",
+          "text_zh": "记录了受众互动的期数",
+          "target": "4 of 4",
+          "target_zh": "4 / 4",
+          "actual": "4",
+          "actual_zh": "4",
+          "better": "up",
+          "full": 4,
+          "value": 4,
+          "evidence": "Engagement recorded 22 December 2026 for No.002 to No.005: likes 3, 2, 5, 0; comments and reposts 0; views tracked from No.006",
+          "evidence_zh": "2026 年 12 月 22 日记录 No.002 至 No.005 互动：点赞 3、2、5、0；评论与转发 0；播放量自 No.006 起记录"
+        },
+        {
+          "id": "links",
+          "text": "Published issues with a direct link listed",
+          "text_zh": "列出直达链接的已发布期数",
+          "target": "4 of 4",
+          "target_zh": "4 / 4",
+          "actual": "4",
+          "actual_zh": "4",
+          "better": "up",
+          "full": 4,
+          "value": 4,
+          "evidence": "Direct LinkedIn links for No.002 to No.005 recorded 22 December 2026",
+          "evidence_zh": "2026 年 12 月 22 日记录 No.002 至 No.005 的 LinkedIn 直达链接"
+        }
+      ],
+      "gates": [
+        {
+          "ok": true,
+          "text": "Nothing is published without human approval of the seen version",
+          "text_zh": "未经人工批准所见版本，不发布任何内容",
+          "proof": "Weekly workflow: approve, then publish",
+          "proof_zh": "周流程：批准后才发布"
+        },
+        {
+          "ok": true,
+          "text": "No investment advice, client names or company-internal information",
+          "text_zh": "不给投资建议、不点名客户、不含公司内部信息",
+          "proof": "Design standard red lines on the project page",
+          "proof_zh": "项目页设计标准中的底线"
+        },
+        {
+          "ok": true,
+          "text": "Every figure traces to a specific sentence or table in the source",
+          "text_zh": "每个数字都能对到原文的具体句子或表格",
+          "proof": "Design standard data rule on the project page",
+          "proof_zh": "项目页设计标准的数据规则"
+        }
+      ],
+      "actions": [
+        {
+          "metric": "audience",
+          "issue": "Audience engagement was not measured",
+          "issue_zh": "没有测量受众互动",
+          "cause": "Engagement data was not recorded for No.002 to No.005",
+          "cause_zh": "No.002 至 No.005 未记录互动数据",
+          "action": "Record views and engagement for the next 4 issues",
+          "action_zh": "记录接下来 4 期的阅读和互动",
+          "done_when": "4 dated engagement records exist",
+          "done_when_zh": "有 4 期带日期的互动记录",
+          "status": "Done"
+        },
+        {
+          "metric": "links",
+          "issue": "No direct links to published issues",
+          "issue_zh": "没有已发布期数的直达链接",
+          "cause": "Post links were not collected on the project page",
+          "cause_zh": "项目页未收集帖子链接",
+          "action": "Add the link for each published issue",
+          "action_zh": "补上每期已发布帖子的链接",
+          "done_when": "4 of 4 issues link directly to the post",
+          "done_when_zh": "4 期全部直达帖子",
+          "status": "Done"
+        }
+      ],
+      "published": "2026-12-01",
+      "evaluated": "2026-12-22",
+      "next": "2027-01-22",
+      "reasons": {
+        "Documentation": {
+          "text": "The project page explains the workflow, maintenance, cover templates, design standard and limits; a redacted operating manual is public.",
+          "text_zh": "项目页说明流程、主页维护、配图模板、设计标准和局限；脱敏运营手册已公开。"
+        },
+        "Reproducibility": {
+          "text": "The redacted manual and a sample issue archive are public, and the figure-check tests pass from the repository files alone.",
+          "text_zh": "脱敏手册和一期样本归档已公开，数字核验测试只用仓库文件即可通过。"
+        },
+        "Testing": {
+          "text": "Automated figure-check tests exist, pass, and run in CI on GitHub; the first CI run succeeded on 22 December 2026.",
+          "text_zh": "自动数字核验测试已建立并通过，在 GitHub CI 中运行；2026 年 12 月 22 日首次 CI 运行成功。"
+        },
+        "Business value": {
+          "text": "Four issues are published, direct links and an engagement baseline are recorded, and likes, comments and views are the agreed measures. The trend and reader feedback are not yet measured.",
+          "text_zh": "四期已发布，直达链接和互动基线已记录，点赞、评论、播放量为约定指标。趋势和读者反馈尚未测量。"
+        },
+        "Security": {
+          "text": "No secrets or internal information in public files; source terms and a complete workflow permissions record are public.",
+          "text_zh": "公开文件无密钥和内部信息；来源条款和完整工作流权限记录已公开。"
+        },
+        "Maintainability": {
+          "text": "Changelog, version 0.2.0 and contributing notes are public; no .gitignore is recorded for this workflow.",
+          "text_zh": "更新日志、0.2.0 版和贡献说明已公开；该流程未记录 .gitignore。"
+        }
+      }
     }
   ],
   "rule_date": "2026-12-22",
@@ -2245,6 +2434,14 @@
       "change_zh": "第一版",
       "approved": "2026-12-22",
       "rules": "70961303c816"
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-22",
+      "change": "First evaluation of LinkedIn weekly: Carbon Intelligence",
+      "change_zh": "LinkedIn周报首次评估",
+      "approved": "2026-12-22",
+      "rules": "a71c258a4f02"
     }
   ],
   "business_rule": {
@@ -2253,14 +2450,6 @@
     "feedback": 4
   },
   "waiting": [
-    {
-      "id": "wf-linkedin-weekly",
-      "name": "LinkedIn weekly: Carbon Intelligence",
-      "name_zh": "LinkedIn周报",
-      "by": "2027-01-05",
-      "reason": "This page was added on 22 December 2026, the day the evaluation started. Its targets have not been agreed and its results have not been checked, so no score is shown.",
-      "reason_zh": "本页于 2026 年 12 月 22 日加入，与项目评估同日启用。目标值尚未商定，结果也未核对，因此暂不显示得分。"
-    },
     {
       "id": "wf-linkedin-benchmark",
       "name": "LinkedIn Benchmark: What High-Engagement Carbon Posts Do Differently",

@@ -11,7 +11,7 @@ Written by `scripts/scorecards.py` from `data/scorecards.json`. See the [evaluat
 | 3D character creation | Attention | 33 | 75 | 75 | 10 | 2027-01-22 |
 | Carbon Intelligence | On track | 99 | 85 | 85 | 4 | 2027-01-22 |
 | Skills hub maintenance | On track | 92 | 92 | 85 | 3 | 2027-01-22 |
-| LinkedIn weekly: Carbon Intelligence | Not evaluated | - | - | - | - | 2027-01-05 |
+| LinkedIn weekly: Carbon Intelligence | On track | 100 | 92 | 85 | 3 | 2027-01-22 |
 | LinkedIn Benchmark: What High-Engagement Carbon Posts Do Differently | Not evaluated | - | - | - | - | 2027-01-05 |
 | AI project manager | Not started | - | - | 80 | - | - |
 | Book production skill | Not started | - | - | 90 | - | - |
@@ -362,7 +362,50 @@ Where points were lost, and how to win them back:
 
 ## LinkedIn weekly: Carbon Intelligence
 
-Not evaluated yet. This page was added on 22 December 2026, the day the evaluation started. Its targets have not been agreed and its results have not been checked, so no score is shown. First evaluation by 2027-01-05.
+### Project evaluation
+
+**On track. Performance 100, delivery 92, pass line 85** (each out of 100, evaluated 2026-12-22, next 2027-01-22).
+
+Goal: Publish one sourced English insight on carbon markets and finance every week.
+
+The column's own rules: topics scored out of 100 from primary sources, every figure checked against the original text, human approval before publishing.
+
+| Measure | Weight | Target | Measured | Points | Result | Evidence |
+|---|---:|---|---|---:|---|---|
+| Issues published in the weekly cycle | 25 | 4 of 4 | 4 | 25.0 | Met | No.002 to No.005 published on 1, 8, 15 and 22 December 2026 |
+| Issues with every figure checked against the source before publishing | 25 | 4 of 4 | 4 | 25.0 | Met | Project record: each of No.002 to No.005 was checked figure by figure before publishing |
+| Issues with recorded audience engagement | 25 | 4 of 4 | 4 | 25.0 | Met | Engagement recorded 22 December 2026 for No.002 to No.005: likes 3, 2, 5, 0; comments and reposts 0; views tracked from No.006 |
+| Published issues with a direct link listed | 25 | 4 of 4 | 4 | 25.0 | Met | Direct LinkedIn links for No.002 to No.005 recorded 22 December 2026 |
+
+Gates, which no score can replace:
+
+- Met: Nothing is published without human approval of the seen version. Weekly workflow: approve, then publish.
+- Met: No investment advice, client names or company-internal information. Design standard red lines on the project page.
+- Met: Every figure traces to a specific sentence or table in the source. Design standard data rule on the project page.
+
+| Gap | Cause | Corrective action | Done when | Status |
+|---|---|---|---|---|
+| Audience engagement was not measured | Engagement data was not recorded for No.002 to No.005 | Record views and engagement for the next 4 issues | 4 dated engagement records exist | Done |
+| No direct links to published issues | Post links were not collected on the project page | Add the link for each published issue | 4 of 4 issues link directly to the post | Done |
+
+Delivery, 92 of 100:
+
+| Area | Score | Reason |
+|---|---:|---|
+| Documentation | 15/15 | The project page explains the workflow, maintenance, cover templates, design standard and limits; a redacted operating manual is public. |
+| Reproducibility | 20/20 | The redacted manual and a sample issue archive are public, and the figure-check tests pass from the repository files alone. |
+| Testing | 20/20 | Automated figure-check tests exist, pass, and run in CI on GitHub; the first CI run succeeded on 22 December 2026. |
+| Business value | 14/20 | Four issues are published, direct links and an engagement baseline are recorded, and likes, comments and views are the agreed measures. The trend and reader feedback are not yet measured. |
+| Security | 15/15 | No secrets or internal information in public files; source terms and a complete workflow permissions record are public. |
+| Maintainability | 8/10 | Changelog, version 0.2.0 and contributing notes are public; no .gitignore is recorded for this workflow. |
+
+Where points were lost, and how to win them back:
+
+| Area | Points | Why | Improvement | Done when |
+|---|---:|---|---|---|
+| Business value | -4 | No reader feedback has been collected | Ask 3 readers which figure was useful and which source was unclear | The answers and changes made are recorded |
+| Business value | -2 | Engagement baseline is recorded, but the trend over time is not yet measured | Record likes, comments and views one week after each issue for 4 weeks | 4 dated weekly engagement records show the trend |
+| Maintainability | -2 | No .gitignore is recorded for this workflow | Add a .gitignore when the manual is published | Generated and private files stay out of the repository |
 
 ## LinkedIn Benchmark: What High-Engagement Carbon Posts Do Differently
 
