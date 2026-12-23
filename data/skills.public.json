@@ -605,7 +605,7 @@
         "grade": "Unrated"
       },
       "test_status": "Partially Tested",
-      "test_note": "2026-12-22: edited an invented contract with 8 tracked changes. Microsoft Word opened it without repair, and rejecting every change gave back the original text exactly. Making a new document, comments and the skill's own scripts were not tested, because they need packages that are not installed.",
+      "test_note": "2026-12-22: edited an invented contract with 8 tracked changes. Microsoft Word opened it without repair, and rejecting every change gave back the original text exactly. It also made a new report with a table, and its checker passed both files and found an untracked change planted on purpose. The checker ran on Windows only from a folder with a short path. The scripts that need LibreOffice were not tested.",
       "last_updated": "Unknown",
       "documentation": "https://github.com/anthropics/skills/tree/main/skills/docx",
       "source_url": "https://github.com/anthropics/skills/tree/main/skills/docx"
@@ -1090,7 +1090,7 @@
         "grade": "Unrated"
       },
       "test_status": "Partially Tested",
-      "test_note": "2026-12-22: edited an invented 4-slide deck: text, a table cell, a new bullet and the slide order. PowerPoint opened it and showed every change, with the speaker notes kept. Making a new deck, templates and the skill's own scripts were not tested, because they need packages that are not installed.",
+      "test_note": "2026-12-22: edited an invented 4-slide deck: text, a table cell, a new bullet and the slide order. PowerPoint opened it and showed every change, with the speaker notes kept. It also made a new deck with a chart, and its checker passed both files and found two planted faults. The checker ran on Windows only from a folder with a short path. Templates and the scripts that need LibreOffice were not tested.",
       "last_updated": "Unknown",
       "documentation": "https://github.com/anthropics/skills/tree/main/skills/pptx",
       "source_url": "https://github.com/anthropics/skills/tree/main/skills/pptx"
