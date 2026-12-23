@@ -5,17 +5,33 @@
 .rd-fine { color: var(--muted); font-size: .92rem; }
 
 /* Hero */
-.rd-hero { padding-block: var(--s8) var(--s7); }
+.showcase.rd header { background: var(--ink); }
+.rd .rd-hero { position: relative; isolation: isolate; overflow: hidden; padding-block: var(--s8) var(--s7); background: var(--ink); }
+/* A soft glow and a fine grid, with moving points and lines drawn over them (redesign.js) */
+.rd-hero::before { content: ""; position: absolute; inset: 0; z-index: -2;
+  background: radial-gradient(55% 60% at 50% 42%, rgba(95, 194, 164, .24), transparent 70%),
+    linear-gradient(rgba(95, 194, 164, .07) 1px, transparent 1px) 0 0 / 46px 46px, linear-gradient(90deg, rgba(95, 194, 164, .07) 1px, transparent 1px) 0 0 / 46px 46px; }
+#rd-net { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
 .rd-hero h1 { font-size: clamp(2.7rem, 7.6vw, 5.6rem); line-height: 1.02; letter-spacing: -.035em; max-width: 13em; margin: var(--s4) auto 0; }
 .rd-hero h1 span { display: block; }
 .rd-hero .rd-kicker { margin-inline: auto; }
 .rd-hero .lede { margin-top: var(--s5); font-size: 1.12rem; }
 .rd-hero .rd-fine { margin: var(--s4) auto 0; }
-.rd-stats { display: grid; grid-template-columns: repeat(4, 1fr); margin: var(--s7) auto 0; padding: 0; list-style: none; text-align: left; border-block: 1px solid var(--glass-line); background: rgba(7, 13, 22, .45); }
+.rd-stats { display: grid; grid-template-columns: repeat(4, 1fr); margin: var(--s7) auto 0; padding: 0; list-style: none; text-align: left; border-block: 1px solid var(--glass-line); background: rgba(9, 17, 28, .78); }
 .rd-stats li { padding: var(--s4) var(--s5); }
 .rd-stats li + li { border-left: 1px solid var(--glass-line); }
 .rd-stats b { display: block; font: 600 2.3rem/1.1 var(--font-head); color: #fff; }
 .rd-stats span { color: var(--muted); font-size: .95rem; }
+
+/* Words that scroll under the hero; they stop under the pointer */
+.rd-strip { overflow: hidden; border-block: 1px solid var(--glass-line); background: rgba(7, 13, 22, .25); padding-block: var(--s4);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.rd-strip > div { display: flex; width: max-content; animation: rd-scroll 48s linear infinite; }
+.rd-strip:hover > div { animation-play-state: paused; }
+.rd-strip ul { display: flex; flex: none; justify-content: space-around; min-width: 100vw; margin: 0; padding: 0; list-style: none; }
+.rd-strip li { padding-right: var(--s7); font: 600 1rem/1.4 var(--font-body); letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; color: #C3CFDD; }
+.rd-strip li::before { content: ""; display: inline-block; width: .6em; height: .6em; margin-right: .6em; background: var(--link); transform: rotate(45deg); }
+@keyframes rd-scroll { to { transform: translateX(-50%); } }
 
 /* The recorded demo gets a waveform, which moves for a moment when a question is chosen */
 .rd #try { padding-block: var(--s6); }
@@ -118,4 +134,9 @@ html:not(.js) .rd-gauge input { display: none; }
   .rd #rail-filter { flex-wrap: nowrap; overflow-x: auto; padding-bottom: var(--s2); }
   .rd #rail-filter button { flex: none; }
   .rd-term { padding: var(--s4); font-size: .78rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rd-strip > div { width: auto; }
+  .rd-strip ul { flex: 1; min-width: 0; flex-wrap: wrap; justify-content: center; row-gap: var(--s2); }
+  .rd-strip ul + ul { display: none; }
 }

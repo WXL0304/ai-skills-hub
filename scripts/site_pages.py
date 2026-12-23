@@ -277,6 +277,14 @@ STEPS = [("Gather", "Primary sources first", "Government, journals and registrie
          ("Approve", "A person decides", "New pages and releases need a person’s approval.")]
 
 
+def word_strip(d):
+    """The strip of words that scrolls under the hero. The second copy only closes the loop, so it is hidden from screen readers."""
+    tests = sum(e["passed"] for e in d["evaluations"])
+    words = ["Agentic workflows", "Carbon markets", "Local models", "Scored before publishing", "Human approval", "Primary sources"] + ([f"{tests} skill tests passed"] if tests else [])
+    items = "".join(f"<li>{w}</li>" for w in words)
+    return f'<div class="rd-strip" data-sky="1"><div><ul>{items}</ul><ul aria-hidden="true">{items}</ul></div></div>'
+
+
 def overview_en(p, d):
     """The English home (redesign.css, redesign.js). Every number, project and date comes from the same public data
     as the other pages. The parts it shares with the Chinese home come from the same functions."""
@@ -285,11 +293,11 @@ def overview_en(p, d):
     def head(kicker, title, text="", side=""):
         return (f'<div class="rd-head"><div><p class="rd-kicker">{kicker}</p><h2>{title}</h2>' + (f"<p>{text}</p>" if text else "") + f"</div>{side}</div>")
     stats = "".join(f'<li><b>{n}</b><span>{label}</span></li>' for n, label, _ in headline_numbers(d))
-    out = [f'<section class="sx-hero rd-hero" data-sky="0"><div class="wrap"><p class="rd-kicker">{LAB}</p>'
+    out = [f'<section class="sx-hero rd-hero" data-sky="0"><canvas id="rd-net" aria-hidden="true"></canvas><div class="wrap"><p class="rd-kicker">{LAB}</p>'
            f'<h1>Turning ideas into <span>intelligent systems.</span></h1>'
            f'<p class="lede">{escape(POSITION[0])} Every project shows what was tested.</p>{composer(p)}'
            f'<ul class="rd-stats">{stats}</ul><p class="rd-fine">Verified means a real run passed, not only automated tests. <a href="research/#evaluation">What each run covered</a></p></div></section>',
-           try_card(p, d)]
+           word_strip(d), try_card(p, d)]
     if cases:
         kinds = list(dict.fromkeys(w["project"].get("status", "In development") for w in cases))
         chips = f'<button type="button" data-show="" aria-pressed="true">All {len(cases)}</button>' + "".join(
