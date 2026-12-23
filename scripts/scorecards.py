@@ -128,6 +128,11 @@ def evaluate(data, card, today=None):
     return {"status": status, "performance": got, "delivery": made, "line": need, "missing": states.count("Not evaluated"), "measured": len(states) - states.count("Not evaluated") - states.count("Waived")}
 
 
+def printed(card, r):
+    """The line this script prints for one project. The home page shows the same lines."""
+    return f"{card['name']}: {r['status']}; performance {r['performance']}, delivery {r['delivery']}, line {r['line']}"
+
+
 def may_publish(data, card, today=None):
     """Only a project that is on track may go online. Projects online before the rule stay, with their gaps shown."""
     return bool(card.get("published") and card["published"] < data["rule_date"]) or evaluate(data, card, today)["status"] == "On track"
@@ -326,7 +331,7 @@ def main(argv=None):
     files = [(REPO / "docs" / "scorecards.md", lambda old: register(data))]
     for card in data["projects"]:
         r = evaluate(data, card)
-        print(f"{card['name']}: {r['status']}; performance {r['performance']}, delivery {r['delivery']}, line {r['line']}")
+        print(printed(card, r))
         repo = card.get("repo")
         folder = next((f for f in (REPO.parent / "showcase" / str(repo), REPO.parent / str(repo)) if f.is_dir()), None)
         if repo and folder:

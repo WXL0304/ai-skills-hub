@@ -1,4 +1,4 @@
-// The English home only. The page is complete without this file; it adds the moving points, the waveform, the project filter, the rail arrows and the gauge.
+// The home page only, in both languages. The page is complete without this file; it adds the moving points, the waveform, the typing terminal, the project filter, the rail arrows and the gauge.
 "use strict";
 (() => {
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -72,6 +72,70 @@
     }
     fields.before(wave);
     fields.addEventListener("change", () => { wave.classList.remove("talk"); wave.getBoundingClientRect(); wave.classList.add("talk"); });
+  }
+
+  // The terminal types the code that calculates the scores, then runs the command, again and again. Both texts come from the page.
+  // It waits while it is off the screen or paused. Screen readers and readers who prefer less motion get the plain list.
+  const term = document.getElementById("term");
+  if (term && !still) {
+    const said = term.querySelector(".rd-said"), source = term.querySelector(".rd-code"), pause = term.querySelector(".rd-pause");
+    const command = said.querySelector("p").lastChild.data, lines = [...said.querySelectorAll("li")].map((x) => x.textContent), code = source.textContent;
+    const make = (tag, cls, text = "") => { const x = document.createElement(tag); x.className = cls; x.textContent = text; return x; };
+    const bar = make("div", "rd-bar"), file = make("span", ""), screen = make("pre", "rd-screen"), cursor = make("i", "cur");
+    file.setAttribute("aria-hidden", "true");
+    screen.setAttribute("aria-hidden", "true");
+    said.classList.add("sr");
+    pause.hidden = false;
+    bar.append(file, pause);
+    term.prepend(bar, screen);
+    term.classList.add("live");
+
+    let seen = false, paused = false, wake = null;
+    const go = () => { if (seen && !paused && wake) { wake(); wake = null; } };
+    const wait = async (ms) => {
+      await new Promise((r) => setTimeout(r, ms));
+      if (!seen || paused) await new Promise((r) => { wake = r; });
+    };
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(); }).observe(term);
+    const words = [pause.textContent, pause.dataset.play];
+    pause.addEventListener("click", () => { paused = !paused; pause.textContent = words[+paused]; term.classList.toggle("paused", paused); go(); });
+
+    const type = async (cls, text, step, ms) => {
+      const at = make("span", cls);
+      cursor.before(at);
+      for (let i = 0; i < text.length; i += step) {
+        at.textContent = text.slice(0, i + step);
+        screen.scrollTop = screen.scrollHeight;
+        await wait(ms);
+      }
+    };
+    const clear = (name) => { file.textContent = name; screen.replaceChildren(cursor); };
+    const TOKEN = /("""[^]*?"""|f?"[^"\n]*"|#[^\n]*)|\b(def|return|for|in|if|not|and|or|None|bool|int|sum|len)\b|\b(\d[\w.-]*)|\s+|[\w]+|[^]/g;
+    (async () => {
+      for (;;) {
+        clear(source.dataset.file);
+        await wait(200);
+        for (const [text, quoted, key, number] of code.matchAll(TOKEN)) {
+          const cls = quoted ? (/^("""|#)/.test(text) ? "c" : "s") : key ? "k" : number ? "n" : "";
+          await type(cls, text, 2, 26);
+        }
+        await wait(500);
+        clear("bash");
+        cursor.before(make("span", "k", "$ "));
+        await wait(200);
+        await type("", command, 1, 45);
+        await wait(500);
+        cursor.before("\n");
+        for (const l of lines) {
+          cursor.before(make("span", "o", l));
+          screen.scrollTop = screen.scrollHeight;
+          await wait(140);
+        }
+        cursor.before(make("span", "k", "$ "));
+        screen.scrollTop = screen.scrollHeight;
+        await wait(1200);
+      }
+    })();
   }
 
   const rail = document.getElementById("rail");

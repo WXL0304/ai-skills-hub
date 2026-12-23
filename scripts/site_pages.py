@@ -4,6 +4,7 @@ Every page exists in English at / and in Chinese at /zh/. Text comes from the ap
 escaped on the way in. The pages work without JavaScript; app.js adds filters, copy buttons and the theme.
 """
 import csv
+import inspect
 import json
 from pathlib import Path
 import re
@@ -271,52 +272,65 @@ def recent_activity(d, n=6):
     return recent + [a for a in every if a not in recent][:n - len(recent)]
 
 
-STEPS = [("Gather", "Primary sources first", "Government, journals and registries come before commentary."),
-         ("Check", "Every figure has a source", "In a carbon brief, one figure that does not match its source stops the brief."),
-         ("Score", "Two scores, one pass line", "Performance and delivery are scored out of 100. Each project has its own pass line."),
-         ("Approve", "A person decides", "New pages and releases need a person’s approval.")]
+STEPS = [("Gather", "收集", "Primary sources first", "先查一手来源", "Government, journals and registries come before commentary.", "政府、期刊和登记机构的资料优先于评论。"),
+         ("Check", "核对", "Every figure has a source", "每个数字都有来源", "In a carbon brief, one figure that does not match its source stops the brief.", "碳市场简报里，只要有一个数字与来源不符，这份简报就会停下来。"),
+         ("Score", "评分", "Two scores, one pass line", "两项得分，一条及格线", "Performance and delivery are scored out of 100. Each project has its own pass line.", "实际表现和交付质量各按 100 分评分，每个项目有自己的及格线。"),
+         ("Approve", "批准", "A person decides", "由人决定", "New pages and releases need a person’s approval.", "新页面和新版本都要经人批准。")]
 
 
-def word_strip(d):
+def word_strip(p, d):
     """The strip of words that scrolls under the hero. The second copy only closes the loop, so it is hidden from screen readers."""
     tests = sum(e["passed"] for e in d["evaluations"])
-    words = ["Agentic workflows", "Carbon markets", "Local models", "Scored before publishing", "Human approval", "Primary sources"] + ([f"{tests} skill tests passed"] if tests else [])
-    items = "".join(f"<li>{w}</li>" for w in words)
+    words = [("Agentic workflows", "智能体工作流"), ("Carbon markets", "碳市场"), ("Local models", "本地模型"), ("Scored before publishing", "先评分再发布"),
+             ("Human approval", "人工批准"), ("Primary sources", "一手来源")] + ([(f"{tests} skill tests passed", f"{tests} 项技能测试通过")] if tests else [])
+    items = "".join(f"<li>{p.t(*w)}</li>" for w in words)
     return f'<div class="rd-strip" data-sky="1"><div><ul>{items}</ul><ul aria-hidden="true">{items}</ul></div></div>'
 
 
-def overview_en(p, d):
-    """The English home (redesign.css, redesign.js). Every number, project and date comes from the same public data
-    as the other pages. The parts it shares with the Chinese home come from the same functions."""
+def overview(p, d):
+    """The home page, the same in both languages (showcase.css, then redesign.css and redesign.js).
+    Every number, project and date comes from the same public data as the other pages."""
     cases, caps, ids = d["cases"], d["site"].get("capabilities", []), capability_ids(d)
+
+    def t(en, zh):      # for headings that hold markup
+        return zh if p.zh else en
 
     def head(kicker, title, text="", side=""):
         return (f'<div class="rd-head"><div><p class="rd-kicker">{kicker}</p><h2>{title}</h2>' + (f"<p>{text}</p>" if text else "") + f"</div>{side}</div>")
-    stats = "".join(f'<li><b>{n}</b><span>{label}</span></li>' for n, label, _ in headline_numbers(d))
-    out = [f'<section class="sx-hero rd-hero" data-sky="0"><canvas id="rd-net" aria-hidden="true"></canvas><div class="wrap"><p class="rd-kicker">{LAB}</p>'
-           f'<h1>Turning ideas into <span>intelligent systems.</span></h1>'
-           f'<p class="lede">{escape(POSITION[0])} Every project shows what was tested.</p>{composer(p)}'
-           f'<ul class="rd-stats">{stats}</ul><p class="rd-fine">Verified means a real run passed, not only automated tests. <a href="research/#evaluation">What each run covered</a></p></div></section>',
-           word_strip(d), try_card(p, d)]
+    stats = "".join(f'<li><b>{pixel.svg(str(n), cls="pixel num", hidden=True)}<i class="sr">{n} </i></b><span>{p.t(en, zh)}</span></li>' for n, en, zh in headline_numbers(d))
+    out = [f'<section class="sx-hero rd-hero" data-sky="0"><canvas id="rd-net" aria-hidden="true"></canvas><div class="wrap">'
+           f'<h1>{pixel.svg(LAB, LAB, "pixel title")}<span class="tag" lang="en">Turning Ideas Into Intelligent Systems.</span></h1>'
+           f'<p class="lede">{p.t(*POSITION)} {p.t("Every project shows what was tested.", "每个项目都写明测试了什么。")}</p>{composer(p)}'
+           f'<ul class="rd-stats">{stats}</ul><p class="rd-fine">{p.t("Verified means a real run passed, not only automated tests.", "“经实际运行验证”指真实运行通过，而不只是自动测试。")} '
+           f'<a href="{p.url("research/")}#evaluation">{p.t("What each run covered", "每次运行覆盖了什么")}</a></p></div></section>',
+           word_strip(p, d), try_card(p, d)]
     if cases:
         kinds = list(dict.fromkeys(w["project"].get("status", "In development") for w in cases))
-        chips = f'<button type="button" data-show="" aria-pressed="true">All {len(cases)}</button>' + "".join(
-            f'<button type="button" data-show="{escape(k)}" aria-pressed="false">{escape(k)}</button>' for k in kinds)
+        chips = f'<button type="button" data-show="" aria-pressed="true">{p.t("All", "全部")} {len(cases)}</button>' + "".join(
+            f'<button type="button" data-show="{escape(k)}" aria-pressed="false">{p.t(k)}</button>' for k in kinds)
         slides = "".join(f'<li data-status="{escape(w["project"].get("status", "In development"))}">{project_card(p, w)}</li>' for w in cases)
-        arrows = '<div class="rd-arrows"><button type="button" data-by="-1" aria-label="Previous projects">←</button><button type="button" data-by="1" aria-label="Next projects">→</button></div>'
+        arrows = (f'<div class="rd-arrows"><button type="button" data-by="-1" aria-label="{p.t("Previous projects", "上一组项目")}">←</button>'
+                  f'<button type="button" data-by="1" aria-label="{p.t("Next projects", "下一组项目")}">→</button></div>')
         out.append(f'<section class="rd-band" id="projects" data-sky="1"><div class="wrap">'
-                   + head("Projects", "Proof, <span>not promises.</span>", f'Real output, a measured result and the limits for each one. {more(p, "projects/", "All projects", "")}', arrows)
-                   + f'<div class="chips" id="rail-filter" role="group" aria-label="Filter projects by status">{chips}</div>'
-                   f'<div class="rd-rail" id="rail" role="region" aria-label="Projects, scrolls sideways" tabindex="0"><ul class="glassy">{slides}</ul></div></div></section>')
+                   + head(p.t("Projects", "项目"), t("Proof, <span>not promises.</span>", "用结果<span>说话。</span>"),
+                          f'{p.t("Real output, a measured result and the limits for each one.", "每个项目都有真实输出、实测结果和局限说明。")} {more(p, "projects/", "All projects", "全部项目")}', arrows)
+                   + f'<div class="chips" id="rail-filter" role="group" aria-label="{p.t("Filter projects by status", "按状态筛选项目")}">{chips}</div>'
+                   f'<div class="rd-rail" id="rail" role="region" aria-label="{p.t("Projects, scrolls sideways", "项目，可左右滑动")}" tabindex="0"><ul class="glassy">{slides}</ul></div></div></section>')
     cards = (d.get("scorecards") or {}).get("projects", [])
     results = [sc.evaluate(d["scorecards"], c) for c in cards]
     if results:
-        rows = "".join(f'<li>{escape(c["name"])}: {r["status"]}; performance {r["performance"]}, delivery {r["delivery"]}, line {r["line"]}</li>' for c, r in zip(cards, results))
-        steps = "".join(f'<li class="glass"><p class="rd-kicker">{k}</p><h3>{t}</h3><p>{x}</p></li>' for k, t, x in STEPS)
+        # Without the script this is the command and what it prints; redesign.js replays it, after typing the code that makes the scores
+        # It is code, so it is English in both languages
+        rows = "".join(f"<li>{escape(sc.printed(c, r))}</li>" for c, r in zip(cards, results))
+        code = "\n\n".join(inspect.getsource(f).strip() for f in (sc.weights, sc.performance, sc.evaluate, sc.may_publish))
+        steps = "".join(f'<li class="glass"><p class="rd-kicker">{p.t(k, kz)}</p><h3>{p.t(h, hz)}</h3><p>{p.t(x, xz)}</p></li>' for k, kz, h, hz, x, xz in STEPS)
         out.append('<section class="rd-band" id="lab" data-sky="1"><div class="wrap rd-story"><div class="rd-stick">'
-                   + head("Inside the lab", "Agents run. <br>People <span>approve.</span> <br>Evidence stays.")
-                   + f'<div class="rd-term"><p><span aria-hidden="true">$ </span>python scripts/scorecards.py --check</p><ul>{rows}</ul></div>'
-                   f'<p class="rd-fine">The scores as this command prints them, from the data behind this page. <a href="{REPO_URL}/blob/main/docs/scorecards.md" rel="noopener">Read the scorecards</a></p></div>'
+                   + head(p.t("Inside the lab", "实验室"), t("Agents run. <br>People <span>approve.</span> <br>Evidence stays.", "智能体执行，<br>由人<span>批准</span>，<br>证据留存。"))
+                   + f'<div class="rd-term" id="term"><div class="rd-said" lang="en"><p><span aria-hidden="true">$ </span>python scripts/scorecards.py --check</p><ul>{rows}</ul></div>'
+                   f'<pre class="rd-code" lang="en" data-file="scripts/scorecards.py" hidden>{escape(code)}</pre>'
+                   f'<button type="button" class="rd-pause" data-play="{p.t("Play", "播放")}" hidden>{p.t("Pause", "暂停")}</button></div>'
+                   f'<p class="rd-fine">{p.t("Real code and real scores from this repository.", "代码和得分都来自本仓库。")} '
+                   f'<a href="{REPO_URL}/blob/main/docs/scorecards.md" rel="noopener">{p.t("Read the scorecards", "查看评分卡（英文）")}</a></p></div>'
                    f'<ol class="rd-steps">{steps}</ol></div></section>')
     if d["site"].get("tour"):
         out.append(f'<section class="rd-band" id="tour" data-sky="1"><div class="wrap">{tour_figure(p, d)}</div></section>')
@@ -327,56 +341,22 @@ def overview_en(p, d):
             lines, start = sorted(r["line"] for r in results), 85
             clear = sum(x <= start for x in lines)
             bars = "".join(f'<rect x="{i * 20}" y="{100 - x}" width="14" height="{x}" rx="3" data-line="{x}"{attr("class", "on" if x <= start else "")}/>' for i, x in enumerate(lines))
-            tiles = (f'<li class="glass rd-gauge"><h3>Would it pass?</h3><p>Each bar is one project’s pass line. Move the score to see how many lines it reaches.</p>'
+            said = t(f"<b>{start}</b> reaches <b>{clear}</b> of {len(lines)} pass lines", f"<b>{start}</b> 分，达到 {len(lines)} 条及格线中的 <b>{clear}</b> 条")
+            tiles = (f'<li class="glass rd-gauge"><h3>{p.t("Would it pass?", "能及格吗？")}</h3><p>{p.t("Each bar is one project’s pass line. Move the score to see how many lines it reaches.", "每根柱子是一个项目的及格线。移动分数，看看能达到几条。")}</p>'
                      f'<svg viewBox="0 0 {len(lines) * 20 - 6} 100" preserveAspectRatio="none" aria-hidden="true">{bars}</svg>'
-                     f'<input type="range" id="gauge" min="50" max="100" value="{start}" aria-label="Score out of 100"><p class="rd-out"><output for="gauge"><b>{start}</b> reaches <b>{clear}</b> of {len(lines)} pass lines</output></p></li>')
+                     f'<input type="range" id="gauge" min="50" max="100" value="{start}" aria-label="{p.t("Score out of 100", "分数，满分 100")}"><p class="rd-out"><output for="gauge">{said}</output></p></li>')
         tiles += "".join(f'<li class="glass"><h3><a href="{p.url("projects/")}#{ids[c["name"]]}">{p.v(c, "name")}</a></h3><p>{p.v(c, "summary")}</p>'
-                         f'<p class="num">{count(p, len(c["projects"]), "project", "")} · {count(p, len(c["skills"]), "skill", "")}</p></li>' for c in caps)
+                         f'<p class="num">{count(p, len(c["projects"]), "project", "个项目")} · {count(p, len(c["skills"]), "skill", "个技能")}</p></li>' for c in caps)
         out.append(f'<section class="rd-band" id="capabilities" data-sky="1"><div class="wrap">'
-                   + head("Capabilities", "Where the <span>work is.</span>", "A project or skill can count in more than one area.") + f'<ul class="rd-tiles">{tiles}</ul></div></section>')
+                   + head(p.t("Capabilities", "能力方向"), t("Where the <span>work is.</span>", "工作<span>集中在哪里。</span>"),
+                          p.t("A project or skill can count in more than one area.", "同一个项目或技能可能计入多个方向。")) + f'<ul class="rd-tiles">{tiles}</ul></div></section>')
     rows = "".join(f'<li>{when(i)}<span class="kind">{p.t(i["kind"])}</span><h3>{p.link(i["url"], p.v(i, "name"), "activity-out")}</h3><p>{p.v(i, "text")}</p></li>' for i in sorted(recent_activity(d), key=lambda i: i["date"], reverse=True))
     out.append(f'<section class="rd-band" id="evidence" data-sky="2"><div class="wrap">'
-               + head("Evidence", "Dated. <span>Checkable.</span>", f'Releases, test runs and notes. Nothing here is a plan. {more(p, "activity/", "All activity", "")}') + f'<ol class="rd-line">{rows}</ol></div></section>')
-    out.append(f'<section class="rd-band rd-end" data-sky="0"><div class="wrap"><h2>Ideas, built and <span>tested in the open.</span></h2>'
-               f'<p class="actions"><a class="button" href="projects/">See the projects</a><a class="button quiet" href="skills/">Browse the skills</a>{p.out(REPO_URL, "GitHub", "github/overview", "button quiet")}</p></div></section>')
-    return '<canvas class="sky" aria-hidden="true"></canvas>' + "".join(out)
-
-
-def overview(p, d):
-    if not p.zh:
-        return overview_en(p, d)
-    cases, caps, ids = d["cases"], d["site"].get("capabilities", []), capability_ids(d)
-    out = [f'<section class="sx-hero" data-sky="0"><div class="wrap">'
-           f'<h1>{pixel.svg("XLWave Labs", "XLWave Labs", "pixel title")}<span class="tag" lang="en">Turning Ideas Into Intelligent Systems.</span></h1>'
-           f'<p class="lede">{p.t(*POSITION)} {p.t("Every project shows what was tested.", "每个项目都写明测试了什么。")}</p>'
-           f'{composer(p)}</div></section>', try_card(p, d)]
-    if d["site"].get("tour"):   # first thing after the hero: the quickest way to see real output
-        out.append(f'<section class="sx-band" id="tour" data-sky="1"><div class="wrap">{tour_figure(p, d)}</div></section>')
-    out.append('<section class="sx-band" data-sky="1"><div class="wrap"><ul class="sx-stats">' + "".join(
-        f'<li><span class="n">{pixel.svg(str(n), cls="pixel num", hidden=True)}<span class="sr">{n} </span></span><span class="l">{p.t(en, zh)}</span></li>' for n, en, zh in headline_numbers(d))
-        + f'</ul><p class="sx-note">{p.t("Verified means a real run passed, not only automated tests.", "“经实际运行验证”指真实运行通过，而不只是自动测试。")} '
-        f'<a href="{p.url("research/")}#evaluation">{p.t("What each run covered", "每次运行覆盖了什么")}</a></p>')
-    if cases:
-        out.append(f'<div class="sx-head"><h2>{pixel.svg("Projects", p.t("Featured projects", "精选项目"), "pixel sub")}</h2>'
-                   f'<p>{p.t("Real output, a measured result and the limits for each one.", "每个项目都有真实输出、实测结果和局限说明。")}</p>{more(p, "projects/", "All projects", "全部项目")}</div>'
-                   '<div class="bento glassy">' + "".join(project_card(p, w) for w in cases) + "</div>")
-    out.append("</div></section>")
-    out.append(carbon_band(p, d))
-    if caps:
-        out.append(f'<section class="sx-caps" data-sky="1"><div class="wrap"><div class="sx-head"><h2>{pixel.svg("Focus", p.t("Capabilities", "能力方向"), "pixel sub")}</h2>'
-                   f'<p>{p.t("Where the work is, and how much of it there is. A project or skill can count in more than one area.", "工作集中在哪些方向，各有多少积累。同一个项目或技能可能计入多个方向。")}</p></div><ul class="sx-cards">' + "".join(
-                       f'<li class="glass"><h3><a href="{p.url("projects/")}#{ids[c["name"]]}">{p.v(c, "name")}</a></h3><p>{p.v(c, "summary")}</p>'
-                       f'<p class="num">{count(p, len(c["projects"]), "project", "个项目")} · {count(p, len(c["skills"]), "skill", "个技能")}</p></li>' for c in caps) + "</ul></div></section>")
-    cards = "".join(f'<li class="glass">{when(i)}<span class="kind">{p.t(i["kind"])}</span><h3>'
-                    + p.link(i["url"], p.v(i, "name"), "activity-out")
-                    + f'</h3><p>{p.v(i, "text")}</p></li>' for i in recent_activity(d))
-    out.append(f'<section class="sx-proof" data-sky="2"><div class="wrap"><div class="sx-head"><h2>{pixel.svg("Proof", p.t("Evidence", "证据"), "pixel sub")}</h2>'
-               f'<p>{p.t("Dated releases, test runs and notes. Nothing here is a plan.", "带日期的版本、测试和笔记，这里没有计划中的内容。")}</p>{more(p, "activity/", "All activity", "全部动态")}</div>'
-               f'<ol class="sx-strip">{cards}</ol></div></section>')
-    out.append(f'<section class="sx-end" data-sky="0"><div class="wrap">{pixel.svg("XLWave", "XLWave", "pixel mark")}'
+               + head(p.t("Evidence", "证据"), t("Dated. <span>Checkable.</span>", "有日期，<span>可核对。</span>"),
+                      f'{p.t("Releases, test runs and notes. Nothing here is a plan.", "这里是版本、测试和笔记，没有计划中的内容。")} {more(p, "activity/", "All activity", "全部动态")}') + f'<ol class="rd-line">{rows}</ol></div></section>')
+    out.append(f'<section class="rd-band rd-end" data-sky="0"><div class="wrap">{pixel.svg("XLWave", "XLWave", "pixel mark")}'
                f'<p>{p.t("Ideas, built and tested in the open.", "把想法做成系统，并公开测试过程。")}</p>'
-               f'<p class="actions"><a class="button" href="{p.url("skills/")}">{p.t("Browse the skills", "浏览技能")}</a>'
-               f'<a class="button quiet" href="{p.url("projects/")}">{p.t("See the projects", "查看项目")}</a>'
+               f'<p class="actions"><a class="button" href="{p.url("projects/")}">{p.t("See the projects", "查看项目")}</a><a class="button quiet" href="{p.url("skills/")}">{p.t("Browse the skills", "浏览技能")}</a>'
                f'{p.out(REPO_URL, "GitHub", "github/overview", "button quiet")}</p></div></section>')
     return '<canvas class="sky" aria-hidden="true"></canvas>' + "".join(out)
 
@@ -977,7 +957,7 @@ def render(d, page, lang, base, version, analytics=""):
     nav = "".join(f'<a href="{p.url(u)}"{attr("aria-current", "page" if path == u else "true" if u and path.startswith(u) else "")}>{p.t(en, zh)}</a>' for u, en, zh in NAV)
     content = body(p, d)
     showcase = "" if path else f'<link rel="stylesheet" href="{p.asset("showcase.css")}">\n<script src="{p.asset("showcase.js")}" defer></script>\n'
-    if not path and not p.zh:   # the English home has its own layout on top of the showcase styles
+    if not path:   # the home page has its own layout on top of the showcase styles
         showcase += f'<link rel="stylesheet" href="{p.asset("redesign.css")}">\n<script src="{p.asset("redesign.js")}" defer></script>\n'
     if any(path == f"projects/{n}/" for n in STUDIO):
         showcase = f'<link rel="stylesheet" href="{p.asset("studio.css")}">\n<script src="{p.asset("studio.js")}" defer></script>\n'
@@ -1018,7 +998,7 @@ def render(d, page, lang, base, version, analytics=""):
 <script src="{p.asset('app.js')}" defer></script>
 {showcase}{xl01(p, robot)}{structured(p, path, desc[0], d)}
 </head>
-<body{attr('class', 'workbench' if path else 'showcase' if p.zh else 'showcase rd')}>
+<body{attr('class', 'workbench' if path else 'showcase rd')}>
 <a class="skip" href="#main">{p.t('Skip to content', '跳到正文')}</a>
 <header><div class="wrap"><a class="brand" href="{p.url('')}">{p.icon('mark')}{LAB}</a><nav class="wide" aria-label="{p.t('Main', '主导航')}">{nav}</nav><details class="menu"><summary>{p.t('Menu', '菜单')}</summary><nav aria-label="{p.t('Main', '主导航')}">{nav}</nav></details>
 <div class="tools"><a href="{other}" hreflang="{'en' if p.zh else 'zh'}" lang="{'en' if p.zh else 'zh'}">{'英文' if p.zh else 'Chinese'}</a><button id="theme" type="button">{p.icon('theme')}<span class="sr">{p.t('Switch light or dark theme', '切换浅色或深色主题')}</span></button></div></div></header>
