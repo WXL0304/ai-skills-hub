@@ -20,8 +20,8 @@ try { if (params.has("nogl")) throw new Error("simulated: no WebGL"); renderer =
 catch (e) { $("#nogl").hidden = false; canvas.hidden = true; $("#status").textContent = "WebGL 不可用：已降级"; }
 const scene = new THREE.Scene(); scene.background = new THREE.Color(0xf1e6d8);
 const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 60);
-scene.add(new THREE.HemisphereLight(0xfff6ea, 0xb59a80, 1.5));
-const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(2.5, 5, 4); scene.add(sun);
+scene.add(new THREE.HemisphereLight(0xfff6ea, 0xb59a80, 1.25));
+const sun = new THREE.DirectionalLight(0xffffff, 2.6); sun.position.set(2.5, 5, 4); scene.add(sun);
 const floor = new THREE.Mesh(new THREE.CircleGeometry(3.4, 64), new THREE.MeshBasicMaterial({ color: 0xe9d6bf })); floor.rotation.x = -Math.PI / 2; scene.add(floor);
 const ringM = new THREE.Mesh(new THREE.RingGeometry(3.38, 3.42, 96), new THREE.MeshBasicMaterial({ color: 0xc9ad8f })); ringM.rotation.x = -Math.PI / 2; ringM.position.y = 0.002; scene.add(ringM);
 const shadowTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 128; const g = c.getContext("2d"); const r = g.createRadialGradient(64, 64, 4, 64, 64, 64); r.addColorStop(0, "rgba(60,40,25,.45)"); r.addColorStop(1, "rgba(60,40,25,0)"); g.fillStyle = r; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();

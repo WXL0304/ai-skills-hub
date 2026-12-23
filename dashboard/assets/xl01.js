@@ -1,6 +1,6 @@
 // XL-01, the site's robot guide and desk pet. The page works without it; this script only adds it.
 // Order: the dock and the guide panel are plain HTML made here at once; the 3D robot (assets/xl01-*/site/stage.js,
-// about 190 KB compressed) is fetched only after the page has finished loading, and never when the visitor has
+// about 200 KB compressed) is fetched only after the page has finished loading, and never when the visitor has
 // put XL-01 away. Answers come from data/guide.json, built from the site's own pages; no AI model is called unless
 // the site config names an agent endpoint (see mascot/docs/site.zh.md).
 (() => {

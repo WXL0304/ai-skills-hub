@@ -1,6 +1,7 @@
 # XL-01 mascot (Mascot Lab, P1 blockout + part of P2)
 
-An original eco robot desk pet for the site, built to the XL-01 brief V1.0 with **01-approved-appearance-v3.1** as the only visual reference.
+An original eco robot desk pet for the site, built to the XL-01 brief V1.0 with **01-approved-appearance-v3.1** as the reference for its
+body and proportions. Since 2026-12-23 its surface is the "self-patched robot" look (`src/patched.js`); `look: "toon"` still gives the first one.
 On the site (P4, docs/site.zh.md): `scripts/generate_dashboard.py` copies the run-time files (`src/` without the Lab-only
 checkers, `vendor/three.js`, `vendor/rounded-box.js`, `site/stage.js`) into `assets/xl01-<hash>/`; `dashboard/assets/xl01.js` puts the robot
 in the corner of every page as the site guide. The Lab (`lab/`) and its tools stay out of the site.
@@ -22,6 +23,7 @@ A single-file copy for review (no server needed) is produced by bundling `lab/la
 |---|---|
 | `src/pose.js` | The pose contract: every movable part is one named number (M01 to M12). Clips, transform and behaviour only write these numbers. |
 | `src/rig.js` | Procedural 3D blockout of V3.1, one addressable node per part (`NODE_CONTRACT`). A later GLB must keep these names. |
+| `src/patched.js` | The self-patched look: worn paint, rust and the repair parts (staples, plate, gears, cables, moss). It adds no joints; its small parts are not in the collision review. |
 | `src/flexarm.js` | Flex arm, XL-01's permanent arm structure (see docs/flex-arm.zh.md): fixed socket, corrugated telescoping tube on a spline, cuff, claw turret. Driven by the claw pose, not by joints. |
 | `src/route.js` | Tube router: picks the tube's exit direction and bend so it stays clear of the body, head, props and the other arm. |
 | `src/face.js`, `src/expressions.js` | Face screen drawn as vector shapes on a canvas texture; 8 MVP presets as numbers that blend; seeded blinking. |

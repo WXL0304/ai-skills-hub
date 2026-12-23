@@ -7,7 +7,7 @@ import { Pet } from "../src/pet.js";
 const PX_PER_M = 250;          // how far the page pointer is from the robot, for its behaviour (startle, wave)
 const SITE_CLIPS = ["wave", "tilt", "observe", "peek", "celebrate", "spin", "inspect", "book"];
 
-export function mount(canvas, { mobile = false, reduced = false, cube = true, look = "toon", seed = (Date.now() % 100000) + 1 } = {}) {
+export function mount(canvas, { mobile = false, reduced = false, cube = true, look = "patched", seed = (Date.now() % 100000) + 1 } = {}) {
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: !mobile, alpha: true, powerPreference: "low-power" }); }
   catch (e) { return null; }
@@ -21,7 +21,7 @@ export function mount(canvas, { mobile = false, reduced = false, cube = true, lo
   const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.5), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false }));
   shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.003; scene.add(shadow);
 
-  const pet = new Pet({ seed, outlines: true, look });
+  const pet = new Pet({ seed, outlines: true, look, detail: 256 });
   pet.reduced = reduced; pet.autonomous = !reduced; pet.bounds = 0.25;
   pet.behavior.setMode(reduced ? "quiet" : "balanced");
   scene.add(pet.object);

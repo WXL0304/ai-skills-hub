@@ -6713,7 +6713,7 @@
         "grade": "Unrated"
       },
       "test_status": "Partially Tested",
-      "last_updated": "2026-12-22",
+      "last_updated": "2026-12-23",
       "documentation": "Unknown",
       "source_url": "Unknown",
       "id": "wf-xl01-site-robot",
@@ -6741,8 +6741,8 @@
         "JavaScript",
         "Python"
       ],
-      "test_note": "2026-12-22: 20 logic tests, 34 Lab checks in a browser and the site's own robot checks passed. Not tried on a real phone.",
-      "test_note_zh": "2026-12-22：20 项逻辑测试、34 项 Lab 浏览器检查和网站的机器人检查全部通过，还没有在真实手机上试过。",
+      "test_note": "2026-12-23, with the new look: 20 logic tests, 34 Lab checks in a browser and the site's own robot checks passed. Not tried on a real phone.",
+      "test_note_zh": "2026-12-23，换上新外观后：20 项逻辑测试、34 项 Lab 浏览器检查和网站的机器人检查全部通过，还没有在真实手机上试过。",
       "project": {
         "status": "Released",
         "repo": "https://github.com/WXL0304/ai-skills-hub/tree/main/mascot",
@@ -6773,12 +6773,12 @@
         "results": [
           "12 core movements and 8 expressions work",
           "20 rounds of folding and unfolding end where they started",
-          "209 KB to download, loaded after the page"
+          "217 KB to download, loaded after the page"
         ],
         "results_zh": [
           "12 个核心动作和 8 种表情都能正常使用",
           "连续折叠和展开 20 次，最后都回到起点",
-          "下载量 209 KB，在页面加载完之后才下载"
+          "下载量 217 KB，在页面加载完之后才下载"
         ],
         "impact": "Every page has a guide in two languages, with no server and no running cost.",
         "impact_zh": "每个页面都有中英文向导，不需要服务器，也没有运行费用。",
@@ -7030,8 +7030,8 @@
                 ],
                 "alt": "Six stages in which the robot lowers its head, slides out its side walls and becomes a closed box",
                 "alt_zh": "六个阶段：机器人低头、伸出侧板，最后变成封闭的方块",
-                "caption": "Six moments of the fold. No part shrinks, fades or disappears.",
-                "caption_zh": "折叠过程中的六个瞬间。没有部件缩小、变淡或消失。"
+                "caption": "Six moments of the fold. No panel shrinks or disappears. Only the leaves and staples on its head fold away as they reach the rim.",
+                "caption_zh": "折叠过程中的六个瞬间。没有面板缩小或消失，只有头上的叶子和缝合钉在碰到箱口时会收起来。"
               },
               {
                 "type": "steps",
@@ -7050,6 +7050,11 @@
                     "Put it on the site",
                     "The page loads first, and the robot is fetched afterwards. It folds up after 60 seconds without input.",
                     "Without 3D graphics a drawn box appears, and the guide still answers."
+                  ],
+                  [
+                    "Give it a history",
+                    "The clean cartoon surface became worn paint with chips and rust. Each repair answers one old damage: staples hold a cracked head, a riveted plate covers a hole, and a spare gear replaces a lost shoulder joint.",
+                    "The joints and movements stayed the same, so nothing had to be taught again."
                   ]
                 ],
                 "items_zh": [
@@ -7067,6 +7072,11 @@
                     "放到网站上",
                     "先加载页面，再下载机器人。60 秒没有操作，它就折回方块。",
                     "设备不支持 3D 时会显示画好的方块，向导照样能回答。"
+                  ],
+                  [
+                    "给它一段经历",
+                    "干净的卡通表面换成了掉漆、生锈的旧漆。每处修补都对应一次损坏：缝合钉固定开裂的头壳，铆钉补片盖住破洞，旧齿轮代替坏掉的肩关节。",
+                    "关节和动作都没有变，所以不用重新制作动作。"
                   ]
                 ]
               }
@@ -7161,11 +7171,11 @@
                     "1,130, and the book is always held"
                   ],
                   [
-                    "Download, compressed",
-                    "209 KB"
+                    "Download, compressed (23 December, new look)",
+                    "217 KB"
                   ],
                   [
-                    "Speed on a desktop computer with a graphics card",
+                    "Speed on a desktop computer with a graphics card, before the new look",
                     "132 frames a second"
                   ],
                   [
@@ -7183,11 +7193,11 @@
                     "1,130 帧，书始终有手拿着"
                   ],
                   [
-                    "压缩后的下载量",
-                    "209 KB"
+                    "压缩后的下载量（12 月 23 日，新外观）",
+                    "217 KB"
                   ],
                   [
-                    "在有显卡的台式电脑上的速度",
+                    "在有显卡的台式电脑上的速度（换新外观之前）",
                     "每秒 132 帧"
                   ],
                   [
@@ -7207,11 +7217,13 @@
                 "type": "list",
                 "items": [
                   "It misses many questions that use other words. “What did you change last week?” found nothing.",
-                  "It stays in its corner. Walking works only in the Lab."
+                  "It stays in its corner. Walking works only in the Lab.",
+                  "The small repair parts added on 23 December were checked by eye while it folds. The automatic overlap check does not cover them yet."
                 ],
                 "items_zh": [
                   "换一种说法，它就常常听不懂。比如问“上周改了什么”，它找不到答案。",
-                  "它只待在角落里，走动目前只能在 Lab 里看到。"
+                  "它只待在角落里，走动目前只能在 Lab 里看到。",
+                  "12 月 23 日加上的小修补件，折叠时只用眼睛检查过，自动重叠检查还没有包括它们。"
                 ]
               }
             ]

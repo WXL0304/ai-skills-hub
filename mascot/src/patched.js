@@ -11,8 +11,8 @@ function canvasPair(w, h) {
   return [0, 1].map(() => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c.getContext("2d"); });
 }
 // One panel, w by h metres. Second picture: red = height, green = roughness, blue = metal.
-function panel(r, w, h, screws) {
-  const K = 512 / Math.max(w, h), W = Math.max(64, Math.round(w * K)), H = Math.max(64, Math.round(h * K)), kx = W / w, ky = H / h;
+function panel(r, w, h, screws, size) {
+  const K = size / Math.max(w, h), W = Math.max(size / 8, Math.round(w * K)), H = Math.max(size / 8, Math.round(h * K)), kx = W / w, ky = H / h;
   const [g, m] = canvasPair(W, H), px = (v) => v * Math.min(kx, ky);
   g.fillStyle = PAINT; g.fillRect(0, 0, W, H); m.fillStyle = "rgb(190,165,0)"; m.fillRect(0, 0, W, H);
   for (let i = 0; i < 46; i++) {                                    // years of sun and dust: large soft patches
@@ -60,7 +60,7 @@ function room() {      // a soft workshop window, a warm floor: enough for steel
   const t = new THREE.CanvasTexture(c); t.mapping = 303; t.colorSpace = THREE.SRGBColorSpace; return t;    // 303: three's EquirectangularReflectionMapping
 }
 
-export function patched(rng) {
+export function patched(rng, size = 512) {      // size: pixels along a panel's longer side
   const envMap = room(), sets = new Map();
   const std = (o) => new THREE.MeshStandardMaterial({ envMap, envMapIntensity: 0.9, ...o });
   const skin = ([colour, data], bump, o) => { const map = new THREE.CanvasTexture(colour), d = new THREE.CanvasTexture(data); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = d.anisotropy = 4; map.wrapS = map.wrapT = d.wrapS = d.wrapT = 1000;   // 1000: three's RepeatWrapping
@@ -69,7 +69,7 @@ export function patched(rng) {
   const shell = (seed, w = 0.4, h = 0.4, d = 0, screws = 0) => {
     const [a, b] = d && w < Math.min(h, d) ? [d, h] : d && h < Math.min(w, d) ? [w, d] : [w, h];
     const ratio = Math.max(-3, Math.min(3, Math.round(Math.log2(a / b) * 1.5))), key = `${ratio}:${screws ? `${a}:${b}` : `${Math.round(Math.log2(Math.max(a, b)) * 1.5)}:${seed % 2}`}`;
-    if (!sets.has(key)) sets.set(key, skin(panel(rng(ratio * 31 + (screws ? seed * 7 + 100 : seed % 2) + 9), a, b, screws), 2.2));
+    if (!sets.has(key)) sets.set(key, skin(panel(rng(ratio * 31 + (screws ? seed * 7 + 100 : seed % 2) + 9), a, b, screws, size), 2.2));
     return sets.get(key);
   };
   const r = rng(77);

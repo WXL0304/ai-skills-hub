@@ -47,8 +47,8 @@ function shellTexture(seed) {
 
 const SCREWED = new Set(["panelFront", "pocketFront", "chassis", "panelBack"]);
 export function buildRobot(opts = {}) {
-  const aged = opts.look === "patched", outlines = !aged && opts.outlines !== false;
-  const mats = aged ? patched(rng) : {
+  const aged = opts.look !== "toon", outlines = !aged && opts.outlines !== false;
+  const mats = aged ? patched(rng, opts.detail) : {
     shell: (seed) => new THREE.MeshToonMaterial({ map: shellTexture(seed), gradientMap: toonRamp }),
     flat: (color) => new THREE.MeshToonMaterial({ color, gradientMap: toonRamp }),
     line: new THREE.MeshBasicMaterial({ color: PALETTE.outline, side: THREE.BackSide }),
