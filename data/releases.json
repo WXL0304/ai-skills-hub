@@ -1,9 +1,27 @@
 [
   {
     "repo": "carbon-intelligence",
+    "tag": "v0.3.0",
+    "date": "2026-12-22",
+    "url": "https://github.com/WXL0304/carbon-intelligence/releases/tag/v0.3.0"
+  },
+  {
+    "repo": "carbon-intelligence",
     "tag": "v0.2.0",
     "date": "2026-12-22",
     "url": "https://github.com/WXL0304/carbon-intelligence/releases/tag/v0.2.0"
+  },
+  {
+    "repo": "ai-skills-hub",
+    "tag": "v3.1.0",
+    "date": "2026-12-22",
+    "url": "https://github.com/WXL0304/ai-skills-hub/releases/tag/v3.1.0"
+  },
+  {
+    "repo": "ai-explainer-studio",
+    "tag": "v1.1.0",
+    "date": "2026-12-22",
+    "url": "https://github.com/WXL0304/ai-explainer-studio/releases/tag/v1.1.0"
   },
   {
     "repo": "ai-skills-hub",

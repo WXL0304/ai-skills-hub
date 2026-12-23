@@ -2296,16 +2296,7 @@
       "raise": [
         "public"
       ],
-      "missed": {
-        "release": {
-          "why": "The current version is not a numbered release yet",
-          "why_zh": "当前版本还没有正式编号发布",
-          "fix": "Publish version 3.1.0 on GitHub after this page is approved.",
-          "fix_zh": "本页获批后，在 GitHub 发布 3.1.0 版。",
-          "done": "Version 3.1.0 is on the releases page",
-          "done_zh": "发布页上有 3.1.0 版"
-        }
-      },
+      "missed": {},
       "business": {
         "points": 8,
         "lost": [
@@ -2553,8 +2544,8 @@
           "text_zh": "不使用外部服务，只在浏览器中记住是否收起和折叠，不发送任何内容。唯一的组件连同许可证一起放在仓库里。"
         },
         "Maintainability": {
-          "text": "The changelog and contributing notes cover it, and a later model can replace this one if it keeps the same part names. It has no numbered release of its own yet.",
-          "text_zh": "更新日志和贡献说明都包含它；以后更换模型时，只要部件名称相同就能直接替换。目前还没有正式编号的版本。"
+          "text": "The changelog and contributing notes cover it, and a later model can replace this one if it keeps the same part names. Its first numbered release is version 3.1.0 of this site, published on 22 December 2026.",
+          "text_zh": "更新日志和贡献说明都包含它；以后更换模型时，只要部件名称相同就能直接替换。2026 年 12 月 22 日随本站 3.1.0 版首次正式发布。"
         }
       }
     },
@@ -2566,16 +2557,7 @@
       "raise": [
         "public"
       ],
-      "missed": {
-        "release": {
-          "why": "The current version is not a numbered release yet",
-          "why_zh": "当前版本还没有正式编号发布",
-          "fix": "Publish version 3.1.0 on GitHub after this page is approved.",
-          "fix_zh": "本页获批后，在 GitHub 发布 3.1.0 版。",
-          "done": "Version 3.1.0 is on the releases page",
-          "done_zh": "发布页上有 3.1.0 版"
-        }
-      },
+      "missed": {},
       "business": {
         "points": 12,
         "lost": [
@@ -2758,8 +2740,8 @@
           "text_zh": "除非访客打开评论区，页面不会从其他公司加载内容。没有 Cookie，并有严格规则阻止外来脚本。"
         },
         "Maintainability": {
-          "text": "One file holds all design values, and the changelog covers the changes since version 3.0.0. The current design is not a numbered release yet.",
-          "text_zh": "所有设计数值都在一个文件里，更新日志记录了 3.0.0 版之后的修改。当前设计还没有正式编号的版本。"
+          "text": "One file holds all design values, and the changelog lists what changed. The current design was released as version 3.1.0 on 22 December 2026.",
+          "text_zh": "所有设计数值都在一个文件里，更新日志写明了每次修改。当前设计已于 2026 年 12 月 22 日作为 3.1.0 版正式发布。"
         }
       }
     }
