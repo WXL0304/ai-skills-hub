@@ -14,9 +14,9 @@ export function mount(canvas, { mobile = false, reduced = false, cube = true, lo
   renderer.setClearColor(0x000000, 0);
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 40);
-  const smooth = look === "lacquer";                             // the painted look also gets light from its studio
-  scene.add(new THREE.HemisphereLight(0xfff6ea, 0xb59a80, smooth ? 0.7 : 1.5));
-  const sun = new THREE.DirectionalLight(0xffffff, smooth ? 2.1 : 2.2); sun.position.set(2.5, 5, 4); scene.add(sun);
+  const aged = look === "patched";                               // the aged look also gets light from its room
+  scene.add(new THREE.HemisphereLight(0xfff6ea, 0xb59a80, aged ? 1.25 : 1.5));
+  const sun = new THREE.DirectionalLight(0xffffff, aged ? 2.6 : 2.2); sun.position.set(2.5, 5, 4); scene.add(sun);
   const shadowTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 64; const g = c.getContext("2d"); const r = g.createRadialGradient(32, 32, 2, 32, 32, 32); r.addColorStop(0, "rgba(40,30,20,.35)"); r.addColorStop(1, "rgba(40,30,20,0)"); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
   const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.5), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false }));
   shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.003; scene.add(shadow);
@@ -34,7 +34,7 @@ export function mount(canvas, { mobile = false, reduced = false, cube = true, lo
   };
   if (cube) pet.transform.scrub(1);
 
-  const cam = { az: -0.32, el: 0.14, dist: 5.4, target: new THREE.Vector3(0, 1.0, 0.12) };
+  const cam = { az: -0.32, el: 0.14, dist: aged ? 5.9 : 5.4, target: new THREE.Vector3(0, aged ? 1.07 : 1.0, 0.12) };
   camera.position.set(Math.sin(cam.az) * Math.cos(cam.el) * cam.dist, cam.target.y + Math.sin(cam.el) * cam.dist, Math.cos(cam.az) * Math.cos(cam.el) * cam.dist);
   camera.lookAt(cam.target);
 

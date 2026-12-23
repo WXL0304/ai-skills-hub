@@ -224,7 +224,10 @@ export class Pet {
         pl.position.set(0, lerp(y0, y1, down) + K.h / 2, sk.s * lerp(z - K.back, z, fwd));
       });
     }
-    N.headMount.position.set(0, D.body.h + D.body.lid - P.headSink, 0); N.headMount.rotation.y = P.headYaw;
+    const sink = P.headSink - R.neck * (1 - smooth(Math.min(1, P.headSink / 0.2)));   // a longer neck is pulled in first
+    for (const f of R.folding) f.obj.scale.setScalar(Math.max(0.001, smooth(Math.min(1, Math.max(0, (D.head.h / 2 + f.y - sink) / 0.07)))));   // small parts on the head fold as they reach the rim
+    for (const g of R.turning) g.obj.rotation.z = g.arm ? g.arm * P.lHy : this.reduced ? 0 : this.time * g.speed;
+    N.headMount.position.set(0, D.body.h + D.body.lid - sink, 0); N.headMount.rotation.y = P.headYaw;
     N.headTilt.rotation.set(P.headPitch, 0, P.headRoll);
     N.pocket.rotation.x = P.pocket;
     this.#applyBook(P);

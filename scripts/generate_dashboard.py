@@ -32,7 +32,7 @@ def write(path, text):
 
 # XL-01, the robot guide: its run-time files from mascot/ (no build step, plain ES modules), in a folder named by
 # their content, so a page never loads half of one release and half of another.
-ROBOT = ["src/" + n for n in ("behavior.js", "clips.js", "expressions.js", "face.js", "flexarm.js", "lacquer.js", "motion.js", "palette.js", "pet.js", "pose.js", "rig.js", "transform.js")] \
+ROBOT = ["src/" + n for n in ("behavior.js", "clips.js", "expressions.js", "face.js", "flexarm.js", "motion.js", "patched.js", "palette.js", "pet.js", "pose.js", "rig.js", "transform.js")] \
     + ["vendor/three.js", "vendor/rounded-box.js", "vendor/THREE-LICENSE.txt", "site/stage.js"]
 
 
