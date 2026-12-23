@@ -21,7 +21,9 @@
         "Project onboarding"
       ],
       "input": "Codebase",
+      "input_zh": "代码库",
       "output": "CLAUDE.md",
+      "output_zh": "CLAUDE.md",
       "dependencies": [],
       "version": "Unknown",
       "license": "Unknown",
@@ -53,7 +55,9 @@
         "Recurring tasks"
       ],
       "input": "Task and schedule",
+      "input_zh": "任务和时间安排",
       "output": "Scheduled task",
+      "output_zh": "定时任务",
       "dependencies": [],
       "version": "Unknown",
       "license": "Unknown",
@@ -85,7 +89,9 @@
         "Pre-merge security check"
       ],
       "input": "Branch changes",
+      "input_zh": "分支上的改动",
       "output": "Security findings",
+      "output_zh": "安全问题清单",
       "dependencies": [
         "Git"
       ],
@@ -119,7 +125,9 @@
         "Home Screen widgets"
       ],
       "input": "Widget idea or existing widget",
+      "input_zh": "小组件的想法，或已有的小组件",
       "output": "Android widget",
+      "output_zh": "Android 小组件",
       "dependencies": [
         "Claude app for Android"
       ],
@@ -156,7 +164,9 @@
         "Short-form hooks"
       ],
       "input": "Text, article link, report or photos",
+      "input_zh": "文字、文章链接、报告或照片",
       "output": "MP4 videos, SRT subtitles and a quality report",
+      "output_zh": "MP4 视频、SRT 字幕和质量报告",
       "dependencies": [
         "Python",
         "skia-python",
@@ -205,7 +215,9 @@
         "Page checks"
       ],
       "input": "Web task",
+      "input_zh": "网页任务",
       "output": "Completed browser steps",
+      "output_zh": "已完成的浏览器操作",
       "dependencies": [
         "Claude desktop app"
       ],
@@ -241,7 +253,9 @@
         "Policy tracking"
       ],
       "input": "Research question",
+      "input_zh": "研究问题",
       "output": "Cited note and evidence list",
+      "output_zh": "带引用的笔记和依据清单",
       "dependencies": [
         "Python 3.10+"
       ],
@@ -285,7 +299,9 @@
         "Signed-in web tasks"
       ],
       "input": "Web task",
+      "input_zh": "网页任务",
       "output": "Completed browser steps",
+      "output_zh": "已完成的浏览器操作",
       "dependencies": [
         "Claude in Chrome extension"
       ],
@@ -320,7 +336,9 @@
         "Model choice"
       ],
       "input": "Development question",
+      "input_zh": "开发问题",
       "output": "Guidance or code",
+      "output_zh": "指导或代码",
       "dependencies": [],
       "version": "Unknown",
       "license": "Unknown",
@@ -352,7 +370,9 @@
         "Approval policies"
       ],
       "input": "Policy file",
+      "input_zh": "规则文件",
       "output": "Reviewed policy change",
+      "output_zh": "审阅过的规则改动",
       "dependencies": [
         "GitHub"
       ],
@@ -386,7 +406,9 @@
         "Pre-merge review"
       ],
       "input": "Diff, branch or pull request",
+      "input_zh": "代码差异、分支或合并请求",
       "output": "Review findings",
+      "output_zh": "审查发现的问题",
       "dependencies": [
         "Git"
       ],
@@ -419,7 +441,9 @@
         "Native app tasks"
       ],
       "input": "Desktop task",
+      "input_zh": "桌面任务",
       "output": "Completed desktop steps",
+      "output_zh": "已完成的桌面操作",
       "dependencies": [
         "Claude desktop app"
       ],
@@ -453,7 +477,9 @@
         "Memory upkeep"
       ],
       "input": "Memory files",
+      "input_zh": "记忆文件",
       "output": "Tidied memory files",
+      "output_zh": "整理后的记忆文件",
       "dependencies": [],
       "version": "Unknown",
       "license": "Unknown",
@@ -486,7 +512,9 @@
         "Dashboards"
       ],
       "input": "Data and chart goal",
+      "input_zh": "数据和图表目的",
       "output": "Chart design or code",
+      "output_zh": "图表设计或代码",
       "dependencies": [
         "Node.js (validator)"
       ],
@@ -498,6 +526,7 @@
       },
       "test_status": "Partially Tested",
       "test_note": "2026-12-15: its method and palette were used to design this site's charts.",
+      "test_note_zh": "2026-12-15：本站图表的设计用了它的方法和配色。",
       "last_updated": "Unknown",
       "documentation": "https://code.claude.com/docs/en/commands",
       "source_url": "https://code.claude.com/docs/en/commands"
@@ -523,7 +552,9 @@
         "Literature reviews"
       ],
       "input": "Research question",
+      "input_zh": "研究问题",
       "output": "Narrative report",
+      "output_zh": "叙述式报告",
       "dependencies": [
         "Subagents",
         "Web search"
@@ -560,7 +591,9 @@
         "SOPs"
       ],
       "input": "Topic or source material",
+      "input_zh": "主题或原始材料",
       "output": "Claude Doc",
+      "output_zh": "Claude 文档",
       "dependencies": [
         "Claude Docs connector"
       ],
@@ -596,7 +629,9 @@
         "Tracked changes"
       ],
       "input": ".docx or .dotx file, or content",
+      "input_zh": ".docx 或 .dotx 文件，或文字内容",
       "output": "Word document",
+      "output_zh": "Word 文档",
       "dependencies": [],
       "version": "Unknown",
       "license": "Apache-2.0",
@@ -606,6 +641,7 @@
       },
       "test_status": "Partially Tested",
       "test_note": "2026-12-22: edited an invented contract with 8 tracked changes. Microsoft Word opened it without repair, and rejecting every change gave back the original text exactly. It also made a new report with a table, and its checker passed both files and found an untracked change planted on purpose. The checker ran on Windows only from a folder with a short path. The scripts that need LibreOffice were not tested.",
+      "test_note_zh": "2026-12-22：在一份虚构合同里做了 8 处修订。Microsoft Word 打开时不需要修复，拒绝全部修订后，文字与原文完全一致。还新建了一份带表格的报告。自带的检查程序通过了这两个文件，也找出了故意埋下的一处未标记修订。在 Windows 上，检查程序要放在路径较短的文件夹里才能运行。需要 LibreOffice 的脚本没有测试。",
       "last_updated": "Unknown",
       "documentation": "https://github.com/anthropics/skills/tree/main/skills/docx",
       "source_url": "https://github.com/anthropics/skills/tree/main/skills/docx"
@@ -629,7 +665,9 @@
         "Review tuning"
       ],
       "input": "Repository history",
+      "input_zh": "仓库历史",
       "output": "Evaluation results",
+      "output_zh": "评估结果",
       "dependencies": [
         "Git"
       ],
@@ -662,7 +700,9 @@
         "Usage review"
       ],
       "input": "Current session",
+      "input_zh": "当前会话",
       "output": "Chart and explanation",
+      "output_zh": "图表和说明",
       "dependencies": [],
       "version": "Unknown",
       "license": "Unknown",
@@ -693,7 +733,9 @@
         "Fewer prompts"
       ],
       "input": "Session transcripts",
+      "input_zh": "会话记录",
       "output": "Project settings",
+      "output_zh": "项目设置",
       "dependencies": [],
       "version": "Unknown",
       "license": "Unknown",
@@ -726,7 +768,9 @@
         "Google file edits"
       ],
       "input": "Request and Google file",
+      "input_zh": "要求和 Google 文件",
       "output": "Updated Google file",
+      "output_zh": "更新后的 Google 文件",
       "dependencies": [
         "Google connectors"
       ],
@@ -760,7 +804,9 @@
         "Switching assistants"
       ],
       "input": "Memory export",
+      "input_zh": "导出的记忆",
       "output": "Saved memories",
+      "output_zh": "保存的记忆",
       "dependencies": [],
       "version": "Unknown",
       "license": "Unknown",
@@ -792,7 +838,9 @@
         "Home and Lock Screen widgets"
       ],
       "input": "Widget idea or existing widget",
+      "input_zh": "小组件的想法，或已有的小组件",
       "output": "iOS widget",
+      "output_zh": "iOS 小组件",
       "dependencies": [
         "Claude app for iOS"
       ],
@@ -828,7 +876,9 @@
         "Print checks"
       ],
       "input": "Interior PDF and trim size",
+      "input_zh": "内页 PDF 和成品尺寸",
       "output": "Pass or fail result with page numbers and fixes",
+      "output_zh": "是否通过的结果，附页码和修改办法",
       "dependencies": [
         "Python 3.10+"
       ],
@@ -871,7 +921,9 @@
         "Shortcut changes"
       ],
       "input": "Desired shortcut",
+      "input_zh": "想要的快捷键",
       "output": "Keybindings file",
+      "output_zh": "快捷键配置文件",
       "dependencies": [],
       "version": "Unknown",
       "license": "Unknown",
@@ -903,7 +955,9 @@
         "Status polling"
       ],
       "input": "Prompt and interval",
+      "input_zh": "提示词和间隔时间",
       "output": "Repeated runs",
+      "output_zh": "重复运行",
       "dependencies": [],
       "version": "Unknown",
       "license": "Unknown",
@@ -936,7 +990,9 @@
         "Action tracking"
       ],
       "input": "Transcript and optional approved facts",
+      "input_zh": "会议记录，可附已确认的事实",
       "output": "Minutes, action table and points to check",
+      "output_zh": "纪要、行动表和待核对事项",
       "dependencies": [
         "Python 3.10+"
       ],
@@ -981,6 +1037,7 @@
       ],
       "input": "Unknown",
       "output": "HTML brief",
+      "output_zh": "HTML 简报",
       "dependencies": [],
       "version": "Unknown",
       "license": "Unknown",
@@ -1014,7 +1071,9 @@
         "OCR"
       ],
       "input": "PDF file or content",
+      "input_zh": "PDF 文件或内容",
       "output": "PDF file or extracted data",
+      "output_zh": "PDF 文件或提取的数据",
       "dependencies": [],
       "version": "Unknown",
       "license": "Apache-2.0",
@@ -1024,6 +1083,7 @@
       },
       "test_status": "Partially Tested",
       "test_note": "2026-12-22: read all 60 order rows correctly from a 7-page invented report, then merged, split and rendered it without errors. Creating a PDF, filling forms and reading scanned pages were not tested.",
+      "test_note_zh": "2026-12-22：从一份 7 页的虚构报告里正确读出全部 60 行订单，随后合并、拆分和渲染都没有出错。新建 PDF、填写表单和识别扫描页没有测试。",
       "last_updated": "Unknown",
       "documentation": "https://github.com/anthropics/skills/tree/main/skills/pdf",
       "source_url": "https://github.com/anthropics/skills/tree/main/skills/pdf"
@@ -1048,7 +1108,9 @@
         "Hooks"
       ],
       "input": "Desired change",
+      "input_zh": "想要的改动",
       "output": "Plugin code",
+      "output_zh": "插件代码",
       "dependencies": [],
       "version": "Unknown",
       "license": "Unknown",
@@ -1081,7 +1143,9 @@
         "Deck edits"
       ],
       "input": ".pptx or .potx file, or content",
+      "input_zh": ".pptx 或 .potx 文件，或文字内容",
       "output": "PowerPoint deck",
+      "output_zh": "PowerPoint 演示文稿",
       "dependencies": [],
       "version": "Unknown",
       "license": "Apache-2.0",
@@ -1091,6 +1155,7 @@
       },
       "test_status": "Partially Tested",
       "test_note": "2026-12-22: edited an invented 4-slide deck: text, a table cell, a new bullet and the slide order. PowerPoint opened it and showed every change, with the speaker notes kept. It also made a new deck with a chart, and its checker passed both files and found two planted faults. The checker ran on Windows only from a folder with a short path. Templates and the scripts that need LibreOffice were not tested.",
+      "test_note_zh": "2026-12-22：修改了一份 4 页的虚构演示文稿，包括文字、一个表格单元格、一条新要点和页面顺序。PowerPoint 能打开，显示了全部修改，演讲者备注也保留了。还新建了一份带图表的演示文稿。自带的检查程序通过了这两个文件，也找出了故意埋下的两处错误。在 Windows 上，检查程序要放在路径较短的文件夹里才能运行。模板和需要 LibreOffice 的脚本没有测试。",
       "last_updated": "Unknown",
       "documentation": "https://github.com/anthropics/skills/tree/main/skills/pptx",
       "source_url": "https://github.com/anthropics/skills/tree/main/skills/pptx"
@@ -1115,7 +1180,9 @@
         "Launch checks"
       ],
       "input": "Project documents or plan",
+      "input_zh": "项目文件或计划",
       "output": "Checked risk register and a short summary",
+      "output_zh": "检查过的风险登记表和简短摘要",
       "dependencies": [
         "Python 3.10+"
       ],
@@ -1159,7 +1226,9 @@
         "Change verification"
       ],
       "input": "Project",
+      "input_zh": "项目",
       "output": "Running app and observations",
+      "output_zh": "运行中的应用和观察结果",
       "dependencies": [],
       "version": "Unknown",
       "license": "Unknown",
@@ -1192,6 +1261,7 @@
       ],
       "input": "Unknown",
       "output": "Configured Claude account",
+      "output_zh": "设置好的 Claude 账号",
       "dependencies": [],
       "version": "Unknown",
       "license": "Unknown",
@@ -1223,7 +1293,9 @@
         "Pull requests"
       ],
       "input": "Local changes",
+      "input_zh": "本地改动",
       "output": "Pull request",
+      "output_zh": "合并请求",
       "dependencies": [
         "Git"
       ],
@@ -1257,7 +1329,9 @@
         "Code cleanup"
       ],
       "input": "Code changes",
+      "input_zh": "代码改动",
       "output": "Simplified code",
+      "output_zh": "简化后的代码",
       "dependencies": [
         "Git"
       ],
@@ -1292,7 +1366,9 @@
         "Skill evaluation"
       ],
       "input": "Skill idea or existing skill",
+      "input_zh": "技能的想法，或已有的技能",
       "output": "SKILL.md and evaluation results",
+      "output_zh": "SKILL.md 和评估结果",
       "dependencies": [],
       "version": "Unknown",
       "license": "Apache-2.0",
@@ -1327,7 +1403,9 @@
         "Portfolio audits"
       ],
       "input": "scan, test, audit, portfolio, preview, report, publish or release",
+      "input_zh": "子命令：扫描（scan）、测试（test）、审查（audit）、作品集评分（portfolio）、预览（preview）、报告（report）、发布网站（publish）或发布版本（release）",
       "output": "Updated inventory, reports or website",
+      "output_zh": "更新后的清单、报告或网站",
       "dependencies": [
         "Python 3.10+",
         "Git"
@@ -1372,7 +1450,9 @@
         "Pull request upkeep"
       ],
       "input": "Pull request",
+      "input_zh": "合并请求",
       "output": "Updated pull request",
+      "output_zh": "更新后的合并请求",
       "dependencies": [
         "Git"
       ],
@@ -1406,7 +1486,9 @@
         "Automated behaviors"
       ],
       "input": "Desired behavior",
+      "input_zh": "想要的行为",
       "output": "Settings file",
+      "output_zh": "设置文件",
       "dependencies": [],
       "version": "Unknown",
       "license": "Unknown",
@@ -1439,7 +1521,9 @@
         "Messy data cleanup"
       ],
       "input": ".xlsx, .xlsm, .xltx, .csv or .tsv file",
+      "input_zh": ".xlsx、.xlsm、.xltx、.csv 或 .tsv 文件",
       "output": "Spreadsheet file",
+      "output_zh": "电子表格文件",
       "dependencies": [],
       "version": "Unknown",
       "license": "Apache-2.0",
@@ -1449,6 +1533,7 @@
       },
       "test_status": "Partially Tested",
       "test_note": "2026-12-22: turned a messy export of 60 invented orders into a workbook with 140 formulas and a chart. All regional totals matched a separate calculation, and changing the discount left every formula in place. Its recalculation script did not run on Windows without LibreOffice, so Excel recalculated the file.",
+      "test_note_zh": "2026-12-22：把一份杂乱的 60 行虚构订单整理成工作簿，含 140 个公式和一张图表。各地区合计与另行计算的结果一致，修改折扣后，所有公式都保持完整。没有 LibreOffice 时，它的重新计算脚本在 Windows 上不能运行，所以改由 Excel 重新计算。",
       "last_updated": "Unknown",
       "documentation": "https://github.com/anthropics/skills/tree/main/skills/xlsx",
       "source_url": "https://github.com/anthropics/skills/tree/main/skills/xlsx"
