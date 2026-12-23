@@ -48,6 +48,8 @@ def validate(folder):
                 errors.append(f"{who}: score does not match its dimensions")
             if a["test_status"] != "Untested" and not a.get("test_note"):
                 errors.append(f"{who}: {a['test_status']} needs a test note")
+            errors += [f"{who}: {k} needs a Chinese version" for k in ("description", "input", "output", "test_note")
+                       if a.get(k) not in (None, "", "Unknown") and not a.get(k + "_zh")]
             if a["source_url"] != "Unknown" and not a["source_url"].startswith("https://"):
                 errors.append(f"{who}: source_url must be https")
             if a.get("project"):
