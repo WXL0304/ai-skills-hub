@@ -491,3 +491,14 @@ html:not(.js) .wb-bar .search { display: none; }
 .note article h1 { font-size: clamp(2rem, 4.5vw, 3rem); margin-bottom: var(--s3); }
 .note article ul { list-style: disc; padding-left: 1.25rem; }
 .note article li { margin-bottom: var(--s2); }
+/* Fingers need room: on a phone every button is at least 44 px high, as the design system asks. */
+@media (max-width: 50rem), (pointer: coarse) {
+  :is(.tools, .chips, .wb-bar .chips, .wb-bar .views, .views, .active, .facet, .command, .loop) button, .plain, .wb-bar .plain, .quick, .loop button, .search input, .sortby select, .spin input { min-height: 2.75rem; }
+  .tools a { min-height: 2.75rem; }
+  .menu summary { white-space: nowrap; color: inherit; }
+  header .wrap { gap: var(--s2) var(--s3); }
+  .tools { gap: 0; }
+  summary, .js .wb .skill summary, .log summary, .menu summary { padding-block: .65rem; min-height: 2.75rem; }
+}
+/* The robot stands in the bottom-right corner, so the last line of the page stops short of it. */
+@media (min-width: 40.01rem) and (max-width: 98rem) { .js footer .wrap { padding-right: 10.5rem; } }

@@ -461,7 +461,7 @@ def scorecard(p, d, ident):
             f'{grid(p, p.t("Performance", "实际表现"), (p.t("Measure", "指标"), p.t("Target", "目标值"), p.t("Measured", "实测值"), p.t("Points", "得分"), p.t("Result", "结果"), p.t("Evidence", "依据")), metrics, " words wide")}'
             f'<h3>{p.t("Gates", "关键关卡")}</h3><ul>{gates}</ul>'
             f'<h3>{p.t("Gaps and corrective actions", "差距与纠正措施")}</h3>'
-            f'{grid(p, p.t("Corrective actions", "纠正措施"), (p.t("Gap", "差距"), p.t("Cause", "原因"), p.t("Corrective action", "纠正措施"), p.t("Done when", "完成标准"), p.t("Status", "状态")), actions, " words wide")}'
+            f'{grid(p, p.t("Corrective actions", "纠正措施"), (p.t("Gap", "差距"), p.t("Cause", "原因"), p.t("Corrective action", "纠正措施"), p.t("Done when", "完成标准"), p.t("Status", "状态")), actions, " words wide") if actions else "<p>" + p.t("None. Every target is met.", "没有差距，所有目标都已达到。") + "</p>"}'
             f'<h3>{p.t("Delivery", "交付质量")}</h3>{grid(p, p.t("Delivery", "交付质量"), (p.t("Area", "维度"), p.t("Score", "得分"), p.t("Reason", "评分理由")), delivery, " words")}'
             f'<h3>{p.t("Points lost and how to win them back", "扣分项与改进方向")}</h3>'
             f'{grid(p, p.t("Points lost", "扣分项"), (p.t("Area", "维度"), p.t("Points", "扣分"), p.t("Why", "扣分原因"), p.t("Improvement", "改进方向"), p.t("Done when", "完成标准")), lost, " words wide")}{more}'

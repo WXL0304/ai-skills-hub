@@ -12,7 +12,10 @@ Written by `scripts/scorecards.py` from `data/scorecards.json`. See the [evaluat
 | Carbon Intelligence | On track | 99 | 90 | 85 | 3 | 2027-01-22 |
 | Skills hub maintenance | On track | 100 | 92 | 85 | 3 | 2027-01-22 |
 | LinkedIn weekly: Carbon Intelligence | On track | 100 | 92 | 85 | 3 | 2027-01-22 |
+| XL-01 desk pet and site guide | On track | 84 | 85 | 80 | 6 | 2027-01-22 |
+| Website design | On track | 100 | 89 | 80 | 3 | 2027-01-22 |
 | LinkedIn Benchmark: What High-Engagement Carbon Posts Do Differently | Not evaluated | - | - | - | - | 2027-01-05 |
+| LinkedIn Engagement: Peer Comments & Replies | Not evaluated | - | - | - | - | 2027-01-05 |
 | AI project manager | Not started | - | - | 80 | - | - |
 | Book production skill | Not started | - | - | 90 | - | - |
 
@@ -402,7 +405,112 @@ Where points were lost, and how to win them back:
 | Business value | -2 | Engagement baseline is recorded, but the trend over time is not yet measured | Record likes, comments and views one week after each issue for 4 weeks | 4 dated weekly engagement records show the trend |
 | Maintainability | -2 | No .gitignore is recorded for this workflow | Add a .gitignore when the manual is published | Generated and private files stay out of the repository |
 
+## XL-01 desk pet and site guide
+
+### Project evaluation
+
+**On track. Performance 84, delivery 85, pass line 80** (each out of 100, evaluated 2026-12-22, next 2027-01-22).
+
+Goal: Greet visitors and lead them to the right page, without covering the page or inventing an answer.
+
+Taken from the acceptance list in the robot's own project brief. It sets no weights, so every measure counts the same. The question test was added because the robot now guides visitors.
+
+| Measure | Weight | Target | Measured | Points | Result | Evidence |
+|---|---:|---|---|---:|---|---|
+| Expressions that work | 11 | 8 | 8 | 11.1 | Met | Lab browser check, 22 December 2026 |
+| Core movements that work | 11 | 12 | 12 | 11.1 | Met | Lab browser check and logic tests, 22 December 2026 |
+| Folding rounds in a row that end where they started | 11 | 20 | 20 | 11.1 | Met | Lab browser check, 22 December 2026 |
+| Overlapping parts while it folds | 11 | 0 | 0 | 11.1 | Met | 188 pairs of parts at 51 moments, 22 December 2026 |
+| Download size, compressed (KB) | 11 | At most 2,048 | 209 | 11.1 | Met | Measured from the built site, 22 December 2026 |
+| Frames a second on a desktop computer | 11 | 60 | 132 | 11.1 | Met | 10 seconds of movement on one computer with a graphics card, 22 December 2026 |
+| Frames a second on a real phone | 11 | 30 | - | 0.0 | Not evaluated |  |
+| Links or buttons the robot covers for good | 11 | 0 | 0 | 11.1 | Met | Every page scrolled to its end at two widths, 22 December 2026. Before the fix, it covered the last link on wide pages |
+| New questions that lead to the right page | 11 | 18 of 20 | 11 | 6.8 | Below target | 20 questions in two languages that were not used to improve the guide, 22 December 2026 |
+
+Gates, which no score can replace:
+
+- Met: What a visitor types is not sent anywhere. 40 questions caused 0 requests on 22 December 2026.
+- Met: A visitor can put it away, and it stays away. Checked in a browser before every release.
+- Met: The guide works without 3D graphics, and the robot keeps still when less motion is asked for. Browser checks passed on 22 December 2026.
+- Met: The look follows the approved picture. Version 3.1 of the picture is the only reference.
+
+| Gap | Cause | Corrective action | Done when | Status |
+|---|---|---|---|---|
+| Speed on a real phone is not known | So far it has run only in a phone-sized window on a computer | Open the site on one iPhone and one Android phone and record 10 seconds of movement | Both phones reach 30 frames a second, or the robot is made lighter | Open |
+| 9 of 20 new questions did not reach the right page | The guide compares words and misses other ways to ask, such as single Chinese characters | Add more everyday words for every page, then test with 20 questions written by somebody else | At least 18 of the 20 new questions lead to the right page | Open |
+
+Delivery, 85 of 100:
+
+| Area | Score | Reason |
+|---|---:|---|
+| Documentation | 15/15 | The robot's README explains how to start the Lab, what each file does, the requirements and four limits. Separate notes describe the arms, the fold and the site version. |
+| Reproducibility | 20/20 | All code, the 3D library and the saved arm paths are in the repository. A fixed starting number replays the same behavior, and the tests passed from a new copy. |
+| Testing | 20/20 | 20 logic tests and 34 Lab checks passed on 22 December 2026, together with the robot checks on the site. GitHub now runs all of them for every change. |
+| Business value | 8/20 | It is finished and on every page of this site, which earns 8 of the 12 points for use and a finished result. No visitor's use is on record, and neither a benefit nor opinions have been collected. |
+| Security | 15/15 | It uses no outside service, stores only whether it is put away and folded, and sends nothing. The only library is included with its license. |
+| Maintainability | 7/10 | The changelog and contributing notes cover it, and a later model can replace this one if it keeps the same part names. It has no numbered release of its own yet. |
+
+Where points were lost, and how to win them back:
+
+| Area | Points | Why | Improvement | Done when |
+|---|---:|---|---|---|
+| Business value | -4 | It is on every page, but no visitor's use of it is on record | Ask 5 people to find a project with XL-01's help, and note what they typed and where they landed. | 5 dated trials are summarized on this page |
+| Business value | -4 | It was not measured whether visitors find pages faster with it | In the same trial, time the search for one project with XL-01 and one with the menu. | Both times are on this page |
+| Business value | -4 | No opinions from visitors have been collected | Ask the same 5 people whether the robot helped, and whether it was in the way. | The answers and the changes made are recorded |
+| Maintainability | -3 | The current version is not a numbered release yet | Publish version 3.1.0 on GitHub after this page is approved. | Version 3.1.0 is on the releases page |
+
+## Website design
+
+### Project evaluation
+
+**On track. Performance 100, delivery 89, pass line 80** (each out of 100, evaluated 2026-12-22, next 2027-01-22).
+
+Goal: Let a visitor see what this site is, find a project and read it easily on any screen.
+
+Taken from the site's own design rules and release checks. They set no weights, so every measure counts the same.
+
+| Measure | Weight | Target | Measured | Points | Result | Evidence |
+|---|---:|---|---|---:|---|---|
+| Lowest Lighthouse score: speed | 14 | At least 90 | 90 | 14.3 | Met | 7 pages on phone and desktop settings, 22 December 2026 |
+| Lowest Lighthouse score: accessibility | 14 | At least 95 | 96 | 14.3 | Met | 7 pages on phone and desktop settings, 22 December 2026 |
+| Lowest Lighthouse score: best practices | 14 | At least 90 | 100 | 14.3 | Met | 7 pages on phone and desktop settings, 22 December 2026 |
+| Lowest Lighthouse score: search | 14 | At least 90 | 100 | 14.3 | Met | 7 pages on phone and desktop settings, 22 December 2026 |
+| Page views with sideways scrolling, an error or a missing file | 14 | 0 | 0 | 14.3 | Met | 205 views in Chrome at four widths, 22 December 2026 |
+| Phone buttons lower than 44 pixels | 14 | 0 | 0 | 14.3 | Met | 424 buttons on 41 pages, 22 December 2026. Before the fix, more than half were lower |
+| Pages that exist in both languages | 14 | 100% | 100% | 14.3 | Met | Site check, 22 December 2026. The stand-alone animation demo is not counted |
+
+Gates, which no score can replace:
+
+- Met: A new layout is approved from a preview before it goes online. The showcase, the tool pages and the merged site were each approved.
+- Met: The text can be read without scripts. Browser check, 22 December 2026.
+- Met: Motion stops when a device asks for less. Browser check, 22 December 2026.
+
+Gaps: none. Every target is met.
+
+Delivery, 89 of 100:
+
+| Area | Score | Reason |
+|---|---:|---|
+| Documentation | 15/15 | The design rules list every color, font, distance and part, and explain the two modes. The README shows how to build the site, and three limits of the design are stated. |
+| Reproducibility | 20/20 | Fonts, styles and reviewed data are in the repository. Python 3.10 builds the whole site from these files alone. |
+| Testing | 20/20 | Every page is opened in a real browser at four widths and in both themes before each release. Lighthouse runs once a month, and a new script measures buttons and covered links. |
+| Business value | 12/20 | This whole website uses the design and is public, which earns the 12 points for real use and a finished result. Neither the benefit for visitors nor their opinions have been collected. |
+| Security | 15/15 | Pages load nothing from other companies unless a visitor opens the comments. There are no cookies, and a strict rule blocks foreign scripts. |
+| Maintainability | 7/10 | One file holds all design values, and the changelog covers the changes since version 3.0.0. The current design is not a numbered release yet. |
+
+Where points were lost, and how to win them back:
+
+| Area | Points | Why | Improvement | Done when |
+|---|---:|---|---|---|
+| Business value | -4 | It was not measured whether visitors find things faster | Ask 5 people who have not seen the site to find one project and its score. Time each one. | The 5 times are on this page |
+| Business value | -4 | No opinions from visitors have been collected | Ask the same 5 people what the site is about after 10 seconds, and what confused them. | The answers and the changes made are recorded |
+| Maintainability | -3 | The current version is not a numbered release yet | Publish version 3.1.0 on GitHub after this page is approved. | Version 3.1.0 is on the releases page |
+
 ## LinkedIn Benchmark: What High-Engagement Carbon Posts Do Differently
+
+Not evaluated yet. This page was added on 22 December 2026. Its targets have not been agreed and its results have not been checked, so no score is shown. First evaluation by 2027-01-05.
+
+## LinkedIn Engagement: Peer Comments & Replies
 
 Not evaluated yet. This page was added on 22 December 2026. Its targets have not been agreed and its results have not been checked, so no score is shown. First evaluation by 2027-01-05.
 

@@ -94,6 +94,27 @@
         "周更栏目",
         "爆款评分"
       ]
+    },
+    {
+      "name": "Web and interaction design",
+      "name_zh": "网页与交互设计",
+      "summary": "Two projects, both in use on this site: its design, and the 3D robot that guides visitors.",
+      "summary_zh": "两个项目，都用在本站：网站本身的设计，以及带路的 3D 机器人。",
+      "projects": [
+        "wf-website-design",
+        "wf-xl01-site-robot"
+      ],
+      "skills": [],
+      "uses": [
+        "Websites",
+        "Site guides",
+        "Brand characters"
+      ],
+      "uses_zh": [
+        "网站",
+        "网站向导",
+        "品牌形象"
+      ]
     }
   ],
   "knowledge": [
@@ -196,6 +217,22 @@
       "summary": "Six pages of supply, price and policy data, and a draft brief with a source for every figure.",
       "summary_zh": "六个页面展示供给、价格和政策数据，周报草稿中的每个数字都有来源。",
       "project": "wf-carbon-intelligence"
+    },
+    {
+      "date": "2026-12-20",
+      "name": "One site instead of two",
+      "name_zh": "两个网站合并为一个",
+      "summary": "The personal site and the skills library now share one address and one design.",
+      "summary_zh": "个人网站和技能库共用一个网址和一套设计。",
+      "project": "wf-website-design"
+    },
+    {
+      "date": "2026-12-21",
+      "name": "XL-01 joins every page",
+      "name_zh": "XL-01 出现在每个页面",
+      "summary": "The 3D robot greets visitors and answers from the text of this site.",
+      "summary_zh": "3D 机器人向访客打招呼，并用本站的文字回答问题。",
+      "project": "wf-xl01-site-robot"
     },
     {
       "date": "2026-12-22",

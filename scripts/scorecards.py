@@ -255,7 +255,7 @@ def markdown(data, card, heading="##"):
         x = w.get(m["id"])
         out.append(f"| {cell(m['text'])} | {f'{x:.0f}' if x else '-'} | {cell(m['target'])} | {cell(m['actual'] or '-')} | {f'{x * share(m):.1f}' if x else '-'} | {metric_status(m)} | {cell(m['evidence'])} |")
     out += ["", "Gates, which no score can replace:", ""] + [f"- {'Not evaluated' if g['ok'] is None else 'Met' if g['ok'] else 'Not met'}: {g['text']}. {g['proof']}." for g in card["gates"]]
-    out += ["", "| Gap | Cause | Corrective action | Done when | Status |", "|---|---|---|---|---|"] + ["| " + " | ".join(cell(a[k]) for k in ("issue", "cause", "action", "done_when", "status")) + " |" for a in card["actions"]]
+    out += (["", "| Gap | Cause | Corrective action | Done when | Status |", "|---|---|---|---|---|"] if card["actions"] else ["", "Gaps: none. Every target is met."]) + ["| " + " | ".join(cell(a[k]) for k in ("issue", "cause", "action", "done_when", "status")) + " |" for a in card["actions"]]
     out += ["", f"Delivery, {r['delivery']} of 100:", "", "| Area | Score | Reason |", "|---|---:|---|"]
     for area, points, top, _, _ in areas(data, card):
         out.append(f"| {area} | {points}/{top} | {cell(card['reasons'][area]['text'])} |")
