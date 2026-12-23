@@ -40,9 +40,9 @@
         "grade": "Unrated"
       },
       "test_status": "Partially Tested",
-      "test_note": "2026-12-16: the model script was run again and rendered 24 views. Expressions and movements come from the renders of 2026-12-03.",
-      "test_note_zh": "2026-12-16：重新运行模型脚本，渲染了 24 个角度。表情和动作来自 2026-12-03 的渲染。",
-      "last_updated": "2026-12-16",
+      "test_note": "2026-12-22: the improved model rendered 24 views and 16 of 16 expressions without a fault, and passed Blender's mesh check.",
+      "test_note_zh": "2026-12-22：改进后的模型渲染了 24 个角度和全部 16 个表情，没有发现问题，并通过了 Blender 的网格检查。",
+      "last_updated": "2026-12-22",
       "documentation": "Unknown",
       "source_url": "Unknown",
       "project": {
@@ -73,29 +73,29 @@
         ],
         "results": [
           "3 December 2026: first concept pictures at 1:01 PM and first speaking test at 6:49 PM",
-          "16 December 2026: 24 views rendered in 4 minutes 14 seconds"
+          "22 December 2026: 24 views and 16 of 16 expressions rendered without a fault"
         ],
         "results_zh": [
           "2026-12-03：13:01 出第一批概念图，18:49 完成第一次说话测试",
-          "2026-12-16：24 个角度渲染用时 4 分 14 秒"
+          "2026-12-22：24 个角度和 16 个表情全部正确渲染"
         ],
         "impact": "One character can host every new video without being drawn again.",
         "impact_zh": "一个角色可以主持每部新视频，不用重新画。",
         "limitations": [
-          "From the side, the bow tie floats in front of the fur",
-          "The owl cannot walk"
+          "The owl cannot walk",
+          "The videos so far show the earlier version"
         ],
         "limitations_zh": [
-          "从侧面看，领结悬在毛发前面",
-          "猫头鹰不能走路"
+          "猫头鹰不能走路",
+          "已有的视频用的是上一个版本"
         ],
         "future": [
-          "Attach the bow tie to the body",
-          "Draw side views of the faces"
+          "Ask five people to name each expression",
+          "Compare all 16 expressions automatically after each change"
         ],
         "future_zh": [
-          "把领结贴合到身体上",
-          "为表情补画侧面图"
+          "请 5 个人辨认每个表情",
+          "每次修改后自动对比全部 16 个表情"
         ],
         "layers": [
           [
@@ -175,8 +175,8 @@
                 "frames": 24,
                 "label": "Turn the owl",
                 "label_zh": "转动猫头鹰",
-                "alt": "The owl seen from all sides: brown fur, round gold glasses and a green bow tie",
-                "alt_zh": "从各个方向看到的猫头鹰：棕色毛发、金边圆眼镜和绿色领结",
+                "alt": "The owl seen from all sides: brown fur, round gold glasses and a green bow tie on a ribbon",
+                "alt_zh": "从各个方向看到的猫头鹰：棕色毛发、金边圆眼镜和系着绿色领结",
                 "caption": "Drag the owl or move the slider to see all 24 views.",
                 "caption_zh": "拖动猫头鹰或滑块，可以查看 24 个角度。"
               },
@@ -619,8 +619,8 @@
                 "src": "character-eyes.webp",
                 "alt": "Two owls: the first with glass eyes, the second with drawn eyes and eyebrows",
                 "alt_zh": "两只猫头鹰：第一版是玻璃眼睛，第二版是画出来的眼睛和眉毛",
-                "caption": "Left: the first model. Right: the version used now.",
-                "caption_zh": "左：第一版模型。右：现在使用的版本。",
+                "caption": "3 December 2026. Left: the first model. Right: the second, with drawn faces.",
+                "caption_zh": "2026 年 12 月 3 日。左：第一版模型。右：第二版，换成画好的脸。",
                 "size": [
                   1200,
                   615
@@ -687,6 +687,16 @@
                     "The fur looked patchy with the fast engine",
                     "That engine simplifies fur",
                     "Use the slower engine"
+                  ],
+                  [
+                    "From the side, the bow tie floated and the eyes looked flat",
+                    "The model was judged from the front only",
+                    "Bent the bow tie around the body and gave the eyes a rounded shape"
+                  ],
+                  [
+                    "The surprised eyebrows were cut off at the top",
+                    "They were drawn past the edge of the picture",
+                    "Moved them down and checked all 16 expressions"
                   ]
                 ],
                 "rows_zh": [
@@ -704,6 +714,16 @@
                     "用快速引擎渲染时毛发斑驳",
                     "该引擎会简化毛发",
                     "改用较慢的引擎"
+                  ],
+                  [
+                    "从侧面看，领结悬空，眼睛是平的",
+                    "之前只从正面判断模型",
+                    "让领结沿身体弯曲，并把眼睛做成鼓起的形状"
+                  ],
+                  [
+                    "惊讶表情的眉毛顶部被切掉",
+                    "画到了图片边缘之外",
+                    "把眉毛下移，并检查全部 16 个表情"
                   ]
                 ]
               }
@@ -771,8 +791,60 @@
               },
               {
                 "type": "text",
-                "text": "Times come from the saved files. On 16 December 2026 the 24 views at the top of this page were rendered in 4 minutes 14 seconds.",
-                "text_zh": "时间来自保存的文件。2026 年 12 月 16 日，本页顶部的 24 个角度用 4 分 14 秒渲染完成。"
+                "text": "Times come from the saved files.",
+                "text_zh": "时间来自保存的文件。"
+              },
+              {
+                "type": "table",
+                "head": [
+                  "Check on 22 December 2026",
+                  "Result"
+                ],
+                "head_zh": [
+                  "2026 年 12 月 22 日的检查",
+                  "结果"
+                ],
+                "rows": [
+                  [
+                    "Views around the owl",
+                    "24 of 24, no floating part"
+                  ],
+                  [
+                    "Expressions and mouth positions",
+                    "16 of 16 without a fault"
+                  ],
+                  [
+                    "Closed parts with no gap or crossing surface",
+                    "39 of 39"
+                  ],
+                  [
+                    "Features of the chosen concept picture",
+                    "10 of 10 present"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "猫头鹰四周的角度",
+                    "24 / 24，没有悬空的部件"
+                  ],
+                  [
+                    "表情和口型",
+                    "16 / 16 没有问题"
+                  ],
+                  [
+                    "没有缺口或交叉面的封闭部件",
+                    "39 / 39"
+                  ],
+                  [
+                    "选定概念图中的特征",
+                    "10 / 10 具备"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "The ten features are the round fluffy body, brown head and wings, cream belly, thin gold glasses, green bow tie, green ribbon, small yellow beak, big shiny eyes, short round wings and small yellow feet. Three things differ on purpose: the eyes are amber, the owl has ear tufts, and the head runs into the body without a neck.",
+                "text_zh": "十项特征是：圆滚滚的毛绒身体、棕色头部和翅膀、奶油色肚子、细金边眼镜、绿色领结、绿色系带、黄色小嘴、又大又亮的眼睛、短圆翅膀和黄色小脚。有三处是有意不同：眼睛是琥珀色，头上有耳羽，头和身体之间没有脖子。"
               }
             ]
           },
@@ -784,14 +856,14 @@
               {
                 "type": "list",
                 "items": [
-                  "From the side, the bow tie floats in front of the fur. Turn the owl above to see it.",
                   "The feet are fixed, so the owl cannot walk.",
-                  "The faces are drawn for a front view and look flat from the side."
+                  "The videos so far show the earlier version of the owl.",
+                  "No one outside the project has been asked what each face shows."
                 ],
                 "items_zh": [
-                  "从侧面看，领结悬在毛发前面。转动上面的猫头鹰就能看到。",
                   "脚是固定的，所以猫头鹰不能走路。",
-                  "表情是按正面绘制的，从侧面看会显得平。"
+                  "已有的视频用的是上一个版本的猫头鹰。",
+                  "还没有请项目以外的人说出每个表情的意思。"
                 ]
               }
             ]
@@ -804,12 +876,12 @@
               {
                 "type": "list",
                 "items": [
-                  "Attach the bow tie to the body.",
-                  "Draw side views of the faces."
+                  "Ask five people to name each expression.",
+                  "Compare all 16 expressions automatically after each change."
                 ],
                 "items_zh": [
-                  "把领结贴合到身体上。",
-                  "为表情补画侧面图。"
+                  "请 5 个人辨认每个表情。",
+                  "每次修改后自动对比全部 16 个表情。"
                 ]
               }
             ]
