@@ -71,9 +71,14 @@ await on({}, "skills/#skill-kdp-quality-control", async (p) => ok(await p.eval("
 for (const lang of ["", "zh/"]) {
   await on({}, lang, async (p) => {
     await p.eval("document.querySelector('#robot').scrollIntoView({ block: 'center', behavior: 'instant' })");
-    ok(await p.eval("new Promise((r) => { const end = Date.now() + 15000, t = setInterval(() => { const s = document.querySelector('#robot'), live = s.classList.contains('live') && document.querySelector('.xl01').classList.contains('onstage'); if (live || Date.now() > end) { clearInterval(t); r(live || !document.createElement('canvas').getContext('webgl2')); } }, 100); })"), `home ${lang || "en"}: XL-01 comes on stage and the corner robot steps aside`);
-    await p.eval("document.querySelector('.rd-ask').click()");
-    ok(await p.eval("!document.querySelector('.xl01-panel').hidden && getComputedStyle(document.querySelector('.xl01-panel')).visibility === 'visible'"), `home ${lang || "en"}: the stage button opens the guide`);
+    ok(await p.eval("new Promise((r) => { const end = Date.now() + 20000, t = setInterval(() => { const live = document.querySelector('#robot').classList.contains('live'); if (live || Date.now() > end) { clearInterval(t); r(live || !document.createElement('canvas').getContext('webgl2')); } }, 100); })"), `home ${lang || "en"}: the 3D robot comes on its stage`);
+    ok(await p.eval("document.querySelector('.rd-credit').textContent.includes('aximoris') && !!document.querySelector('.rd-credit a[href*=\"creativecommons.org/licenses/by/4.0\"]')"), `home ${lang || "en"}: the robot's author and licence are named`);
+    ok(!p.errors.length, `home ${lang || "en"}: errors with the robot running ${p.errors.join(" | ")}`);
+  }, 900);
+  await on({ width: 375, mobile: true }, lang, async (p) => {
+    await p.eval("document.querySelector('#robot').scrollIntoView({ block: 'center', behavior: 'instant' })");
+    await sleep(1500);
+    ok(await p.eval("!performance.getEntriesByType('resource').some((r) => r.name.includes('nexbot.bin')) && document.querySelector('.rd-bot img').naturalWidth > 0"), `home ${lang || "en"}: phones get the robot's picture, not the 3D files`);
   }, 900);
   await on({}, lang + "projects/local-meeting-copilot/", async (p) => {
     await p.eval("document.querySelector('#ask2').click()");

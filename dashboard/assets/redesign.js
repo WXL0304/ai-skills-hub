@@ -57,31 +57,21 @@
     if (!still) new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && !raf) raf = requestAnimationFrame(loop); }).observe(net);
   }
 
-  // XL-01 on its stage: the same robot as in the corner, larger. It loads when the stage comes near and rests off the screen.
-  // While it is on stage the small one leaves the corner, so there is only ever one.
+  // The robot on its stage. It waits for the first move, scroll, touch or key, or 6 s of quiet after the page has loaded,
+  // then loads when the stage is near, and rests off the screen. Phones keep the picture.
   const stage = document.getElementById("robot"), setup = document.querySelector("script[data-stage]");
-  if (stage && setup) {
-    const canvas = stage.querySelector("canvas"), dock = () => document.querySelector(".xl01");
-    let big = null, asked = false, seen = false;
-    const run = () => {
-      const on = seen && !document.hidden;
-      big?.pause(!on);
-      const box = dock();
-      if (!box) return;
-      box.classList.toggle("onstage", Boolean(big) && seen);
-      if (!box.classList.contains("away")) window.__xl01?.pause(document.hidden || (Boolean(big) && seen && !box.classList.contains("open")));
-    };
+  if (stage && setup && "DecompressionStream" in window && !matchMedia("(max-width: 50rem)").matches) {
+    const canvas = stage.querySelector("canvas"), url = (path) => new URL(path, document.baseURI).href;
+    let robot = null, asked = false, seen = false;
+    const run = () => robot?.pause(!seen || document.hidden);
     const load = () => {
       if (asked) return;
       asked = true;
-      import(new URL(setup.dataset.stage, document.baseURI).href).then(({ mount }) => {
-        big = mount(canvas, { mobile: matchMedia("(max-width: 640px), (pointer: coarse)").matches, reduced: still, cube: false });
-        if (!big) return;
-        stage.classList.add("live");
-        run();
-      }).catch(() => { /* the picture stays */ });
+      import(url(stage.dataset.script))
+        .then(({ mount }) => mount(canvas, { three: new URL("../vendor/three.js", url(setup.dataset.stage)).href, model: url(stage.dataset.model), reduced: still }))
+        .then((r) => { robot = r; stage.classList.add("live"); run(); })
+        .catch(() => { /* the picture stays */ });
     };
-    // Like the robot in the corner, it waits for the first move, scroll, touch or key, or 6 s of quiet after the page has loaded.
     const first = ["pointermove", "pointerdown", "scroll", "touchstart", "keydown", "wheel"];
     const near = () => {
       for (const ev of first) removeEventListener(ev, near, true);
@@ -89,23 +79,17 @@
     };
     const wait = () => { for (const ev of first) addEventListener(ev, near, { capture: true, passive: true }); setTimeout(near, 6000); };
     if (document.readyState === "complete") wait(); else addEventListener("load", wait, { once: true });
-    new IntersectionObserver(([e]) => { seen = e.intersectionRatio > .35; run(); }, { threshold: [0, .35, .6] }).observe(stage);
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }).observe(stage);
     document.addEventListener("visibilitychange", run);
     addEventListener("pointermove", (e) => {
       if (!seen) return;
       const b = stage.getBoundingClientRect();
       stage.style.setProperty("--x", `${e.clientX - b.left}px`);
       stage.style.setProperty("--y", `${e.clientY - b.top}px`);
-      big?.pointer(e.clientX, e.clientY);
+      robot?.pointer(e.clientX, e.clientY);
     }, { passive: true });
-    document.documentElement.addEventListener("pointerleave", () => big?.leave());
-    canvas.addEventListener("click", () => big?.poke());
-    stage.querySelector(".rd-ask").addEventListener("click", () => {
-      const guide = window.__xl01dock;
-      if (dock()?.classList.contains("away")) document.querySelector(".xl01-tab").click();
-      guide?.setOpen(true);
-      run();
-    });
+    document.documentElement.addEventListener("pointerleave", () => robot?.leave());
+    canvas.addEventListener("click", () => robot?.poke());
   }
 
   // The terminal types the code that calculates the scores, then runs the command, again and again. Both texts come from the page.

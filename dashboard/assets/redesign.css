@@ -32,7 +32,7 @@
 .rd-strip li::before { content: ""; display: inline-block; width: .6em; height: .6em; margin-right: .6em; background: var(--link); transform: rotate(45deg); }
 @keyframes rd-scroll { to { transform: translateX(-50%); } }
 
-/* XL-01's stage: words on the left, the robot on the right, a beam from above and a light that follows the pointer */
+/* The robot's stage: words on the left, the robot on the right, a beam from above and a light that follows the pointer */
 .rd-stage { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; align-items: center; min-height: 34rem;
   background: #05080D; border: 1px solid var(--glass-line); border-radius: 20px; }
 .rd-stage::before { content: ""; position: absolute; inset: 0; z-index: -1;
@@ -49,11 +49,10 @@
 .rd-stage .actions { margin-top: var(--s5); }
 .rd-bot { position: relative; align-self: stretch; min-height: 24rem; }
 .rd-bot canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; }
-.rd-bot img { position: absolute; inset: 0; margin: auto; width: 82%; height: auto; border-radius: 14px; }
+.rd-bot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
 .rd-stage.live .rd-bot img { display: none; }
-.rd-ask { border: 0; font: 600 1rem/1.4 var(--font-body); cursor: pointer; }
-html:not(.js) .rd-ask { display: none; }
-.xl01.onstage:not(.open) { visibility: hidden; }
+.rd-credit { position: absolute; left: var(--s7); bottom: var(--s3); margin: 0; font-size: .8rem; color: #A9B7C9; }
+.rd-credit a { color: inherit; }
 
 /* Section headings */
 .showcase .rd-band { padding-block: var(--s8); }
@@ -157,6 +156,8 @@ html:not(.js) .rd-gauge input { display: none; }
   .rd-hero { padding-block: var(--s7) var(--s6); }
   .rd-stage { grid-template-columns: 1fr; }
   .rd-stage .rd-say { padding: var(--s6) var(--s5) 0; }
+  .rd-credit { position: static; padding: var(--s3) var(--s5); }
+  .rd-stage .rd-kicker { display: none; }
   .rd-stats { grid-template-columns: 1fr 1fr; }
   .rd-stats li { padding: var(--s3) var(--s4); }
   .rd-stats li:nth-child(3) { border-left: 0; }

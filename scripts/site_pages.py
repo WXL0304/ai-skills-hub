@@ -234,14 +234,21 @@ def try_card(p, d):
             f'<div class="answers" aria-live="polite">{answers}</div><p class="try-note">{escape(k["caption"][lang])}</p></div></div></section>')
 
 
+NEXBOT = "https://community.spline.design/file/615b9422-9985-43f6-8593-d7d7bc3b0be1"
+
+
 def robot_stage(p, d):
-    """XL-01, large, on the home page (redesign.js). The picture stays where the 3D robot cannot run."""
+    """The large robot on the home page (redesign.js, nexbot.js). The picture stays on phones and where 3D cannot run."""
     if not (d.get("xl01") or {}).get("stage"):
         return ""
-    return (f'<section class="rd-band" id="xl01" data-sky="1"><div class="wrap"><div class="rd-stage" id="robot"><div class="rd-say"><p class="rd-kicker">{p.t("Interactive 3D", "可互动的 3D")}</p>'
-            f'<h2>{p.t("Meet XL-01", "认识 XL-01")}</h2><p>{p.t("The guide of this site. It looks at your pointer or finger, reacts when you click it, and answers questions from the site’s own pages.", "本站的向导。它会看向你的鼠标或手指，点一下会回应你，还能根据本站内容回答问题。")}</p>'
-            f'<p class="actions"><button type="button" class="button rd-ask">{p.t("Ask XL-01", "问问 XL-01")}</button><a class="button quiet" href="{p.url("projects/xl01-site-robot/")}">{p.t("How it was made", "它是怎么做的")}</a></p></div>'
-            f'<div class="rd-bot"><img src="{p.asset("media/xl01-hello.webp")}" alt="{p.t("XL-01, a 3D robot that folds out of a cube", "XL-01，由方块展开的 3D 机器人")}" width="800" height="500" loading="lazy" decoding="async"><canvas aria-hidden="true"></canvas></div></div></div></section>')
+    credit = (f'{p.t("Robot:", "机器人：")} {p.out(NEXBOT, "NEXBOT")} {p.t("by aximoris", "，作者 aximoris")}{p.t(", ", "，")}'
+              f'{p.out("https://creativecommons.org/licenses/by/4.0/", "CC BY 4.0")}{p.t(", changed", "，有改动")}')
+    return (f'<section class="rd-band" id="lab-robot" data-sky="1"><div class="wrap"><div class="rd-stage" id="robot" data-script="{p.asset("nexbot.js")}" data-model="{p.asset("media/nexbot.bin")}">'
+            f'<div class="rd-say"><p class="rd-kicker">{p.t("Interactive 3D", "可互动的 3D")}</p><h2>{p.t("Ideas you can try", "看得见，也能试")}</h2>'
+            f'<p>{p.t("XLWave Labs turns ideas into working projects. Each one has its own page with how it was built, what does not work yet and a score.", "XLWave Labs 把想法做成能用的项目。每个项目都有自己的页面，写明怎么做的、哪里还不够好，以及得分。")}</p>'
+            f'<p class="actions"><a class="button" href="{p.url("projects/")}">{p.t("See the projects", "查看项目")}</a><a class="button quiet" href="{p.url("about/")}">{p.t("About", "关于")}</a></p></div>'
+            f'<div class="rd-bot"><img src="{p.asset("media/nexbot.webp")}" width="900" height="900" alt="{p.t("A shiny black 3D robot with dotted eyes", "黑色亮面的 3D 机器人，眼睛由光点组成")}" loading="lazy" decoding="async"><canvas aria-hidden="true"></canvas></div>'
+            f'<p class="rd-credit">{credit}</p></div></div></section>')
 
 
 def carbon_band(p, d):

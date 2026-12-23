@@ -1,6 +1,7 @@
 """Run: python -m unittest discover tests"""
 import contextlib
 import io
+import gzip
 import json
 import re
 import sys
@@ -21,7 +22,7 @@ import site_check  # noqa: E402
 import site_pages  # noqa: E402
 import traffic as tr  # noqa: E402
 import validate_inventory as va  # noqa: E402
-from common import DATA, WEIGHTS, frontmatter, load, sha  # noqa: E402
+from common import DATA, REPO, WEIGHTS, frontmatter, load, sha  # noqa: E402
 
 
 def record(**kw):
@@ -471,6 +472,19 @@ class Security(unittest.TestCase):
 class PublicData(unittest.TestCase):
     def test_repository_data_is_valid(self):
         self.assertEqual(va.validate(DATA), [])
+
+    def test_packed_model_holds_only_its_model(self):
+        good = (REPO / "dashboard/assets/media/nexbot.bin").read_bytes()
+        with tempfile.TemporaryDirectory() as t:
+            f = Path(t) / "assets" / "nexbot.bin"
+            f.parent.mkdir()
+            f.write_bytes(good)
+            self.assertEqual(se.check([f]), ([], 1))
+            f.write_bytes(gzip.compress(gzip.decompress(good) + b"extra"))
+            self.assertEqual([x[2] for x in se.check([f])[0]], ["unexpected file type"])
+            other = f.with_name("other.bin")
+            other.write_bytes(good)
+            self.assertEqual([x[2] for x in se.check([other])[0]], ["unexpected file type"])
 
     def test_repository_has_no_findings(self):
         self.assertEqual(se.check([ROOT])[0], [])

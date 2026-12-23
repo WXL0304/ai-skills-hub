@@ -7,7 +7,10 @@ line only; the matched text is not printed.
 
 Usage: python scripts/security_check.py [path ...]     default: the repository
 """
+import gzip
+import json
 import re
+import struct
 import sys
 from pathlib import Path
 
@@ -28,6 +31,9 @@ SKIP_DIRS = {".git", "dist", "__pycache__", "node_modules"}
 # Pictures, fonts and video are allowed only in an assets or docs folder. Their bytes are searched for paths and
 # terms, such as those an editor may leave in metadata; what a picture shows must still be reviewed by a person.
 MEDIA = {".png", ".webp", ".woff2", ".mp4"}
+# Packed 3D models, by name (scripts/pack_robot.py). Each is unpacked: its text part is searched like any text file, and
+# the rest must be exactly the numbers that part describes, so nothing else can travel in the file.
+MODELS = {"nexbot.bin"}
 TEXT = {".py", ".js", ".mjs", ".json", ".md", ".html", ".css", ".yml", ".yaml", ".txt", ".csv", ".srt", ".svg", ".xml", ""}
 
 
@@ -39,6 +45,23 @@ def files(paths):
             for f in sorted(p.rglob("*")):
                 if f.is_file() and not SKIP_DIRS & set(f.relative_to(p).parts[:-1]):
                     yield f
+
+
+def model_text(f):
+    """The text part of a packed model, or None when the file holds anything besides its model."""
+    try:
+        raw = gzip.decompress(f.read_bytes())
+        size = struct.unpack_from("<I", raw)[0]
+        text = raw[4:4 + size].decode()
+        end = 0
+        for m in json.loads(text)["meshes"]:
+            for start, length in ((m["p"], m["v"] * 8), (m["n"], m["v"] * 4), (m["i"], m["f"] * 2)):
+                if start != (end + 3) // 4 * 4:
+                    return None
+                end = start + length
+        return text if len(raw) == 4 + size + end else None
+    except (OSError, EOFError, ValueError, KeyError, TypeError, struct.error):
+        return None
 
 
 def check(paths, terms=(), allow=None):
@@ -54,11 +77,12 @@ def check(paths, terms=(), allow=None):
                 findings.append((f, 0, "personal path"))
             findings += [(f, 0, "private term") for t in terms if len(t.encode()) > 4 and t.lower().encode() in raw]
             continue
-        if f.suffix.lower() not in TEXT and f.name != ".gitignore":
+        packed = model_text(f) if f.name in MODELS and "assets" in f.parts else None
+        if packed is None and f.suffix.lower() not in TEXT and f.name != ".gitignore":
             findings.append((f, 0, "unexpected file type"))
             continue
         count += 1
-        for n, line in enumerate(f.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+        for n, line in enumerate((packed or f.read_text(encoding="utf-8", errors="replace")).splitlines(), 1):
             for rule, rx in PATTERNS.items():
                 if re.search(rx, line):
                     findings.append((f, n, rule))
