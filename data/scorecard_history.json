@@ -626,5 +626,43 @@
       "touch": 0,
       "languages": 100
     }
+  },
+  {
+    "id": "wf-xl01-site-robot",
+    "date": "2026-12-22",
+    "version": "1.2",
+    "performance": 84,
+    "delivery": 88,
+    "line": 80,
+    "status": "On track",
+    "values": {
+      "faces": 8,
+      "moves": 12,
+      "rounds": 20,
+      "overlap": 0,
+      "size": 209,
+      "desktop": 132,
+      "phone": null,
+      "cover": 0,
+      "answers": 11
+    }
+  },
+  {
+    "id": "wf-website-design",
+    "date": "2026-12-22",
+    "version": "1.2",
+    "performance": 100,
+    "delivery": 92,
+    "line": 80,
+    "status": "On track",
+    "values": {
+      "speed": 90,
+      "access": 96,
+      "practice": 100,
+      "search": 100,
+      "layout": 0,
+      "touch": 0,
+      "languages": 100
+    }
   }
 ]

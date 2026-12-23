@@ -12,8 +12,8 @@ Written by `scripts/scorecards.py` from `data/scorecards.json`. See the [evaluat
 | Carbon Intelligence | On track | 99 | 90 | 85 | 3 | 2027-01-22 |
 | Skills hub maintenance | On track | 100 | 92 | 85 | 3 | 2027-01-22 |
 | LinkedIn weekly: Carbon Intelligence | On track | 100 | 92 | 85 | 3 | 2027-01-22 |
-| XL-01 desk pet and site guide | On track | 84 | 85 | 80 | 6 | 2027-01-22 |
-| Website design | On track | 100 | 89 | 80 | 3 | 2027-01-22 |
+| XL-01 desk pet and site guide | On track | 84 | 88 | 80 | 5 | 2027-01-22 |
+| Website design | On track | 100 | 92 | 80 | 2 | 2027-01-22 |
 | LinkedIn Benchmark: What High-Engagement Carbon Posts Do Differently | Not evaluated | - | - | - | - | 2027-01-05 |
 | LinkedIn Engagement: Peer Comments & Replies | Not evaluated | - | - | - | - | 2027-01-05 |
 | AI project manager | Not started | - | - | 80 | - | - |
@@ -409,7 +409,7 @@ Where points were lost, and how to win them back:
 
 ### Project evaluation
 
-**On track. Performance 84, delivery 85, pass line 80** (each out of 100, evaluated 2026-12-22, next 2027-01-22).
+**On track. Performance 84, delivery 88, pass line 80** (each out of 100, evaluated 2026-12-22, next 2027-01-22).
 
 Goal: Greet visitors and lead them to the right page, without covering the page or inventing an answer.
 
@@ -439,7 +439,7 @@ Gates, which no score can replace:
 | Speed on a real phone is not known | So far it has run only in a phone-sized window on a computer | Open the site on one iPhone and one Android phone and record 10 seconds of movement | Both phones reach 30 frames a second, or the robot is made lighter | Open |
 | 9 of 20 new questions did not reach the right page | The guide compares words and misses other ways to ask, such as single Chinese characters | Add more everyday words for every page, then test with 20 questions written by somebody else | At least 18 of the 20 new questions lead to the right page | Open |
 
-Delivery, 85 of 100:
+Delivery, 88 of 100:
 
 | Area | Score | Reason |
 |---|---:|---|
@@ -448,7 +448,7 @@ Delivery, 85 of 100:
 | Testing | 20/20 | 20 logic tests and 34 Lab checks passed on 22 December 2026, together with the robot checks on the site. GitHub now runs all of them for every change. |
 | Business value | 8/20 | It is finished and on every page of this site, which earns 8 of the 12 points for use and a finished result. No visitor's use is on record, and neither a benefit nor opinions have been collected. |
 | Security | 15/15 | It uses no outside service, stores only whether it is put away and folded, and sends nothing. The only library is included with its license. |
-| Maintainability | 7/10 | The changelog and contributing notes cover it, and a later model can replace this one if it keeps the same part names. It has no numbered release of its own yet. |
+| Maintainability | 10/10 | The changelog and contributing notes cover it, and a later model can replace this one if it keeps the same part names. Its first numbered release is version 3.1.0 of this site, published on 22 December 2026. |
 
 Where points were lost, and how to win them back:
 
@@ -457,13 +457,12 @@ Where points were lost, and how to win them back:
 | Business value | -4 | It is on every page, but no visitor's use of it is on record | Ask 5 people to find a project with XL-01's help, and note what they typed and where they landed. | 5 dated trials are summarized on this page |
 | Business value | -4 | It was not measured whether visitors find pages faster with it | In the same trial, time the search for one project with XL-01 and one with the menu. | Both times are on this page |
 | Business value | -4 | No opinions from visitors have been collected | Ask the same 5 people whether the robot helped, and whether it was in the way. | The answers and the changes made are recorded |
-| Maintainability | -3 | The current version is not a numbered release yet | Publish version 3.1.0 on GitHub after this page is approved. | Version 3.1.0 is on the releases page |
 
 ## Website design
 
 ### Project evaluation
 
-**On track. Performance 100, delivery 89, pass line 80** (each out of 100, evaluated 2026-12-22, next 2027-01-22).
+**On track. Performance 100, delivery 92, pass line 80** (each out of 100, evaluated 2026-12-22, next 2027-01-22).
 
 Goal: Let a visitor see what this site is, find a project and read it easily on any screen.
 
@@ -487,7 +486,7 @@ Gates, which no score can replace:
 
 Gaps: none. Every target is met.
 
-Delivery, 89 of 100:
+Delivery, 92 of 100:
 
 | Area | Score | Reason |
 |---|---:|---|
@@ -496,7 +495,7 @@ Delivery, 89 of 100:
 | Testing | 20/20 | Every page is opened in a real browser at four widths and in both themes before each release. Lighthouse runs once a month, and a new script measures buttons and covered links. |
 | Business value | 12/20 | This whole website uses the design and is public, which earns the 12 points for real use and a finished result. Neither the benefit for visitors nor their opinions have been collected. |
 | Security | 15/15 | Pages load nothing from other companies unless a visitor opens the comments. There are no cookies, and a strict rule blocks foreign scripts. |
-| Maintainability | 7/10 | One file holds all design values, and the changelog covers the changes since version 3.0.0. The current design is not a numbered release yet. |
+| Maintainability | 10/10 | One file holds all design values, and the changelog lists what changed. The current design was released as version 3.1.0 on 22 December 2026. |
 
 Where points were lost, and how to win them back:
 
@@ -504,7 +503,6 @@ Where points were lost, and how to win them back:
 |---|---:|---|---|---|
 | Business value | -4 | It was not measured whether visitors find things faster | Ask 5 people who have not seen the site to find one project and its score. Time each one. | The 5 times are on this page |
 | Business value | -4 | No opinions from visitors have been collected | Ask the same 5 people what the site is about after 10 seconds, and what confused them. | The answers and the changes made are recorded |
-| Maintainability | -3 | The current version is not a numbered release yet | Publish version 3.1.0 on GitHub after this page is approved. | Version 3.1.0 is on the releases page |
 
 ## LinkedIn Benchmark: What High-Engagement Carbon Posts Do Differently
 

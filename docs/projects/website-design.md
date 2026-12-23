@@ -57,7 +57,7 @@ Demo: <https://wxl0304.github.io/>
 <!-- self-check:start -->
 ## Project evaluation
 
-**On track. Performance 100, delivery 89, pass line 80** (each out of 100, evaluated 2026-12-22, next 2027-01-22).
+**On track. Performance 100, delivery 92, pass line 80** (each out of 100, evaluated 2026-12-22, next 2027-01-22).
 
 Goal: Let a visitor see what this site is, find a project and read it easily on any screen.
 
@@ -81,7 +81,7 @@ Gates, which no score can replace:
 
 Gaps: none. Every target is met.
 
-Delivery, 89 of 100:
+Delivery, 92 of 100:
 
 | Area | Score | Reason |
 |---|---:|---|
@@ -90,7 +90,7 @@ Delivery, 89 of 100:
 | Testing | 20/20 | Every page is opened in a real browser at four widths and in both themes before each release. Lighthouse runs once a month, and a new script measures buttons and covered links. |
 | Business value | 12/20 | This whole website uses the design and is public, which earns the 12 points for real use and a finished result. Neither the benefit for visitors nor their opinions have been collected. |
 | Security | 15/15 | Pages load nothing from other companies unless a visitor opens the comments. There are no cookies, and a strict rule blocks foreign scripts. |
-| Maintainability | 7/10 | One file holds all design values, and the changelog covers the changes since version 3.0.0. The current design is not a numbered release yet. |
+| Maintainability | 10/10 | One file holds all design values, and the changelog lists what changed. The current design was released as version 3.1.0 on 22 December 2026. |
 
 Where points were lost, and how to win them back:
 
@@ -98,7 +98,6 @@ Where points were lost, and how to win them back:
 |---|---:|---|---|---|
 | Business value | -4 | It was not measured whether visitors find things faster | Ask 5 people who have not seen the site to find one project and its score. Time each one. | The 5 times are on this page |
 | Business value | -4 | No opinions from visitors have been collected | Ask the same 5 people what the site is about after 10 seconds, and what confused them. | The answers and the changes made are recorded |
-| Maintainability | -3 | The current version is not a numbered release yet | Publish version 3.1.0 on GitHub after this page is approved. | Version 3.1.0 is on the releases page |
 
 [How projects are evaluated](https://wxl0304.github.io/projects/#self-check)
 <!-- self-check:end -->

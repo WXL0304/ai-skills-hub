@@ -57,7 +57,7 @@ Repository: <https://github.com/WXL0304/ai-skills-hub/tree/main/mascot>
 <!-- self-check:start -->
 ## Project evaluation
 
-**On track. Performance 84, delivery 85, pass line 80** (each out of 100, evaluated 2026-12-22, next 2027-01-22).
+**On track. Performance 84, delivery 88, pass line 80** (each out of 100, evaluated 2026-12-22, next 2027-01-22).
 
 Goal: Greet visitors and lead them to the right page, without covering the page or inventing an answer.
 
@@ -87,7 +87,7 @@ Gates, which no score can replace:
 | Speed on a real phone is not known | So far it has run only in a phone-sized window on a computer | Open the site on one iPhone and one Android phone and record 10 seconds of movement | Both phones reach 30 frames a second, or the robot is made lighter | Open |
 | 9 of 20 new questions did not reach the right page | The guide compares words and misses other ways to ask, such as single Chinese characters | Add more everyday words for every page, then test with 20 questions written by somebody else | At least 18 of the 20 new questions lead to the right page | Open |
 
-Delivery, 85 of 100:
+Delivery, 88 of 100:
 
 | Area | Score | Reason |
 |---|---:|---|
@@ -96,7 +96,7 @@ Delivery, 85 of 100:
 | Testing | 20/20 | 20 logic tests and 34 Lab checks passed on 22 December 2026, together with the robot checks on the site. GitHub now runs all of them for every change. |
 | Business value | 8/20 | It is finished and on every page of this site, which earns 8 of the 12 points for use and a finished result. No visitor's use is on record, and neither a benefit nor opinions have been collected. |
 | Security | 15/15 | It uses no outside service, stores only whether it is put away and folded, and sends nothing. The only library is included with its license. |
-| Maintainability | 7/10 | The changelog and contributing notes cover it, and a later model can replace this one if it keeps the same part names. It has no numbered release of its own yet. |
+| Maintainability | 10/10 | The changelog and contributing notes cover it, and a later model can replace this one if it keeps the same part names. Its first numbered release is version 3.1.0 of this site, published on 22 December 2026. |
 
 Where points were lost, and how to win them back:
 
@@ -105,7 +105,6 @@ Where points were lost, and how to win them back:
 | Business value | -4 | It is on every page, but no visitor's use of it is on record | Ask 5 people to find a project with XL-01's help, and note what they typed and where they landed. | 5 dated trials are summarized on this page |
 | Business value | -4 | It was not measured whether visitors find pages faster with it | In the same trial, time the search for one project with XL-01 and one with the menu. | Both times are on this page |
 | Business value | -4 | No opinions from visitors have been collected | Ask the same 5 people whether the robot helped, and whether it was in the way. | The answers and the changes made are recorded |
-| Maintainability | -3 | The current version is not a numbered release yet | Publish version 3.1.0 on GitHub after this page is approved. | Version 3.1.0 is on the releases page |
 
 [How projects are evaluated](https://wxl0304.github.io/projects/#self-check)
 <!-- self-check:end -->
