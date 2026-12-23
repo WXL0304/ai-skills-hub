@@ -7,6 +7,7 @@ tested and secured). data/scorecard_history.json keeps every evaluation.
 
 Usage: python scripts/scorecards.py            write the README sections and docs/scorecards.md
        python scripts/scorecards.py --check    only check that they are up to date
+       python scripts/scorecards.py --check --zh   the same, with the scores printed in Chinese
        python scripts/scorecards.py --record   add today's evaluation to the history, once for each change
        python scripts/scorecards.py --due      fail when an evaluation is overdue
        python scripts/scorecards.py --new ID   print an empty scorecard for a new project
@@ -126,6 +127,13 @@ def evaluate(data, card, today=None):
     else:
         status = "On track" if min(got, made) >= need else "Attention"
     return {"status": status, "performance": got, "delivery": made, "line": need, "missing": states.count("Not evaluated"), "measured": len(states) - states.count("Not evaluated") - states.count("Waived")}
+
+
+def printed(card, r, zh=False):
+    """The line this script prints for one project. The home page shows the same lines."""
+    if zh:
+        return f"{card['name_zh']}：{STATUS_ZH[r['status']]}；实际表现 {r['performance']}，交付质量 {r['delivery']}，及格线 {r['line']}"
+    return f"{card['name']}: {r['status']}; performance {r['performance']}, delivery {r['delivery']}, line {r['line']}"
 
 
 def may_publish(data, card, today=None):
@@ -326,7 +334,7 @@ def main(argv=None):
     files = [(REPO / "docs" / "scorecards.md", lambda old: register(data))]
     for card in data["projects"]:
         r = evaluate(data, card)
-        print(f"{card['name']}: {r['status']}; performance {r['performance']}, delivery {r['delivery']}, line {r['line']}")
+        print(printed(card, r, "--zh" in args))
         repo = card.get("repo")
         folder = next((f for f in (REPO.parent / "showcase" / str(repo), REPO.parent / str(repo)) if f.is_dir()), None)
         if repo and folder:

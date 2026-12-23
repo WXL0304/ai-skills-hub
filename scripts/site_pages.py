@@ -4,6 +4,7 @@ Every page exists in English at / and in Chinese at /zh/. Text comes from the ap
 escaped on the way in. The pages work without JavaScript; app.js adds filters, copy buttons and the theme.
 """
 import csv
+import inspect
 import json
 from pathlib import Path
 import re
@@ -318,15 +319,17 @@ def overview(p, d):
     cards = (d.get("scorecards") or {}).get("projects", [])
     results = [sc.evaluate(d["scorecards"], c) for c in cards]
     if results:
-        # The command prints English, so the Chinese page shows the same scores as a plain list and not as terminal output
-        top = p.t("Scores of every project", "各项目得分") if p.zh else '<span aria-hidden="true">$ </span>python scripts/scorecards.py --check'
-        rows = "".join(f'<li>{p.v(c, "name")}{t(": ", "：")}' + t(f'{r["status"]}; performance {r["performance"]}, delivery {r["delivery"]}, line {r["line"]}',
-                       f'{p.t(r["status"], sc.STATUS_ZH[r["status"]])}；实际表现 {r["performance"]}，交付质量 {r["delivery"]}，及格线 {r["line"]}') + "</li>" for c, r in zip(cards, results))
+        # Without the script this is the command and what it prints; redesign.js replays it, after typing the code that makes the scores
+        command = "python scripts/scorecards.py --check" + t("", " --zh")
+        rows = "".join(f"<li>{escape(sc.printed(c, r, p.zh))}</li>" for c, r in zip(cards, results))
+        code = "\n\n".join(inspect.getsource(f).strip() for f in (sc.weights, sc.performance, sc.may_publish))
         steps = "".join(f'<li class="glass"><p class="rd-kicker">{p.t(k, kz)}</p><h3>{p.t(h, hz)}</h3><p>{p.t(x, xz)}</p></li>' for k, kz, h, hz, x, xz in STEPS)
         out.append('<section class="rd-band" id="lab" data-sky="1"><div class="wrap rd-story"><div class="rd-stick">'
                    + head(p.t("Inside the lab", "实验室"), t("Agents run. <br>People <span>approve.</span> <br>Evidence stays.", "智能体执行，<br>由人<span>批准</span>，<br>证据留存。"))
-                   + f'<div class="rd-term"><p>{top}</p><ul>{rows}</ul></div>'
-                   f'<p class="rd-fine">{p.t("The scores as this command prints them, from the data behind this page.", "得分直接来自本页背后的数据。")} '
+                   + f'<div class="rd-term" id="term"><div class="rd-said"><p><span aria-hidden="true">$ </span>{command}</p><ul>{rows}</ul></div>'
+                   f'<pre class="rd-code" data-file="scripts/scorecards.py" hidden>{escape(code)}</pre>'
+                   f'<button type="button" class="rd-pause" data-play="{p.t("Play", "播放")}" hidden>{p.t("Pause", "暂停")}</button></div>'
+                   f'<p class="rd-fine">{p.t("Real code and real scores from this repository.", "代码和得分都来自本仓库。")} '
                    f'<a href="{REPO_URL}/blob/main/docs/scorecards.md" rel="noopener">{p.t("Read the scorecards", "查看评分卡（英文）")}</a></p></div>'
                    f'<ol class="rd-steps">{steps}</ol></div></section>')
     if d["site"].get("tour"):
@@ -351,7 +354,8 @@ def overview(p, d):
     out.append(f'<section class="rd-band" id="evidence" data-sky="2"><div class="wrap">'
                + head(p.t("Evidence", "证据"), t("Dated. <span>Checkable.</span>", "有日期，<span>可核对。</span>"),
                       f'{p.t("Releases, test runs and notes. Nothing here is a plan.", "这里是版本、测试和笔记，没有计划中的内容。")} {more(p, "activity/", "All activity", "全部动态")}') + f'<ol class="rd-line">{rows}</ol></div></section>')
-    out.append(f'<section class="rd-band rd-end" data-sky="0"><div class="wrap"><h2>{t("Ideas, built and <span>tested in the open.</span>", "把想法做成系统，<span>公开测试。</span>")}</h2>'
+    out.append(f'<section class="rd-band rd-end" data-sky="0"><div class="wrap">{pixel.svg("XLWave", "XLWave", "pixel mark")}'
+               f'<p>{p.t("Ideas, built and tested in the open.", "把想法做成系统，并公开测试过程。")}</p>'
                f'<p class="actions"><a class="button" href="{p.url("projects/")}">{p.t("See the projects", "查看项目")}</a><a class="button quiet" href="{p.url("skills/")}">{p.t("Browse the skills", "浏览技能")}</a>'
                f'{p.out(REPO_URL, "GitHub", "github/overview", "button quiet")}</p></div></section>')
     return '<canvas class="sky" aria-hidden="true"></canvas>' + "".join(out)
