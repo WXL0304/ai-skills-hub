@@ -938,11 +938,13 @@
         ],
         "results": [
           "16 December 2026: 386 frames of the host rendered in about 40 minutes",
-          "8 December 2026: 31 shots for a film of 5 minutes 46 seconds rendered in about 8 hours"
+          "8 December 2026: 31 shots for a film of 5 minutes 46 seconds rendered in about 8 hours",
+          "22 December 2026: in 47 shots, the beak is at most 0.03 seconds away from the sound"
         ],
         "results_zh": [
           "2026-12-16：386 帧主持人画面渲染约 40 分钟",
-          "2026-12-08：为一部 5 分 46 秒的视频渲染 31 个镜头，约 8 小时"
+          "2026-12-08：为一部 5 分 46 秒的视频渲染 31 个镜头，约 8 小时",
+          "2026-12-22：47 个镜头中，嘴形与声音最多相差 0.03 秒"
         ],
         "impact": "The host and studio are built once and used again in every film.",
         "impact_zh": "主持人和演播室只做一次，每部视频都能重复使用。",
@@ -1539,6 +1541,17 @@
                     "先做一句话，不要一开始就做整部片。"
                   ]
                 ]
+              },
+              {
+                "type": "text",
+                "text": "A small public scene shows the method: a plain blue figure at a desk says one line, and a script checks every frame. It needs only Blender to render. The owl is not included.",
+                "text_zh": "一个公开的小场景展示了这套方法：简单的蓝色角色坐在桌后说一句话，再由脚本检查每一帧。只用 Blender 就能渲染，不包含猫头鹰。"
+              },
+              {
+                "type": "link",
+                "url": "https://github.com/WXL0304/ai-skills-hub/tree/main/examples/talking-figure",
+                "label": "Get the sample scene",
+                "label_zh": "获取示例场景"
               },
               {
                 "type": "link",
@@ -3425,15 +3438,15 @@
         "DuckDB",
         "Streamlit"
       ],
-      "version": "0.2.0",
+      "version": "0.3.0",
       "license": "MIT",
       "quality": {
         "score": null,
         "grade": "Unrated"
       },
       "test_status": "Partially Tested",
-      "test_note": "2026-12-22: 87 automated tests passed on Linux and Windows. 2026-12-20: all six pages were opened with real data on Windows.",
-      "test_note_zh": "2026-12-22：87 项自动测试在 Linux 和 Windows 上通过。2026-12-20：在 Windows 上用真实数据打开了全部六个页面。",
+      "test_note": "2026-12-22: 104 automated tests passed on Linux and Windows. 2026-12-20: all six pages were opened with real data on Windows.",
+      "test_note_zh": "2026-12-22：104 项自动测试在 Linux 和 Windows 上通过。2026-12-20：在 Windows 上用真实数据打开了全部六个页面。",
       "last_updated": "2026-12-22",
       "documentation": "Unknown",
       "source_url": "https://github.com/WXL0304/carbon-intelligence",
@@ -3466,13 +3479,15 @@
           "人工审核"
         ],
         "results": [
-          "87 automated tests passed on Linux and Windows",
+          "104 automated tests passed on Linux and Windows",
+          "An invented sample opens all six pages without any download",
           "12 totals recalculated separately, all matched",
           "52 auction records match the official summary",
           "30 sampled records reviewed by a second AI; I checked the 3 it could not open"
         ],
         "results_zh": [
-          "87 项自动测试在 Linux 和 Windows 上通过",
+          "104 项自动测试在 Linux 和 Windows 上通过",
+          "用虚构示例数据就能打开全部六个页面，不用下载",
           "独立重算 12 个总数，全部一致",
           "52 条拍卖记录与官方汇总一致",
           "第二个 AI 抽查 30 条记录，打不开的 3 条由我手工核对"
@@ -3799,7 +3814,7 @@
                 "rows": [
                   [
                     "Automated tests",
-                    "87 tests on Linux and Windows, 22 December 2026",
+                    "104 tests on Linux and Windows, 22 December 2026",
                     "All passed"
                   ],
                   [
@@ -3831,7 +3846,7 @@
                 "rows_zh": [
                   [
                     "自动测试",
-                    "87 项，2026 年 12 月 22 日在 Linux 和 Windows 上运行",
+                    "104 项，2026 年 12 月 22 日在 Linux 和 Windows 上运行",
                     "全部通过"
                   ],
                   [
@@ -3956,6 +3971,24 @@
                   "逐个核对美国的废弃矿项目。",
                   "增加中文周报。"
                 ]
+              }
+            ]
+          },
+          {
+            "id": "try",
+            "title": "Try it yourself",
+            "title_zh": "自己试一试",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "The public version comes with a small invented sample: 8 projects, 9 auctions and 4 policies. On Windows, double-click start-demo.bat. Every page, brief and CSV file made from the sample says that the data is invented. It needs Python 3.11 or newer.",
+                "text_zh": "公开版本附带一小份虚构的示例数据：8 个项目、9 次拍卖和 4 条政策。在 Windows 上双击 start-demo.bat 即可打开。用它生成的页面、周报和 CSV 文件都标明数据是虚构的。需要安装 Python 3.11 或更新版本。"
+              },
+              {
+                "type": "link",
+                "url": "https://github.com/WXL0304/carbon-intelligence",
+                "label": "Get the public version",
+                "label_zh": "获取公开版本"
               }
             ]
           },

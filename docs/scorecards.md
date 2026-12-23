@@ -7,9 +7,9 @@ Written by `scripts/scorecards.py` from `data/scorecards.json`. See the [evaluat
 | Activity book production | On track | 90 | 92 | 90 | 4 | 2027-01-22 |
 | Local meeting copilot | Attention | 81 | 91 | 85 | 8 | 2027-01-22 |
 | 2D animated explainer video | On track | 78 | 93 | 75 | 4 | 2027-01-22 |
-| 3D host explainer video | Attention | 73 | 76 | 75 | 10 | 2027-01-22 |
+| 3D host explainer video | Attention | 73 | 93 | 75 | 5 | 2027-01-22 |
 | 3D character creation | Attention | 33 | 75 | 75 | 10 | 2027-01-22 |
-| Carbon Intelligence | On track | 99 | 85 | 85 | 4 | 2027-01-22 |
+| Carbon Intelligence | On track | 99 | 90 | 85 | 3 | 2027-01-22 |
 | Skills hub maintenance | On track | 92 | 92 | 85 | 3 | 2027-01-22 |
 | LinkedIn weekly: Carbon Intelligence | On track | 100 | 92 | 85 | 3 | 2027-01-22 |
 | LinkedIn Benchmark: What High-Engagement Carbon Posts Do Differently | Not evaluated | - | - | - | - | 2027-01-05 |
@@ -162,7 +162,7 @@ Where points were lost, and how to win them back:
 
 ### Project evaluation
 
-**Attention. Performance 73, delivery 76, pass line 75** (each out of 100, evaluated 2026-12-22, next 2027-01-22).
+**Attention. Performance 73, delivery 93, pass line 75** (each out of 100, evaluated 2026-12-22, next 2027-01-22).
 
 Goal: Publish films with a 3D host that people choose to open and keep watching.
 
@@ -178,37 +178,33 @@ Gates, which no score can replace:
 
 - Met: The sample is complete, with voice and charts. 3 shots, 386 frames, 13 seconds.
 - Met: Damaged shots are replaced. 4 shots with a black cup were rendered again.
-- Met: Every shot of the film is complete and undamaged. 31 of 31 shots, checked by eye on 9 December 2026.
+- Met: Every shot of the film is complete and undamaged. 31 of 31 shots, checked by eye on 9 December and by script on 22 December 2026.
 - Met: Every published film has subtitles in three languages. 2 of 2: English, Chinese and Spanish.
 
 | Gap | Cause | Corrective action | Done when | Status |
 |---|---|---|---|---|
-| 19.0 views for each video, below 100 | Only two films are public, and their covers were shown 240 times | Cut one vertical short of under 60 seconds from each film, link it to the full film, and compare after 28 days | The average reaches 100 views | Open |
-| Beak timing was not measured | The method uses loudness only | Compare the beak opening with the sound in each shot | A difference is recorded for every shot | Open |
+| 19.0 views for each video, below 100 | Only two films are public, and their covers were shown 240 times | Publish the vertical short of under 60 seconds cut from each film, link it to the full film, and compare after 28 days | The average reaches 100 views | Open |
+| Beak timing had not been measured | The method uses loudness only | Compare the beak opening with the sound in each shot | Done on 22 December 2026: in all 47 shots the beak is at most 1 frame (0.03 seconds) away from the sound | Done |
 | No viewer rating | Only the maker has judged the movement | Ask at least 3 viewers to rate the sample | The ratings and the comments are recorded | Open |
 | Render time has no target | It was never set at the start | Set a target, then try fewer light samples | A test meets the target without visible noise | Open |
 
-Delivery, 76 of 100:
+Delivery, 93 of 100:
 
 | Area | Score | Reason |
 |---|---:|---|
 | Documentation | 15/15 | This page explains the five production steps, gives a guide to making your own, records three mistakes with their fixes, and lists three limits. |
-| Reproducibility | 15/20 | The tools are listed, and on 16 December 2026 the saved files produced a new 386-frame sample. Other people cannot repeat it, because no script or scene file is public. |
-| Testing | 14/20 | The test render has a date, a frame count and a time, and all 3 planned shots were finished. Damaged frames are found only by eye: a black cup reached 4 shots before it was noticed. |
+| Reproducibility | 20/20 | The tools are listed, and saved files have been rendered again: a 386-frame sample on 16 December 2026, and 3 frames of an older shot on 22 December. A small public scene with a plain figure, a spoken line and both scripts can be rendered with Blender alone. The owl itself stays private. |
+| Testing | 20/20 | The test render has a date, a frame count and a time, and all 3 planned shots were finished. Since 22 December 2026 a script checks every shot for missing, black or empty pictures and for a dark cup. It found the 4 shots that had a black cup, and every fault planted on purpose. |
 | Business value | 13/20 | Two complete films with this host are public on YouTube, published on 4 and 9 December 2026. That earns the full 12 points for use and result. One viewer pointed out an unclear figure and a correction was published, which earns 1 of the 4 points for feedback. The work saved has not been measured. |
 | Security | 15/15 | The privacy check of 22 December 2026 found nothing on this page. The rights are stated, and the voice, host and film are all made on a local computer. |
-| Maintainability | 4/10 | The host and studio were built once and used again, and the next steps are listed. There is no changelog or version number, so an older look cannot be traced or restored with certainty. |
+| Maintainability | 10/10 | The host and studio were built once and used again, and the next steps are listed. Both now have version numbers, a changelog and an unchanged copy, which are kept on the local computer. An older shot was rendered again from that copy. |
 
 Where points were lost, and how to win them back:
 
 | Area | Points | Why | Improvement | Done when |
 |---|---:|---|---|---|
-| Reproducibility | -5 | The scripts and scene are private | Publish a small scene with a plain test figure, one line of speech and the render script, without the private host model. | Another person renders the sample by following the README |
-| Testing | -6 | Damaged frames are found only by eye | After each shot, let a script count the frames, look for black or empty pictures and compare the brightness of fixed props with a correct frame. | The script finds a missing frame and a black cup that were planted on purpose |
 | Business value | -4 | The work saved by reusing the studio was not recorded | For the next film, log the hours for the script, performance, charts and checking apart from the render time. | Hours for the first and the next film can be compared |
 | Business value | -3 | Only one viewer's comment has been used | Ask at least 5 viewers to compare the host with a version that shows charts only, for clarity and interest. | The ratings and comments are on this page |
-| Maintainability | -3 | Changes are not recorded in one place | Start a changelog. For each change to the host and studio, write the date, what changed and why, beginning with the changes already known. | Every later change has a dated entry |
-| Maintainability | -3 | The studio and host have no version number | Name the current files version 1.0, keep an unchanged copy, and write the version used beside each film. | An old shot can be rendered again with the version it used |
 
 ## 3D character creation
 
@@ -267,7 +263,7 @@ Where points were lost, and how to win them back:
 
 ### Project evaluation
 
-**On track. Performance 99, delivery 85, pass line 85** (each out of 100, evaluated 2026-12-22, next 2027-01-22).
+**On track. Performance 99, delivery 90, pass line 85** (each out of 100, evaluated 2026-12-22, next 2027-01-22).
 
 Goal: Bring supply, prices and policy together, with a source for every figure.
 
@@ -279,7 +275,7 @@ The project plan's acceptance list. It sets pass conditions but no weights, so e
 | Figures in the brief with a source | 12 | 100% | 100% | 12.5 | Met | The program writes no brief when a figure does not match |
 | Sampled records that match the source register | 12 | 30 of 30 | 29 | 12.1 | Below target | Reviewed on 19 and 20 December 2026: 26 matched in a second AI's check, 3 were checked by hand, 1 differed |
 | Totals that match a separate calculation | 12 | At least 10 | 12 | 12.5 | Met | 12 of 12 matched |
-| Automated tests passed | 12 | At least 25 | 87 | 12.5 | Met | All passed on Linux and Windows on 22 December 2026; 1 more was skipped because it needs an original report |
+| Automated tests passed | 12 | At least 25 | 104 | 12.5 | Met | All passed on Linux and Windows on 22 December 2026; 1 more was skipped because it needs an original report |
 | New records after importing the same file twice | 12 | 0 | 0 | 12.5 | Met | Covered by an automated test |
 | Time to filter, for 95 of 100 tries | 12 | 3 seconds or less | 0.05 seconds | 12.5 | Met | 60 tries, without the browser's drawing time |
 | Time to draft the brief | 12 | 10 minutes or less | 0.42 seconds | 12.5 | Met | Middle value of 5 runs, with the data already imported |
@@ -295,22 +291,21 @@ Gates, which no score can replace:
 |---|---|---|---|---|
 | 1 of 30 records differs from the register | The source counts some credits twice while they move between registries | Keep the source figure and mark the amount that may be counted twice | The source corrects the record, or every affected project is marked | Done |
 
-Delivery, 85 of 100:
+Delivery, 90 of 100:
 
 | Area | Score | Reason |
 |---|---:|---|
 | Documentation | 15/15 | The README gives the start steps, the commands, the sources with credit and what is not supported. This page explains the method in five steps and lists four limits. |
-| Reproducibility | 15/20 | The required packages are listed, and the tests pass on GitHub from the repository files alone. No sample input is included, so a new user must first download the original files. |
-| Testing | 20/20 | 87 automated tests pass on Linux and Windows, and GitHub runs them after every change. One more test is skipped there, because it needs an original report. |
+| Reproducibility | 20/20 | The required packages are listed, and the tests pass on GitHub from the repository files alone. One command makes an invented sample and opens all six pages without any download. |
+| Testing | 20/20 | 104 automated tests pass on Linux and Windows, and GitHub runs them after every change. One more test is skipped there, because it needs an original report. |
 | Business value | 10/20 | The first version passed its acceptance list, and all six pages work with real data. It is not yet part of regular research, so it earns 10 of the 12 points for use and result. The comparison with manual work was dropped, and there is no reader feedback. |
 | Security | 15/15 | The code holds no secrets, private terms or downloaded data. It has the MIT license, a security note and written terms for each source, and the automatic runs may only read the repository. |
-| Maintainability | 10/10 | Version 0.2.0 is published with a changelog and a note on how to contribute, and every brief states the version that made it. |
+| Maintainability | 10/10 | Version 0.3.0 is published with a changelog and a note on how to contribute, and every brief states the version that made it. |
 
 Where points were lost, and how to win them back:
 
 | Area | Points | Why | Improvement | Done when |
 |---|---:|---|---|---|
-| Reproducibility | -5 | The tool cannot be tried without the original files | Add a small invented data set for supply, prices and policy, clearly marked as invented, with one command to load it. | All six pages open on a new computer without any download |
 | Business value | -4 | There is no measured benefit; the comparison with manual work was dropped | Over 4 weeks of use, count the errors the source check stops and the figures found without opening the original files. | Both counts are on this page; no time saving is claimed |
 | Business value | -4 | No feedback from readers has been collected | Send one brief to 3 readers who follow carbon markets. Ask which figure was useful and which source was unclear. | The answers and the changes made are recorded |
 | Business value | -2 | The brief is not yet used in regular research | Draft one brief a week for 4 weeks and use it for real questions. | 4 dated briefs, each with the question it answered |

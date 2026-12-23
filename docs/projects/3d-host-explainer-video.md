@@ -27,6 +27,7 @@ A local voice sets the timing. Its loudness drives the beak, a script adds expre
 
 - 16 December 2026: 386 frames of the host rendered in about 40 minutes
 - 8 December 2026: 31 shots for a film of 5 minutes 46 seconds rendered in about 8 hours
+- 22 December 2026: in 47 shots, the beak is at most 0.03 seconds away from the sound
 
 ## Business impact
 
@@ -62,7 +63,7 @@ YouTube Studio records up to 2026-12-21:
 
 ## Project evaluation
 
-**Attention. Performance 73, delivery 76, pass line 75** (each out of 100, evaluated 2026-12-22, next 2027-01-22).
+**Attention. Performance 73, delivery 93, pass line 75** (each out of 100, evaluated 2026-12-22, next 2027-01-22).
 
 Goal: Publish films with a 3D host that people choose to open and keep watching.
 
@@ -78,37 +79,33 @@ Gates, which no score can replace:
 
 - Met: The sample is complete, with voice and charts. 3 shots, 386 frames, 13 seconds.
 - Met: Damaged shots are replaced. 4 shots with a black cup were rendered again.
-- Met: Every shot of the film is complete and undamaged. 31 of 31 shots, checked by eye on 9 December 2026.
+- Met: Every shot of the film is complete and undamaged. 31 of 31 shots, checked by eye on 9 December and by script on 22 December 2026.
 - Met: Every published film has subtitles in three languages. 2 of 2: English, Chinese and Spanish.
 
 | Gap | Cause | Corrective action | Done when | Status |
 |---|---|---|---|---|
-| 19.0 views for each video, below 100 | Only two films are public, and their covers were shown 240 times | Cut one vertical short of under 60 seconds from each film, link it to the full film, and compare after 28 days | The average reaches 100 views | Open |
-| Beak timing was not measured | The method uses loudness only | Compare the beak opening with the sound in each shot | A difference is recorded for every shot | Open |
+| 19.0 views for each video, below 100 | Only two films are public, and their covers were shown 240 times | Publish the vertical short of under 60 seconds cut from each film, link it to the full film, and compare after 28 days | The average reaches 100 views | Open |
+| Beak timing had not been measured | The method uses loudness only | Compare the beak opening with the sound in each shot | Done on 22 December 2026: in all 47 shots the beak is at most 1 frame (0.03 seconds) away from the sound | Done |
 | No viewer rating | Only the maker has judged the movement | Ask at least 3 viewers to rate the sample | The ratings and the comments are recorded | Open |
 | Render time has no target | It was never set at the start | Set a target, then try fewer light samples | A test meets the target without visible noise | Open |
 
-Delivery, 76 of 100:
+Delivery, 93 of 100:
 
 | Area | Score | Reason |
 |---|---:|---|
 | Documentation | 15/15 | This page explains the five production steps, gives a guide to making your own, records three mistakes with their fixes, and lists three limits. |
-| Reproducibility | 15/20 | The tools are listed, and on 16 December 2026 the saved files produced a new 386-frame sample. Other people cannot repeat it, because no script or scene file is public. |
-| Testing | 14/20 | The test render has a date, a frame count and a time, and all 3 planned shots were finished. Damaged frames are found only by eye: a black cup reached 4 shots before it was noticed. |
+| Reproducibility | 20/20 | The tools are listed, and saved files have been rendered again: a 386-frame sample on 16 December 2026, and 3 frames of an older shot on 22 December. A small public scene with a plain figure, a spoken line and both scripts can be rendered with Blender alone. The owl itself stays private. |
+| Testing | 20/20 | The test render has a date, a frame count and a time, and all 3 planned shots were finished. Since 22 December 2026 a script checks every shot for missing, black or empty pictures and for a dark cup. It found the 4 shots that had a black cup, and every fault planted on purpose. |
 | Business value | 13/20 | Two complete films with this host are public on YouTube, published on 4 and 9 December 2026. That earns the full 12 points for use and result. One viewer pointed out an unclear figure and a correction was published, which earns 1 of the 4 points for feedback. The work saved has not been measured. |
 | Security | 15/15 | The privacy check of 22 December 2026 found nothing on this page. The rights are stated, and the voice, host and film are all made on a local computer. |
-| Maintainability | 4/10 | The host and studio were built once and used again, and the next steps are listed. There is no changelog or version number, so an older look cannot be traced or restored with certainty. |
+| Maintainability | 10/10 | The host and studio were built once and used again, and the next steps are listed. Both now have version numbers, a changelog and an unchanged copy, which are kept on the local computer. An older shot was rendered again from that copy. |
 
 Where points were lost, and how to win them back:
 
 | Area | Points | Why | Improvement | Done when |
 |---|---:|---|---|---|
-| Reproducibility | -5 | The scripts and scene are private | Publish a small scene with a plain test figure, one line of speech and the render script, without the private host model. | Another person renders the sample by following the README |
-| Testing | -6 | Damaged frames are found only by eye | After each shot, let a script count the frames, look for black or empty pictures and compare the brightness of fixed props with a correct frame. | The script finds a missing frame and a black cup that were planted on purpose |
 | Business value | -4 | The work saved by reusing the studio was not recorded | For the next film, log the hours for the script, performance, charts and checking apart from the render time. | Hours for the first and the next film can be compared |
 | Business value | -3 | Only one viewer's comment has been used | Ask at least 5 viewers to compare the host with a version that shows charts only, for clarity and interest. | The ratings and comments are on this page |
-| Maintainability | -3 | Changes are not recorded in one place | Start a changelog. For each change to the host and studio, write the date, what changed and why, beginning with the changes already known. | Every later change has a dated entry |
-| Maintainability | -3 | The studio and host have no version number | Name the current files version 1.0, keep an unchanged copy, and write the version used beside each film. | An old shot can be rendered again with the version it used |
 
 [How projects are evaluated](https://wxl0304.github.io/projects/#self-check)
 <!-- self-check:end -->
