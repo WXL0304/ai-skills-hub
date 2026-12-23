@@ -271,5 +271,22 @@
       "approval": 0,
       "official": 3
     }
+  },
+  {
+    "id": "wf-local-meeting-copilot",
+    "date": "2026-12-22",
+    "version": "1.0",
+    "performance": 81,
+    "delivery": 91,
+    "line": 85,
+    "status": "Attention",
+    "values": {
+      "capture": 4,
+      "speed": 4,
+      "answers": 4,
+      "knowledge": 5,
+      "chinese": 3,
+      "private": 4
+    }
   }
 ]

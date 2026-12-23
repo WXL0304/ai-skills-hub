@@ -4632,7 +4632,7 @@
         "results": [
           "Private version: 59 answers in the last simulation, with no invented facts and 4 that needed care",
           "Private version: typically 2 to 2.4 seconds to the first sentence, with synthetic speech",
-          "Public demo: the right card ranked first for 39 of 45 synthetic questions"
+          "Public demo: with a local model, the right card for 43 of 45 invented questions; 39 when only words are matched"
         ],
         "architecture_zh": "开源应用 Meetingly 负责录音与转写；Python 代理在本地 7B 模型前加入 BM25 检索、会议议程和输出检查。",
         "workflow": [
@@ -4654,32 +4654,32 @@
         "results_zh": [
           "私有版本：最后一轮模拟作答 59 次，没有编造，4 次需要注意",
           "私有版本：合成语音测试中，到第一句出现的中位时间约 2 到 2.4 秒",
-          "公开演示：45 道虚构问题中有 39 道首选正确"
+          "公开演示：加本地模型后，45 道虚构问题答对 43 道；只按词语匹配时为 39 道"
         ],
         "impact": "Gives an approved answer during the call, with no fee for each question.",
         "impact_zh": "会议中随时给出已批准的回答，没有按次费用。",
         "limitations": [
-          "Matches words, so unusual phrasing can miss the right card",
+          "Without a local model, the public demo matches words only and can miss unusual phrasing",
           "Needs a computer that can run a 7B model",
           "Checks numbers and banned phrases, not every claim"
         ],
         "limitations_zh": [
-          "按词语匹配，非常规问法可能找不到正确回答",
+          "不用本地模型时，公开演示只按词语匹配，非常规问法可能找不到正确回答",
           "需要能运行 7B 模型的电脑",
           "只检查数字和禁用表述，无法核对所有说法"
         ],
         "future": [
-          "Test search by meaning against the same questions",
-          "Add more ways of asking to the missed cards"
+          "Bring search by meaning into the private version",
+          "Compare a larger local model for the wording"
         ],
         "future_zh": [
-          "用同一题库测试按语义检索",
-          "为答错的卡片补充更多问法"
+          "把按含义检索用到私有版本",
+          "对比更大的本地模型的措辞"
         ],
         "repo": "https://github.com/WXL0304/local-meeting-copilot",
         "status": "Working prototype",
-        "headline": "Right answer ranked first for 39 of 45 invented questions",
-        "headline_zh": "45 道虚构问题中，39 道首选正确",
+        "headline": "Right card found for 43 of 45 invented questions",
+        "headline_zh": "45 道虚构问题中，43 道找到正确卡片",
         "layers": [
           [
             "Capture",
@@ -5128,8 +5128,8 @@
                 "src": "meeting-evaluation.webp",
                 "alt": "Terminal output of the 45-question evaluation, with the six misses listed",
                 "alt_zh": "45 题评估的终端输出，列出六个答错的问题",
-                "caption": "Real output of the public test, including its six misses.",
-                "caption_zh": "公开测试的真实输出，包括六道答错的题。"
+                "caption": "Real output of the word-only search, including its six misses.",
+                "caption_zh": "只按词语检索时的真实输出，包括六道答错的题。"
               }
             ]
           },
@@ -5242,17 +5242,17 @@
               {
                 "type": "table",
                 "head": [
-                  "Public version, invented data, 15 December 2026",
+                  "Public version with a local model, invented data, 22 December 2026",
                   "Result"
                 ],
                 "head_zh": [
-                  "公开版本，虚构数据，2026 年 12 月 15 日",
+                  "公开版本加本地模型，虚构数据，2026 年 12 月 22 日",
                   "结果"
                 ],
                 "rows": [
                   [
-                    "Right card ranked first",
-                    "39 of 45 questions"
+                    "Right card found",
+                    "43 of 45 questions, and 57 of 60 new ones"
                   ],
                   [
                     "Stayed quiet on statements",
@@ -5260,13 +5260,13 @@
                   ],
                   [
                     "Declined questions with no card",
-                    "4 / 5"
+                    "5 / 5"
                   ]
                 ],
                 "rows_zh": [
                   [
-                    "正确卡片排在第一",
-                    "39 / 45 题"
+                    "找到正确卡片",
+                    "43 / 45 题；另外 60 道新题答对 57 道"
                   ],
                   [
                     "陈述句不作回答",
@@ -5274,7 +5274,7 @@
                   ],
                   [
                     "没有卡片的问题不硬答",
-                    "4 / 5"
+                    "5 / 5"
                   ]
                 ]
               }
@@ -5288,13 +5288,13 @@
               {
                 "type": "list",
                 "items": [
-                  "The search matches words, so an unusual question can miss the right card.",
+                  "Without a local model, the search matches words only, so an unusual question can miss the right card.",
                   "The check covers numbers and banned phrases. A person must judge everything else.",
                   "Synthetic speech is clearer than a real call with accents and noise.",
                   "It needs a computer that can run a 7B model."
                 ],
                 "items_zh": [
-                  "检索按词语匹配，问法特别时可能找不到正确卡片。",
+                  "不用本地模型时，检索只按词语匹配，问法特别时可能找不到正确卡片。",
                   "检查只覆盖数字和禁用语，其余内容要由人判断。",
                   "合成语音比有口音和噪声的真实会议更清楚。",
                   "需要一台能运行 7B 模型的电脑。"
@@ -5310,12 +5310,12 @@
               {
                 "type": "list",
                 "items": [
-                  "Test search by meaning against the same 45 questions.",
-                  "Add more ways of asking to the cards that were missed."
+                  "Bring search by meaning into the private version.",
+                  "Compare a larger local model for the wording."
                 ],
                 "items_zh": [
-                  "用同样的 45 道题测试按语义检索。",
-                  "为答错的卡片补充更多问法。"
+                  "把按含义检索用到私有版本。",
+                  "对比更大的本地模型的措辞。"
                 ]
               }
             ]
