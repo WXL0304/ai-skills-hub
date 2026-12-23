@@ -2287,6 +2287,481 @@
           "text_zh": "更新日志、0.2.0 版和贡献说明已公开；该流程未记录 .gitignore。"
         }
       }
+    },
+    {
+      "id": "wf-xl01-site-robot",
+      "name": "XL-01 desk pet and site guide",
+      "name_zh": "XL-01 桌宠与网站向导",
+      "kind": "repo",
+      "raise": [
+        "public"
+      ],
+      "missed": {
+        "release": {
+          "why": "The current version is not a numbered release yet",
+          "why_zh": "当前版本还没有正式编号发布",
+          "fix": "Publish version 3.1.0 on GitHub after this page is approved.",
+          "fix_zh": "本页获批后，在 GitHub 发布 3.1.0 版。",
+          "done": "Version 3.1.0 is on the releases page",
+          "done_zh": "发布页上有 3.1.0 版"
+        }
+      },
+      "business": {
+        "points": 8,
+        "lost": [
+          {
+            "points": 4,
+            "why": "It is on every page, but no visitor's use of it is on record",
+            "why_zh": "它已在每个页面上线，但没有访客使用的记录",
+            "fix": "Ask 5 people to find a project with XL-01's help, and note what they typed and where they landed.",
+            "fix_zh": "请 5 个人借助 XL-01 找一个项目，记下他们输入了什么、到了哪个页面。",
+            "done": "5 dated trials are summarized on this page",
+            "done_zh": "本页有 5 次带日期的试用摘要"
+          },
+          {
+            "points": 4,
+            "why": "It was not measured whether visitors find pages faster with it",
+            "why_zh": "没有测量它是否让访客更快找到页面",
+            "fix": "In the same trial, time the search for one project with XL-01 and one with the menu.",
+            "fix_zh": "在同一次试用中，分别计时：用 XL-01 找一个项目，用菜单找另一个项目。",
+            "done": "Both times are on this page",
+            "done_zh": "本页写出两种用时"
+          },
+          {
+            "points": 4,
+            "why": "No opinions from visitors have been collected",
+            "why_zh": "没有收集访客的意见",
+            "fix": "Ask the same 5 people whether the robot helped, and whether it was in the way.",
+            "fix_zh": "问这 5 个人：机器人有没有帮上忙，会不会碍事。",
+            "done": "The answers and the changes made are recorded",
+            "done_zh": "记录回答和相应修改"
+          }
+        ]
+      },
+      "improve": [],
+      "goal": "Greet visitors and lead them to the right page, without covering the page or inventing an answer.",
+      "goal_zh": "向访客打招呼，带他们找到对的页面，不遮挡内容，也不编造回答。",
+      "rule": "Taken from the acceptance list in the robot's own project brief. It sets no weights, so every measure counts the same. The question test was added because the robot now guides visitors.",
+      "rule_zh": "来自机器人项目书的验收清单。原规则没有规定权重，因此各指标同等计分。机器人现在负责带路，所以增加了问答测试。",
+      "metrics": [
+        {
+          "id": "faces",
+          "text": "Expressions that work",
+          "text_zh": "能正常使用的表情",
+          "target": "8",
+          "target_zh": "8",
+          "actual": "8",
+          "actual_zh": "8",
+          "better": "up",
+          "full": 8,
+          "value": 8,
+          "evidence": "Lab browser check, 22 December 2026",
+          "evidence_zh": "2026 年 12 月 22 日 Lab 浏览器检查"
+        },
+        {
+          "id": "moves",
+          "text": "Core movements that work",
+          "text_zh": "能正常使用的核心动作",
+          "target": "12",
+          "target_zh": "12",
+          "actual": "12",
+          "actual_zh": "12",
+          "better": "up",
+          "full": 12,
+          "value": 12,
+          "evidence": "Lab browser check and logic tests, 22 December 2026",
+          "evidence_zh": "2026 年 12 月 22 日 Lab 浏览器检查和逻辑测试"
+        },
+        {
+          "id": "rounds",
+          "text": "Folding rounds in a row that end where they started",
+          "text_zh": "连续折叠和展开后回到起点的次数",
+          "target": "20",
+          "target_zh": "20",
+          "actual": "20",
+          "actual_zh": "20",
+          "better": "up",
+          "full": 20,
+          "value": 20,
+          "evidence": "Lab browser check, 22 December 2026",
+          "evidence_zh": "2026 年 12 月 22 日 Lab 浏览器检查"
+        },
+        {
+          "id": "overlap",
+          "text": "Overlapping parts while it folds",
+          "text_zh": "折叠过程中重叠的部件",
+          "target": "0",
+          "target_zh": "0",
+          "actual": "0",
+          "actual_zh": "0",
+          "better": "down",
+          "full": 0,
+          "value": 0,
+          "evidence": "188 pairs of parts at 51 moments, 22 December 2026",
+          "evidence_zh": "2026 年 12 月 22 日，188 对部件，51 个时刻"
+        },
+        {
+          "id": "size",
+          "text": "Download size, compressed (KB)",
+          "text_zh": "压缩后的下载量（KB）",
+          "target": "At most 2,048",
+          "target_zh": "不超过 2,048",
+          "actual": "209",
+          "actual_zh": "209",
+          "better": "down",
+          "full": 2048,
+          "value": 209,
+          "evidence": "Measured from the built site, 22 December 2026",
+          "evidence_zh": "2026 年 12 月 22 日，从生成的网站测量"
+        },
+        {
+          "id": "desktop",
+          "text": "Frames a second on a desktop computer",
+          "text_zh": "台式电脑上的每秒帧数",
+          "target": "60",
+          "target_zh": "60",
+          "actual": "132",
+          "actual_zh": "132",
+          "better": "up",
+          "full": 60,
+          "value": 132,
+          "evidence": "10 seconds of movement on one computer with a graphics card, 22 December 2026",
+          "evidence_zh": "2026 年 12 月 22 日，在一台有显卡的电脑上连续运动 10 秒"
+        },
+        {
+          "id": "phone",
+          "text": "Frames a second on a real phone",
+          "text_zh": "真实手机上的每秒帧数",
+          "target": "30",
+          "target_zh": "30",
+          "actual": "",
+          "actual_zh": "",
+          "better": "up",
+          "full": 30,
+          "value": null,
+          "evidence": "",
+          "evidence_zh": ""
+        },
+        {
+          "id": "cover",
+          "text": "Links or buttons the robot covers for good",
+          "text_zh": "一直被机器人挡住的链接或按钮",
+          "target": "0",
+          "target_zh": "0",
+          "actual": "0",
+          "actual_zh": "0",
+          "better": "down",
+          "full": 0,
+          "value": 0,
+          "evidence": "Every page scrolled to its end at two widths, 22 December 2026. Before the fix, it covered the last link on wide pages",
+          "evidence_zh": "2026 年 12 月 22 日，每个页面用两种宽度滚动到底检查。修正前，宽屏页面的最后一个链接会被挡住"
+        },
+        {
+          "id": "answers",
+          "text": "New questions that lead to the right page",
+          "text_zh": "新问题中找对页面的数量",
+          "target": "18 of 20",
+          "target_zh": "20 个中至少 18 个",
+          "actual": "11",
+          "actual_zh": "11",
+          "better": "up",
+          "full": 18,
+          "value": 11,
+          "evidence": "20 questions in two languages that were not used to improve the guide, 22 December 2026",
+          "evidence_zh": "2026 年 12 月 22 日，20 个中英文问题，都没有用来改进过向导",
+          "max": 20
+        }
+      ],
+      "gates": [
+        {
+          "ok": true,
+          "text": "What a visitor types is not sent anywhere",
+          "text_zh": "访客输入的内容不会发送到任何地方",
+          "proof": "40 questions caused 0 requests on 22 December 2026",
+          "proof_zh": "2026 年 12 月 22 日，40 个问题产生 0 次网络请求"
+        },
+        {
+          "ok": true,
+          "text": "A visitor can put it away, and it stays away",
+          "text_zh": "访客可以收起它，之后不会自己出现",
+          "proof": "Checked in a browser before every release",
+          "proof_zh": "每次发布前都在浏览器中检查"
+        },
+        {
+          "ok": true,
+          "text": "The guide works without 3D graphics, and the robot keeps still when less motion is asked for",
+          "text_zh": "没有 3D 图形时向导仍可使用；设备要求减少动态效果时，机器人保持安静",
+          "proof": "Browser checks passed on 22 December 2026",
+          "proof_zh": "2026 年 12 月 22 日浏览器检查通过"
+        },
+        {
+          "ok": true,
+          "text": "The look follows the approved picture",
+          "text_zh": "外观符合已确定的参考图",
+          "proof": "Version 3.1 of the picture is the only reference",
+          "proof_zh": "以参考图 3.1 版为唯一依据"
+        }
+      ],
+      "actions": [
+        {
+          "metric": "phone",
+          "issue": "Speed on a real phone is not known",
+          "issue_zh": "不知道真实手机上的速度",
+          "cause": "So far it has run only in a phone-sized window on a computer",
+          "cause_zh": "目前只在电脑上的手机尺寸窗口中运行过",
+          "action": "Open the site on one iPhone and one Android phone and record 10 seconds of movement",
+          "action_zh": "用一部 iPhone 和一部安卓手机打开网站，录下 10 秒动作",
+          "done_when": "Both phones reach 30 frames a second, or the robot is made lighter",
+          "done_when_zh": "两部手机都达到每秒 30 帧，否则简化机器人",
+          "status": "Open"
+        },
+        {
+          "metric": "answers",
+          "issue": "9 of 20 new questions did not reach the right page",
+          "issue_zh": "20 个新问题中有 9 个没有找对页面",
+          "cause": "The guide compares words and misses other ways to ask, such as single Chinese characters",
+          "cause_zh": "向导只比较词语，换一种问法或只用单个汉字时就找不到",
+          "action": "Add more everyday words for every page, then test with 20 questions written by somebody else",
+          "action_zh": "为每个页面增加日常用词，再用别人写的 20 个问题测试",
+          "done_when": "At least 18 of the 20 new questions lead to the right page",
+          "done_when_zh": "20 个新问题中至少 18 个找对页面",
+          "status": "Open"
+        }
+      ],
+      "published": null,
+      "evaluated": "2026-12-22",
+      "next": "2027-01-22",
+      "reasons": {
+        "Documentation": {
+          "text": "The robot's README explains how to start the Lab, what each file does, the requirements and four limits. Separate notes describe the arms, the fold and the site version.",
+          "text_zh": "机器人的 README 说明了怎样启动 Lab、每个文件的作用、运行要求和四条局限；另有文档说明手臂、折叠过程和网站版本。"
+        },
+        "Reproducibility": {
+          "text": "All code, the 3D library and the saved arm paths are in the repository. A fixed starting number replays the same behavior, and the tests passed from a new copy.",
+          "text_zh": "全部代码、3D 组件和保存的手臂路径都在仓库里。用固定的起始数值可以重现同样的行为，在新下载的副本中测试也能通过。"
+        },
+        "Testing": {
+          "text": "20 logic tests and 34 Lab checks passed on 22 December 2026, together with the robot checks on the site. GitHub now runs all of them for every change.",
+          "text_zh": "2026 年 12 月 22 日，20 项逻辑测试、34 项 Lab 检查和网站上的机器人检查全部通过。现在每次修改，GitHub 都会运行这些测试。"
+        },
+        "Business value": {
+          "text": "It is finished and on every page of this site, which earns 8 of the 12 points for use and a finished result. No visitor's use is on record, and neither a benefit nor opinions have been collected.",
+          "text_zh": "它已经完成，并放在网站的每个页面上，因此“使用和成果”的 12 分得 8 分。没有访客使用的记录，也没有测量好处或收集意见。"
+        },
+        "Security": {
+          "text": "It uses no outside service, stores only whether it is put away and folded, and sends nothing. The only library is included with its license.",
+          "text_zh": "不使用外部服务，只在浏览器中记住是否收起和折叠，不发送任何内容。唯一的组件连同许可证一起放在仓库里。"
+        },
+        "Maintainability": {
+          "text": "The changelog and contributing notes cover it, and a later model can replace this one if it keeps the same part names. It has no numbered release of its own yet.",
+          "text_zh": "更新日志和贡献说明都包含它；以后更换模型时，只要部件名称相同就能直接替换。目前还没有正式编号的版本。"
+        }
+      }
+    },
+    {
+      "id": "wf-website-design",
+      "name": "Website design",
+      "name_zh": "网页设计",
+      "kind": "repo",
+      "raise": [
+        "public"
+      ],
+      "missed": {
+        "release": {
+          "why": "The current version is not a numbered release yet",
+          "why_zh": "当前版本还没有正式编号发布",
+          "fix": "Publish version 3.1.0 on GitHub after this page is approved.",
+          "fix_zh": "本页获批后，在 GitHub 发布 3.1.0 版。",
+          "done": "Version 3.1.0 is on the releases page",
+          "done_zh": "发布页上有 3.1.0 版"
+        }
+      },
+      "business": {
+        "points": 12,
+        "lost": [
+          {
+            "points": 4,
+            "why": "It was not measured whether visitors find things faster",
+            "why_zh": "没有测量访客是否更快找到内容",
+            "fix": "Ask 5 people who have not seen the site to find one project and its score. Time each one.",
+            "fix_zh": "请 5 位没看过本站的人找到一个项目和它的得分，并分别计时。",
+            "done": "The 5 times are on this page",
+            "done_zh": "本页写出 5 次用时"
+          },
+          {
+            "points": 4,
+            "why": "No opinions from visitors have been collected",
+            "why_zh": "没有收集访客的意见",
+            "fix": "Ask the same 5 people what the site is about after 10 seconds, and what confused them.",
+            "fix_zh": "让这 5 个人看 10 秒后说出网站是做什么的，以及哪里让人困惑。",
+            "done": "The answers and the changes made are recorded",
+            "done_zh": "记录回答和相应修改"
+          }
+        ]
+      },
+      "improve": [],
+      "goal": "Let a visitor see what this site is, find a project and read it easily on any screen.",
+      "goal_zh": "让访客看懂这个网站，找到项目，并在任何屏幕上轻松阅读。",
+      "rule": "Taken from the site's own design rules and release checks. They set no weights, so every measure counts the same.",
+      "rule_zh": "来自网站自己的设计规则和发布检查。原规则没有规定权重，因此各指标同等计分。",
+      "metrics": [
+        {
+          "id": "speed",
+          "text": "Lowest Lighthouse score: speed",
+          "text_zh": "Lighthouse 最低分：性能",
+          "target": "At least 90",
+          "target_zh": "至少 90",
+          "actual": "90",
+          "actual_zh": "90",
+          "better": "up",
+          "full": 90,
+          "value": 90,
+          "evidence": "7 pages on phone and desktop settings, 22 December 2026",
+          "evidence_zh": "2026 年 12 月 22 日，7 个页面，手机和电脑设置",
+          "max": 100
+        },
+        {
+          "id": "access",
+          "text": "Lowest Lighthouse score: accessibility",
+          "text_zh": "Lighthouse 最低分：无障碍",
+          "target": "At least 95",
+          "target_zh": "至少 95",
+          "actual": "96",
+          "actual_zh": "96",
+          "better": "up",
+          "full": 95,
+          "value": 96,
+          "evidence": "7 pages on phone and desktop settings, 22 December 2026",
+          "evidence_zh": "2026 年 12 月 22 日，7 个页面，手机和电脑设置",
+          "max": 100
+        },
+        {
+          "id": "practice",
+          "text": "Lowest Lighthouse score: best practices",
+          "text_zh": "Lighthouse 最低分：最佳做法",
+          "target": "At least 90",
+          "target_zh": "至少 90",
+          "actual": "100",
+          "actual_zh": "100",
+          "better": "up",
+          "full": 90,
+          "value": 100,
+          "evidence": "7 pages on phone and desktop settings, 22 December 2026",
+          "evidence_zh": "2026 年 12 月 22 日，7 个页面，手机和电脑设置",
+          "max": 100
+        },
+        {
+          "id": "search",
+          "text": "Lowest Lighthouse score: search",
+          "text_zh": "Lighthouse 最低分：搜索优化",
+          "target": "At least 90",
+          "target_zh": "至少 90",
+          "actual": "100",
+          "actual_zh": "100",
+          "better": "up",
+          "full": 90,
+          "value": 100,
+          "evidence": "7 pages on phone and desktop settings, 22 December 2026",
+          "evidence_zh": "2026 年 12 月 22 日，7 个页面，手机和电脑设置",
+          "max": 100
+        },
+        {
+          "id": "layout",
+          "text": "Page views with sideways scrolling, an error or a missing file",
+          "text_zh": "出现横向滚动、错误或缺少文件的页面查看次数",
+          "target": "0",
+          "target_zh": "0",
+          "actual": "0",
+          "actual_zh": "0",
+          "better": "down",
+          "full": 0,
+          "value": 0,
+          "evidence": "205 views in Chrome at four widths, 22 December 2026",
+          "evidence_zh": "2026 年 12 月 22 日，在 Chrome 中用四种宽度查看 205 次"
+        },
+        {
+          "id": "touch",
+          "text": "Phone buttons lower than 44 pixels",
+          "text_zh": "手机上低于 44 像素的按钮",
+          "target": "0",
+          "target_zh": "0",
+          "actual": "0",
+          "actual_zh": "0",
+          "better": "down",
+          "full": 0,
+          "value": 0,
+          "evidence": "424 buttons on 41 pages, 22 December 2026. Before the fix, more than half were lower",
+          "evidence_zh": "2026 年 12 月 22 日，41 个页面的 424 个按钮。修正前有一半以上低于标准"
+        },
+        {
+          "id": "languages",
+          "text": "Pages that exist in both languages",
+          "text_zh": "有中英文两个版本的页面",
+          "target": "100%",
+          "target_zh": "100%",
+          "actual": "100%",
+          "actual_zh": "100%",
+          "better": "up",
+          "full": 100,
+          "value": 100,
+          "evidence": "Site check, 22 December 2026. The stand-alone animation demo is not counted",
+          "evidence_zh": "2026 年 12 月 22 日网站检查，不含单独的动画演示页",
+          "max": 100
+        }
+      ],
+      "gates": [
+        {
+          "ok": true,
+          "text": "A new layout is approved from a preview before it goes online",
+          "text_zh": "新布局先预览、经确认后才上线",
+          "proof": "The showcase, the tool pages and the merged site were each approved",
+          "proof_zh": "展示首页、工具页和网站合并都分别经过确认"
+        },
+        {
+          "ok": true,
+          "text": "The text can be read without scripts",
+          "text_zh": "没有脚本也能阅读文字",
+          "proof": "Browser check, 22 December 2026",
+          "proof_zh": "2026 年 12 月 22 日浏览器检查"
+        },
+        {
+          "ok": true,
+          "text": "Motion stops when a device asks for less",
+          "text_zh": "设备要求减少动态效果时，动画会停止",
+          "proof": "Browser check, 22 December 2026",
+          "proof_zh": "2026 年 12 月 22 日浏览器检查"
+        }
+      ],
+      "actions": [],
+      "published": null,
+      "evaluated": "2026-12-22",
+      "next": "2027-01-22",
+      "reasons": {
+        "Documentation": {
+          "text": "The design rules list every color, font, distance and part, and explain the two modes. The README shows how to build the site, and three limits of the design are stated.",
+          "text_zh": "设计规则列出了全部颜色、字体、间距和组件，并说明了两种模式。README 说明了怎样生成网站，并写明设计的三条局限。"
+        },
+        "Reproducibility": {
+          "text": "Fonts, styles and reviewed data are in the repository. Python 3.10 builds the whole site from these files alone.",
+          "text_zh": "字体、样式和审核过的数据都在仓库中，只用这些文件和 Python 3.10 就能生成整个网站。"
+        },
+        "Testing": {
+          "text": "Every page is opened in a real browser at four widths and in both themes before each release. Lighthouse runs once a month, and a new script measures buttons and covered links.",
+          "text_zh": "每次发布前，都在真实浏览器中用四种宽度和两种主题打开每个页面。Lighthouse 每月运行一次，新脚本会测量按钮大小和被挡住的链接。"
+        },
+        "Business value": {
+          "text": "This whole website uses the design and is public, which earns the 12 points for real use and a finished result. Neither the benefit for visitors nor their opinions have been collected.",
+          "text_zh": "整个网站都在使用这套设计，并且已经公开，因此得到“实际使用并有完整成果”的 12 分。访客得到的好处和他们的意见都还没有收集。"
+        },
+        "Security": {
+          "text": "Pages load nothing from other companies unless a visitor opens the comments. There are no cookies, and a strict rule blocks foreign scripts.",
+          "text_zh": "除非访客打开评论区，页面不会从其他公司加载内容。没有 Cookie，并有严格规则阻止外来脚本。"
+        },
+        "Maintainability": {
+          "text": "One file holds all design values, and the changelog covers the changes since version 3.0.0. The current design is not a numbered release yet.",
+          "text_zh": "所有设计数值都在一个文件里，更新日志记录了 3.0.0 版之后的修改。当前设计还没有正式编号的版本。"
+        }
+      }
     }
   ],
   "rule_date": "2026-12-22",
@@ -2400,6 +2875,14 @@
       "change_zh": "LinkedIn周报首次评估",
       "approved": "2026-12-22",
       "rules": "a71c258a4f02"
+    },
+    {
+      "version": "1.2",
+      "date": "2026-12-22",
+      "change": "First evaluation of the XL-01 robot and the website design",
+      "change_zh": "首次评估 XL-01 桌宠和网页设计",
+      "approved": null,
+      "rules": "ed9b872377c5"
     }
   ],
   "business_rule": {

@@ -1,0 +1,273 @@
+{
+ "note": "Two sets of questions for the guide, each written before the guide was tried with it. The first set showed what was missing on 22 December 2026, and the topic words in scripts/xl01_guide.py were then added. The second set was not used for that, so its result is the one in the scorecard. A question passes when a link in the answer goes to one of these addresses.",
+ "first": {
+  "en": [
+   [
+    "How do you make the puzzle book?",
+    [
+     "projects/activity-book-production/"
+    ]
+   ],
+   [
+    "Can AI help me in meetings?",
+    [
+     "projects/local-meeting-copilot/"
+    ]
+   ],
+   [
+    "Show me the owl character",
+    [
+     "projects/3d-character-creation/",
+     "projects/3d-host-explainer-video/"
+    ]
+   ],
+   [
+    "Where do I see carbon market data?",
+    [
+     "carbon/",
+     "projects/carbon-intelligence/"
+    ]
+   ],
+   [
+    "How can I install a skill?",
+    [
+     "skills/"
+    ]
+   ],
+   [
+    "Who made this website?",
+    [
+     "about/"
+    ]
+   ],
+   [
+    "How do I contact you?",
+    [
+     "about/"
+    ]
+   ],
+   [
+    "How are projects scored?",
+    [
+     "projects/#self-check",
+     "projects/"
+    ]
+   ],
+   [
+    "What's new here?",
+    [
+     "activity/"
+    ]
+   ],
+   [
+    "Do you have explainer videos?",
+    [
+     "projects/animated-explainer-video/",
+     "projects/3d-host-explainer-video/"
+    ]
+   ]
+  ],
+  "zh": [
+   [
+    "绘本是怎么做的？",
+    [
+     "projects/activity-book-production/"
+    ]
+   ],
+   [
+    "开会的时候 AI 能帮我吗",
+    [
+     "projects/local-meeting-copilot/"
+    ]
+   ],
+   [
+    "猫头鹰是怎么做出来的",
+    [
+     "projects/3d-character-creation/",
+     "projects/3d-host-explainer-video/"
+    ]
+   ],
+   [
+    "碳价在哪里看",
+    [
+     "carbon/",
+     "projects/carbon-intelligence/"
+    ]
+   ],
+   [
+    "怎么安装技能",
+    [
+     "skills/"
+    ]
+   ],
+   [
+    "这个网站是谁做的",
+    [
+     "about/"
+    ]
+   ],
+   [
+    "怎么联系你",
+    [
+     "about/"
+    ]
+   ],
+   [
+    "项目怎么评分",
+    [
+     "projects/#self-check",
+     "projects/"
+    ]
+   ],
+   [
+    "最近更新了什么",
+    [
+     "activity/"
+    ]
+   ],
+   [
+    "有没有科普视频",
+    [
+     "projects/animated-explainer-video/",
+     "projects/3d-host-explainer-video/"
+    ]
+   ]
+  ]
+ },
+ "second": {
+  "en": [
+   [
+    "I want to print a book for kids",
+    [
+     "projects/activity-book-production/"
+    ]
+   ],
+   [
+    "What can you do during a Zoom call?",
+    [
+     "projects/local-meeting-copilot/"
+    ]
+   ],
+   [
+    "Who drew the bird?",
+    [
+     "projects/3d-character-creation/",
+     "projects/3d-host-explainer-video/"
+    ]
+   ],
+   [
+    "Price of carbon credits",
+    [
+     "carbon/",
+     "projects/carbon-intelligence/"
+    ]
+   ],
+   [
+    "Are the skills free to use?",
+    [
+     "skills/"
+    ]
+   ],
+   [
+    "Is there a person behind this lab?",
+    [
+     "about/"
+    ]
+   ],
+   [
+    "How do you turn a report into a video?",
+    [
+     "projects/animated-explainer-video/",
+     "projects/3d-host-explainer-video/"
+    ]
+   ],
+   [
+    "How do you test your work?",
+    [
+     "projects/",
+     "research/"
+    ]
+   ],
+   [
+    "What did you change last week?",
+    [
+     "activity/"
+    ]
+   ],
+   [
+    "Do you post on LinkedIn?",
+    [
+     "projects/linkedin-",
+     "about/"
+    ]
+   ]
+  ],
+  "zh": [
+   [
+    "想给孩子做一本书",
+    [
+     "projects/activity-book-production/"
+    ]
+   ],
+   [
+    "视频会议里怎么快速回答问题",
+    [
+     "projects/local-meeting-copilot/"
+    ]
+   ],
+   [
+    "那只鸟是谁画的",
+    [
+     "projects/3d-character-creation/",
+     "projects/3d-host-explainer-video/"
+    ]
+   ],
+   [
+    "碳信用现在多少钱",
+    [
+     "carbon/",
+     "projects/carbon-intelligence/"
+    ]
+   ],
+   [
+    "技能是免费的吗",
+    [
+     "skills/"
+    ]
+   ],
+   [
+    "站长是谁",
+    [
+     "about/"
+    ]
+   ],
+   [
+    "怎么把报告变成视频",
+    [
+     "projects/animated-explainer-video/",
+     "projects/3d-host-explainer-video/"
+    ]
+   ],
+   [
+    "你们怎么测试自己的项目",
+    [
+     "projects/",
+     "research/"
+    ]
+   ],
+   [
+    "上周改了什么",
+    [
+     "activity/"
+    ]
+   ],
+   [
+    "你们在领英上发东西吗",
+    [
+     "projects/linkedin-",
+     "about/"
+    ]
+   ]
+  ]
+ }
+}

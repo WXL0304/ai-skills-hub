@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.1.0 (2026-12-22)
+
+- The home page is now a showcase; the skills and projects pages have a search bar, filters with counts and a compare table
+- The personal site is part of this site, at wxl0304.github.io
+- XL-01, a 3D robot, greets visitors on every page and answers from the site's own text
+- Every project has targets, measured results, a pass line and a list of what to improve
+- New project pages for the XL-01 robot and the website design
+- Buttons on phones are at least 44 pixels high, and the robot no longer covers the last link on wide pages
+- XL-01 knows everyday words for each project, such as "puzzle book" or "owl"
+
 ## 3.0.0 (2026-12-16)
 
 - New look, with shared colours, fonts, spacing and icons

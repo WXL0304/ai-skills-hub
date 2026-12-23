@@ -38,6 +38,18 @@ A single-file copy for review (no server needed) is produced by bundling `lab/la
 | `src/readcheck.js` | Reading review: per frame, finger tips against the book and the pinched sheet, who holds the book, gaze error, arm reach, screen clearance. |
 | `tests/` | `logic.test.mjs` (Node, no browser) and `lab.browser.mjs` (installed Chrome, same helper as the site tests). |
 
+## Requirements
+
+- To look at the Lab: Python 3.10 or later (for the local server) and a browser with WebGL.
+- To run the tests: Node 22 or later, and Chrome for the browser checks. No packages to install.
+
+## Limits
+
+- The guide matches words. It does not understand a sentence, and it answers only from text on the site.
+- On the site the robot stays in its corner; driving works only in the Lab.
+- Its speed on real phones has not been measured. On small screens it is drawn smaller, at 30 frames a second at most.
+- The model is made from simple shapes in code. A hand-made model can replace it if it keeps the names in `NODE_CONTRACT`.
+
 ## Tests
 
 ```

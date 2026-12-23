@@ -6700,6 +6700,1141 @@
           }
         ]
       }
+    },
+    {
+      "asset_type": "Workflow",
+      "source": "Custom",
+      "author": "XLWave Labs, with Claude",
+      "scope": "Project",
+      "version": "Unknown",
+      "license": "MIT",
+      "quality": {
+        "score": null,
+        "grade": "Unrated"
+      },
+      "test_status": "Partially Tested",
+      "last_updated": "2026-12-22",
+      "documentation": "Unknown",
+      "source_url": "Unknown",
+      "id": "wf-xl01-site-robot",
+      "name": "XL-01 desk pet and site guide",
+      "name_zh": "XL-01 桌宠与网站向导",
+      "description": "A small 3D robot that lives in the corner of this site, greets visitors and points them to the right page.",
+      "description_zh": "住在网站右下角的 3D 小机器人，会打招呼，也能带访客找到想看的页面。",
+      "category": "G",
+      "tags": [
+        "3D",
+        "Web",
+        "Mascots"
+      ],
+      "command": "Built into every page",
+      "use_cases": [
+        "Site guide",
+        "Desk pet"
+      ],
+      "input": "A question in English or Chinese, clicks and pointer movement",
+      "input_zh": "中文或英文问题、点击和鼠标移动",
+      "output": "An answer with links to pages of this site, and 3D movements",
+      "output_zh": "带站内链接的回答，以及 3D 动作",
+      "dependencies": [
+        "Three.js",
+        "JavaScript",
+        "Python"
+      ],
+      "test_note": "2026-12-22: 20 logic tests, 34 Lab checks in a browser and the site's own robot checks passed. Not tried on a real phone.",
+      "test_note_zh": "2026-12-22：20 项逻辑测试、34 项 Lab 浏览器检查和网站的机器人检查全部通过，还没有在真实手机上试过。",
+      "project": {
+        "status": "Released",
+        "repo": "https://github.com/WXL0304/ai-skills-hub/tree/main/mascot",
+        "headline": "188 pairs of parts checked while it folds, none overlap",
+        "headline_zh": "变形过程检查了 188 对部件，没有一处重叠",
+        "problem": "A site with many projects is hard to explore, and a chat box alone feels cold and often needs a paid service.",
+        "problem_zh": "项目多了以后，访客不容易找到想看的内容；只放一个聊天框又显得冷冰冰，还常常要用付费服务。",
+        "solution": "A robot with a face and movements, whose answers come only from text that is already on the site.",
+        "solution_zh": "做一个有表情、会动的机器人，它的回答只来自网站上已有的文字。",
+        "architecture": "The robot is built from simple shapes in code and drawn with Three.js. Each joint is one named number, and movements only change those numbers. The guide matches words in a question to a list made from the site's public data.",
+        "architecture_zh": "机器人由代码生成的简单形状组成，用 Three.js 绘制。每个关节对应一个有名称的数值，动作只改变这些数值。向导把问题里的词，与根据网站公开数据生成的列表进行匹配。",
+        "workflow": [
+          "Settle the look",
+          "Build it from parts",
+          "Teach it to move",
+          "Fold it into a box",
+          "Test it in the Lab",
+          "Put it on every page"
+        ],
+        "workflow_zh": [
+          "确定外观",
+          "用部件搭建",
+          "制作动作",
+          "设计折叠过程",
+          "在 Lab 中测试",
+          "放到每个页面"
+        ],
+        "results": [
+          "12 core movements and 8 expressions work",
+          "20 rounds of folding and unfolding end where they started",
+          "209 KB to download, loaded after the page"
+        ],
+        "results_zh": [
+          "12 个核心动作和 8 种表情都能正常使用",
+          "连续折叠和展开 20 次，最后都回到起点",
+          "下载量 209 KB，在页面加载完之后才下载"
+        ],
+        "impact": "Every page has a guide in two languages, with no server and no running cost.",
+        "impact_zh": "每个页面都有中英文向导，不需要服务器，也没有运行费用。",
+        "limitations": [
+          "It matches words and does not understand a sentence",
+          "It answers only from text on this site",
+          "On a phone it is smaller and moves at 30 frames a second at most"
+        ],
+        "limitations_zh": [
+          "它只匹配词语，并不理解整句话",
+          "只能用本站已有的文字回答",
+          "在手机上画面更小，最多每秒 30 帧"
+        ],
+        "future": [
+          "Understand more ways to ask the same thing",
+          "Measure it on real phones"
+        ],
+        "future_zh": [
+          "听懂同一个问题的更多问法",
+          "在真实手机上测量"
+        ],
+        "layers": [
+          [
+            "Look",
+            "One approved design"
+          ],
+          [
+            "Body",
+            "Shapes made in code, one number for each joint"
+          ],
+          [
+            "Movement",
+            "Short clips with priorities"
+          ],
+          [
+            "Character",
+            "Rules and chance, no AI model"
+          ],
+          [
+            "Guide",
+            "Answers from this site only"
+          ]
+        ],
+        "layers_zh": [
+          [
+            "外观",
+            "一个已确定的设计"
+          ],
+          [
+            "身体",
+            "代码生成的形状，每个关节一个数值"
+          ],
+          [
+            "动作",
+            "有先后级别的短动作"
+          ],
+          [
+            "性格",
+            "规则加随机，不用 AI 模型"
+          ],
+          [
+            "向导",
+            "只用本站内容回答"
+          ]
+        ],
+        "media": [
+          {
+            "src": "xl01-hello.webp",
+            "clip": "xl01-hello.mp4",
+            "size": [
+              800,
+              500
+            ],
+            "alt": "XL-01 unfolds from a box, waves and folds up again",
+            "alt_zh": "XL-01 从方块展开，挥手，再折回方块"
+          }
+        ],
+        "story": [
+          {
+            "id": "overview",
+            "title": "The short version",
+            "title_zh": "先看结论",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "XL-01 is the robot in the corner of this page. It arrives as a box, unfolds, waves and then waits. Click it to ask about the projects, skills and research here.",
+                "text_zh": "XL-01 就是本页右下角的机器人。它先是一个方块，展开后挥挥手，然后等在那里。点一下，就可以问它这里的项目、技能和研究。"
+              },
+              {
+                "type": "list",
+                "items": [
+                  "It is live on every page, in English and Chinese",
+                  "What you type stays in your browser",
+                  "You can put it away, and it stays away"
+                ],
+                "items_zh": [
+                  "已放在每个页面上，中英文都能用",
+                  "你输入的内容只留在自己的浏览器里",
+                  "可以把它收起来，换页后也不会自己出现"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "play",
+            "title": "See it move",
+            "title_zh": "看它动起来",
+            "blocks": [
+              {
+                "type": "clip",
+                "src": "xl01-hello.mp4",
+                "size": [
+                  800,
+                  500
+                ],
+                "sound": false,
+                "alt": "XL-01 unfolds from a box, waves and folds up again",
+                "alt_zh": "XL-01 从方块展开，挥手，再折回方块",
+                "caption": "The whole greeting, recorded from the working model.",
+                "caption_zh": "完整的打招呼过程，由实际运行的模型录制。"
+              },
+              {
+                "type": "image",
+                "src": "xl01-moves.webp",
+                "size": [
+                  1200,
+                  428
+                ],
+                "alt": "Four movements: waving, looking through a magnifier, cheering and reading a green book",
+                "alt_zh": "四个动作：挥手、用放大镜看、欢呼、读一本绿色的书",
+                "caption": "It waves, looks closer, cheers and reads. The magnifier and the book are kept inside its body.",
+                "caption_zh": "挥手、细看、欢呼和看书。放大镜和书平时都收在身体里。"
+              },
+              {
+                "type": "image",
+                "src": "xl01-faces.webp",
+                "size": [
+                  1200,
+                  488
+                ],
+                "alt": "Eight faces: neutral, happy, curious, thinking, surprised, scared, sleepy and asleep",
+                "alt_zh": "八种表情：平静、开心、好奇、思考、惊讶、害怕、困倦、睡着",
+                "caption": "Eight expressions, drawn from the same few shapes so that one can melt into the next.",
+                "caption_zh": "八种表情由同一组简单图形画成，所以能自然地从一种变成另一种。"
+              }
+            ]
+          },
+          {
+            "id": "why",
+            "title": "Why I made it",
+            "title_zh": "为什么做这个项目",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "The site grew quickly, and a first visitor had to guess where to look. I wanted a guide that is pleasant to meet and that never makes anything up.",
+                "text_zh": "网站内容增加得很快，第一次来的人只能猜该看哪里。我想要一个讨人喜欢、又不会编造内容的向导。"
+              },
+              {
+                "type": "text",
+                "text": "Every answer is a sentence that is already on the site, together with a link to the page. When XL-01 finds nothing, it says so and offers four places to start.",
+                "text_zh": "它的每个回答都是网站上已有的句子，并附上对应页面的链接。找不到时它会直说，并给出四个可以开始看的地方。"
+              }
+            ]
+          },
+          {
+            "id": "value",
+            "title": "Project value",
+            "title_zh": "项目价值",
+            "blocks": [
+              {
+                "type": "table",
+                "head": [
+                  "Where it could help",
+                  "What this project provides"
+                ],
+                "head_zh": [
+                  "可以用在哪里",
+                  "这个项目能提供什么"
+                ],
+                "rows": [
+                  [
+                    "A company or school site",
+                    "A friendly guide with answers taken from approved text"
+                  ],
+                  [
+                    "A brand character",
+                    "One 3D model for web pages, pictures and short clips"
+                  ],
+                  [
+                    "A shop or a show",
+                    "Movements and expressions that respond to a visitor"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "公司或学校网站",
+                    "亲切的向导，回答取自审核过的文字"
+                  ],
+                  [
+                    "品牌形象",
+                    "同一个 3D 模型，可用于网页、图片和短片"
+                  ],
+                  [
+                    "门店或展览",
+                    "会对访客作出反应的动作和表情"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "making",
+            "title": "How it was made",
+            "title_zh": "制作过程",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  [
+                    "Settle the look first",
+                    "One picture was chosen as the only reference: a screen for a face, two flexible arms, a front drawer, tracks and a green vine.",
+                    "Every later change is compared with that picture."
+                  ],
+                  [
+                    "Build it from parts",
+                    "Code makes each part from simple shapes. Every joint has a name and one number.",
+                    "A movement can never bend a part that has no joint."
+                  ]
+                ],
+                "items_zh": [
+                  [
+                    "先确定外观",
+                    "选定一张图作为唯一参考：屏幕脸、两只软管手臂、胸前翻斗、履带和绿色藤蔓。",
+                    "之后的每次修改都和这张图对比。"
+                  ],
+                  [
+                    "用部件搭建",
+                    "用代码把简单形状做成每个部件，每个关节都有名称和一个数值。",
+                    "没有关节的部件，动作就无法让它弯曲。"
+                  ]
+                ]
+              },
+              {
+                "type": "image",
+                "src": "xl01-fold.webp",
+                "size": [
+                  1200,
+                  660
+                ],
+                "alt": "Six stages in which the robot lowers its head, slides out its side walls and becomes a closed box",
+                "alt_zh": "六个阶段：机器人低头、伸出侧板，最后变成封闭的方块",
+                "caption": "Six moments of the fold. No part shrinks, fades or disappears.",
+                "caption_zh": "折叠过程中的六个瞬间。没有部件缩小、变淡或消失。"
+              },
+              {
+                "type": "steps",
+                "items": [
+                  [
+                    "Fold it into a box",
+                    "The arms go in, the head sinks, the side walls slide out and down, and the body settles between them.",
+                    "The same path is played backwards to unfold, so it can turn around at any moment."
+                  ],
+                  [
+                    "Test it in the Lab",
+                    "A separate page has sliders, six views and buttons that check for overlapping parts.",
+                    "A fault is fixed here before it can reach a visitor."
+                  ],
+                  [
+                    "Put it on the site",
+                    "The page loads first, and the robot is fetched afterwards. It folds up after 60 seconds without input.",
+                    "Without 3D graphics a drawn box appears, and the guide still answers."
+                  ]
+                ],
+                "items_zh": [
+                  [
+                    "设计折叠过程",
+                    "手臂收进身体，头部下沉，侧板向外、向下滑出，机身落到侧板之间。",
+                    "展开时把同一路径倒着放，所以任何时刻都能掉头。"
+                  ],
+                  [
+                    "在 Lab 中测试",
+                    "单独的测试页有滑杆、六个视角，还有检查部件是否重叠的按钮。",
+                    "问题在这里改好，不会带给访客。"
+                  ],
+                  [
+                    "放到网站上",
+                    "先加载页面，再下载机器人。60 秒没有操作，它就折回方块。",
+                    "设备不支持 3D 时会显示画好的方块，向导照样能回答。"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "failures",
+            "title": "What went wrong on the way",
+            "title_zh": "过程中出过的问题",
+            "blocks": [
+              {
+                "type": "table",
+                "head": [
+                  "Problem",
+                  "Cause",
+                  "Fix"
+                ],
+                "head_zh": [
+                  "问题",
+                  "原因",
+                  "解决办法"
+                ],
+                "rows": [
+                  [
+                    "The first fold had 16 overlapping parts",
+                    "The head, arms and lid needed the same space",
+                    "The path was changed step by step until no parts overlapped"
+                  ],
+                  [
+                    "The first release did not go online",
+                    "GitHub's test computer has no graphics card, so the robot did not start",
+                    "The tests now draw it in software and wait for each state"
+                  ],
+                  [
+                    "The robot covered the last link on wide pages",
+                    "The line at the bottom ran under its corner",
+                    "The line now stops short of the robot"
+                  ],
+                  [
+                    "“How do you make the puzzle book?” found nothing",
+                    "The guide knew only the full project names",
+                    "Everyday words for each project were added"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "第一版折叠有 16 处部件重叠",
+                    "头、手臂和上盖要占用同一处空间",
+                    "逐步修改路径，直到没有部件重叠"
+                  ],
+                  [
+                    "第一次发布没有成功上线",
+                    "GitHub 的测试电脑没有显卡，机器人启动不了",
+                    "测试改用软件绘制，并等待每个状态出现"
+                  ],
+                  [
+                    "在宽屏上，机器人挡住了页面最后一个链接",
+                    "页脚文字延伸到了它所在的角落",
+                    "页脚现在会在机器人之前结束"
+                  ],
+                  [
+                    "问“绘本是怎么做的”，它答不出来",
+                    "向导只认识项目全名",
+                    "为每个项目加入了日常用词"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "result",
+            "title": "Measured results",
+            "title_zh": "实测结果",
+            "blocks": [
+              {
+                "type": "table",
+                "head": [
+                  "What was measured on 22 December 2026",
+                  "Result"
+                ],
+                "head_zh": [
+                  "2026 年 12 月 22 日测量的项目",
+                  "结果"
+                ],
+                "rows": [
+                  [
+                    "Pairs of parts checked at 51 moments of the fold",
+                    "188, with no overlap"
+                  ],
+                  [
+                    "Frames of the reading movement checked",
+                    "1,130, and the book is always held"
+                  ],
+                  [
+                    "Download, compressed",
+                    "209 KB"
+                  ],
+                  [
+                    "Speed on a desktop computer with a graphics card",
+                    "132 frames a second"
+                  ],
+                  [
+                    "New questions that led to the right page",
+                    "11 of 20"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "折叠过程 51 个时刻检查的部件对数",
+                    "188 对，没有重叠"
+                  ],
+                  [
+                    "看书动作检查的帧数",
+                    "1,130 帧，书始终有手拿着"
+                  ],
+                  [
+                    "压缩后的下载量",
+                    "209 KB"
+                  ],
+                  [
+                    "在有显卡的台式电脑上的速度",
+                    "每秒 132 帧"
+                  ],
+                  [
+                    "新问题中找对页面的数量",
+                    "20 个中有 11 个"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "lessons",
+            "title": "What is not good enough yet",
+            "title_zh": "还不够好的地方",
+            "blocks": [
+              {
+                "type": "list",
+                "items": [
+                  "It misses many questions that use other words. “What did you change last week?” found nothing.",
+                  "It stays in its corner. Walking works only in the Lab."
+                ],
+                "items_zh": [
+                  "换一种说法，它就常常听不懂。比如问“上周改了什么”，它找不到答案。",
+                  "它只待在角落里，走动目前只能在 Lab 里看到。"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "title": "What comes next",
+            "title_zh": "下一步",
+            "blocks": [
+              {
+                "type": "list",
+                "items": [
+                  "Teach the guide more everyday words, then test it with new questions.",
+                  "Measure its speed on real phones."
+                ],
+                "items_zh": [
+                  "让向导认识更多日常用词，再用新问题测试。",
+                  "在真实手机上测量速度。"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "try",
+            "title": "Try the method",
+            "title_zh": "自己试一试",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "The code is public under the MIT license. The Lab runs on your own computer and needs only Python and a browser.",
+                "text_zh": "代码以 MIT 许可公开。Lab 在你自己的电脑上运行，只需要 Python 和浏览器。"
+              },
+              {
+                "type": "steps",
+                "items": [
+                  [
+                    "Download the project",
+                    "Open the GitHub page of ai-skills-hub, choose Code, then Download ZIP, and unpack it.",
+                    "The robot is in the folder named mascot."
+                  ],
+                  [
+                    "Start the Lab",
+                    "In the unpacked folder run python -m http.server 8000, then open http://localhost:8000/mascot/lab/",
+                    "Opening the file directly does not work, because browsers block it."
+                  ]
+                ],
+                "items_zh": [
+                  [
+                    "下载项目",
+                    "打开 ai-skills-hub 的 GitHub 页面，点 Code，再点 Download ZIP，然后解压。",
+                    "机器人在 mascot 文件夹里。"
+                  ],
+                  [
+                    "启动 Lab",
+                    "在解压后的文件夹里运行 python -m http.server 8000，再打开 http://localhost:8000/mascot/lab/",
+                    "直接双击文件打不开，浏览器会拦截。"
+                  ]
+                ]
+              },
+              {
+                "type": "link",
+                "url": "https://github.com/WXL0304/ai-skills-hub/blob/main/mascot/README.md",
+                "label": "Read the technical notes",
+                "label_zh": "阅读技术说明"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "asset_type": "Workflow",
+      "source": "Custom",
+      "author": "XLWave Labs, with Claude",
+      "scope": "Project",
+      "version": "Unknown",
+      "license": "MIT",
+      "quality": {
+        "score": null,
+        "grade": "Unrated"
+      },
+      "test_status": "Partially Tested",
+      "last_updated": "2026-12-22",
+      "documentation": "Unknown",
+      "source_url": "Unknown",
+      "id": "wf-website-design",
+      "name": "Website design",
+      "name_zh": "网页设计",
+      "description": "The design of this site: one showcase page, clear tool pages, two languages, and the same care on a phone.",
+      "description_zh": "本站的设计：一个展示首页、清晰的工具页、中英文两种语言，手机上同样好用。",
+      "category": "G",
+      "tags": [
+        "Web",
+        "Design",
+        "Accessibility"
+      ],
+      "command": "Project scripts",
+      "use_cases": [
+        "Portfolio",
+        "Design system"
+      ],
+      "input": "Reviewed project data and design rules",
+      "input_zh": "审核过的项目数据和设计规则",
+      "output": "A website in English and Chinese",
+      "output_zh": "中英文网站",
+      "dependencies": [
+        "Python",
+        "CSS",
+        "JavaScript",
+        "WebGL"
+      ],
+      "test_note": "2026-12-22: every page was opened at four widths and in light and dark, and 7 pages were scored with Lighthouse on phone and desktop settings.",
+      "test_note_zh": "2026-12-22：每个页面都用四种宽度和深浅两种主题打开检查，并用 Lighthouse 按手机和电脑设置给 7 个页面评分。",
+      "project": {
+        "status": "Released",
+        "repo": "https://github.com/WXL0304/ai-skills-hub",
+        "demo": "https://wxl0304.github.io/",
+        "headline": "Lighthouse accessibility: 96 or higher on every page scored",
+        "headline_zh": "Lighthouse 无障碍评分：所测页面都不低于 96",
+        "problem": "Work was spread over two sites that repeated each other, and one style cannot both impress a new visitor and help a returning one find things.",
+        "problem_zh": "内容分散在两个互相重复的网站上；而且同一种风格，很难既吸引新访客，又方便老访客查找。",
+        "solution": "One site with two modes: a dark showcase for the first visit, and calm tool pages for searching, comparing and reading.",
+        "solution_zh": "合并成一个网站，分两种模式：第一次来看深色展示首页，查找、对比和阅读用安静的工具页。",
+        "architecture": "Python scripts turn reviewed data into plain HTML in two languages. One file holds every color, font and distance. Scripts add search, filters and motion, and the text can be read without them.",
+        "architecture_zh": "Python 脚本把审核过的数据生成中英文 HTML。所有颜色、字体和间距都写在一个文件里。搜索、筛选和动效由脚本添加，没有脚本也能阅读文字。",
+        "workflow": [
+          "Choose a direction",
+          "Write the design rules",
+          "Build both modes",
+          "Preview and approve",
+          "Check every page",
+          "Publish"
+        ],
+        "workflow_zh": [
+          "选定方向",
+          "写下设计规则",
+          "制作两种模式",
+          "预览并确认",
+          "检查每个页面",
+          "发布"
+        ],
+        "results": [
+          "No sideways scrolling or page error at any checked width",
+          "Every button on a phone is at least 44 pixels high"
+        ],
+        "results_zh": [
+          "所有检查过的宽度都没有横向滚动或页面错误",
+          "手机上每个按钮都不低于 44 像素"
+        ],
+        "impact": "One address shows all the work, and a new project gets its pages in both languages from its data.",
+        "impact_zh": "一个网址就能看到全部内容；新项目只要写好数据，就能生成中英文页面。",
+        "limitations": [
+          "Checked in Chrome only",
+          "The home page has only a dark theme"
+        ],
+        "limitations_zh": [
+          "只在 Chrome 中检查过",
+          "首页只有深色主题"
+        ],
+        "future": [
+          "Watch new visitors use the site and fix where they stop",
+          "Check it in Safari and Firefox"
+        ],
+        "future_zh": [
+          "观察新访客怎样使用网站，改进卡住的地方",
+          "在 Safari 和 Firefox 中检查"
+        ],
+        "layers": [
+          [
+            "Rules",
+            "One file for color, type and distance"
+          ],
+          [
+            "Showcase",
+            "The home page, dark and moving"
+          ],
+          [
+            "Tool pages",
+            "Search, filter, compare and read"
+          ],
+          [
+            "Two languages",
+            "Every page in English and Chinese"
+          ],
+          [
+            "Checks",
+            "Every page in a real browser"
+          ]
+        ],
+        "layers_zh": [
+          [
+            "规则",
+            "颜色、字体和间距写在一个文件里"
+          ],
+          [
+            "展示",
+            "深色、有动效的首页"
+          ],
+          [
+            "工具页",
+            "搜索、筛选、对比和阅读"
+          ],
+          [
+            "两种语言",
+            "每个页面都有中英文"
+          ],
+          [
+            "检查",
+            "在真实浏览器中检查每个页面"
+          ]
+        ],
+        "media": [
+          {
+            "src": "design-home-en.webp",
+            "src_zh": "design-home-zh.webp",
+            "alt": "The home page of this site with pixel lettering on a dark sky",
+            "alt_zh": "本站首页，深色背景上的像素字标题"
+          }
+        ],
+        "story": [
+          {
+            "id": "overview",
+            "title": "The short version",
+            "title_zh": "先看结论",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "This project is the look and layout of the site you are reading: what you see first, how you find things, and how it works on a phone.",
+                "text_zh": "这个项目就是你正在看的网站的外观和布局：第一眼看到什么、怎样找到内容，以及在手机上怎样使用。"
+              },
+              {
+                "type": "list",
+                "items": [
+                  "One home page made to impress, and quieter pages made to be used",
+                  "Every page exists in English and Chinese",
+                  "No cookies and no outside fonts"
+                ],
+                "items_zh": [
+                  "一个用来吸引人的首页，其他页面以好用为主",
+                  "每个页面都有中文和英文",
+                  "不使用 Cookie，也不加载外部字体"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "why",
+            "title": "Why I made it",
+            "title_zh": "为什么做这个项目",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "There used to be a personal site and a separate skills library. They repeated the same projects, so every change had to be made twice.",
+                "text_zh": "以前有一个个人网站，还有一个单独的技能库。两边重复介绍同样的项目，每次修改都要做两遍。"
+              },
+              {
+                "type": "text",
+                "text": "The two also asked for different things. A first visitor wants to see quickly what this is. Somebody who returns wants to search and compare.",
+                "text_zh": "两类访客的需要也不同。第一次来的人想很快看懂这是什么，再次来的人想搜索和对比。"
+              }
+            ]
+          },
+          {
+            "id": "making",
+            "title": "How it is put together",
+            "title_zh": "设计是怎样组成的",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  [
+                    "Two modes, one brand",
+                    "Only the home page is a showcase, with a moving sky, pixel letters and glass cards. All other pages use flat colors and plain type.",
+                    "Motion stops when a visitor's device asks for less."
+                  ]
+                ],
+                "items_zh": [
+                  [
+                    "两种模式，一个品牌",
+                    "只有首页是展示页，有流动的天空、像素字和玻璃卡片。其他页面都用纯色和普通字体。",
+                    "访客的设备要求减少动态效果时，动画会停止。"
+                  ]
+                ]
+              },
+              {
+                "type": "image",
+                "src": "design-projects-en.webp",
+                "src_zh": "design-projects-zh.webp",
+                "size": [
+                  1200,
+                  750
+                ],
+                "alt": "The projects page with filters above a grid of project cards",
+                "alt_zh": "项目页，上方是筛选按钮，下方是项目卡片",
+                "caption": "A tool page: filters on top, then cards that can also be shown as a table.",
+                "caption_zh": "工具页：上方筛选，下方是卡片，也可以切换成表格。"
+              },
+              {
+                "type": "steps",
+                "items": [
+                  [
+                    "Find things fast",
+                    "Search, filters and sorting sit in one bar that stays in view. The choices are kept in the address.",
+                    "A filtered list can be sent to somebody as a link."
+                  ],
+                  [
+                    "Start from the phone",
+                    "Columns become one, the menu folds into a button, and every button has room for a finger.",
+                    "The narrowest width checked is 320 pixels."
+                  ]
+                ],
+                "items_zh": [
+                  [
+                    "快速找到内容",
+                    "搜索、筛选和排序都在一条固定的工具栏里，所选条件会保存在网址中。",
+                    "筛选好的列表可以直接用链接发给别人。"
+                  ],
+                  [
+                    "手机上也要好用",
+                    "多栏变成一栏，菜单收进一个按钮，每个按钮都方便手指点按。",
+                    "检查过的最窄宽度是 320 像素。"
+                  ]
+                ]
+              },
+              {
+                "type": "image",
+                "src": "design-phone-en.webp",
+                "src_zh": "design-phone-zh.webp",
+                "size": [
+                  1200,
+                  750
+                ],
+                "alt": "Three phone screens: the home page, the projects page and a project",
+                "alt_zh": "三个手机画面：首页、项目页和一个项目的页面",
+                "caption": "The same site on a phone.",
+                "caption_zh": "同一个网站在手机上的样子。"
+              }
+            ]
+          },
+          {
+            "id": "rules",
+            "title": "The design rules",
+            "title_zh": "设计规则",
+            "blocks": [
+              {
+                "type": "table",
+                "head": [
+                  "Topic",
+                  "Rule",
+                  "Reason"
+                ],
+                "head_zh": [
+                  "内容",
+                  "规则",
+                  "原因"
+                ],
+                "rows": [
+                  [
+                    "Color",
+                    "Dark ink, deep green and warm beige",
+                    "One calm family that works in light and dark"
+                  ],
+                  [
+                    "Text",
+                    "Contrast of at least 4.5 to 1",
+                    "Readable in daylight and for weaker eyes"
+                  ],
+                  [
+                    "Buttons",
+                    "At least 44 pixels high",
+                    "Easy to press with a finger"
+                  ],
+                  [
+                    "Status",
+                    "A symbol and a word together",
+                    "Color is never the only signal"
+                  ],
+                  [
+                    "Pictures",
+                    "Real output from the project",
+                    "Visitors see what was really made"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "颜色",
+                    "深墨色、深绿和暖米色",
+                    "一组沉稳的颜色，深色和浅色主题都适用"
+                  ],
+                  [
+                    "文字",
+                    "对比度至少 4.5 比 1",
+                    "在阳光下或视力较弱时也能看清"
+                  ],
+                  [
+                    "按钮",
+                    "至少 44 像素高",
+                    "手指容易点中"
+                  ],
+                  [
+                    "状态",
+                    "图标和文字一起使用",
+                    "不只靠颜色传达信息"
+                  ],
+                  [
+                    "图片",
+                    "使用项目的真实输出",
+                    "访客看到的就是真正做出来的东西"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "value",
+            "title": "Project value",
+            "title_zh": "项目价值",
+            "blocks": [
+              {
+                "type": "table",
+                "head": [
+                  "Possible use",
+                  "What this project provides"
+                ],
+                "head_zh": [
+                  "可能的用途",
+                  "这个项目能提供什么"
+                ],
+                "rows": [
+                  [
+                    "A portfolio with many projects",
+                    "A page layout that explains, shows and measures each one"
+                  ],
+                  [
+                    "A site in two languages",
+                    "One set of data that builds both versions"
+                  ],
+                  [
+                    "A small team without a designer",
+                    "Written rules and automatic checks for each page"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "项目较多的作品集",
+                    "一套能说明、展示并衡量每个项目的页面布局"
+                  ],
+                  [
+                    "双语网站",
+                    "一份数据同时生成两个版本"
+                  ],
+                  [
+                    "没有设计师的小团队",
+                    "写好的规则，以及对每个页面的自动检查"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "failures",
+            "title": "What went wrong on the way",
+            "title_zh": "过程中出过的问题",
+            "blocks": [
+              {
+                "type": "table",
+                "head": [
+                  "Problem",
+                  "Cause",
+                  "Fix"
+                ],
+                "head_zh": [
+                  "问题",
+                  "原因",
+                  "解决办法"
+                ],
+                "rows": [
+                  [
+                    "The chosen answer became white on white under the pointer",
+                    "Two button styles were mixed",
+                    "The chosen state now keeps its own color"
+                  ],
+                  [
+                    "The demo film began with a black title for 5 seconds",
+                    "The opening was made for a slide show",
+                    "It was cut, from 39 to 34 seconds"
+                  ],
+                  [
+                    "Many phone buttons were only 31 to 42 pixels high",
+                    "The rule was written down but never measured",
+                    "All were enlarged, and a script now measures them"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "鼠标移到选中的答案上，变成白底白字",
+                    "两种按钮样式混在一起",
+                    "选中状态现在保留自己的颜色"
+                  ],
+                  [
+                    "演示视频开头有 5 秒黑底标题",
+                    "开头是按幻灯片的方式做的",
+                    "剪掉开头，从 39 秒变成 34 秒"
+                  ],
+                  [
+                    "手机上许多按钮只有 31 到 42 像素高",
+                    "规则写下来了，但一直没有测量",
+                    "全部加高，并用脚本测量"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "result",
+            "title": "Measured results",
+            "title_zh": "实测结果",
+            "blocks": [
+              {
+                "type": "table",
+                "head": [
+                  "What was measured on 22 December 2026",
+                  "Result"
+                ],
+                "head_zh": [
+                  "2026 年 12 月 22 日测量的项目",
+                  "结果"
+                ],
+                "rows": [
+                  [
+                    "Lowest Lighthouse score for speed",
+                    "90 of 100"
+                  ],
+                  [
+                    "Lowest Lighthouse score for accessibility",
+                    "96 of 100"
+                  ],
+                  [
+                    "Pages opened in a real browser, in 5 settings each",
+                    "41, with no errors"
+                  ],
+                  [
+                    "Phone buttons lower than 44 pixels",
+                    "0 of 424"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "Lighthouse 性能最低分",
+                    "90 / 100"
+                  ],
+                  [
+                    "Lighthouse 无障碍最低分",
+                    "96 / 100"
+                  ],
+                  [
+                    "在真实浏览器中打开的页面，每页 5 种设置",
+                    "41 个，没有错误"
+                  ],
+                  [
+                    "手机上低于 44 像素的按钮",
+                    "424 个中有 0 个"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "lessons",
+            "title": "What is not good enough yet",
+            "title_zh": "还不够好的地方",
+            "blocks": [
+              {
+                "type": "list",
+                "items": [
+                  "The checks ran in Chrome only.",
+                  "The home page has a dark theme only."
+                ],
+                "items_zh": [
+                  "目前只在 Chrome 中检查过。",
+                  "首页只有深色主题。"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "title": "What comes next",
+            "title_zh": "下一步",
+            "blocks": [
+              {
+                "type": "list",
+                "items": [
+                  "Watch five new visitors look for a project, and fix the places where they stop.",
+                  "Check the site in Safari and Firefox."
+                ],
+                "items_zh": [
+                  "请五位新访客来找一个项目，改进他们卡住的地方。",
+                  "在 Safari 和 Firefox 中检查网站。"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "try",
+            "title": "Use the rules yourself",
+            "title_zh": "自己试一试",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "The design rules, the styles and the checks are public under the MIT license.",
+                "text_zh": "设计规则、样式和检查脚本都以 MIT 许可公开。"
+              },
+              {
+                "type": "link",
+                "url": "https://github.com/WXL0304/ai-skills-hub/blob/main/docs/design-system.md",
+                "label": "Read the design rules",
+                "label_zh": "阅读设计规则"
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

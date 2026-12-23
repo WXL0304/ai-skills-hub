@@ -155,3 +155,4 @@ html:not(.js) .bigplay { display: none; }
 .figs a, .sx-carbon .fine { color: #C9DAD5; font-size: .95rem; }
 .sx-carbon .actions { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s5); }
 @media (max-width: 50rem) { .figs { grid-template-columns: 1fr; } .try { padding: var(--s5); } }
+@media (max-width: 50rem), (pointer: coarse) { .picks label, .tries a { min-height: 2.75rem; } }

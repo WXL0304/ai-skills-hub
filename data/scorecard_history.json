@@ -463,5 +463,168 @@
       "approval": 0,
       "official": 5
     }
+  },
+  {
+    "id": "wf-activity-book-production",
+    "date": "2026-12-22",
+    "version": "1.2",
+    "performance": 90,
+    "delivery": 92,
+    "line": 90,
+    "status": "On track",
+    "values": {
+      "art": 90
+    }
+  },
+  {
+    "id": "wf-local-meeting-copilot",
+    "date": "2026-12-22",
+    "version": "1.2",
+    "performance": 81,
+    "delivery": 91,
+    "line": 85,
+    "status": "Attention",
+    "values": {
+      "capture": 4,
+      "speed": 4,
+      "answers": 4,
+      "knowledge": 5,
+      "chinese": 3,
+      "private": 4
+    }
+  },
+  {
+    "id": "wf-animated-explainer-video",
+    "date": "2026-12-22",
+    "version": "1.2",
+    "performance": 78,
+    "delivery": 93,
+    "line": 75,
+    "status": "On track",
+    "values": {
+      "yt_views": 35.5,
+      "yt_watched": 42.2,
+      "yt_opened": 5.1
+    }
+  },
+  {
+    "id": "wf-3d-host-explainer-video",
+    "date": "2026-12-22",
+    "version": "1.2",
+    "performance": 73,
+    "delivery": 93,
+    "line": 75,
+    "status": "Attention",
+    "values": {
+      "yt_views": 19.0,
+      "yt_watched": 47.9,
+      "yt_opened": 5.9
+    }
+  },
+  {
+    "id": "wf-3d-character-creation",
+    "date": "2026-12-22",
+    "version": "1.2",
+    "performance": 33,
+    "delivery": 75,
+    "line": 75,
+    "status": "Attention",
+    "values": {
+      "views": 24,
+      "speaks": 1,
+      "faults": 2,
+      "likeness": null,
+      "model": null,
+      "faces": null
+    }
+  },
+  {
+    "id": "wf-carbon-intelligence",
+    "date": "2026-12-22",
+    "version": "1.2",
+    "performance": 99,
+    "delivery": 90,
+    "line": 85,
+    "status": "On track",
+    "values": {
+      "pages": 6,
+      "trace": 100,
+      "sample": 29,
+      "totals": 12,
+      "tests": 104,
+      "repeat": 0,
+      "filter": 0.05,
+      "draft": 0.42,
+      "manual": null
+    }
+  },
+  {
+    "id": "wf-skills-hub-maintenance",
+    "date": "2026-12-22",
+    "version": "1.2",
+    "performance": 100,
+    "delivery": 92,
+    "line": 85,
+    "status": "On track",
+    "values": {
+      "skills": 27,
+      "privacy": 0,
+      "pages": 0,
+      "approval": 0,
+      "official": 5
+    }
+  },
+  {
+    "id": "wf-linkedin-weekly",
+    "date": "2026-12-22",
+    "version": "1.2",
+    "performance": 100,
+    "delivery": 92,
+    "line": 85,
+    "status": "On track",
+    "values": {
+      "cadence": 4,
+      "checked": 4,
+      "audience": 4,
+      "links": 4
+    }
+  },
+  {
+    "id": "wf-xl01-site-robot",
+    "date": "2026-12-22",
+    "version": "1.2",
+    "performance": 84,
+    "delivery": 85,
+    "line": 80,
+    "status": "On track",
+    "values": {
+      "faces": 8,
+      "moves": 12,
+      "rounds": 20,
+      "overlap": 0,
+      "size": 209,
+      "desktop": 132,
+      "phone": null,
+      "cover": 0,
+      "answers": 11
+    }
+  },
+  {
+    "id": "wf-website-design",
+    "date": "2026-12-22",
+    "version": "1.2",
+    "performance": 100,
+    "delivery": 89,
+    "line": 80,
+    "status": "On track",
+    "values": {
+      "speed": 90,
+      "access": 96,
+      "practice": 100,
+      "search": 100,
+      "layout": 0,
+      "touch": 0,
+      "languages": 100
+    }
   }
 ]

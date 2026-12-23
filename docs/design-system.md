@@ -40,7 +40,8 @@ Spacing steps run from `--s1` (4 px) to `--s9` (96 px). Corners are 8, 10 or 14 
 - **Project card:** real output as the picture, status, name, one sentence, one measured result.
 - **Skill card:** name, purpose, source, verification, category, grade. Details open in place.
 - **Status:** a symbol and a word, so colour is never the only signal.
-- **Buttons:** one solid and one outlined at most in a group. At least 44 px high.
+- **Buttons:** one solid and one outlined at most in a group. At least 44 px high; on a phone this holds for every button, filter and menu. `node tests/browser/measure.mjs` lists the ones that are lower.
+- **Robot:** XL-01 stands in the bottom-right corner, so the last line of a page stops short of it on wide screens.
 - **Icons:** one line style, from `icons.svg`. Decorative icons are hidden from screen readers.
 - **Pictures:** 1200 × 750 WebP, with a description of what the output shows. No stock or generated art.
 
@@ -70,6 +71,12 @@ Workbench parts, used on the skills and projects pages: a sticky bar (title, liv
 One project page has its own opening stage: the 3D character project (`STUDIO` in `site_pages.py`, `studio.css`, `studio.js`). It keeps the site colours: brand ink ground with a dot grid and a deep green glow, the project name as a tall green background word ("3D角色创立" / "3D CHARACTER") whose letters stretch upward near the pointer, two die-cut owl stickers, the real 3D owl in the middle (24 cut-out turn frames in `character-turn-cut.webp`; it turns toward the pointer and can be dragged), pill links to the story sections, and a dotted XLWave signature (`pixel.dots`). Below the stage the page is the usual case layout. Reduced motion shows a still owl, which can still be dragged.
 
 The task box on the overview is a GET form to `skills/?q=…`; the skills page reads `q` into its search. An empty box sends the example on screen.
+
+## Limits
+
+- Pages are checked in Chrome only, not in Safari or Firefox.
+- The overview has a dark theme only.
+- Automatic checks cannot tell whether a new visitor finds the right page. That needs people.
 
 ## Share images
 
