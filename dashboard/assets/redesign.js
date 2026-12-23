@@ -1,4 +1,4 @@
-// The home page only, in both languages. The page is complete without this file; it adds the moving points, the waveform, the typing terminal, the project filter, the rail arrows and the gauge.
+// The home page only, in both languages. The page is complete without this file; it adds the moving points, the robot's stage, the typing terminal, the project filter, the rail arrows and the gauge.
 "use strict";
 (() => {
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -57,21 +57,39 @@
     if (!still) new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && !raf) raf = requestAnimationFrame(loop); }).observe(net);
   }
 
-  // A waveform above the recorded answers. It is decoration: nothing is recorded or played.
-  const fields = document.querySelector("#try fieldset");
-  if (fields) {
-    const NS = "http://www.w3.org/2000/svg", wave = document.createElementNS(NS, "svg"), n = 64;
-    wave.setAttribute("class", "rd-wave");
-    wave.setAttribute("viewBox", `0 0 ${n * 10 - 5} 40`);
-    wave.setAttribute("preserveAspectRatio", "none");
-    wave.setAttribute("aria-hidden", "true");
-    for (let i = 0; i < n; i++) {
-      const h = 6 + 32 * Math.abs(Math.sin(i * .55) * Math.sin(i * .17 + .4)), r = document.createElementNS(NS, "rect");
-      for (const [k, v] of Object.entries({ x: i * 10, y: (40 - h) / 2, width: 5, height: h, rx: 2 })) r.setAttribute(k, v);
-      wave.append(r);
-    }
-    fields.before(wave);
-    fields.addEventListener("change", () => { wave.classList.remove("talk"); wave.getBoundingClientRect(); wave.classList.add("talk"); });
+  // The robot on its stage. It waits for the first move, scroll, touch or key, or 6 s of quiet after the page has loaded,
+  // then loads when the stage is near, and rests off the screen. Phones keep the picture.
+  const stage = document.getElementById("robot"), setup = document.querySelector("script[data-stage]");
+  if (stage && setup && "DecompressionStream" in window && !matchMedia("(max-width: 50rem)").matches) {
+    const canvas = stage.querySelector("canvas"), url = (path) => new URL(path, document.baseURI).href;
+    let robot = null, asked = false, seen = false;
+    const run = () => robot?.pause(!seen || document.hidden);
+    const load = () => {
+      if (asked) return;
+      asked = true;
+      import(url(stage.dataset.script))
+        .then(({ mount }) => mount(canvas, { three: new URL("../vendor/three.js", url(setup.dataset.stage)).href, model: url(stage.dataset.model), reduced: still }))
+        .then((r) => { robot = r; stage.classList.add("live"); run(); })
+        .catch(() => { /* the picture stays */ });
+    };
+    const first = ["pointermove", "pointerdown", "scroll", "touchstart", "keydown", "wheel"];
+    const near = () => {
+      for (const ev of first) removeEventListener(ev, near, true);
+      new IntersectionObserver(([e]) => { if (e.isIntersecting) load(); }, { rootMargin: "300px" }).observe(stage);
+    };
+    const wait = () => { for (const ev of first) addEventListener(ev, near, { capture: true, passive: true }); setTimeout(near, 6000); };
+    if (document.readyState === "complete") wait(); else addEventListener("load", wait, { once: true });
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }).observe(stage);
+    document.addEventListener("visibilitychange", run);
+    addEventListener("pointermove", (e) => {
+      if (!seen) return;
+      const b = stage.getBoundingClientRect();
+      stage.style.setProperty("--x", `${e.clientX - b.left}px`);
+      stage.style.setProperty("--y", `${e.clientY - b.top}px`);
+      robot?.pointer(e.clientX, e.clientY);
+    }, { passive: true });
+    document.documentElement.addEventListener("pointerleave", () => robot?.leave());
+    canvas.addEventListener("click", () => robot?.poke());
   }
 
   // The terminal types the code that calculates the scores, then runs the command, again and again. Both texts come from the page.

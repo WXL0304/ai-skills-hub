@@ -68,6 +68,23 @@ await on({}, "skills/", async (p) => {
 });
 await on({}, "skills/?q=risk", async (p) => ok(await p.eval("q.value === 'risk' && [...document.querySelectorAll('.skill')].filter(x => !x.hidden).length >= 1"), "the overview task box fills the search"));
 await on({}, "skills/#skill-kdp-quality-control", async (p) => ok(await p.eval("document.querySelector('#skill-kdp-quality-control details').open && !drawer.hidden"), "a link to a skill opens it"));
+for (const lang of ["", "zh/"]) {
+  await on({}, lang, async (p) => {
+    await p.eval("document.querySelector('#robot').scrollIntoView({ block: 'center', behavior: 'instant' })");
+    ok(await p.eval("new Promise((r) => { const end = Date.now() + 20000, t = setInterval(() => { const live = document.querySelector('#robot').classList.contains('live'); if (live || Date.now() > end) { clearInterval(t); r(live || !document.createElement('canvas').getContext('webgl2')); } }, 100); })"), `home ${lang || "en"}: the 3D robot comes on its stage`);
+    ok(await p.eval("document.querySelector('.rd-credit').textContent.includes('aximoris') && !!document.querySelector('.rd-credit a[href*=\"creativecommons.org/licenses/by/4.0\"]')"), `home ${lang || "en"}: the robot's author and licence are named`);
+    ok(!p.errors.length, `home ${lang || "en"}: errors with the robot running ${p.errors.join(" | ")}`);
+  }, 900);
+  await on({ width: 375, mobile: true }, lang, async (p) => {
+    await p.eval("document.querySelector('#robot').scrollIntoView({ block: 'center', behavior: 'instant' })");
+    await sleep(1500);
+    ok(await p.eval("!performance.getEntriesByType('resource').some((r) => r.name.includes('nexbot.bin')) && document.querySelector('.rd-bot img').naturalWidth > 0"), `home ${lang || "en"}: phones get the robot's picture, not the 3D files`);
+  }, 900);
+  await on({}, lang + "projects/local-meeting-copilot/", async (p) => {
+    await p.eval("document.querySelector('#ask2').click()");
+    ok(await p.eval("(() => { const shown = [...document.querySelectorAll('.ans')].filter((a) => getComputedStyle(a).display !== 'none'); return shown.length === 1 && shown[0].classList.contains('a2') && !!document.querySelector('.try-wave'); })()"), `meeting copilot ${lang || "en"}: choosing a question shows its recorded answer`);
+  }, 900);
+}
 await on({}, "#wf-local-meeting-copilot", async (p) => ok((await p.eval("location.pathname")).endsWith("/projects/local-meeting-copilot/"), "version 2 project links still work"), 900);
 await on({}, "projects/", async (p) => {
   await p.eval("document.querySelector('[data-cap=cap-2]').click()");
@@ -105,7 +122,8 @@ await on({}, "zh/?xl01idle=4", async (p) => {
   ok(await p.eval("[...document.querySelectorAll('.xl01-msg.bot a')].some((a) => a.getAttribute('href').startsWith('./carbon/'))"), "XL-01: an answer links into the site, in the same language");
   await p.send("Input.dispatchKeyEvent", { type: "keyDown", key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 });
   ok(await p.eval("document.querySelector('.xl01-panel').hidden"), "XL-01: Escape closes the guide");
-  ok(await robotState(p, "cube"), "XL-01: left alone, it folds back into the cube");
+  // Now and then it picks up its book first (38 s), and it puts the book back before it folds.
+  ok(await robotState(p, "cube", 75000), "XL-01: left alone, it folds back into the cube");
   ok(await p.eval("sessionStorage.getItem('xl01.state')") === "cube", "XL-01: the cube is remembered for the next page");
   await p.eval("document.querySelector('.xl01-pet').click()");
   ok(await robotState(p, "deployed"), "XL-01: clicking the cube unfolds it");

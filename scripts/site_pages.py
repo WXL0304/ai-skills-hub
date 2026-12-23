@@ -229,9 +229,26 @@ def try_card(p, d):
                     for i, x in enumerate(k["items"], 1))
     kinds = {"answer": ("Approved answer", "已批准的回答"), "fallback": ("Polite delay", "礼貌延后"), "silent": ("Stays silent", "保持安静"), "flaw": ("Right fact, clumsy wording", "事实对，措辞笨拙")}
     answers = "".join(f'<p class="ans a{i} k-{x["kind"]}"><span class="kind">{p.t(*kinds[x["kind"]])}</span>{escape(x["a"][lang])}</p>' for i, x in enumerate(k["items"], 1))
-    return (f'<section class="sx-band" id="try" data-sky="1"><div class="wrap"><div class="try glass"><h2>{escape(k["title"][lang])}</h2>'
+    return (f'<section class="tryband" id="recorded-answers"><div class="wrap"><div class="try"><h2>{escape(k["title"][lang])}</h2>'
             f'<fieldset><legend>{escape(k["label"][lang])}</legend><div class="picks">{picks}</div></fieldset>'
-            f'<div class="answers" aria-live="polite">{answers}</div><p class="try-note">{escape(k["caption"][lang])} <a href="{p.url(k["url"])}">{escape(k["more"][lang])}</a></p></div></div></section>')
+            f'<div class="answers" aria-live="polite">{answers}</div><p class="try-note">{escape(k["caption"][lang])}</p></div></div></section>')
+
+
+NEXBOT = "https://community.spline.design/file/615b9422-9985-43f6-8593-d7d7bc3b0be1"
+
+
+def robot_stage(p, d):
+    """The large robot on the home page (redesign.js, nexbot.js). The picture stays on phones and where 3D cannot run."""
+    if not (d.get("xl01") or {}).get("stage"):
+        return ""
+    credit = (f'{p.t("Robot:", "机器人：")} {p.out(NEXBOT, "NEXBOT")} {p.t("by aximoris", "，作者 aximoris")}{p.t(", ", "，")}'
+              f'{p.out("https://creativecommons.org/licenses/by/4.0/", "CC BY 4.0")}{p.t(", changed", "，有改动")}')
+    return (f'<section class="rd-band" id="lab-robot" data-sky="1"><div class="wrap"><div class="rd-stage" id="robot" data-script="{p.asset("nexbot.js")}" data-model="{p.asset("media/nexbot.bin")}">'
+            f'<div class="rd-say"><p class="rd-kicker">{p.t("Interactive 3D", "可互动的 3D")}</p><h2>{p.t("Ideas you can try", "看得见，也能试")}</h2>'
+            f'<p>{p.t("XLWave Labs turns ideas into working projects. Each one has its own page with how it was built, what does not work yet and a score.", "XLWave Labs 把想法做成能用的项目。每个项目都有自己的页面，写明怎么做的、哪里还不够好，以及得分。")}</p>'
+            f'<p class="actions"><a class="button" href="{p.url("projects/")}">{p.t("See the projects", "查看项目")}</a><a class="button quiet" href="{p.url("about/")}">{p.t("About", "关于")}</a></p></div>'
+            f'<div class="rd-bot"><img src="{p.asset("media/nexbot.webp")}" width="900" height="900" alt="{p.t("A shiny black 3D robot with dotted eyes", "黑色亮面的 3D 机器人，眼睛由光点组成")}" loading="lazy" decoding="async"><canvas aria-hidden="true"></canvas></div>'
+            f'<p class="rd-credit">{credit}</p></div></div></section>')
 
 
 def carbon_band(p, d):
@@ -303,7 +320,7 @@ def overview(p, d):
            f'<p class="lede">{p.t(*POSITION)} {p.t("Every project shows what was tested.", "每个项目都写明测试了什么。")}</p>{composer(p)}'
            f'<ul class="rd-stats">{stats}</ul><p class="rd-fine">{p.t("Verified means a real run passed, not only automated tests.", "“经实际运行验证”指真实运行通过，而不只是自动测试。")} '
            f'<a href="{p.url("research/")}#evaluation">{p.t("What each run covered", "每次运行覆盖了什么")}</a></p></div></section>',
-           word_strip(p, d), try_card(p, d)]
+           word_strip(p, d), robot_stage(p, d)]
     if cases:
         kinds = list(dict.fromkeys(w["project"].get("status", "In development") for w in cases))
         chips = f'<button type="button" data-show="" aria-pressed="true">{p.t("All", "全部")} {len(cases)}</button>' + "".join(
@@ -753,6 +770,8 @@ def project_page(p, d, w):
     ending = (f'<nav class="next" aria-label="{p.t("More", "更多")}"><a href="{p.url("projects/")}">{p.t("All projects", "全部项目")}</a>'
               f'<a href="{p.url(f"projects/{slug(later)}/")}">{p.t("Next", "下一个")}: {p.v(later, "name")}</a>'
               f'<a href="{p.url("about/")}#contact">{p.t("Get in touch", "联系我")}</a></nav>')
+    if name == "local-meeting-copilot":
+        top += try_card(p, d)
     return (top +
             f'<div class="wrap case"><aside><dl>{"".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in facts)}</dl>{contents}</aside><div{attr("class", "story" if contents else "")}>{body}{scorecard(p, d, w["id"])}{comments(p, d, name) if contents else ""}{ending}</div></div>')
 
@@ -961,6 +980,8 @@ def render(d, page, lang, base, version, analytics=""):
         showcase += f'<link rel="stylesheet" href="{p.asset("redesign.css")}">\n<script src="{p.asset("redesign.js")}" defer></script>\n'
     if any(path == f"projects/{n}/" for n in STUDIO):
         showcase = f'<link rel="stylesheet" href="{p.asset("studio.css")}">\n<script src="{p.asset("studio.js")}" defer></script>\n'
+    if path == "projects/local-meeting-copilot/":
+        showcase = f'<link rel="stylesheet" href="{p.asset("try.css")}">\n<script src="{p.asset("try.js")}" defer></script>\n'
     robot = d.get("xl01") or {}
     connect = " ".join(x for x in (analytics, robot.get("agent", "")) if x)
     csp = "default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'" + (f"; connect-src 'self' {connect}" if connect else "")
