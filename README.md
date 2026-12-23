@@ -57,7 +57,7 @@ See the [user guide](docs/user-guide.md), [maintenance guide](docs/maintenance.m
 <!-- self-check:start -->
 ## Project evaluation
 
-**On track. Performance 92, delivery 92, pass line 85** (each out of 100, evaluated 2026-12-22, next 2027-01-22).
+**On track. Performance 100, delivery 92, pass line 85** (each out of 100, evaluated 2026-12-22, next 2027-01-22).
 
 Goal: Keep this site correct and current without publishing anything private or unapproved.
 
@@ -69,7 +69,7 @@ Taken from the site's own release checks and roadmap. They set no weights, so ev
 | Privacy check findings | 20 | 0 | 0 | 20.0 | Met | Security check, 22 December 2026 |
 | Page and link problems | 20 | 0 | 0 | 20.0 | Met | Site check, 22 December 2026 |
 | Records published without approval | 20 | 0 | 0 | 20.0 | Met | The publishing step exports only approved wording |
-| Most-used official skills tested | 20 | 5 | 3 | 12.0 | Below target | dataviz, xlsx and pdf each have a dated, partial test. The skills were chosen by hand, because use is not counted |
+| Most-used official skills tested | 20 | 5 | 5 | 20.0 | Met | dataviz, xlsx, pdf, docx and pptx each have a dated, partial test. The skills were chosen by hand, because use is not counted |
 
 Gates, which no score can replace:
 
@@ -78,7 +78,7 @@ Gates, which no score can replace:
 
 | Gap | Cause | Corrective action | Done when | Status |
 |---|---|---|---|---|
-| 2 more official skills need a test to reach the target of 5 | The next ones need programs that are not installed on this computer | Test docx and pptx on sample files | 5 official skills have a dated result | Open |
+| All five tests are partial: docx and pptx were tested by editing existing files only | Their own scripts and new files need add-on packages that are not installed on this computer | Install the packages in a separate folder, then make one new document and one new deck with the skills' scripts | Both new files open without a repair message, and the skills' own check passes | Open |
 
 Delivery, 92 of 100:
 
