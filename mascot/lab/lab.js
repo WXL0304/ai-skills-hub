@@ -4,7 +4,7 @@ import { Pet } from "../src/pet.js";
 import { CLIPS, MVP_CLIPS } from "../src/clips.js";
 import { MVP } from "../src/expressions.js";
 import { REST, LIMITS } from "../src/pose.js";
-import { review, loopTest, clipReview, obbOf } from "../src/collision.js";
+import { review, loopTest, clipReview, entryReview, obbOf } from "../src/collision.js";
 import { routeClip, repairClip } from "../src/route.js";
 import { readingReview } from "../src/readcheck.js";
 import { DIM } from "../src/rig.js";
@@ -20,8 +20,8 @@ try { if (params.has("nogl")) throw new Error("simulated: no WebGL"); renderer =
 catch (e) { $("#nogl").hidden = false; canvas.hidden = true; $("#status").textContent = "WebGL 不可用：已降级"; }
 const scene = new THREE.Scene(); scene.background = new THREE.Color(0xf1e6d8);
 const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 60);
-scene.add(new THREE.HemisphereLight(0xfff6ea, 0xb59a80, 1.5));
-const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(2.5, 5, 4); scene.add(sun);
+scene.add(new THREE.HemisphereLight(0xfff6ea, 0xb59a80, 1.25));
+const sun = new THREE.DirectionalLight(0xffffff, 2.6); sun.position.set(2.5, 5, 4); scene.add(sun);
 const floor = new THREE.Mesh(new THREE.CircleGeometry(3.4, 64), new THREE.MeshBasicMaterial({ color: 0xe9d6bf })); floor.rotation.x = -Math.PI / 2; scene.add(floor);
 const ringM = new THREE.Mesh(new THREE.RingGeometry(3.38, 3.42, 96), new THREE.MeshBasicMaterial({ color: 0xc9ad8f })); ringM.rotation.x = -Math.PI / 2; ringM.position.y = 0.002; scene.add(ringM);
 const shadowTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 128; const g = c.getContext("2d"); const r = g.createRadialGradient(64, 64, 4, 64, 64, 64); r.addColorStop(0, "rgba(60,40,25,.45)"); r.addColorStop(1, "rgba(60,40,25,0)"); g.fillStyle = r; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
@@ -111,6 +111,7 @@ for (const name of MVP_CLIPS) {
 }
 { const b = document.createElement("button"); b.textContent = "变形臂·放大镜 · Morph Arm（P2）"; b.addEventListener("click", () => pet.play("inspect", { speed: +speedIn.value, force: true })); $("#clipButtons").append(b); }
 { const b = document.createElement("button"); b.textContent = "旋转舞 · Spin dance（加分项）"; b.addEventListener("click", () => pet.play("spin", { speed: +speedIn.value, force: true })); $("#clipButtons").append(b); }
+for (const n of ["plant", "mend"]) { const b = document.createElement("button"); b.textContent = CLIPS[n].label[1] + " · " + CLIPS[n].label[0]; b.addEventListener("click", () => pet.play(n, { speed: +speedIn.value, force: true })); $("#clipButtons").append(b); }
 $("#stopClips").addEventListener("click", () => { pet.motion.stopAll(); pet.target = null; });
 $("#driveDemo").addEventListener("click", () => { const pts = [[1.2, 0.8], [1.2, -1], [-1.2, -1], [-1.2, 0.8], [0, 0]]; let i = 0; pet.goTo(...pts[0], 0.5); const step = setInterval(() => { if (!pet.target) { if (++i >= pts.length) clearInterval(step); else pet.goTo(...pts[i], 0.5); } }, 100); });
 
@@ -147,6 +148,7 @@ $("#release").addEventListener("click", () => { pet.manual = {}; Object.values(j
 
 // ---------- transform
 for (const b of $$("[data-morph]")) b.addEventListener("click", () => pet.requestTransform(b.dataset.morph));
+$("#enter").addEventListener("click", () => { if (pet.transform.state !== "cube") pet.transform.scrub(1); pet.enter(); });
 $("#morphScrub").addEventListener("input", (e) => pet.transform.scrub(+e.target.value));
 // frame-by-frame: one frame of the normal 3.0 s run at 60 fps
 for (const b of $$("[data-frame]")) b.addEventListener("click", () => pet.transform.scrub(pet.transform.p + (+b.dataset.frame) / (60 * 3.0)));
@@ -238,4 +240,4 @@ if (!manual) requestAnimationFrame(loop);
 else { step(0.016); render(); ui(); }
 
 // Hooks for automated tests (the Lab only).
-window.__lab = { get pet() { return pet; }, replay, get clock() { return clock; }, THREE, cam, scene, step: (dt = 1 / 60, n = 1) => { for (let i = 0; i < n; i++) step(dt); render(); ui(); }, render, review: () => review(pet), loopTest: (n) => loopTest(pet, n), clipReview: (n) => clipReview(pet, n), routeClip: (n, step) => routeClip(pet, n, step), repairClip: (n) => repairClip(pet, n), readingReview: () => readingReview(pet), hits: (as, bs) => { pet.rig.root.updateMatrixWorld(true); let n = 0; for (const a of as) for (const b of bs) if (obbOf(pet.rig.parts[a]).intersectsOBB(obbOf(pet.rig.parts[b]))) n++; return n; }, feedPointer, resetPet, DIM, setView: (v) => { cam.view = v; floor.visible = ringM.visible = v !== "bottom"; } };
+window.__lab = { get pet() { return pet; }, replay, get clock() { return clock; }, THREE, cam, scene, step: (dt = 1 / 60, n = 1) => { for (let i = 0; i < n; i++) step(dt); render(); ui(); }, render, review: () => review(pet), loopTest: (n) => loopTest(pet, n), clipReview: (n) => clipReview(pet, n), entryReview: () => entryReview(pet), routeClip: (n, step) => routeClip(pet, n, step), repairClip: (n) => repairClip(pet, n), readingReview: () => readingReview(pet), hits: (as, bs) => { pet.rig.root.updateMatrixWorld(true); let n = 0; for (const a of as) for (const b of bs) if (obbOf(pet.rig.parts[a]).intersectsOBB(obbOf(pet.rig.parts[b]))) n++; return n; }, feedPointer, resetPet, DIM, setView: (v) => { cam.view = v; floor.visible = ringM.visible = v !== "bottom"; } };

@@ -5,22 +5,23 @@ import * as THREE from "../vendor/three.js";
 import { Pet } from "../src/pet.js";
 
 const PX_PER_M = 250;          // how far the page pointer is from the robot, for its behaviour (startle, wave)
-const SITE_CLIPS = ["wave", "tilt", "observe", "peek", "celebrate", "spin", "inspect", "book"];
+const SITE_CLIPS = ["wave", "tilt", "observe", "peek", "celebrate", "spin", "inspect", "book", "plant", "mend"];
 
-export function mount(canvas, { mobile = false, reduced = false, cube = true, seed = (Date.now() % 100000) + 1 } = {}) {
+export function mount(canvas, { mobile = false, reduced = false, cube = true, look = "patched", seed = (Date.now() % 100000) + 1 } = {}) {
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: !mobile, alpha: true, powerPreference: "low-power" }); }
   catch (e) { return null; }
   renderer.setClearColor(0x000000, 0);
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 40);
-  scene.add(new THREE.HemisphereLight(0xfff6ea, 0xb59a80, 1.5));
-  const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(2.5, 5, 4); scene.add(sun);
+  const aged = look === "patched";                               // the aged look also gets light from its room
+  scene.add(new THREE.HemisphereLight(0xfff6ea, 0xb59a80, aged ? 1.25 : 1.5));
+  const sun = new THREE.DirectionalLight(0xffffff, aged ? 2.6 : 2.2); sun.position.set(2.5, 5, 4); scene.add(sun);
   const shadowTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 64; const g = c.getContext("2d"); const r = g.createRadialGradient(32, 32, 2, 32, 32, 32); r.addColorStop(0, "rgba(40,30,20,.35)"); r.addColorStop(1, "rgba(40,30,20,0)"); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
   const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.5), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false }));
   shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.003; scene.add(shadow);
 
-  const pet = new Pet({ seed, outlines: true });
+  const pet = new Pet({ seed, outlines: true, look, detail: 256 });
   pet.reduced = reduced; pet.autonomous = !reduced; pet.bounds = 0.25;
   pet.behavior.setMode(reduced ? "quiet" : "balanced");
   scene.add(pet.object);
@@ -33,7 +34,7 @@ export function mount(canvas, { mobile = false, reduced = false, cube = true, se
   };
   if (cube) pet.transform.scrub(1);
 
-  const cam = { az: -0.32, el: 0.14, dist: 5.4, target: new THREE.Vector3(0, 1.0, 0.12) };
+  const cam = { az: -0.32, el: 0.14, dist: aged ? 5.9 : 5.4, target: new THREE.Vector3(0, aged ? 1.07 : 1.0, 0.12) };
   camera.position.set(Math.sin(cam.az) * Math.cos(cam.el) * cam.dist, cam.target.y + Math.sin(cam.el) * cam.dist, Math.cos(cam.az) * Math.cos(cam.el) * cam.dist);
   camera.lookAt(cam.target);
 
@@ -72,6 +73,8 @@ export function mount(canvas, { mobile = false, reduced = false, cube = true, se
 
   let onState = () => {}, last = pet.transform.state, greet = false;
   function deploy(withGreeting = false) { const ok = pet.transform.state !== "deployed" && pet.requestTransform("deploy"); if (ok) greet = greet || withGreeting; wake(); return ok; }
+  // The first appearance: out of the closed box only the eyes come up, look around, and then it unfolds and greets.
+  function enter() { const ok = pet.enter(); if (ok) greet = true; wake(); return ok || deploy(true); }
   function stow() { if (pet.transform.state === "cube" || pet.transform.state === "stowing") return false; const ok = pet.requestTransform("sleep"); wake(); return ok; }
   function play(name) { if (!SITE_CLIPS.includes(name)) return { ok: false, reason: "unknown" }; if (pet.transform.state !== "deployed") return { ok: false, reason: "not deployed" }; const r = pet.play(name, { force: true }); wake(); return r; }
   function face(name, back = 1.6) { pet.setExpression(name); wake(); if (back) setTimeout(() => pet.face.name === name && pet.setExpression("neutral"), back * 1000); }
@@ -79,7 +82,7 @@ export function mount(canvas, { mobile = false, reduced = false, cube = true, se
   // Loop: runs while something moves; a resting cube is drawn once and then left alone.
   let raf = 0, prev = 0, dirty = true, acc = 0, running = true;
   const step = mobile ? 1 / 30 : 0;
-  function busy() { return pet.transform.busy || pet.transform.state !== "cube" || pet.motion.playing.length > 0; }
+  function busy() { return pet.transform.busy || !!pet.entry || pet.transform.state !== "cube" || pet.motion.playing.length > 0; }
   function frame(now) {
     raf = 0; if (!running) return;
     const dt = prev ? Math.max(0, Math.min((now - prev) / 1000, 0.1)) : 1 / 60; prev = now;
@@ -106,9 +109,9 @@ export function mount(canvas, { mobile = false, reduced = false, cube = true, se
   wake();
 
   return {
-    pet, pointer, leave, poke, deploy, stow, play, face, pause, wake,
+    pet, pointer, leave, poke, enter, deploy, stow, play, face, pause, wake,
     get state() { return pet.transform.state; },
-    get busy() { return pet.motion.playing.length > 0 || pet.transform.busy; },
+    get busy() { return pet.motion.playing.length > 0 || pet.transform.busy || !!pet.entry; },
     set onState(fn) { onState = fn; },
     // test hook: step the robot by a fixed clock without the page's frame timer
     advance(seconds, dt = 1 / 30) { const was = running; running = true; let t = performance.now(); prev = t; for (let k = 0; k < seconds / dt; k++) { cancelAnimationFrame(raf); raf = 0; dirty = true; t += dt * 1000; frame(t); } prev = 0; running = was; if (!was) { cancelAnimationFrame(raf); raf = 0; } },

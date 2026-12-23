@@ -27,7 +27,7 @@ The robot is built from simple shapes in code and drawn with Three.js. Each join
 
 - 12 core movements and 8 expressions work
 - 20 rounds of folding and unfolding end where they started
-- 209 KB to download, loaded after the page
+- 221 KB to download, loaded after the page
 
 ## Business impact
 
@@ -50,14 +50,14 @@ Three.js, JavaScript, Python
 
 ## Test status
 
-Partially Tested. 2026-12-22: 20 logic tests, 34 Lab checks in a browser and the site's own robot checks passed. Not tried on a real phone.
+Partially Tested. 2026-12-23, with the new look: 20 logic tests, 36 Lab checks in a browser and the site's own robot checks passed. Not tried on a real phone.
 
 Repository: <https://github.com/WXL0304/ai-skills-hub/tree/main/mascot>
 
 <!-- self-check:start -->
 ## Project evaluation
 
-**On track. Performance 84, delivery 88, pass line 80** (each out of 100, evaluated 2026-12-22, next 2027-01-22).
+**On track. Performance 84, delivery 88, pass line 80** (each out of 100, evaluated 2026-12-23, next 2027-01-22).
 
 Goal: Greet visitors and lead them to the right page, without covering the page or inventing an answer.
 
@@ -68,8 +68,8 @@ Taken from the acceptance list in the robot's own project brief. It sets no weig
 | Expressions that work | 11 | 8 | 8 | 11.1 | Met | Lab browser check, 22 December 2026 |
 | Core movements that work | 11 | 12 | 12 | 11.1 | Met | Lab browser check and logic tests, 22 December 2026 |
 | Folding rounds in a row that end where they started | 11 | 20 | 20 | 11.1 | Met | Lab browser check, 22 December 2026 |
-| Overlapping parts while it folds | 11 | 0 | 0 | 11.1 | Met | 188 pairs of parts at 51 moments, 22 December 2026 |
-| Download size, compressed (KB) | 11 | At most 2,048 | 209 | 11.1 | Met | Measured from the built site, 22 December 2026 |
+| Overlapping parts while it folds | 11 | 0 | 0 | 11.1 | Met | 546 pairs of parts at 51 moments, 23 December 2026 |
+| Download size, compressed (KB) | 11 | At most 2,048 | 221 | 11.1 | Met | Measured from the built site, 23 December 2026 |
 | Frames a second on a desktop computer | 11 | 60 | 132 | 11.1 | Met | 10 seconds of movement on one computer with a graphics card, 22 December 2026 |
 | Frames a second on a real phone | 11 | 30 | - | 0.0 | Not evaluated |  |
 | Links or buttons the robot covers for good | 11 | 0 | 0 | 11.1 | Met | Every page scrolled to its end at two widths, 22 December 2026. Before the fix, it covered the last link on wide pages |

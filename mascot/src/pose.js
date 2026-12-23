@@ -35,6 +35,9 @@ export const REST = Object.freeze({
   bookHeld: 0, bookX: 0, bookY: 0, bookZ: 0, bookPitch: 0, bookYaw: 0, bookRoll: 0, bookOpen: 0, pageTurn: 0,
   // M07 tilt-out pocket, hinge at the bottom: 0 closed flush, 40° normal, 60° max
   pocket: 0,
+  // things kept on its back (patched look): held 0/1 in the right claw; bolt = how far the loose chest bolt has worked itself out
+  // sprout = how far a touch bends the seedling
+  pot: 0, sprout: 0, driver: 0, bolt: 0,
   // drive commands (not parts): forward speed m/s and turn rate rad/s; the tracks follow these
   driveV: 0, driveW: 0,
 });
@@ -42,7 +45,7 @@ export const REST = Object.freeze({
 export const LIMITS = {
   headPitch: [-0.35, 0.35], headRoll: [-0.26, 0.26], pocket: [0, 1.05],
   lClaw: [0, 1], rClaw: [0, 1], rTool: [0, 1], lAttach: [0, 1], rAttach: [0, 1], lHinge: [0, 1], rHinge: [0, 1], rPage: [0, 1], rPageU: [0, 1], rPageOff: [0, 0.3], pagePeel: [0, 1], readOn: [0, 1], readPage: [0, 1], readLine: [0, 1], readX: [0, 1], readTurn: [0, 1], bookHeld: [0, 1], bookOpen: [0, 1], pageTurn: [0, 2],
-  lBend: [0.2, 2.5], rBend: [0.2, 2.5],
+  pot: [0, 1], driver: [0, 1], bolt: [0, 1], lBend: [0.2, 2.5], rBend: [0.2, 2.5],
 };
 
 export const CHANNELS = Object.keys(REST);

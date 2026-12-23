@@ -6713,7 +6713,7 @@
         "grade": "Unrated"
       },
       "test_status": "Partially Tested",
-      "last_updated": "2026-12-22",
+      "last_updated": "2026-12-23",
       "documentation": "Unknown",
       "source_url": "Unknown",
       "id": "wf-xl01-site-robot",
@@ -6741,13 +6741,13 @@
         "JavaScript",
         "Python"
       ],
-      "test_note": "2026-12-22: 20 logic tests, 34 Lab checks in a browser and the site's own robot checks passed. Not tried on a real phone.",
-      "test_note_zh": "2026-12-22：20 项逻辑测试、34 项 Lab 浏览器检查和网站的机器人检查全部通过，还没有在真实手机上试过。",
+      "test_note": "2026-12-23, with the new look: 20 logic tests, 36 Lab checks in a browser and the site's own robot checks passed. Not tried on a real phone.",
+      "test_note_zh": "2026-12-23，换上新外观后：20 项逻辑测试、36 项 Lab 浏览器检查和网站的机器人检查全部通过，还没有在真实手机上试过。",
       "project": {
         "status": "Released",
         "repo": "https://github.com/WXL0304/ai-skills-hub/tree/main/mascot",
-        "headline": "188 pairs of parts checked while it folds, none overlap",
-        "headline_zh": "变形过程检查了 188 对部件，没有一处重叠",
+        "headline": "546 pairs of parts checked while it folds, none overlap",
+        "headline_zh": "变形过程检查了 546 对部件，没有一处重叠",
         "problem": "A site with many projects is hard to explore, and a chat box alone feels cold and often needs a paid service.",
         "problem_zh": "项目多了以后，访客不容易找到想看的内容；只放一个聊天框又显得冷冰冰，还常常要用付费服务。",
         "solution": "A robot with a face and movements, whose answers come only from text that is already on the site.",
@@ -6773,12 +6773,12 @@
         "results": [
           "12 core movements and 8 expressions work",
           "20 rounds of folding and unfolding end where they started",
-          "209 KB to download, loaded after the page"
+          "221 KB to download, loaded after the page"
         ],
         "results_zh": [
           "12 个核心动作和 8 种表情都能正常使用",
           "连续折叠和展开 20 次，最后都回到起点",
-          "下载量 209 KB，在页面加载完之后才下载"
+          "下载量 221 KB，在页面加载完之后才下载"
         ],
         "impact": "Every page has a guide in two languages, with no server and no running cost.",
         "impact_zh": "每个页面都有中英文向导，不需要服务器，也没有运行费用。",
@@ -6852,8 +6852,8 @@
               800,
               500
             ],
-            "alt": "XL-01 unfolds from a box, waves and folds up again",
-            "alt_zh": "XL-01 从方块展开，挥手，再折回方块"
+            "alt": "Only the eyes of XL-01 rise out of a closed box and look left and right, then it unfolds, waves and folds up again",
+            "alt_zh": "XL-01 先从箱子里只露出眼睛左右张望，然后展开、挥手，再折回箱子"
           }
         ],
         "story": [
@@ -6864,8 +6864,8 @@
             "blocks": [
               {
                 "type": "text",
-                "text": "XL-01 is the robot in the corner of this page. It arrives as a box, unfolds, waves and then waits. Click it to ask about the projects, skills and research here.",
-                "text_zh": "XL-01 就是本页右下角的机器人。它先是一个方块，展开后挥挥手，然后等在那里。点一下，就可以问它这里的项目、技能和研究。"
+                "text": "XL-01 is the robot in the corner of this page. It arrives as a box, peeks out, unfolds, waves and then waits. Click it to ask about the projects, skills and research here.",
+                "text_zh": "XL-01 就是本页右下角的机器人。它先是一个箱子，探出眼睛看一看，再展开挥挥手，然后等在那里。点一下，就可以问它这里的项目、技能和研究。"
               },
               {
                 "type": "list",
@@ -6895,10 +6895,23 @@
                   500
                 ],
                 "sound": false,
-                "alt": "XL-01 unfolds from a box, waves and folds up again",
-                "alt_zh": "XL-01 从方块展开，挥手，再折回方块",
-                "caption": "The whole greeting, recorded from the working model.",
-                "caption_zh": "完整的打招呼过程，由实际运行的模型录制。"
+                "alt": "Only the eyes of XL-01 rise out of a closed box and look left and right, then it unfolds, waves and folds up again",
+                "alt_zh": "XL-01 先从箱子里只露出眼睛左右张望，然后展开、挥手，再折回箱子",
+                "caption": "The whole entrance, recorded from the working model. It checks that the coast is clear before it comes out.",
+                "caption_zh": "完整的出场过程，由实际运行的模型录制。它要先确认没有危险，才肯出来。"
+              },
+              {
+                "type": "clip",
+                "src": "xl01-repair.mp4",
+                "size": [
+                  800,
+                  500
+                ],
+                "sound": false,
+                "alt": "XL-01 takes a potted seedling out of its chest drawer, strokes a leaf, turns the pot and puts it back, then finds a loose bolt on its chest and tightens it",
+                "alt_zh": "XL-01 从胸前口袋里取出一盆小苗，摸摸叶子、转一转花盆再放回去，然后发现胸口有颗螺栓松了，把它拧紧",
+                "caption": "It looks after a seedling, and it looks after itself. The seedling goes back into the drawer, the tool goes back behind it.",
+                "caption_zh": "它照顾一盆小苗，也照顾自己。用完后，小苗放回口袋，工具挂回背后。"
               },
               {
                 "type": "image",
@@ -6907,10 +6920,10 @@
                   1200,
                   428
                 ],
-                "alt": "Four movements: waving, looking through a magnifier, cheering and reading a green book",
-                "alt_zh": "四个动作：挥手、用放大镜看、欢呼、读一本绿色的书",
-                "caption": "It waves, looks closer, cheers and reads. The magnifier and the book are kept inside its body.",
-                "caption_zh": "挥手、细看、欢呼和看书。放大镜和书平时都收在身体里。"
+                "alt": "Four movements: waving, touching a seedling in a red pot, tightening a bolt on its chest and reading a green book",
+                "alt_zh": "四个动作：挥手、轻碰红色花盆里的小苗、拧紧胸口的螺栓、读一本绿色的书",
+                "caption": "It waves, looks after its seedling, mends itself and reads. The seedling and the book share the chest drawer, and the tool hangs on its back.",
+                "caption_zh": "挥手、照料小苗、修自己和看书。小苗和书一起放在胸前口袋里，工具挂在背后。"
               },
               {
                 "type": "image",
@@ -7030,8 +7043,8 @@
                 ],
                 "alt": "Six stages in which the robot lowers its head, slides out its side walls and becomes a closed box",
                 "alt_zh": "六个阶段：机器人低头、伸出侧板，最后变成封闭的方块",
-                "caption": "Six moments of the fold. No part shrinks, fades or disappears.",
-                "caption_zh": "折叠过程中的六个瞬间。没有部件缩小、变淡或消失。"
+                "caption": "Six moments of the fold. No panel shrinks or disappears. Only the leaves and staples on its head fold away as they reach the rim.",
+                "caption_zh": "折叠过程中的六个瞬间。没有面板缩小或消失，只有头上的叶子和缝合钉在碰到箱口时会收起来。"
               },
               {
                 "type": "steps",
@@ -7050,6 +7063,11 @@
                     "Put it on the site",
                     "The page loads first, and the robot is fetched afterwards. It folds up after 60 seconds without input.",
                     "Without 3D graphics a drawn box appears, and the guide still answers."
+                  ],
+                  [
+                    "Give it a history",
+                    "The clean cartoon surface became worn paint with chips and rust. Each repair answers one old damage: staples hold a cracked head, a riveted plate covers a hole, and a spare gear replaces a lost shoulder joint.",
+                    "The joints stayed the same, so every older movement still works."
                   ]
                 ],
                 "items_zh": [
@@ -7067,6 +7085,11 @@
                     "放到网站上",
                     "先加载页面，再下载机器人。60 秒没有操作，它就折回方块。",
                     "设备不支持 3D 时会显示画好的方块，向导照样能回答。"
+                  ],
+                  [
+                    "给它一段经历",
+                    "干净的卡通表面换成了掉漆、生锈的旧漆。每处修补都对应一次损坏：缝合钉固定开裂的头壳，铆钉补片盖住破洞，旧齿轮代替坏掉的肩关节。",
+                    "关节没有变，所以原来的动作都还能用。"
                   ]
                 ]
               }
@@ -7109,6 +7132,11 @@
                     "“How do you make the puzzle book?” found nothing",
                     "The guide knew only the full project names",
                     "Everyday words for each project were added"
+                  ],
+                  [
+                    "The new shoulder gear hit a side wall while folding",
+                    "The wall rises exactly where the gear was added",
+                    "The gear now draws in together with the arm"
                   ]
                 ],
                 "rows_zh": [
@@ -7131,6 +7159,11 @@
                     "问“绘本是怎么做的”，它答不出来",
                     "向导只认识项目全名",
                     "为每个项目加入了日常用词"
+                  ],
+                  [
+                    "折叠时，新装的肩部齿轮撞到侧板",
+                    "侧板升起时正好经过齿轮的位置",
+                    "齿轮现在会跟着手臂一起收进去"
                   ]
                 ]
               }
@@ -7153,19 +7186,19 @@
                 ],
                 "rows": [
                   [
-                    "Pairs of parts checked at 51 moments of the fold",
-                    "188, with no overlap"
+                    "Pairs of parts checked at 51 moments of the fold (23 December, repair parts included)",
+                    "546, with no overlap"
                   ],
                   [
                     "Frames of the reading movement checked",
                     "1,130, and the book is always held"
                   ],
                   [
-                    "Download, compressed",
-                    "209 KB"
+                    "Download, compressed (23 December, new look)",
+                    "221 KB"
                   ],
                   [
-                    "Speed on a desktop computer with a graphics card",
+                    "Speed on a desktop computer with a graphics card, before the new look",
                     "132 frames a second"
                   ],
                   [
@@ -7175,19 +7208,19 @@
                 ],
                 "rows_zh": [
                   [
-                    "折叠过程 51 个时刻检查的部件对数",
-                    "188 对，没有重叠"
+                    "折叠过程 51 个时刻检查的部件对数（12 月 23 日，包括修补件）",
+                    "546 对，没有重叠"
                   ],
                   [
                     "看书动作检查的帧数",
                     "1,130 帧，书始终有手拿着"
                   ],
                   [
-                    "压缩后的下载量",
-                    "209 KB"
+                    "压缩后的下载量（12 月 23 日，新外观）",
+                    "221 KB"
                   ],
                   [
-                    "在有显卡的台式电脑上的速度",
+                    "在有显卡的台式电脑上的速度（换新外观之前）",
                     "每秒 132 帧"
                   ],
                   [

@@ -664,5 +664,25 @@
       "touch": 0,
       "languages": 100
     }
+  },
+  {
+    "id": "wf-xl01-site-robot",
+    "date": "2026-12-23",
+    "version": "1.2",
+    "performance": 84,
+    "delivery": 88,
+    "line": 80,
+    "status": "On track",
+    "values": {
+      "faces": 8,
+      "moves": 12,
+      "rounds": 20,
+      "overlap": 0,
+      "size": 221,
+      "desktop": 132,
+      "phone": null,
+      "cover": 0,
+      "answers": 11
+    }
   }
 ]

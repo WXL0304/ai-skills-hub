@@ -41,6 +41,13 @@ export function poseAt(p, snap = REST) {
   return out;
 }
 
+// The entrance (Pet.enter): how deep the head sits while the box is still closed, and what the eyes do.
+const UPTO = 0.25;
+export const ENTRY = { dur: 5.5,
+  sink: [[0, 0.44], [0.35, 0.44], [0.6, 0.38], [0.95, 0.38], [1.35, UPTO], [3.0, UPTO], [3.12, 0.44], [3.55, 0.44], [3.85, UPTO], [5.5, UPTO]],
+  turn: [[0, 0], [1.45, 0], [1.7, -0.13], [2.2, -0.13], [2.5, 0.13], [2.95, 0.13], [3.1, 0], [3.85, 0], [4.05, 0.1], [4.35, 0.1], [4.6, -0.1], [4.85, -0.1], [5.1, 0], [5.5, 0]],      // the box shuffles with the look
+  events: [[0, "face", "sneaky"], [0.1, "gaze", [0, 0]], [1.4, "gaze", [-1, 0]], [2.2, "gaze", [1, 0]], [2.95, "face", "surprised"], [3.2, "gaze", [0, 0]], [3.5, "face", "sneaky"], [3.8, "gaze", [1, 0]], [4.3, "gaze", [-1, 0]], [4.8, "gaze", [0, 0]], [5.0, "blink", 1], [5.25, "face", "happy"]] };
+
 export const SPEEDS = { normal: 3.0, emergency: 1.6, sleep: 3.5 }; // seconds for the whole path
 
 // State machine: deployed -> stowing -> cube -> deploying -> deployed. Requests during a run are queued or reverse it.

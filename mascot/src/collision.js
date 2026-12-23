@@ -24,6 +24,7 @@ export function pairs(rig) {
   for (const n of [...pocket, ...arms, "panelFront", "panelBack", "panelSideL", "panelSideR", ...shroud]) out.push(["head", n]);
   for (const a of arms) for (const n of [...pocket, ...shroud.filter((x) => /Top|Outer/.test(x))]) out.push([a, n]);
   for (const k of skirts) out.push([k, "chassis"]);
+  if (rig.fits) out.push(...rig.fits);      // the repair parts of the patched look, listed where they are made
   return out.filter(([a, b]) => P[a] && P[b]);
 }
 
@@ -44,6 +45,18 @@ export function review(pet, steps = 50) {
   const byPair = new Map();
   for (const f of found) { const k = f.a + " × " + f.b; const r = byPair.get(k) || { pair: k, from: f.p, to: f.p, n: 0 }; r.from = Math.min(r.from, f.p); r.to = Math.max(r.to, f.p); r.n++; byPair.set(k, r); }
   return { steps, checked: list.length, overlaps: [...byPair.values()], closure };
+}
+
+// The entrance: the same pairs, frame by frame, from the closed box to standing.
+export function entryReview(pet, fps = 30) {
+  pet.motion.active.length = 0; pet.manual = {}; pet.autonomous = false; pet.transform.scrub(1); pet.update(1 / fps); pet.enter();
+  const list = pairs(pet.rig), found = new Map(); let eyes = 9, n = 0;
+  for (; n < fps * 12 && pet.transform.state !== "deployed"; n++) {
+    pet.update(1 / fps); pet.rig.root.updateMatrixWorld(true); const box = {}, get = (k) => (box[k] ??= obbOf(pet.rig.parts[k]));
+    if (pet.transform.state === "cube") eyes = Math.min(eyes, pet.pose.headSink);
+    for (const [a, b] of list) if (get(a).intersectsOBB(get(b))) found.set(a + " × " + b, (found.get(a + " × " + b) || 0) + 1);
+  }
+  return { frames: n, checked: list.length, overlaps: [...found], up: eyes, state: pet.transform.state, face: pet.face.name };
 }
 
 // Closed box at p = 1: the tracks must sit fully inside the outer walls, the walls must be flush, and the seams
@@ -82,7 +95,7 @@ export function clipReview(pet, name, fps = 30) {
   const P = pet.rig.parts, A = pet.rig.arms;
   const book = ["bookSpine", "bookCoverL", "bookCoverR", "bookPagesL", "bookPagesR"];
   const still = ["head", "body", "panelFront", "panelFrontSideL", "panelFrontSideR", "panelFrontLow", "panelSideL", "panelSideR", "pocketFront", "pocketWallL", "pocketWallR", "pocketTray",
-    "trackL", "trackR", "shroudOuterL0", "shroudOuterR0", "shroudFrontL0", "shroudFrontR0", "rimF", "rimL", "rimR"].filter((n) => P[n]);
+    "panelBack", "panelBackLow", "trackL", "trackR", "shroudOuterL0", "shroudOuterR0", "shroudFrontL0", "shroudFrontR0", "rimF", "rimL", "rimR", "gear", "gearHub", "door", "key", "potCan", "potLeaves", ...(name === "mend" ? [] : ["driverGrip"])].filter((n) => P[n]);
   const found = new Map(), note = (k, i) => { const r = found.get(k) || { pair: k, from: i / fps, to: i / fps, n: 0, at: [] }; r.to = i / fps; r.n++; if (r.at.length < 60) r.at.push(+(i / fps).toFixed(2)); found.set(k, r); };
   pet.play(name, { force: true });
   const dur = pet.motion.active[0]?.clip.dur ?? 0;
@@ -91,9 +104,11 @@ export function clipReview(pet, name, fps = 30) {
     const box = {}, get = (k) => (box[k] ??= obbOf(P[k])), held = pet.held;
     const tube = { L: tubeSpheres(A.L), R: tubeSpheres(A.R) }, cuff = { L: cuffSpheres(A.L), R: cuffSpheres(A.R) };
     if (held) for (const b of book) for (const t of still) if (get(b).intersectsOBB(get(t))) note(b + " × " + t, i);
+    if (P.potCan) for (const b of ["potCan", "potLeaves"]) for (const t of [...still.filter((x) => !x.startsWith("pot") && x !== "pocketTray"), ...book]) if (get(b).intersectsOBB(get(t))) note(b + " × " + t, i);
     for (const side of ["L", "R"]) {
       const o = side === "L" ? "R" : "L", targets = [...still.filter((t) => t !== "panelSide" + side), ...(held ? book : [])];
-      for (const t of still) if (get("claw" + side).intersectsOBB(get(t))) note("claw" + side + " × " + t, i);
+      const mine = (t) => name === "plant" && (side === "R" ? t === "potCan" : t === "potLeaves");      // touching these is the point
+      for (const t of still) if (!mine(t) && get("claw" + side).intersectsOBB(get(t))) note("claw" + side + " × " + t, i);
       for (const t of targets) {
         if (hitSpheres(get(t), cuff[side], CUFF_R)) note("cuff" + side + " × " + t, i);
         if (hitSpheres(get(t), tube[side], TUBE_R)) note("tube" + side + " × " + t, i);

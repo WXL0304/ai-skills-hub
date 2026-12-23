@@ -79,18 +79,33 @@ try {
   ok(rr.holds.length === 3 && rr.holds.every((h) => h >= 3 && h <= 5), "reads 3-5 s after opening and after each page turn", JSON.stringify(rr.holds));
   ok(rr.screen === 0 && rr.maxTube < 1.6 && rr.maxDetour < 1.8, "arms: never in front of the face screen, tube at most 1.6 m and at most 1.8x the straight distance", JSON.stringify({ screen: rr.screen, tube: rr.maxTube, detour: rr.maxDetour }));
   ok(rr.bookTurn === 0 && rr.pitch[0] >= 0.6 - 1e-6 && rr.pitch[1] <= 0.9 + 1e-6 && rr.sheetJump < 0.05 && rr.handJump < 0.08, "no book spin (yaw, roll 0; only tilts 0.6-0.9 rad), no paper or claw jumps", JSON.stringify({ pitch: rr.pitch, sheet: rr.sheetJump, hand: rr.handJump }));
-  const others = await p.eval(`(() => { const o = {}; for (const n of ["wave", "startle", "peek", "celebrate", "spin", "inspect"]) { __lab.resetPet(1); o[n] = __lab.clipReview(n).overlaps.length; } return o; })()`);
+  const others = await p.eval(`(() => { const o = {}; for (const n of ["wave", "startle", "peek", "celebrate", "spin", "inspect", "plant", "mend"]) { __lab.resetPet(1); o[n] = __lab.clipReview(n).overlaps.length; } return o; })()`);
   ok(Object.values(others).every((n) => n === 0), "arm clips: no tube or claw passes through the body", JSON.stringify(others));
   // A05: all MVP expressions and clips trigger
   const fx = await p.eval(`(() => { const pet = __lab.pet; const out = []; for (const n of ["neutral","happy","curious","thinking","surprised","scared","sleepy","sleeping"]) { pet.setExpression(n); __lab.step(1/60, 20); out.push(pet.face.name === n); } return out.every(Boolean); })()`);
   ok(fx, "8 MVP expressions");
-  const cl = await p.eval(`(() => { const out = {}; for (const n of ["move","turn","wave","tilt","observe","startle","peek","celebrate","book","spin","inspect"]) { __lab.resetPet(1); out[n] = __lab.pet.play(n).ok; __lab.step(1/60, 10); } return out; })()`);
-  ok(Object.values(cl).every(Boolean), "11 clips trigger", JSON.stringify(cl));
+  const cl = await p.eval(`(() => { const out = {}; for (const n of ["move","turn","wave","tilt","observe","startle","peek","celebrate","book","spin","inspect","plant","mend"]) { __lab.resetPet(1); out[n] = __lab.pet.play(n).ok; __lab.step(1/60, 10); } return out; })()`);
+  ok(Object.values(cl).every(Boolean), "13 clips trigger", JSON.stringify(cl));
   // P2 Morph Arm: claw folds away and the magnifier turns out at the wrist, then the claw comes back
   const ma = await p.eval(`(() => { const L = __lab; L.resetPet(1); L.pet.autonomous = false; const a = L.pet.rig.arms.R; L.pet.play("inspect", { force: true });
     L.step(1/30, 66); const mid = { clawIn: Math.abs(a.claw.rotation.x - Math.PI) < 0.01, toolOut: Math.abs(a.tool.rotation.x - 2 * Math.PI) < 0.01, scale: a.claw.scale.x === 1 && a.tool.scale.x === 1 };
     L.step(1/30, 80); return { mid, end: { clawOut: Math.abs(a.claw.rotation.x) < 1e-6, toolFolded: Math.abs(a.tool.rotation.x - Math.PI) < 1e-6 } }; })()`);
   ok(ma.mid.clawIn && ma.mid.toolOut && ma.mid.scale && ma.end.clawOut && ma.end.toolFolded, "Morph Arm: turret turns the magnifier out of the cuff and back (no scaling)", JSON.stringify(ma));
+  // The seedling leaves the drawer and the nut driver the back in the right hand, and each comes back to the same place; the driver's tip
+  // reaches the loose bolt, and the bolt ends tight. Cut short, a thing still goes home.
+  const kept = await p.eval(`(() => { const L = __lab, T = L.THREE, out = {}; for (const [clip, thing] of [["plant", "pot"], ["mend", "driver"]]) { L.resetPet(1); const pet = L.pet, R = pet.rig, t = R.things[thing]; pet.autonomous = false; L.step(1/60, 2);
+      const v = new T.Vector3(), w = new T.Vector3(), at = () => t.obj.getWorldPosition(new T.Vector3()); let jump = 0, last = at(), front = false, tip = 9, loose = 0; pet.play(clip, { force: true });
+      for (let i = 0; i < 60 * 17; i++) { pet.update(1/60); R.root.updateMatrixWorld(true); const n = at(); jump = Math.max(jump, n.distanceTo(last)); last = n; if (t.held && n.z > 0.2) front = true; loose = Math.max(loose, pet.pose.bolt);
+        if (clip === "mend" && t.held) { v.set(0, -0.11, 0).applyMatrix4(t.obj.matrixWorld); R.bolt.getWorldPosition(w); tip = Math.min(tip, v.distanceTo(w)); } }
+      const home = !t.held && t.obj.position.distanceTo(t.home) < 1e-6 && t.obj.parent === t.parent;
+      pet.play(clip, { force: true }); for (let i = 0; i < 210; i++) pet.update(1/60); const was = t.held; pet.motion.stopAll(); for (let i = 0; i < 40; i++) pet.update(1/60);
+      out[clip] = { jump: +jump.toFixed(3), front, home, cut: was && !t.held && t.obj.position.distanceTo(t.home) < 1e-6, tip: +tip.toFixed(3), loose, end: pet.pose.bolt }; } return out; })()`);
+  ok(Object.values(kept).every((k) => k.jump < 0.06 && k.front && k.home && k.cut) && kept.mend.tip < 0.02 && kept.mend.loose === 1 && kept.mend.end === 0, "seedling and nut driver: taken, shown or used, and put back", JSON.stringify(kept));
+  // The entrance: only the eyes come out of the closed box and look both ways before it opens; a click (deploy) skips it.
+  const en = await p.eval(`(() => { __lab.resetPet(1); const pet = __lab.pet, r = __lab.entryReview(), g = []; __lab.resetPet(1); const q = __lab.pet; q.autonomous = false; q.transform.scrub(1); q.enter(); let shut = true, still = 0;
+    for (let i = 0; i < 60 * 5; i++) { q.update(1/60); g.push(q.face.clipGaze.x); shut &&= q.transform.p === 1; } still = q.pose.headSink; __lab.resetPet(1); const s = __lab.pet; s.autonomous = false; s.transform.scrub(1); s.enter(); for (let i = 0; i < 60; i++) s.update(1/60); s.requestTransform("deploy"); for (let i = 0; i < 190; i++) s.update(1/60);
+    return { ...r, left: Math.min(...g), right: Math.max(...g), shut, still, skip: s.transform.state, sink: s.pose.headSink, shuffle: s.shuffle, over: !s.entry }; })()`);
+  ok(en.state === "deployed" && !en.overlaps.length && en.shut && en.left < -0.8 && en.right > 0.8 && en.still < 0.3 && en.skip === "deployed" && en.sink === 0 && en.shuffle === 0 && en.over, "entrance: eyes out of the closed box, both ways, then it unfolds without overlap; can be skipped", JSON.stringify(en));
   // A06: replay with a fixed seed gives the same decisions twice, with startle then peek
   const rp = await p.eval(`(() => { const runs = []; for (const k of [0, 1]) { __lab.replay(); for (let i = 0; i < 60 * 14; i++) __lab.step(1/60); runs.push(__lab.pet.behavior.log.map((l) => l.t + ":" + l.what).join(" ")); } return runs; })()`);
   ok(rp[0] === rp[1] && /startle.*peek/.test(rp[0]), "replay is repeatable: " + rp[0]);

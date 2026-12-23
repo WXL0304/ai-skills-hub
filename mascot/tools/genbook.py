@@ -326,6 +326,8 @@ EVENTS.sort(key=lambda e: e[0])
 
 for ch, k in keys.items():
     if k[-1][0] < DUR: k.append([DUR, cur[ch]])
+# the seedling beside the book bends aside while the right arm passes over it
+keys["sprout"] = [[0.0, 0.0], [1.4, 0.0], [1.95, -4.5], [2.95, -4.5], [3.4, 0.0], [P + 0.75, 0.0], [P + 1.2, -4.5], [P + 2.3, -4.5], [P + 2.75, 0.0], [DUR, 0.0]]
 # tube routes planned by tools/route-book.mjs (exit yaw, exit pitch, bend every 0.1 s); rest values at both ends
 SPLINE = []
 route = pathlib.Path(__file__).resolve().parent / "book-tube.json"

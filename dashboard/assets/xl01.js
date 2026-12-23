@@ -1,6 +1,6 @@
 // XL-01, the site's robot guide and desk pet. The page works without it; this script only adds it.
 // Order: the dock and the guide panel are plain HTML made here at once; the 3D robot (assets/xl01-*/site/stage.js,
-// about 190 KB compressed) is fetched only after the page has finished loading, and never when the visitor has
+// about 200 KB compressed) is fetched only after the page has finished loading, and never when the visitor has
 // put XL-01 away. Answers come from data/guide.json, built from the site's own pages; no AI model is called unless
 // the site config names an agent endpoint (see mascot/docs/site.zh.md).
 (() => {
@@ -83,7 +83,7 @@
   }
 
   // ---------- what the robot does, through the 3D stage when it is there
-  const ACTS = [["wave", T("Wave", "挥手")], ["book", T("Read a book", "看书")], ["inspect", T("Magnifier", "放大镜")], ["tilt", T("Tilt head", "歪头")], ["cube", T("Fold into the cube", "变回方块")]];
+  const ACTS = [["wave", T("Wave", "挥手")], ["plant", T("Tend the seedling", "照料盆栽")], ["mend", T("Mend itself", "修自己")], ["book", T("Read a book", "看书")], ["inspect", T("Magnifier", "放大镜")], ["tilt", T("Tilt head", "歪头")], ["cube", T("Fold into the cube", "变回方块")]];
   for (const [k, text] of ACTS) {
     const b = el("button", { type: "button", "data-act": k }, text);
     b.addEventListener("click", () => {
@@ -133,7 +133,11 @@
     });
   }, { passive: true });
   document.documentElement.addEventListener("pointerleave", () => robot?.leave());
-  function wakeUp() { if (robot && robot.state === "cube") { robot.deploy(true); pop(guide ? guide[zh ? "zh" : "en"].back : "Hi!"); } }
+  let entered = !first;      // the first appearance is the peek out of the box; coming near does not cut it short, a click does
+  function wakeUp() {
+    if (!entered || !robot || robot.busy || robot.state !== "cube") return;
+    robot.deploy(true); pop(guide ? guide[zh ? "zh" : "en"].back : "Hi!");
+  }
   setInterval(() => {
     if (!robot || reduced || open || document.hidden) return;
     if (robot.state === "deployed" && Date.now() - lastActive > IDLE) robot.stow();
@@ -155,7 +159,7 @@
       if (!robot) { root.dataset.state = "still"; return; }
       root.dataset.state = robot.state; root.classList.add("live");
       robot.onState = (s) => { root.dataset.state = s; if (s === "deployed") touch(); if (s === "cube" || s === "deployed") store.set(SS, "xl01.state", s); };
-      if (first && !reduced) setTimeout(() => { robot.deploy(true); pop(guide ? guide[zh ? "zh" : "en"].greet : "Hi! I'm XL-01.", 7000); }, 700);
+      if (first && !reduced) setTimeout(() => { entered = true; robot.enter(); pop(guide ? guide[zh ? "zh" : "en"].greet : "Hi! I'm XL-01.", 7000); }, 700);
       if (document.hidden) robot.pause(true);
       window.__xl01 = robot;
     }).catch(() => { root.dataset.state = "still"; });

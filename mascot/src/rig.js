@@ -5,6 +5,7 @@ import { RoundedBoxGeometry } from "../vendor/rounded-box.js";
 import { PALETTE } from "./palette.js";
 import { FACE_W, FACE_H } from "./face.js";
 import { buildFlexArm } from "./flexarm.js";
+import { patched, dress, NECK, SCREW } from "./patched.js";
 
 // Model units: metres. The robot faces +z, y is up, ground at y = 0.
 export const DIM = {
@@ -44,17 +45,20 @@ function shellTexture(seed) {
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4; return tex;
 }
 
+const SCREWED = new Set(["panelFront", "pocketFront", "chassis", "panelBack"]);
 export function buildRobot(opts = {}) {
-  const outlines = opts.outlines !== false;
-  const mats = {
+  const aged = opts.look !== "toon", outlines = !aged && opts.outlines !== false;
+  const mats = aged ? patched(rng, opts.detail) : {
     shell: (seed) => new THREE.MeshToonMaterial({ map: shellTexture(seed), gradientMap: toonRamp }),
     flat: (color) => new THREE.MeshToonMaterial({ color, gradientMap: toonRamp }),
     line: new THREE.MeshBasicMaterial({ color: PALETTE.outline, side: THREE.BackSide }),
     seam: new THREE.MeshBasicMaterial({ color: PALETTE.outline }),
+    leaf: (color) => new THREE.MeshToonMaterial({ color, gradientMap: toonRamp, side: THREE.DoubleSide }),
+    screen: (map) => new THREE.MeshBasicMaterial({ map }),
   };
   const rubber = mats.flat(PALETTE.rubber), joint = mats.flat(PALETTE.joint), cavity = mats.flat(PALETTE.cavity);
-  const leaf = new THREE.MeshToonMaterial({ color: PALETTE.leaf, gradientMap: toonRamp, side: THREE.DoubleSide });
-  const leafDark = new THREE.MeshToonMaterial({ color: PALETTE.leafDark, gradientMap: toonRamp, side: THREE.DoubleSide });
+  const leaf = mats.leaf(PALETTE.leaf);
+  const leafDark = mats.leaf(PALETTE.leafDark);
   const vineMat = mats.flat(PALETTE.vine);
   let seed = 7;
   const nodes = {}, parts = {};
@@ -66,10 +70,10 @@ export function buildRobot(opts = {}) {
     const o = new THREE.Mesh(geo, mats.line); o.name = mesh.name + ":outline"; o.userData.outline = true; mesh.add(o); return mesh;
   };
   const box = (name, parent, w, h, d, r, mat, x = 0, y = 0, z = 0) => {
-    const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 3, r), mat || mats.shell(seed++)); m.name = name; m.position.set(x, y, z); parent.add(m); return outline(m);
+    const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 3, r), mat || mats.shell(seed++, w, h, d, SCREWED.has(name) ? SCREW : 0)); m.name = name; m.position.set(x, y, z); parent.add(m); return outline(m);
   };
   const seam = (parent, x1, y1, x2, y2, z, w = 0.012) => { // thin dark line on a front face
-    const len = Math.hypot(x2 - x1, y2 - y1), m = new THREE.Mesh(new THREE.BoxGeometry(len, w, 0.006), mats.seam);
+    const len = Math.hypot(x2 - x1, y2 - y1), m = new THREE.Mesh(new THREE.BoxGeometry(len, aged ? w * 0.7 : w, 0.006), mats.seam);
     m.position.set((x1 + x2) / 2, (y1 + y2) / 2, z); m.rotation.z = Math.atan2(y2 - y1, x2 - x1); parent.add(m); return m;
   };
 
@@ -85,7 +89,7 @@ export function buildRobot(opts = {}) {
   for (const [side, s] of [["L", -1], ["R", 1]]) {
     // pivot on the bottom outer edge: the track tips outward onto its side, then slides in under the body
     const pivot = group("trackPivot" + side, base, s * (D.track.x + D.track.w / 2), 0, 0);
-    const t = buildTrack(D.track, rubber, mats, outline, seed++);
+    const t = buildTrack(D.track, rubber, mats, outline, seed++, side);
     t.group.name = "track" + side; t.group.position.set(-s * D.track.w / 2, D.track.h / 2, 0); pivot.add(t.group); nodes["track" + side] = t.group;
     tracks[side] = { pivot, ...t, s };
     parts["track" + side] = t.body;
@@ -119,7 +123,7 @@ export function buildRobot(opts = {}) {
   parts.panelBackLow = box("panelBackLow", body, D.body.w - 0.012, split - 0.012, lowT, 0.008, null, 0, split / 2 - 0.006, -lowZ);
   for (const [side, sx] of [["L", -1], ["R", 1]]) {
     parts["panelSide" + side] = box("panelSide" + side, body, 0.016, coreH - split - 0.012, D.body.d - 2 * t - 0.012, 0.006, null, sx * (W - 0.008), split + 0.012 + (coreH - split - 0.012) / 2, 0);
-    const slot = new THREE.Mesh(new THREE.BoxGeometry(0.004, 0.4, 0.15), gapM); slot.position.set(sx * (W + 0.001), D.arm.shoulderY - 0.07, 0.02); body.add(slot); // arm slot
+    const slot = new THREE.Mesh(new THREE.BoxGeometry(0.004, 0.4, aged ? 0.2 : 0.15), gapM); slot.position.set(sx * (W + 0.001), D.arm.shoulderY - 0.07, 0.02); body.add(slot); // arm slot
   }
   // top rim (the old lid line): thin frame around the head well
   for (const sz of [-1, 1]) box("rim" + (sz > 0 ? "F" : "B"), body, D.body.w, D.body.lid, t, 0.012, null, 0, coreH + D.body.lid / 2, sz * (Dp - t / 2));
@@ -162,7 +166,7 @@ export function buildRobot(opts = {}) {
     const g = group("shroud" + side, body), sections = [];
     for (let k = 0; k < 3; k++) {
       const sec = group("shroud" + side + k, g), xo = S.inner + S.out - k * S.nest, zd = Dp - k * S.nest, wd = xo - S.inner;
-      const sm = mats.shell(seed++);
+      const sm = aged ? null : mats.shell(seed++);
       const outer = box("shroudOuter" + side + k, sec, S.wall, S.h, 2 * zd, 0.01, sm, sx * (xo - S.wall / 2), S.h / 2, 0);
       const front = box("shroudFront" + side + k, sec, wd - S.wall + 0.004, S.h, S.edge, 0.008, sm, sx * (S.inner + (wd - S.wall) / 2), S.h / 2, zd - S.edge / 2);
       const back = box("shroudBack" + side + k, sec, wd - S.wall + 0.004, S.h, S.edge, 0.008, sm, sx * (S.inner + (wd - S.wall) / 2), S.h / 2, -zd + S.edge / 2);
@@ -195,8 +199,8 @@ export function buildRobot(opts = {}) {
   const fw = D.face.w, fh = D.face.h, shape = roundedRect(fw, fh, 0.09);
   const fgeo = new THREE.ShapeGeometry(shape, 8); const uv = fgeo.attributes.uv, fp = fgeo.attributes.position;
   for (let i = 0; i < uv.count; i++) uv.setXY(i, fp.getX(i) / fw + 0.5, fp.getY(i) / fh + 0.5);
-  const face = new THREE.Mesh(fgeo, new THREE.MeshBasicMaterial({ map: faceTex })); face.name = "face"; face.position.set(0, -0.01, D.head.d / 2 + 0.004); head.add(face); nodes.face = face;
-  const bezel = new THREE.Mesh(new THREE.ShapeGeometry(roundedRect(fw + 0.03, fh + 0.03, 0.105), 8), mats.seam); bezel.position.set(0, -0.01, D.head.d / 2 + 0.002); head.add(bezel);
+  const face = new THREE.Mesh(fgeo, mats.screen(faceTex)); face.name = "face"; face.position.set(0, -0.01, D.head.d / 2 + 0.004); head.add(face); nodes.face = face;
+  const bezel = new THREE.Mesh(new THREE.ShapeGeometry(roundedRect(fw + 0.03, fh + 0.03, 0.105), 8), mats.bezel || mats.seam); bezel.position.set(0, -0.01, D.head.d / 2 + 0.002); head.add(bezel);
 
   // ---- flex arms (M05/M06, permanent since 2026-12-21): fixed socket -> corrugated telescoping tube -> cuff -> claw
   const arms = {};
@@ -208,11 +212,11 @@ export function buildRobot(opts = {}) {
 
   // ---- M12 vines: root nodes on the head (left top) and body (left side); leaves sway on their own pivots
   const vines = group("vines", root);
-  const leafGeo = leafGeometry();
-  const leaves = [];
+  const leafGeo = mats.leafGeo || leafGeometry();
+  const leaves = [], headLeaves = [];
   const vine = (parent, pts, n, sd) => {
     const curve = new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p)));
-    const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 40, 0.011, 6, false), vineMat); parent.add(tube);
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 40, mats.stem || 0.011, 6, false), vineMat); parent.add(tube);
     const r = rng(sd);
     for (let i = 0; i < n; i++) {
       const t = (i + 0.5) / n, p = curve.getPoint(t), tan = curve.getTangent(t);
@@ -221,6 +225,7 @@ export function buildRobot(opts = {}) {
       const m = new THREE.Mesh(leafGeo, r() < 0.35 ? leafDark : leaf); const sc = 0.75 + r() * 0.5; m.scale.setScalar(sc);
       piv.lookAt(piv.getWorldPosition(new THREE.Vector3()).add(tan)); m.rotation.set(0.4 * side, side * (1.2 + r() * 0.5), r() * 0.6 - 0.3); piv.add(m); outline(m, 0.004);
       leaves.push({ piv, phase: r() * 6.28, amp: 0.12 + r() * 0.12, base: piv.rotation.clone() });
+      if (parent === parts.head) headLeaves.push({ obj: piv, y: p.y });
     }
     return tube;
   };
@@ -264,7 +269,11 @@ export function buildRobot(opts = {}) {
   book.position.set(0, 0.025 + B.H / 2 + 0.004, -0.032); tray.add(book);   // spine out, like on a shelf: lifting it out and tilting it back gives the reading pose, no turning
   const bookHome = { parent: tray, position: book.position.clone(), quaternion: book.quaternion.clone() };
 
-  return { root, nodes, parts, tracks, arms, leaves, shrouds, skirts, faceCanvas, faceTex, book, bookHome, mats };
+  // the aged look's repairs; `turning` and `folding` are moved by pet.js
+  const extra = aged ? dress({ nodes, parts, tracks, arms, mats, D, rng }) : { turning: [], folding: [], things: {}, fits: [] };
+  if (aged) extra.folding.push(...headLeaves);
+
+  return { ...extra, neck: aged ? NECK : 0, root, nodes, parts, tracks, arms, leaves, shrouds, skirts, faceCanvas, faceTex, book, bookHome, mats };
 }
 
 function pageTexture() {   // printed page: lines of text and a small leaf sketch
@@ -290,7 +299,7 @@ function leafGeometry() {
 }
 
 // Continuous track loop: rubber band (extruded stadium ring) + tread blocks that travel along the loop.
-function buildTrack(T, rubber, mats, outline, seed) {
+function buildTrack(T, rubber, mats, outline, seed, side) {
   const g = new THREE.Group(), R = T.h / 2, c = T.len / 2 - R;
   const ring = stadium(T.len, R); ring.holes.push(holeFrom(stadium(T.len - 0.14, R - 0.07)));
   const band = new THREE.ExtrudeGeometry(ring, { depth: T.w, bevelEnabled: true, bevelSize: 0.012, bevelThickness: 0.012, bevelSegments: 2, curveSegments: 18 });
@@ -298,14 +307,15 @@ function buildTrack(T, rubber, mats, outline, seed) {
   const body = new THREE.Mesh(band, rubber); body.name = "trackBand"; g.add(body); outline(body, 0.01);
   // side plates: ivory stadium with a dark oval inset (as in V3.1), both sides
   for (const sx of [-1, 1]) {
-    const plate = new THREE.Mesh(new THREE.ExtrudeGeometry(stadium(T.len - 0.16, R - 0.08), { depth: 0.02, bevelEnabled: false, curveSegments: 16 }), mats.shell(seed + sx + 10));
+    const found = mats.copper && side === "L" && sx < 0;            // aged look: the left outer cover was lost (see patched.js)
+    const plate = new THREE.Mesh(new THREE.ExtrudeGeometry(stadium(T.len - 0.16, R - 0.08), { depth: 0.02, bevelEnabled: false, curveSegments: 16 }), found ? mats.std({ color: 0x1d1815, roughness: 1 }) : mats.shell(seed + sx + 10));
     plate.geometry.rotateY(Math.PI / 2); plate.position.x = sx * (T.w / 2 + 0.004) - (sx < 0 ? 0.02 : 0); g.add(plate); outline(plate, 0.006);
     const inset = new THREE.Mesh(new THREE.ShapeGeometry(stadium(T.len - 0.36, R - 0.15), 12), rubber); inset.geometry.rotateY(sx * Math.PI / 2);
-    inset.position.x = sx * (T.w / 2 + 0.026); g.add(inset);
+    inset.position.x = sx * (T.w / 2 + 0.026); if (!mats.copper) g.add(inset);
   }
   // treads: N blocks along the outer loop, shifted by `offset` metres each frame
   const N = 26, perim = 2 * (2 * c) + 2 * Math.PI * R;
-  const tread = new THREE.InstancedMesh(new THREE.BoxGeometry(T.w + 0.02, 0.035, 0.055), rubber, N); g.add(tread);
+  const tread = new THREE.InstancedMesh(mats.copper ? new RoundedBoxGeometry(T.w + 0.024, 0.05, 0.064, 2, 0.01) : new THREE.BoxGeometry(T.w + 0.02, 0.035, 0.055), rubber, N); g.add(tread);
   const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), v = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1);
   const place = (offset) => {
     for (let i = 0; i < N; i++) {
