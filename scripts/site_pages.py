@@ -247,7 +247,37 @@ def carbon_band(p, d):
             f'<a class="button quiet" href="{p.url("research/")}">{p.t("All research", "全部研究")}</a></p></div></section>')
 
 
+def overview_en(p, d):
+    """The redesigned English showcase home (dashboard/redesign-en.html). Cards and stats come from the
+    same public data as every other page; the original XL-01 pet and WebGL sky are added by render()."""
+    frag = (REPO / "dashboard" / "redesign-en.html").read_text(encoding="utf-8")
+    s = d["stats"]
+    nums = [(len(d["cases"]), "projects"), (s["custom_skills"], "original skills"),
+            (sum(a["source"] == "Custom" and a["test_status"] == "Verified" for a in d["skills"]), "verified by a real run"),
+            (s["total_skills"] - s["custom_skills"], "official skills in use")]
+    stats = '<div class="stats">' + "".join(
+        f'<div class="stat"><b>{"<em>" if i == 2 else ""}<span data-n="{n}">{n}</span>{"</em>" if i == 2 else ""}</b><span>{label}</span></div>'
+        for i, (n, label) in enumerate(nums)) + "</div>"
+    cards = []
+    for i, w in enumerate(d["cases"]):
+        pr = w["project"]
+        media = (pr.get("media") or [{}])[0]
+        w_px, h_px = media.get("size", (1200, 750))
+        cover = (f'<img src="{p.asset("media/" + media["src"])}" alt="{escape(media.get("alt", ""))}" width="{w_px}" height="{h_px}" loading="lazy" decoding="async">'
+                 if media.get("src") else f'<div class="mock"><div class="big">{escape(pr.get("headline", ""))}</div></div>')
+        cards.append(f'<a class="card" data-status="{escape(pr.get("status", "In development"))}" href="{p.url(f"projects/{slug(w)}/")}" '
+                     f'aria-label="Open {p.v(w, "name")} project page"><div class="cover c{i % 6 + 1}">{cover}</div>'
+                     f'<div class="body"><div class="status"><i></i>{escape(pr.get("status", "In development"))}</div>'
+                     f'<h3>{p.v(w, "name")}</h3><p>{p.v(w, "description")}</p>'
+                     f'<div class="metric">{p.v(pr, "headline")}</div><div class="open">Open project →</div></div></a>')
+    out = frag.replace("{{STATS}}", stats).replace("{{CARDS}}", "".join(cards))
+    out = out.replace("{{COUNT}}", str(len(d["cases"]))).replace("{{UPDATED}}", d["updated"])
+    return re.sub(r"\{\{ASSET:([^}]+)\}\}", lambda m: p.asset(m.group(1)), out)
+
+
 def overview(p, d):
+    if not p.zh:
+        return overview_en(p, d)
     cases, caps, ids, s = d["cases"], d["site"].get("capabilities", []), capability_ids(d), d["stats"]
     out = [f'<section class="sx-hero" data-sky="0"><div class="wrap">'
            f'<h1>{pixel.svg("XLWave Labs", "XLWave Labs", "pixel title")}<span class="tag" lang="en">Turning Ideas Into Intelligent Systems.</span></h1>'
@@ -893,7 +923,12 @@ def render(d, page, lang, base, version, analytics=""):
     other = p.root + path if p.zh else p.home + "zh/" + path
     nav = "".join(f'<a href="{p.url(u)}"{attr("aria-current", "page" if path == u else "true" if u and path.startswith(u) else "")}>{p.t(en, zh)}</a>' for u, en, zh in NAV)
     content = body(p, d)
+    redesign = not path and not p.zh   # English home: redesigned showcase, own header/footer, original pet + sky
     showcase = "" if path else f'<link rel="stylesheet" href="{p.asset("showcase.css")}">\n<script src="{p.asset("showcase.js")}" defer></script>\n'
+    if redesign:
+        showcase = (f'<link rel="stylesheet" href="{p.asset("redesign.css")}">\n'
+                    f'<script src="{p.asset("showcase.js")}" defer></script>\n'
+                    f'<script src="{p.asset("redesign.js")}" defer></script>\n')
     if any(path == f"projects/{n}/" for n in STUDIO):
         showcase = f'<link rel="stylesheet" href="{p.asset("studio.css")}">\n<script src="{p.asset("studio.js")}" defer></script>\n'
     robot = d.get("xl01") or {}
@@ -933,12 +968,12 @@ def render(d, page, lang, base, version, analytics=""):
 <script src="{p.asset('app.js')}" defer></script>
 {showcase}{xl01(p, robot)}{structured(p, path, desc[0], d)}
 </head>
-<body{attr('class', 'showcase' if not path else 'workbench')}>
-<a class="skip" href="#main">{p.t('Skip to content', '跳到正文')}</a>
+<body{attr('class', 'showcase rd' if redesign else 'showcase' if not path else 'workbench')} data-ch="0">
+{'' if redesign else f'''<a class="skip" href="#main">{p.t('Skip to content', '跳到正文')}</a>
 <header><div class="wrap"><a class="brand" href="{p.url('')}">{p.icon('mark')}{LAB}</a><nav class="wide" aria-label="{p.t('Main', '主导航')}">{nav}</nav><details class="menu"><summary>{p.t('Menu', '菜单')}</summary><nav aria-label="{p.t('Main', '主导航')}">{nav}</nav></details>
-<div class="tools"><a href="{other}" hreflang="{'en' if p.zh else 'zh'}" lang="{'en' if p.zh else 'zh'}">{'English' if p.zh else '中文'}</a><button id="theme" type="button">{p.icon('theme')}<span class="sr">{p.t('Switch light or dark theme', '切换浅色或深色主题')}</span></button></div></div></header>
+<div class="tools"><a href="{other}" hreflang="{'en' if p.zh else 'zh'}" lang="{'en' if p.zh else 'zh'}">{'英文' if p.zh else 'Chinese'}</a><button id="theme" type="button">{p.icon('theme')}<span class="sr">{p.t('Switch light or dark theme', '切换浅色或深色主题')}</span></button></div></div></header>'''}
 <main id="main">{preview}{content}</main>
-<footer><div class="wrap"><p>{LAB}</p><p>{p.t('Updated', '更新于')} <time datetime="{d['updated']}">{d['updated']}</time></p><p>{p.out(REPO_URL, p.t('Source on GitHub', 'GitHub 源代码'), 'github/footer')}</p></div></footer>
+{'' if redesign else f'''<footer><div class="wrap"><p>{LAB}</p><p>{p.t('Updated', '更新于')} <time datetime="{d['updated']}">{d['updated']}</time></p><p>{p.out(REPO_URL, p.t('Source on GitHub', 'GitHub 源代码'), 'github/footer')}</p></div></footer>'''}
 </body>
 </html>
 """
