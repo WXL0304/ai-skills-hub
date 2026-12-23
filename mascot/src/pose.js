@@ -36,7 +36,8 @@ export const REST = Object.freeze({
   // M07 tilt-out pocket, hinge at the bottom: 0 closed flush, 40° normal, 60° max
   pocket: 0,
   // things kept on its back (patched look): held 0/1 in the right claw; bolt = how far the loose chest bolt has worked itself out
-  pot: 0, driver: 0, bolt: 0,
+  // sprout = how far a touch bends the seedling
+  pot: 0, sprout: 0, driver: 0, bolt: 0,
   // drive commands (not parts): forward speed m/s and turn rate rad/s; the tracks follow these
   driveV: 0, driveW: 0,
 });

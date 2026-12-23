@@ -4,7 +4,7 @@ import { Pet } from "../src/pet.js";
 import { CLIPS, MVP_CLIPS } from "../src/clips.js";
 import { MVP } from "../src/expressions.js";
 import { REST, LIMITS } from "../src/pose.js";
-import { review, loopTest, clipReview, obbOf } from "../src/collision.js";
+import { review, loopTest, clipReview, entryReview, obbOf } from "../src/collision.js";
 import { routeClip, repairClip } from "../src/route.js";
 import { readingReview } from "../src/readcheck.js";
 import { DIM } from "../src/rig.js";
@@ -148,6 +148,7 @@ $("#release").addEventListener("click", () => { pet.manual = {}; Object.values(j
 
 // ---------- transform
 for (const b of $$("[data-morph]")) b.addEventListener("click", () => pet.requestTransform(b.dataset.morph));
+$("#enter").addEventListener("click", () => { if (pet.transform.state !== "cube") pet.transform.scrub(1); pet.enter(); });
 $("#morphScrub").addEventListener("input", (e) => pet.transform.scrub(+e.target.value));
 // frame-by-frame: one frame of the normal 3.0 s run at 60 fps
 for (const b of $$("[data-frame]")) b.addEventListener("click", () => pet.transform.scrub(pet.transform.p + (+b.dataset.frame) / (60 * 3.0)));
@@ -239,4 +240,4 @@ if (!manual) requestAnimationFrame(loop);
 else { step(0.016); render(); ui(); }
 
 // Hooks for automated tests (the Lab only).
-window.__lab = { get pet() { return pet; }, replay, get clock() { return clock; }, THREE, cam, scene, step: (dt = 1 / 60, n = 1) => { for (let i = 0; i < n; i++) step(dt); render(); ui(); }, render, review: () => review(pet), loopTest: (n) => loopTest(pet, n), clipReview: (n) => clipReview(pet, n), routeClip: (n, step) => routeClip(pet, n, step), repairClip: (n) => repairClip(pet, n), readingReview: () => readingReview(pet), hits: (as, bs) => { pet.rig.root.updateMatrixWorld(true); let n = 0; for (const a of as) for (const b of bs) if (obbOf(pet.rig.parts[a]).intersectsOBB(obbOf(pet.rig.parts[b]))) n++; return n; }, feedPointer, resetPet, DIM, setView: (v) => { cam.view = v; floor.visible = ringM.visible = v !== "bottom"; } };
+window.__lab = { get pet() { return pet; }, replay, get clock() { return clock; }, THREE, cam, scene, step: (dt = 1 / 60, n = 1) => { for (let i = 0; i < n; i++) step(dt); render(); ui(); }, render, review: () => review(pet), loopTest: (n) => loopTest(pet, n), clipReview: (n) => clipReview(pet, n), entryReview: () => entryReview(pet), routeClip: (n, step) => routeClip(pet, n, step), repairClip: (n) => repairClip(pet, n), readingReview: () => readingReview(pet), hits: (as, bs) => { pet.rig.root.updateMatrixWorld(true); let n = 0; for (const a of as) for (const b of bs) if (obbOf(pet.rig.parts[a]).intersectsOBB(obbOf(pet.rig.parts[b]))) n++; return n; }, feedPointer, resetPet, DIM, setView: (v) => { cam.view = v; floor.visible = ringM.visible = v !== "bottom"; } };

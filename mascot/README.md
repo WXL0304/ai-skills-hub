@@ -23,12 +23,12 @@ A single-file copy for review (no server needed) is produced by bundling `lab/la
 |---|---|
 | `src/pose.js` | The pose contract: every movable part is one named number (M01 to M12). Clips, transform and behaviour only write these numbers. |
 | `src/rig.js` | Procedural 3D blockout of V3.1, one addressable node per part (`NODE_CONTRACT`). A later GLB must keep these names. |
-| `src/patched.js` | The self-patched look: worn paint, rust and the repair parts (staples, plate, gears, cables, moss). It adds no joints; its solid parts are in the collision review (496 pairs), moss, leaves and rivets are not. It also hangs a seedling and a nut driver on the back for the clips `plant` and `mend`. |
+| `src/patched.js` | The self-patched look: worn paint, rust and the repair parts (staples, plate, gears, cables, moss). It adds no joints; its solid parts are in the collision review (546 pairs), moss and rivets are not. It also puts a potted seedling in the chest drawer, beside the book, for the clip `plant`, and hangs a nut driver on the back for `mend`. |
 | `src/flexarm.js` | Flex arm, XL-01's permanent arm structure (see docs/flex-arm.zh.md): fixed socket, corrugated telescoping tube on a spline, cuff, claw turret. Driven by the claw pose, not by joints. |
 | `src/route.js` | Tube router: picks the tube's exit direction and bend so it stays clear of the body, head, props and the other arm. |
 | `src/face.js`, `src/expressions.js` | Face screen drawn as vector shapes on a canvas texture; 8 MVP presets as numbers that blend; seeded blinking. |
 | `src/motion.js`, `src/clips.js` | Clip player (masks, priority, cooldown, fade in/out, events) and the MVP clips. |
-| `src/transform.js` | Cube transformation v1 (storyboard 2026-12-21, see docs/transform-v1.zh.md): one reversible path driven by progress p, overlapping steps with lock easing, cancel turns around anywhere. |
+| `src/transform.js` | Cube transformation v1 (storyboard 2026-12-21, see docs/transform-v1.zh.md): one reversible path driven by progress p, overlapping steps with lock easing, cancel turns around anywhere. Also the timing of the entrance (`Pet.enter`): from the closed box only the eyes come up, look around twice, and then it unfolds. |
 | `src/behavior.js` | Personality and autonomous choices: seeded random + utility rules, no AI model. |
 | `src/pet.js` | Runtime: joins the above and turns the pose into the 3D rig; tracks follow the drive command. |
 | `src/collision.js` | Collision review of the cube path (oriented boxes, 51 samples), closed-box check, 20-round endurance check, and per-frame clip review (tubes and cuffs as spheres). |

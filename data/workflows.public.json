@@ -6741,13 +6741,13 @@
         "JavaScript",
         "Python"
       ],
-      "test_note": "2026-12-23, with the new look: 20 logic tests, 35 Lab checks in a browser and the site's own robot checks passed. Not tried on a real phone.",
-      "test_note_zh": "2026-12-23，换上新外观后：20 项逻辑测试、35 项 Lab 浏览器检查和网站的机器人检查全部通过，还没有在真实手机上试过。",
+      "test_note": "2026-12-23, with the new look: 20 logic tests, 36 Lab checks in a browser and the site's own robot checks passed. Not tried on a real phone.",
+      "test_note_zh": "2026-12-23，换上新外观后：20 项逻辑测试、36 项 Lab 浏览器检查和网站的机器人检查全部通过，还没有在真实手机上试过。",
       "project": {
         "status": "Released",
         "repo": "https://github.com/WXL0304/ai-skills-hub/tree/main/mascot",
-        "headline": "496 pairs of parts checked while it folds, none overlap",
-        "headline_zh": "变形过程检查了 496 对部件，没有一处重叠",
+        "headline": "546 pairs of parts checked while it folds, none overlap",
+        "headline_zh": "变形过程检查了 546 对部件，没有一处重叠",
         "problem": "A site with many projects is hard to explore, and a chat box alone feels cold and often needs a paid service.",
         "problem_zh": "项目多了以后，访客不容易找到想看的内容；只放一个聊天框又显得冷冰冰，还常常要用付费服务。",
         "solution": "A robot with a face and movements, whose answers come only from text that is already on the site.",
@@ -6773,12 +6773,12 @@
         "results": [
           "12 core movements and 8 expressions work",
           "20 rounds of folding and unfolding end where they started",
-          "219 KB to download, loaded after the page"
+          "221 KB to download, loaded after the page"
         ],
         "results_zh": [
           "12 个核心动作和 8 种表情都能正常使用",
           "连续折叠和展开 20 次，最后都回到起点",
-          "下载量 219 KB，在页面加载完之后才下载"
+          "下载量 221 KB，在页面加载完之后才下载"
         ],
         "impact": "Every page has a guide in two languages, with no server and no running cost.",
         "impact_zh": "每个页面都有中英文向导，不需要服务器，也没有运行费用。",
@@ -6852,8 +6852,8 @@
               800,
               500
             ],
-            "alt": "XL-01 unfolds from a box, waves and folds up again",
-            "alt_zh": "XL-01 从方块展开，挥手，再折回方块"
+            "alt": "Only the eyes of XL-01 rise out of a closed box and look left and right, then it unfolds, waves and folds up again",
+            "alt_zh": "XL-01 先从箱子里只露出眼睛左右张望，然后展开、挥手，再折回箱子"
           }
         ],
         "story": [
@@ -6864,8 +6864,8 @@
             "blocks": [
               {
                 "type": "text",
-                "text": "XL-01 is the robot in the corner of this page. It arrives as a box, unfolds, waves and then waits. Click it to ask about the projects, skills and research here.",
-                "text_zh": "XL-01 就是本页右下角的机器人。它先是一个方块，展开后挥挥手，然后等在那里。点一下，就可以问它这里的项目、技能和研究。"
+                "text": "XL-01 is the robot in the corner of this page. It arrives as a box, peeks out, unfolds, waves and then waits. Click it to ask about the projects, skills and research here.",
+                "text_zh": "XL-01 就是本页右下角的机器人。它先是一个箱子，探出眼睛看一看，再展开挥挥手，然后等在那里。点一下，就可以问它这里的项目、技能和研究。"
               },
               {
                 "type": "list",
@@ -6895,10 +6895,10 @@
                   500
                 ],
                 "sound": false,
-                "alt": "XL-01 unfolds from a box, waves and folds up again",
-                "alt_zh": "XL-01 从方块展开，挥手，再折回方块",
-                "caption": "The whole greeting, recorded from the working model.",
-                "caption_zh": "完整的打招呼过程，由实际运行的模型录制。"
+                "alt": "Only the eyes of XL-01 rise out of a closed box and look left and right, then it unfolds, waves and folds up again",
+                "alt_zh": "XL-01 先从箱子里只露出眼睛左右张望，然后展开、挥手，再折回箱子",
+                "caption": "The whole entrance, recorded from the working model. It checks that the coast is clear before it comes out.",
+                "caption_zh": "完整的出场过程，由实际运行的模型录制。它要先确认没有危险，才肯出来。"
               },
               {
                 "type": "clip",
@@ -6908,10 +6908,10 @@
                   500
                 ],
                 "sound": false,
-                "alt": "XL-01 takes a seedling from its back and holds it up, then finds a loose bolt on its chest and tightens it",
-                "alt_zh": "XL-01 从背后取出一株小苗举起来，然后发现胸口有颗螺栓松了，把它拧紧",
-                "caption": "It looks after a seedling, and it looks after itself. Both things go back to their place behind it.",
-                "caption_zh": "它照顾一株小苗，也照顾自己。用完后，两样东西都会挂回背后。"
+                "alt": "XL-01 takes a potted seedling out of its chest drawer, strokes a leaf, turns the pot and puts it back, then finds a loose bolt on its chest and tightens it",
+                "alt_zh": "XL-01 从胸前口袋里取出一盆小苗，摸摸叶子、转一转花盆再放回去，然后发现胸口有颗螺栓松了，把它拧紧",
+                "caption": "It looks after a seedling, and it looks after itself. The seedling goes back into the drawer, the tool goes back behind it.",
+                "caption_zh": "它照顾一盆小苗，也照顾自己。用完后，小苗放回口袋，工具挂回背后。"
               },
               {
                 "type": "image",
@@ -6920,10 +6920,10 @@
                   1200,
                   428
                 ],
-                "alt": "Four movements: waving, holding up a seedling in an old can, tightening a bolt on its chest and reading a green book",
-                "alt_zh": "四个动作：挥手、举起旧罐子里的小苗、拧紧胸口的螺栓、读一本绿色的书",
-                "caption": "It waves, shows its seedling, mends itself and reads. The seedling and the tool hang on its back, and the book is kept inside its body.",
-                "caption_zh": "挥手、给你看小苗、修自己和看书。小苗和工具挂在背后，书收在身体里。"
+                "alt": "Four movements: waving, touching a seedling in a red pot, tightening a bolt on its chest and reading a green book",
+                "alt_zh": "四个动作：挥手、轻碰红色花盆里的小苗、拧紧胸口的螺栓、读一本绿色的书",
+                "caption": "It waves, looks after its seedling, mends itself and reads. The seedling and the book share the chest drawer, and the tool hangs on its back.",
+                "caption_zh": "挥手、照料小苗、修自己和看书。小苗和书一起放在胸前口袋里，工具挂在背后。"
               },
               {
                 "type": "image",
@@ -7187,7 +7187,7 @@
                 "rows": [
                   [
                     "Pairs of parts checked at 51 moments of the fold (23 December, repair parts included)",
-                    "496, with no overlap"
+                    "546, with no overlap"
                   ],
                   [
                     "Frames of the reading movement checked",
@@ -7195,7 +7195,7 @@
                   ],
                   [
                     "Download, compressed (23 December, new look)",
-                    "219 KB"
+                    "221 KB"
                   ],
                   [
                     "Speed on a desktop computer with a graphics card, before the new look",
@@ -7209,7 +7209,7 @@
                 "rows_zh": [
                   [
                     "折叠过程 51 个时刻检查的部件对数（12 月 23 日，包括修补件）",
-                    "496 对，没有重叠"
+                    "546 对，没有重叠"
                   ],
                   [
                     "看书动作检查的帧数",
@@ -7217,7 +7217,7 @@
                   ],
                   [
                     "压缩后的下载量（12 月 23 日，新外观）",
-                    "219 KB"
+                    "221 KB"
                   ],
                   [
                     "在有显卡的台式电脑上的速度（换新外观之前）",

@@ -2388,8 +2388,8 @@
           "better": "down",
           "full": 0,
           "value": 0,
-          "evidence": "496 pairs of parts at 51 moments, 23 December 2026",
-          "evidence_zh": "2026 年 12 月 23 日，496 对部件，51 个时刻"
+          "evidence": "546 pairs of parts at 51 moments, 23 December 2026",
+          "evidence_zh": "2026 年 12 月 23 日，546 对部件，51 个时刻"
         },
         {
           "id": "size",
@@ -2397,11 +2397,11 @@
           "text_zh": "压缩后的下载量（KB）",
           "target": "At most 2,048",
           "target_zh": "不超过 2,048",
-          "actual": "219",
-          "actual_zh": "219",
+          "actual": "221",
+          "actual_zh": "221",
           "better": "down",
           "full": 2048,
-          "value": 219,
+          "value": 221,
           "evidence": "Measured from the built site, 23 December 2026",
           "evidence_zh": "2026 年 12 月 23 日，从生成的网站测量"
         },

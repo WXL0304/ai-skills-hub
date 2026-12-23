@@ -63,7 +63,7 @@
 
     <div class="tab" id="tab-morph" hidden>
       <p class="hint">魔方变形 v0：同一条可逆路径，任意时刻可取消并原路返回。时长：正常 2.8 秒，紧急 0.9 秒，休眠 4.6 秒。</p>
-      <div class="grid"><button data-morph="stow">收纳为立方体</button><button data-morph="deploy">展开</button><button data-morph="emergency">紧急收纳</button><button data-morph="sleep">休眠收纳</button><button data-morph="cancel">取消（原路返回）</button></div>
+      <div class="grid"><button data-morph="stow">收纳为立方体</button><button data-morph="deploy">展开</button><button id="enter">出场（偷看后展开）</button><button data-morph="emergency">紧急收纳</button><button data-morph="sleep">休眠收纳</button><button data-morph="cancel">取消（原路返回）</button></div>
       <label class="row">进度 <input type="range" id="morphScrub" min="0" max="1" step="0.001" value="0"> <output id="morphOut">0%</output></label>
       <div class="grid"><button data-frame="-10">◀◀ 10 帧</button><button data-frame="-1">◀ 1 帧</button><button data-frame="1">1 帧 ▶</button><button data-frame="10">10 帧 ▶▶</button></div>
       <p class="phase">阶段：<span id="morphPhase">deployed</span></p>

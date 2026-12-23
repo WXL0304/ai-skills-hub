@@ -114,7 +114,7 @@ await on({}, "zh/?xl01idle=4", async (p) => {
   ok(await p.eval(robotReady), "XL-01: the 3D robot loads after the page");
   ok(await p.eval("__xl01.state === 'cube' || __xl01.state === 'deploying'"), "XL-01: the first page starts from the cube");
   ok(await p.eval("new Promise((r) => { const end = Date.now() + 15000, t = setInterval(() => { const b = document.querySelector('.xl01-bubble'), said = !b.hidden && b.textContent.includes('XL-01'); if (said || Date.now() > end) { clearInterval(t); r(said); } }, 50); })"), "XL-01: it says hello");
-  ok(await robotState(p, "deployed"), "XL-01: it unfolds by itself");
+  ok(await robotState(p, "deployed", 45000), "XL-01: it peeks out and unfolds by itself");
   await p.eval("document.querySelector('.xl01-pet').click()");
   ok(await p.eval("!document.querySelector('.xl01-panel').hidden && document.activeElement.id === 'xl01-q'"), "XL-01: clicking it opens the guide");
   await p.eval("xl01q = document.querySelector('#xl01-q'); xl01q.value = '碳市场'; document.querySelector('.xl01-form').requestSubmit()");

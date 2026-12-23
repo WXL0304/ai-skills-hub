@@ -73,6 +73,8 @@ export function mount(canvas, { mobile = false, reduced = false, cube = true, lo
 
   let onState = () => {}, last = pet.transform.state, greet = false;
   function deploy(withGreeting = false) { const ok = pet.transform.state !== "deployed" && pet.requestTransform("deploy"); if (ok) greet = greet || withGreeting; wake(); return ok; }
+  // The first appearance: out of the closed box only the eyes come up, look around, and then it unfolds and greets.
+  function enter() { const ok = pet.enter(); if (ok) greet = true; wake(); return ok || deploy(true); }
   function stow() { if (pet.transform.state === "cube" || pet.transform.state === "stowing") return false; const ok = pet.requestTransform("sleep"); wake(); return ok; }
   function play(name) { if (!SITE_CLIPS.includes(name)) return { ok: false, reason: "unknown" }; if (pet.transform.state !== "deployed") return { ok: false, reason: "not deployed" }; const r = pet.play(name, { force: true }); wake(); return r; }
   function face(name, back = 1.6) { pet.setExpression(name); wake(); if (back) setTimeout(() => pet.face.name === name && pet.setExpression("neutral"), back * 1000); }
@@ -80,7 +82,7 @@ export function mount(canvas, { mobile = false, reduced = false, cube = true, lo
   // Loop: runs while something moves; a resting cube is drawn once and then left alone.
   let raf = 0, prev = 0, dirty = true, acc = 0, running = true;
   const step = mobile ? 1 / 30 : 0;
-  function busy() { return pet.transform.busy || pet.transform.state !== "cube" || pet.motion.playing.length > 0; }
+  function busy() { return pet.transform.busy || !!pet.entry || pet.transform.state !== "cube" || pet.motion.playing.length > 0; }
   function frame(now) {
     raf = 0; if (!running) return;
     const dt = prev ? Math.max(0, Math.min((now - prev) / 1000, 0.1)) : 1 / 60; prev = now;
@@ -107,9 +109,9 @@ export function mount(canvas, { mobile = false, reduced = false, cube = true, lo
   wake();
 
   return {
-    pet, pointer, leave, poke, deploy, stow, play, face, pause, wake,
+    pet, pointer, leave, poke, enter, deploy, stow, play, face, pause, wake,
     get state() { return pet.transform.state; },
-    get busy() { return pet.motion.playing.length > 0 || pet.transform.busy; },
+    get busy() { return pet.motion.playing.length > 0 || pet.transform.busy || !!pet.entry; },
     set onState(fn) { onState = fn; },
     // test hook: step the robot by a fixed clock without the page's frame timer
     advance(seconds, dt = 1 / 30) { const was = running; running = true; let t = performance.now(); prev = t; for (let k = 0; k < seconds / dt; k++) { cancelAnimationFrame(raf); raf = 0; dirty = true; t += dt * 1000; frame(t); } prev = 0; running = was; if (!was) { cancelAnimationFrame(raf); raf = 0; } },

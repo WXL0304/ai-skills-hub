@@ -4,9 +4,9 @@ import * as THREE from "../vendor/three.js";
 import { buildRobot, DIM } from "./rig.js";
 import { REST, clampPose, smooth, lerp, lockEase } from "./pose.js";
 import { shapeTube, FLEX } from "./flexarm.js";
-import { MotionPlayer, wrap } from "./motion.js";
+import { MotionPlayer, wrap, sample } from "./motion.js";
 import { CLIPS } from "./clips.js";
-import { Transformer, phaseAt } from "./transform.js";
+import { Transformer, phaseAt, ENTRY } from "./transform.js";
 import { FaceState } from "./expressions.js";
 import { drawFace } from "./face.js";
 import { Behavior, mulberry32 } from "./behavior.js";
@@ -46,6 +46,7 @@ export function pagePoint(side, d, y, a, B, out = new THREE.Vector3()) {
   const sx = side === "R" ? 1 : -1, face = B.T / 2 - (B.cover + (B.T / 2 - B.cover - 0.002) + 0.0006);
   return out.set(sx * face, y, -d).sub(new THREE.Vector3(sx * B.T / 2, 0, 0)).applyAxisAngle(_Y, -sx * a).add(new THREE.Vector3(sx * B.T / 2, 0, 0));
 }
+const AXIS_X = new THREE.Vector3(1, 0, 0);
 export const GAZE = { x: 0.42, y: 0.95 };   // radians of eye turn for gaze 1 (face.js moves the eyes 26 px / 18 px)
 
 const HALF_TRACK = DIM.track.x;
@@ -63,7 +64,7 @@ export class Pet {
     this.autonomous = false;
     this.manual = {};            // Lab sliders: channel -> value (wins over everything except the transform)
     this.pose = { ...REST };
-    this.pos = new THREE.Vector3(); this.heading = 0; this.target = null; this.bounds = 2.4;
+    this.pos = new THREE.Vector3(); this.heading = 0; this.shuffle = 0; this.target = null; this.bounds = 2.4;
     this.trackOffset = { L: 0, R: 0 };
     this.look = { yaw: 0, pitch: 0, want: null };  // soft head tracking
     this.time = 0; this.events = []; this.blush = 0; this.prop = null; this.held = false; this.reduced = false;
@@ -82,8 +83,23 @@ export class Pet {
     return r;
   }
   setExpression(name) { this.face.set(name); this.#emit("face", name); }
+  get #busyHands() { return ["book", "plant"].find((n) => this.motion.playing.includes(n)); }      // something from the drawer is out
+  // The entrance: still a closed box, it lifts its head just far enough for the eyes, looks left and right, ducks, looks
+  // again, and only then unfolds. Asking for `deploy` at any moment skips the rest.
+  enter() { if (this.transform.state !== "cube" || this.entry || this.reduced) return false; this.entry = { t: 0, sink: ENTRY.sink[0][1], fired: 0 }; this.#emit("transform", "enter"); return true; }
+  #enter(dt, pose) {
+    const e = this.entry, T = this.transform; if (!e) return;
+    if (T.state === "cube") {
+      e.t += dt; e.sink = sample(ENTRY.sink, e.t);
+      while (e.fired < ENTRY.events.length && e.t >= ENTRY.events[e.fired][0]) { const [, type, data] = ENTRY.events[e.fired++]; this.#event(type, data, "enter"); }
+      if (e.t >= ENTRY.dur) this.requestTransform("deploy");
+    } else if (T.dir >= 0) { this.entry = null; this.face.reach = 1; if (this.face.name === "happy") this.face.set("neutral"); return; }
+    if (T.state !== "cube") this.face.clipGazeTo = { x: 0, y: 0 };
+    this.shuffle = T.state === "cube" ? sample(ENTRY.turn, e.t) : 0; this.face.reach = T.state === "cube" ? 2.4 : 1;
+    pose.headSink = Math.min(pose.headSink, e.sink);      // the head stays up while the box opens around it
+  }
   requestTransform(kind) {
-    if (this.motion.playing.includes("book") && kind !== "deploy") { this.pendingTransform = kind; this.#emit("transform", `${kind}: waits for the book to go back`); return true; }
+    if (this.#busyHands && kind !== "deploy") { this.pendingTransform = kind; this.#emit("transform", `${kind}: waits for the ${this.#busyHands} to go back`); return true; }
     if (kind !== "deploy" && kind !== "cancel") this.motion.stopAll();
     const ok = this.transform.request(kind, this.pose);
     this.#emit("transform", ok ? kind : `${kind}: already there`);
@@ -95,7 +111,7 @@ export class Pet {
     if (type === "face") this.face.set(data);
     if (type === "blush") this.blush = data;
     if (type === "blink") this.face.blink();
-    if (type === "gaze") { this.face.clipGazeTo = { x: data[0], y: data[1] }; this.gazeClip = clip; }
+    if (type === "gaze") { this.face.clipGazeTo = { x: data[0], y: data[1] }; this.gazeClip = clip === "enter" ? null : clip; }
     this.#emit("clip-event", `${clip}: ${type} ${data}`);
   }
   // The book: while the book clip holds it (bookHeld > 0.5) it sits at its keyed pose in the body frame; otherwise it
@@ -133,7 +149,8 @@ export class Pet {
     Object.assign(pose, this.manual);
     this.transform.update(dt);
     if (this.transform.p > 0) Object.assign(pose, this.transform.pose());
-    else if (this.pendingTransform && !this.motion.playing.includes("book")) { const k = this.pendingTransform; this.pendingTransform = null; this.requestTransform(k); }
+    else if (this.pendingTransform && !this.#busyHands) { const k = this.pendingTransform; this.pendingTransform = null; this.requestTransform(k); }
+    this.#enter(dt, pose);
     clampPose(pose);
     this.pose = pose;
     // locomotion: tracks follow the drive command (differential), position stays inside the stage
@@ -159,16 +176,18 @@ export class Pet {
     const ctx = this.rig.faceCanvas.getContext("2d"); drawFace(ctx, e, { time: this.time }); this.rig.faceTex.needsUpdate = true;
   }
 
-  // The seedling and the nut driver hang on the back. A clip takes one exactly where the hand meets it; if the clip is cut
+  // The seedling waits in the drawer, the nut driver on the back. A clip takes one exactly where the hand meets it; if the clip is cut
   // short, the thing goes back in a fifth of a second, as the book does.
   #carry(dt) {
     const R = this.rig;
     for (const [name, t] of Object.entries(R.things)) {
       const want = this.pose[name] > 0.5 && this.motion.playing.includes(t.clip);
       if (want && !t.held) { t.held = true; t.back = 0; R.arms.R.hand.add(t.obj); t.obj.position.copy(t.grip); t.obj.quaternion.identity(); }
-      else if (!want && t.held) { t.held = false; R.nodes.body.attach(t.obj); t.from = t.obj.position.clone(); t.fromQ = t.obj.quaternion.clone(); t.back = 0.2; }
+      else if (!want && t.held) { t.held = false; t.parent.attach(t.obj); t.from = t.obj.position.clone(); t.fromQ = t.obj.quaternion.clone(); t.back = 0.2; }
+      if (t.held && t.level) t.obj.quaternion.setFromAxisAngle(AXIS_X, this.pose.rHroll);      // swings in the claw, so it stays level
       if (t.back > 0) { t.back = Math.max(0, t.back - dt); const s = smooth(1 - t.back / 0.2); t.obj.position.lerpVectors(t.from, t.home, s); t.obj.quaternion.slerpQuaternions(t.fromQ, t.homeQ, s); }
     }
+    if (R.sprig) R.sprig.rotation.z = -0.32 * this.pose.sprout;
     if (R.bolt) { R.bolt.position.z = R.boltZ + this.pose.bolt * 0.026; R.bolt.rotation.z = -this.pose.bolt * 9; }
   }
 
@@ -215,7 +234,7 @@ export class Pet {
 
   #applyPose(P, dt) {
     const R = this.rig, N = R.nodes, D = DIM, T = R.tracks;
-    R.root.position.copy(this.pos); R.root.rotation.y = this.heading;
+    R.root.position.copy(this.pos); R.root.rotation.y = this.heading + this.shuffle;
     N.base.rotation.y = P.baseYaw;
     for (const side of ["L", "R"]) T[side].place(this.trackOffset[side]);   // tracks never leave the base
     const bodyWorldY = D.body.y + P.bodyY;

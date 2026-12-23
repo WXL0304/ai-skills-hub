@@ -3,7 +3,7 @@
 // It changes surfaces and adds small parts only. Joints, sizes, clips and the cube path are the same as in the toon look.
 import * as THREE from "../vendor/three.js";
 import { PALETTE } from "./palette.js";
-import { BACK } from "./clips.js";
+import { BACK, POT } from "./clips.js";
 
 const PAINT = "#EBC59A", STEEL = "#6E6A66", RUST = "#A9572A";
 export const NECK = 0.075;     // the head rides this much higher when it is up, so the mended cables show
@@ -167,26 +167,32 @@ export function dress({ nodes, parts, tracks, arms, mats, D, rng }) {
   const boltZ = D.body.d / 2 + 0.012, bolt = new THREE.Group(); bolt.position.set(0.438, 0.645, boltZ); nodes.body.add(bolt);
   add(bolt, dome, M.brass); { const g = new THREE.CylinderGeometry(0.0125, 0.0125, 0.012, 6); g.rotateX(Math.PI / 2); add(bolt, g, M.brass, 0, 0, 0.012); const s = new THREE.CylinderGeometry(0.006, 0.006, 0.04, 8); s.rotateX(Math.PI / 2); add(bolt, s, M.steel, 0, 0, -0.018); }
 
-  // on the back: a seedling in an old can and a nut driver, each on its own bracket, where the right hand can find them
-  const things = {}, A = D.arm, thing = (name, clip, build) => {
-    const obj = new THREE.Group(); obj.name = name; build(obj); const b = BACK[name], q0 = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), b.Hroll).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), b.Hspin)), grip = new THREE.Vector3(0, -0.047, 0);
-    obj.position.copy(grip).applyQuaternion(q0).add(new THREE.Vector3(A.socketX + b.Hx, A.shoulderY + b.Hy, A.socketZ + b.Hz)); obj.quaternion.copy(q0); nodes.body.add(obj);
-    things[name] = { obj, clip, grip, home: obj.position.clone(), homeQ: q0.clone(), held: false, back: 0 }; return obj;
+  // things the right hand takes: `grip` = where the thing sits in the hand, `home` = where it waits (in its parent's frame)
+  const things = {}, A = D.arm, Y = new THREE.Vector3(0, 1, 0), thing = (name, clip, parent, grip, at, turn, build) => {
+    const obj = new THREE.Group(); obj.name = name; build(obj); obj.position.copy(at); obj.quaternion.copy(turn); parent.add(obj);
+    things[name] = { obj, clip, parent, grip, home: at.clone(), homeQ: turn.clone(), level: name === "pot", held: false, back: 0 };
   };
-  // a thing's own frame is the claw's: the seedling grows along z, the driver points along -y
-  thing("pot", "plant", (o) => {
-    const can = new THREE.Group(); can.rotation.x = Math.PI / 2; can.position.z = -0.045; o.add(can); parts.potCan = add(can, new THREE.CylinderGeometry(0.078, 0.052, 0.17, 24), M.shell(3, 0.4, 0.17), 0, 0.062, 0);
-    for (const [y, R] of [[0.045, 0.0675], [0.075, 0.072], [0.105, 0.0765], [0.147, 0.08], [-0.018, 0.054]]) { const t = add(can, new THREE.TorusGeometry(R, 0.004, 6, 28), M.steel, 0, y, 0); t.rotation.x = Math.PI / 2; }
-    moss(can, 150, (f) => { const a = f() * 6.28, k = Math.sqrt(f()) * 0.07; return [Math.cos(a) * k, 0.148 + (1 - k / 0.07) * 0.018, Math.sin(a) * k]; });
-    add(can, new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(0, 0.14, 0), new THREE.Vector3(0.01, 0.2, 0), new THREE.Vector3(0, 0.255, 0)]), 8, 0.007, 6, false), M.leaf(PALETTE.leaf));
-    for (const s of [-1, 1]) { const l = add(can, M.leafGeo, M.leaf(PALETTE.leaf), 0, 0.25, 0); l.rotation.set(-0.15, s * 0.25, -s * 0.95); l.scale.set(0.75, 1.4, 1); }
+  const hiddenM = new THREE.MeshBasicMaterial({ visible: false });
+  // in the drawer, beside the book: a seedling in an old tin mug. Its frame sits on the handle's bar, with the claw's axes
+  const spin = new THREE.Quaternion().setFromAxisAngle(Y, Math.PI / 2); let sprig;
+  thing("pot", "plant", parts.pocketTray.parent, new THREE.Vector3(0, -POT.grip, 0), new THREE.Vector3(...POT.bar), spin, (o) => {
+    const can = new THREE.Group(); can.quaternion.copy(spin).invert(); can.position.set(0, 0.028 - POT.bar[1], -0.095); o.add(can);
+    parts.potCan = add(can, new THREE.CylinderGeometry(0.066, 0.05, 0.13, 24), M.std({ color: 0xa8472a, roughness: 0.5 }), 0, 0.065, 0);
+    for (const [y, R] of [[0.004, 0.051], [0.045, 0.057], [0.07, 0.06], [0.128, 0.067]]) { const t = add(can, new THREE.TorusGeometry(R, 0.0035, 6, 28), M.steel, 0, y, 0); t.rotation.x = Math.PI / 2; }
+    add(can, new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[0.06, 0.108], [0.085, 0.112], [0.095, 0.1], [0.095, 0.055], [0.083, 0.042], [0.054, 0.046]].map(([x, y]) => new THREE.Vector3(x, y, 0))), 24, 0.006, 8, false), M.steel);
+    moss(can, 130, (f) => { const a = f() * 6.28, k = Math.sqrt(f()) * 0.058; return [Math.cos(a) * k, 0.124 + (1 - k / 0.058) * 0.014, Math.sin(a) * k]; });
+    sprig = new THREE.Group(); sprig.position.y = 0.12; can.add(sprig); const plant = new THREE.Group(); plant.rotation.y = Math.PI / 2; sprig.add(plant);
+    add(plant, new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(0, 0, 0), new THREE.Vector3(0.006, 0.04, 0), new THREE.Vector3(0, 0.08, 0)]), 8, 0.0065, 6, false), M.leaf(PALETTE.leaf));
+    for (const s of [-1, 1]) { const l = add(plant, M.leafGeo, M.leaf(PALETTE.leaf), 0, 0.075, 0); l.rotation.set(-0.15, s * 0.25, -s * 0.95); l.scale.set(1, 1.3, 1); }
+    parts.potLeaves = add(sprig, new THREE.BoxGeometry(0.06, 0.115, 0.18), hiddenM, 0, 0.0875, 0);      // for the overlap review
   });
-  thing("driver", "mend", (o) => {
-    parts.driverGrip = add(o, new THREE.CylinderGeometry(0.02, 0.024, 0.08, 12), M.std({ color: 0xa8472a, roughness: 0.55 })); add(o, new THREE.CylinderGeometry(0.008, 0.008, 0.07, 10), M.steel, 0, -0.07, 0); add(o, new THREE.CylinderGeometry(0.017, 0.015, 0.03, 12), M.steel, 0, -0.095, 0);
-  });
-  { const p = things.pot.home, d = things.driver.home, back = -D.body.d / 2, ring = add(nodes.body, new THREE.TorusGeometry(0.065, 0.005, 6, 24), M.steel, p.x, p.y + 0.052, p.z); ring.rotation.x = Math.PI / 2;
-    add(nodes.body, new THREE.BoxGeometry(0.02, 0.012, 0.05), M.steel, p.x, p.y + 0.052, back - 0.022);
-    for (const x of [-0.032, -0.075]) add(nodes.body, new THREE.BoxGeometry(0.01, 0.012, back - d.z), M.steel, d.x + x, d.y - 0.026, (back + d.z) / 2); }
+  // on the back: a nut driver on two pegs
+  { const b = BACK.driver, grip = new THREE.Vector3(0, -0.047, 0), q0 = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), b.Hroll).multiply(new THREE.Quaternion().setFromAxisAngle(Y, b.Hspin));
+    const at = grip.clone().applyQuaternion(q0).add(new THREE.Vector3(A.socketX + b.Hx, A.shoulderY + b.Hy, A.socketZ + b.Hz)), back = -D.body.d / 2;
+  thing("driver", "mend", nodes.body, grip, at, q0, (o) => {
+      parts.driverGrip = add(o, new THREE.CylinderGeometry(0.02, 0.024, 0.08, 12), M.std({ color: 0xa8472a, roughness: 0.55 })); add(o, new THREE.CylinderGeometry(0.008, 0.008, 0.07, 10), M.steel, 0, -0.07, 0); add(o, new THREE.CylinderGeometry(0.017, 0.015, 0.03, 12), M.steel, 0, -0.095, 0);
+    });
+    for (const x of [-0.032, -0.075]) add(nodes.body, new THREE.BoxGeometry(0.01, 0.012, back - at.z), M.steel, at.x + x, at.y - 0.026, (back + at.z) / 2); }
 
   let shoulder;
   // left shoulder: the old joint was replaced by a gear that meshes with the socket's own teeth
@@ -220,9 +226,10 @@ export function dress({ nodes, parts, tracks, arms, mats, D, rng }) {
   const walls = Object.keys(parts).filter((n) => /^(shroud|skirt|track)/.test(n)), fits = [];
   const fit = (name, mesh, against) => { parts[name] = mesh; for (const a of against) fits.push([name, a]); };
   for (const [name, mesh] of Object.entries(watch)) fit(name, mesh, [...walls, "chassis", "head", "cuffL", "cuffR", "clawL", "clawR"]);
-  for (const n of ["potCan", "driverGrip"]) fit(n, parts[n], [...walls, "chassis", "head", "cuffL", "cuffR", "clawL", "clawR"]);
-  for (const n of ["panelBack", "panelBackLow"]) fits.push(["potCan", n], ["driverGrip", n]);
+  for (const n of ["potCan", "potLeaves", "driverGrip"]) fit(n, parts[n], [...walls, "chassis", "head", "cuffL", "cuffR", "clawL", "clawR"]);
+  for (const n of ["panelBack", "panelBackLow"]) fits.push(["driverGrip", n]);
+  for (const n of ["potCan", "potLeaves"]) for (const o of ["body", "panelFront", "pocketFront", "pocketWallL", "pocketWallR", "bookCoverL", "bookCoverR", "bookSpine"]) fits.push([n, o]);
   onHead.forEach((m, i) => fit("headPart" + i, m, ["panelFront", "panelBack", "panelSideL", "panelSideR", "rimF", "rimB", "rimL", "rimR"]));
-  return { turning, folding, things, bolt, boltZ, shoulder, fits };
+  return { turning, folding, things, sprig, bolt, boltZ, shoulder, fits };
 }
 export const SCREW = 0.05;     // how far a panel's screws sit from its edges
