@@ -1510,8 +1510,8 @@
           "better": "up",
           "full": 24,
           "value": 24,
-          "evidence": "Rendered again on 16 December 2026",
-          "evidence_zh": "2026 年 12 月 16 日重新渲染"
+          "evidence": "Rendered again on 22 December 2026",
+          "evidence_zh": "2026 年 12 月 22 日重新渲染"
         },
         {
           "id": "speaks",
@@ -1533,13 +1533,13 @@
           "text_zh": "从侧面能看到的已知问题",
           "target": "0",
           "target_zh": "0",
-          "actual": "2",
-          "actual_zh": "2",
+          "actual": "0",
+          "actual_zh": "0",
           "better": "down",
           "full": 0,
-          "value": 2,
-          "evidence": "The bow tie floats in front of the fur, and the faces look flat",
-          "evidence_zh": "领结浮在羽毛前面；表情看起来是平的"
+          "value": 0,
+          "evidence": "All 24 views checked on 22 December 2026: bow tie, glasses and feet touch the body, and the eyes are rounded",
+          "evidence_zh": "2026 年 12 月 22 日检查全部 24 个角度：领结、眼镜和脚都贴着身体，眼睛有立体感"
         },
         {
           "id": "likeness",
@@ -1547,13 +1547,13 @@
           "text_zh": "与确认的概念图一致",
           "target": "Every listed feature present",
           "target_zh": "列出的特征全部具备",
-          "actual": null,
-          "actual_zh": null,
+          "actual": "10 of 10",
+          "actual_zh": "10 / 10",
           "better": "up",
-          "full": null,
-          "value": null,
-          "evidence": "No feature list was written or checked",
-          "evidence_zh": "没有写出特征清单并核对"
+          "full": 10,
+          "value": 10,
+          "evidence": "Ten features listed from the chosen concept picture and checked on 22 December 2026",
+          "evidence_zh": "2026 年 12 月 22 日从选定的概念图列出十项特征，逐项核对"
         },
         {
           "id": "model",
@@ -1561,13 +1561,13 @@
           "text_zh": "模型结构合格",
           "target": "No broken or overlapping surfaces",
           "target_zh": "没有破面或重叠面",
-          "actual": null,
-          "actual_zh": null,
+          "actual": "0 found",
+          "actual_zh": "0 处",
           "better": "up",
-          "full": null,
-          "value": null,
-          "evidence": "The structure has not been inspected",
-          "evidence_zh": "没有检查过模型结构"
+          "full": 1,
+          "value": 1,
+          "evidence": "Blender check, 22 December 2026: 39 closed parts with no gap or crossing surface. The face drawing is an open sheet by design",
+          "evidence_zh": "2026 年 12 月 22 日 Blender 检查：39 个封闭部件没有缺口或交叉面。表情图层本来就是一张开口的薄面"
         },
         {
           "id": "faces",
@@ -1575,13 +1575,13 @@
           "text_zh": "每个表情都能正确渲染",
           "target": "16 of 16",
           "target_zh": "16 / 16",
-          "actual": null,
-          "actual_zh": null,
+          "actual": "16 of 16",
+          "actual_zh": "16 / 16",
           "better": "up",
-          "full": null,
-          "value": null,
-          "evidence": "Expressions exist, but no check of all 16 was recorded",
-          "evidence_zh": "表情已做好，但没有逐个检查的记录"
+          "full": 16,
+          "value": 16,
+          "evidence": "All 16 pictures rendered and checked by eye on 22 December 2026",
+          "evidence_zh": "2026 年 12 月 22 日渲染 16 张图并逐张查看"
         }
       ],
       "gates": [
@@ -1600,71 +1600,22 @@
           "proof_zh": "2026 年 12 月 3 日完成首次说话测试"
         }
       ],
-      "actions": [
-        {
-          "metric": "faults",
-          "issue": "Two faults are visible from the side",
-          "issue_zh": "侧面有两处明显问题",
-          "cause": "The bow tie is not attached to the body, and the faces were drawn for a front view",
-          "cause_zh": "领结没有固定到身体；表情只按正面绘制",
-          "action": "Attach the bow tie and draw side views",
-          "action_zh": "固定领结，补画侧面表情",
-          "done_when": "The 24 views show no fault",
-          "done_when_zh": "24 个角度都没有问题",
-          "status": "Open"
-        },
-        {
-          "metric": "likeness",
-          "issue": "Likeness was not checked",
-          "issue_zh": "没有核对相似度",
-          "cause": "The approved features were not written down",
-          "cause_zh": "没有写下确认过的特征",
-          "action": "List the features and compare them with the renders",
-          "action_zh": "列出特征并与渲染图对比",
-          "done_when": "Every feature is marked as present or fixed",
-          "done_when_zh": "每项特征都标为具备或已修正",
-          "status": "Open"
-        },
-        {
-          "metric": "model",
-          "issue": "Model structure was not inspected",
-          "issue_zh": "没有检查模型结构",
-          "cause": "The work was judged by pictures only",
-          "cause_zh": "之前只看画面判断",
-          "action": "Run Blender's mesh checks",
-          "action_zh": "运行 Blender 的网格检查",
-          "done_when": "The report shows no broken or overlapping surface",
-          "done_when_zh": "报告显示没有破面或重叠面",
-          "status": "Open"
-        },
-        {
-          "metric": "faces",
-          "issue": "No record for all 16 expressions",
-          "issue_zh": "16 个表情没有完整检查记录",
-          "cause": "There is no automatic render check",
-          "cause_zh": "没有自动渲染检查",
-          "action": "Add a script that renders every expression",
-          "action_zh": "增加脚本，渲染每个表情",
-          "done_when": "16 of 16 pictures are checked",
-          "done_when_zh": "16 张图片全部检查",
-          "status": "Open"
-        }
-      ],
+      "actions": [],
       "published": "2026-12-16",
       "evaluated": "2026-12-22",
       "next": "2027-01-22",
       "reasons": {
         "Documentation": {
-          "text": "This page explains the six production steps, gives a guide to making your own, records three mistakes with their fixes, and lists three limits.",
-          "text_zh": "本页说明了六个制作步骤，附自己动手的方法，记录了三个问题及改法，并列出三条局限。"
+          "text": "This page explains the six production steps, gives a guide to making your own, records five mistakes with their fixes, and lists three limits.",
+          "text_zh": "本页说明了六个制作步骤，附自己动手的方法，记录了五个问题及改法，并列出三条局限。"
         },
         "Reproducibility": {
-          "text": "The tools are listed, and on 16 December 2026 the saved model script produced all 24 views again. Other people cannot repeat it, because the script is not public.",
-          "text_zh": "已列出所用工具，2026 年 12 月 16 日用保存的建模脚本重新渲染出全部 24 个角度。但脚本没有公开，别人无法重复。"
+          "text": "The tools are listed, and on 22 December 2026 the model script produced all 24 views again. Other people cannot repeat it, because the script is not public.",
+          "text_zh": "已列出所用工具，2026 年 12 月 22 日用建模脚本重新渲染出全部 24 个角度。但脚本没有公开，别人无法重复。"
         },
         "Testing": {
-          "text": "The render has a date and a time, 4 minutes 14 seconds, and all 24 planned views were finished. The 16 expressions are checked only by eye, so a later change could break one unnoticed.",
-          "text_zh": "渲染有日期和用时（4 分 14 秒），计划的 24 个角度全部完成。但 16 个表情只靠人眼检查，以后修改时可能弄坏某个表情而没有发现。"
+          "text": "On 22 December 2026 all 24 views and 16 expressions were rendered, and Blender's mesh check found no fault. The pictures are checked only by eye, so a later change could break one unnoticed.",
+          "text_zh": "2026 年 12 月 22 日渲染了全部 24 个角度和 16 个表情，Blender 的网格检查没有发现问题。但图片只靠人眼检查，以后修改时可能弄坏某个表情而没有发现。"
         },
         "Business value": {
           "text": "The owl hosts two films that are public on YouTube and appears on their covers. That earns the full 12 points for use and result. The benefit over drawing each picture and the opinion of other people have not been recorded.",
@@ -1675,8 +1626,8 @@
           "text_zh": "2026 年 12 月 22 日检查，本页没有隐私问题。版权已写明，概念图和模型都在本机制作。"
         },
         "Maintainability": {
-          "text": "The character was built once and is used again, and the next steps are listed. There is no changelog or version number, although the eyes were already replaced once.",
-          "text_zh": "角色建好后可以重复使用，后续步骤也已列出。但没有更新日志和版本号，而眼睛其实已经换过一版。"
+          "text": "The character was built once and is used again, and the next steps are listed. There is no changelog or version number, although the owl was already changed twice.",
+          "text_zh": "角色建好后可以重复使用，后续步骤也已列出。但没有更新日志和版本号，而猫头鹰其实已经改过两次。"
         }
       },
       "videos": {
@@ -2245,6 +2196,14 @@
       "change_zh": "第一版",
       "approved": "2026-12-22",
       "rules": "70961303c816"
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-22",
+      "change": "3D character creation: three measures that had never been measured now have a full-mark number, taken from their existing targets. No target, weight or pass line changed.",
+      "change_zh": "3D 角色创立：三项从未测量的指标按原有目标补上满分数值。目标、权重和及格线都没有改变。",
+      "approved": null,
+      "rules": "62284d76499d"
     }
   ],
   "business_rule": {
