@@ -1,4 +1,4 @@
-// The English home only. The page is complete without this file; it adds the moving points, the waveform, the project filter, the rail arrows and the gauge.
+// The home page only, in both languages. The page is complete without this file; it adds the moving points, the waveform, the project filter, the rail arrows and the gauge.
 "use strict";
 (() => {
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;

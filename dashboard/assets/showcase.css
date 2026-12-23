@@ -54,16 +54,6 @@ kbd { font: .78rem var(--font-code); padding: .05rem .35rem; border: 1px solid v
 
 /* Sections */
 .showcase section { margin-top: 0; padding-block: var(--s8); }
-.sx-head { display: grid; grid-template-columns: auto 1fr auto; align-items: end; gap: var(--s3) var(--s6); margin-bottom: var(--s6); }
-.sx-head .sub { height: clamp(2.2rem, 4.5vw, 3.2rem); width: auto; }
-.sx-head p { color: var(--muted); padding-bottom: .3rem; }
-.sx-head .more { padding-bottom: .3rem; }
-.sx-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s5); margin: 0 0 var(--s3); padding: 0; list-style: none; }
-.sx-stats li { display: flex; flex-direction: column; gap: var(--s3); padding: var(--s5); border-top: 1px solid var(--glass-line); }
-.sx-stats .n { display: flex; }
-.sx-note { color: var(--muted); margin-bottom: var(--s9); }
-.sx-stats .num { height: 3.4rem; width: auto; align-self: flex-start; }
-.sx-stats .l { color: var(--muted); }
 
 /* Glass */
 .glassy .project, .glass { position: relative; background: var(--surface); backdrop-filter: blur(16px) saturate(140%); border: 1px solid var(--glass-line); border-radius: 18px;
@@ -87,34 +77,15 @@ kbd { font: .78rem var(--font-code); padding: .05rem .35rem; border: 1px solid v
 .bigplay:hover { background: #7FD6BB; }
 html:not(.js) .bigplay { display: none; }
 .sx-tour video { border-radius: 18px; border: 1px solid var(--glass-line); }
-.sx-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s4); }
-.sx-cards li, .sx-strip li { padding: var(--s5); }
-.sx-cards h3 { font-size: 1.1rem; margin-bottom: var(--s3); }
-.sx-cards p { color: var(--muted); font-size: .95rem; }
-.sx-cards .num { margin-top: var(--s4); color: var(--deep-text); font: .88rem var(--font-code); }
-.sx-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s4); }
-.sx-strip time { font: .85rem var(--font-code); color: var(--muted); margin-right: var(--s3); }
-.sx-strip .kind { font-size: .85rem; font-weight: 600; color: var(--link); }
-.sx-strip h3 { font-size: 1.05rem; margin-block: var(--s2); }
-.sx-strip p { color: var(--muted); font-size: .94rem; }
 
-/* The end: a wordmark that gathers as you arrive */
-.sx-end { text-align: center; padding-block: var(--s9) var(--s8) !important; }
-.sx-end .mark { width: min(64rem, 96%); margin: 0 auto; }
-.sx-end p { margin: var(--s5) auto 0; color: var(--muted); }
-.sx-end .actions { justify-content: center; }
 .showcase .button { background: var(--link); color: #06211B; }
 .showcase .button:hover { background: #7FD6BB; }
 .showcase .button.quiet { background: rgba(16, 28, 44, .5); color: #fff; box-shadow: inset 0 0 0 1px var(--glass-line); }
 .showcase .button.quiet:hover { box-shadow: inset 0 0 0 1px var(--link); }
 .showcase footer { background: rgba(7, 13, 22, .8); border-top: 1px solid var(--glass-line); }
 
-@media (max-width: 62rem) { .sx-cards, .sx-stats { grid-template-columns: repeat(2, 1fr); } .sx-strip { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 50rem) {
-  .sx-head { grid-template-columns: 1fr; align-items: start; }
   .sx-hero { min-height: auto; padding-top: var(--s7); }
-  .sx-strip, .sx-cards { grid-template-columns: 1fr; }
-  .sx-stats .num { height: 2.4rem; }
   .composer { padding-left: var(--s4); }
 }
 @media (prefers-reduced-motion: reduce) {
