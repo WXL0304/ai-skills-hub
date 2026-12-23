@@ -447,5 +447,21 @@
       "draft": 0.42,
       "manual": null
     }
+  },
+  {
+    "id": "wf-skills-hub-maintenance",
+    "date": "2026-12-22",
+    "version": "1.1",
+    "performance": 100,
+    "delivery": 92,
+    "line": 85,
+    "status": "On track",
+    "values": {
+      "skills": 27,
+      "privacy": 0,
+      "pages": 0,
+      "approval": 0,
+      "official": 5
+    }
   }
 ]

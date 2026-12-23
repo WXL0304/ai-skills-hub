@@ -2030,13 +2030,13 @@
           "text_zh": "已测试的常用官方技能",
           "target": "5",
           "target_zh": "5",
-          "actual": "3",
-          "actual_zh": "3",
+          "actual": "5",
+          "actual_zh": "5",
           "better": "up",
           "full": 5,
-          "value": 3,
-          "evidence": "dataviz, xlsx and pdf each have a dated, partial test. The skills were chosen by hand, because use is not counted",
-          "evidence_zh": "dataviz、xlsx 和 pdf 各有一份带日期的部分测试记录。因为没有统计使用次数，这些技能是人工选定的"
+          "value": 5,
+          "evidence": "dataviz, xlsx, pdf, docx and pptx each have a dated, partial test. The skills were chosen by hand, because use is not counted",
+          "evidence_zh": "dataviz、xlsx、pdf、docx 和 pptx 各有一份带日期的部分测试记录。因为没有统计使用次数，这些技能是人工选定的"
         }
       ],
       "gates": [
@@ -2058,14 +2058,14 @@
       "actions": [
         {
           "metric": "official",
-          "issue": "2 more official skills need a test to reach the target of 5",
-          "issue_zh": "还差 2 个官方技能的测试，才能达到 5 个的目标",
-          "cause": "The next ones need programs that are not installed on this computer",
-          "cause_zh": "接下来的技能需要这台电脑还没有安装的程序",
-          "action": "Test docx and pptx on sample files",
-          "action_zh": "用示例文件测试 docx 和 pptx",
-          "done_when": "5 official skills have a dated result",
-          "done_when_zh": "5 个官方技能都有带日期的结果",
+          "issue": "All five tests are partial: docx and pptx were tested by editing existing files only",
+          "issue_zh": "五个测试都只覆盖部分功能：docx 和 pptx 只测试了修改现有文件",
+          "cause": "Their own scripts and new files need add-on packages that are not installed on this computer",
+          "cause_zh": "它们自带的脚本和新建文件功能，需要这台电脑没有安装的组件",
+          "action": "Install the packages in a separate folder, then make one new document and one new deck with the skills' scripts",
+          "action_zh": "把组件装在单独的文件夹里，再用技能自带的脚本新建一份文档和一份幻灯片",
+          "done_when": "Both new files open without a repair message, and the skills' own check passes",
+          "done_when_zh": "两个新文件都能正常打开、不需要修复，并通过技能自带的检查",
           "status": "Open"
         }
       ],
