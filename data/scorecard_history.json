@@ -413,5 +413,39 @@
       "approval": 0,
       "official": 3
     }
+  },
+  {
+    "id": "wf-3d-host-explainer-video",
+    "date": "2026-12-22",
+    "version": "1.1",
+    "performance": 73,
+    "delivery": 93,
+    "line": 75,
+    "status": "Attention",
+    "values": {
+      "yt_views": 19.0,
+      "yt_watched": 47.9,
+      "yt_opened": 5.9
+    }
+  },
+  {
+    "id": "wf-carbon-intelligence",
+    "date": "2026-12-22",
+    "version": "1.1",
+    "performance": 99,
+    "delivery": 90,
+    "line": 85,
+    "status": "On track",
+    "values": {
+      "pages": 6,
+      "trace": 100,
+      "sample": 29,
+      "totals": 12,
+      "tests": 104,
+      "repeat": 0,
+      "filter": 0.05,
+      "draft": 0.42,
+      "manual": null
+    }
   }
 ]
