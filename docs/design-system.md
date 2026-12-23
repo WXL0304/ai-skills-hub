@@ -62,13 +62,15 @@ The overview is the only **showcase** page (`body.showcase`, `showcase.css`, `sh
 | Purpose | Show what XLWave Labs is, in one scroll | Find, filter, read and copy |
 | Theme | Always dark; the theme switch is hidden | Light or dark, as the reader chooses |
 | Background | A WebGL sky that re-tiles between sections: mosaic (hero, end), prism (projects), silk (evidence). A painted CSS grid without WebGL | Flat role colours |
-| Display type | The 5 × 7 pixel face from `scripts/pixel.py`, English words only. Built as SVG at build time | Space Grotesk |
+| Display type | English home: Space Grotesk. Chinese home: the 5 × 7 pixel face from `scripts/pixel.py`, English words only. Built as SVG at build time | Space Grotesk |
 | Surfaces | Glass cards: blur, a 1 px light edge, a pointer spotlight and a slight tilt. Shadows allowed here only | No shadows |
 | Motion | Pixels assemble, step aside from the pointer and scatter on scroll; cards rise in; the task box types examples. All of it stops with reduced motion, and the sky is drawn once | Hover and focus states only |
 
 Workbench parts, used on the skills and projects pages: a sticky bar (title, live count, search with `/`, chosen filters as removable chips, sort, layout); a filter column whose counts show what each choice would leave; a compact list grouped by source; a details drawer beside the list (a sheet on a phone, closed with Escape). Filters and search are kept in the address (`?q=`, `source`, `status`, `category`, `sort`, `cap`), so a view can be shared. Projects switch between cards and a compare table.
 
 One project page has its own opening stage: the 3D character project (`STUDIO` in `site_pages.py`, `studio.css`, `studio.js`). It keeps the site colours: brand ink ground with a dot grid and a deep green glow, the project name as a tall green background word ("3D角色创立" / "3D CHARACTER") whose letters stretch upward near the pointer, two die-cut owl stickers, the real 3D owl in the middle (24 cut-out turn frames in `character-turn-cut.webp`; it turns toward the pointer and can be dragged), pill links to the story sections, and a dotted XLWave signature (`pixel.dots`). Below the stage the page is the usual case layout. Reduced motion shows a still owl, which can still be dragged.
+
+The English home adds its own layout on top of the showcase styles (`body.rd`, `redesign.css`, `redesign.js`; the page is built by `overview_en`). It keeps the site's colours, fonts, header and footer. Its parts are a large headline in Space Grotesk over drifting points and lines (`#rd-net`, in place of the mosaic sky), a strip of scrolling words, a waveform over the recorded answers, a sideways project rail with a status filter, a statement that stays in view beside four steps, a terminal box, a pass-line gauge and a dated evidence list. Every number, project and date is read from the public data when the site is built, and the terminal box shows only what the named command really prints. New class names there start with `rd-`, so they cannot collide with `styles.css`.
 
 The task box on the overview is a GET form to `skills/?q=…`; the skills page reads `q` into its search. An empty box sends the example on screen.
 
