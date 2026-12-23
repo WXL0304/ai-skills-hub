@@ -2058,14 +2058,14 @@
       "actions": [
         {
           "metric": "official",
-          "issue": "All five tests are partial: docx and pptx were tested by editing existing files only",
-          "issue_zh": "五个测试都只覆盖部分功能：docx 和 pptx 只测试了修改现有文件",
-          "cause": "Their own scripts and new files need add-on packages that are not installed on this computer",
-          "cause_zh": "它们自带的脚本和新建文件功能，需要这台电脑没有安装的组件",
-          "action": "Install the packages in a separate folder, then make one new document and one new deck with the skills' scripts",
-          "action_zh": "把组件装在单独的文件夹里，再用技能自带的脚本新建一份文档和一份幻灯片",
-          "done_when": "Both new files open without a repair message, and the skills' own check passes",
-          "done_when_zh": "两个新文件都能正常打开、不需要修复，并通过技能自带的检查",
+          "issue": "All five tests are partial",
+          "issue_zh": "五个测试都只覆盖部分功能",
+          "cause": "Some scripts of docx, pptx and xlsx need LibreOffice, which is not installed on this computer; PDF forms and scanned pages have no sample yet",
+          "cause_zh": "docx、pptx 和 xlsx 的部分脚本需要 LibreOffice，这台电脑没有安装；PDF 表单和扫描页还没有示例",
+          "action": "Test a PDF form and a scanned page first, then the LibreOffice scripts on a computer that has it",
+          "action_zh": "先测试 PDF 表单和扫描页，再在装有 LibreOffice 的电脑上测试其余脚本",
+          "done_when": "Each of these functions has a dated result",
+          "done_when_zh": "这些功能都有带日期的结果",
           "status": "Open"
         }
       ],
