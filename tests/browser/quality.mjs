@@ -117,7 +117,8 @@ await on({}, "zh/?xl01idle=4", async (p) => {
   ok(await p.eval("[...document.querySelectorAll('.xl01-msg.bot a')].some((a) => a.getAttribute('href').startsWith('./carbon/'))"), "XL-01: an answer links into the site, in the same language");
   await p.send("Input.dispatchKeyEvent", { type: "keyDown", key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 });
   ok(await p.eval("document.querySelector('.xl01-panel').hidden"), "XL-01: Escape closes the guide");
-  ok(await robotState(p, "cube"), "XL-01: left alone, it folds back into the cube");
+  // Now and then it picks up its book first (38 s), and it puts the book back before it folds.
+  ok(await robotState(p, "cube", 75000), "XL-01: left alone, it folds back into the cube");
   ok(await p.eval("sessionStorage.getItem('xl01.state')") === "cube", "XL-01: the cube is remembered for the next page");
   await p.eval("document.querySelector('.xl01-pet').click()");
   ok(await robotState(p, "deployed"), "XL-01: clicking the cube unfolds it");
