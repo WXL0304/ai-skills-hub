@@ -81,7 +81,14 @@
         run();
       }).catch(() => { /* the picture stays */ });
     };
-    new IntersectionObserver(([e]) => { if (e.isIntersecting) load(); }, { rootMargin: "300px" }).observe(stage);
+    // Like the robot in the corner, it waits for the first move, scroll, touch or key, or 6 s of quiet after the page has loaded.
+    const first = ["pointermove", "pointerdown", "scroll", "touchstart", "keydown", "wheel"];
+    const near = () => {
+      for (const ev of first) removeEventListener(ev, near, true);
+      new IntersectionObserver(([e]) => { if (e.isIntersecting) load(); }, { rootMargin: "300px" }).observe(stage);
+    };
+    const wait = () => { for (const ev of first) addEventListener(ev, near, { capture: true, passive: true }); setTimeout(near, 6000); };
+    if (document.readyState === "complete") wait(); else addEventListener("load", wait, { once: true });
     new IntersectionObserver(([e]) => { seen = e.intersectionRatio > .35; run(); }, { threshold: [0, .35, .6] }).observe(stage);
     document.addEventListener("visibilitychange", run);
     addEventListener("pointermove", (e) => {
