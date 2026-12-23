@@ -266,7 +266,7 @@ def overview_en(p, d):
         cover = (f'<img src="{p.asset("media/" + media["src"])}" alt="{escape(media.get("alt", ""))}" width="{w_px}" height="{h_px}" loading="lazy" decoding="async">'
                  if media.get("src") else f'<div class="mock"><div class="big">{escape(pr.get("headline", ""))}</div></div>')
         cards.append(f'<a class="card" data-status="{escape(pr.get("status", "In development"))}" href="{p.url(f"projects/{slug(w)}/")}" '
-                     f'aria-label="Open {p.v(w, "name")} project page"><div class="cover c{i % 6 + 1}">{cover}</div>'
+                     f'aria-label="Open {p.v(w, "name")} project page"><div class="cover shot c{i % 6 + 1}">{cover}</div>'
                      f'<div class="body"><div class="status"><i></i>{escape(pr.get("status", "In development"))}</div>'
                      f'<h3>{p.v(w, "name")}</h3><p>{p.v(w, "description")}</p>'
                      f'<div class="metric">{p.v(pr, "headline")}</div><div class="open">Open project →</div></div></a>')
@@ -336,7 +336,7 @@ def skill_item(p, a, cats, tests):
     rows += [(p.t(en, zh), p.v(a, key)) for en, zh, key in (("Input", "输入", "input"), ("Output", "输出", "output")) if p.raw(a, key) not in ("", "Unknown")]
     if a["dependencies"]:
         rows.append((p.t("Needs", "依赖"), escape(", ".join(a["dependencies"]))))
-    rows += [(p.t("Author", "作者"), escape(a["author"])), (p.t("Version", "版本"), p.t(a["version"], re.sub(r"^Bundled with (.+)$", r"随 \1 提供", ZH.get(a["version"], a["version"])))), (p.t("License", "许可"), p.t(a["license"]))]
+    rows += [(p.t("Author", "作者"), escape(a["author"])), (p.t("Version", "版本"), p.t(a["version"])), (p.t("License", "许可"), p.t(a["license"]))]
     if a["id"] in tests:
         e = tests[a["id"]]
         rows.append((p.t("Automated tests", "自动测试"), p.t(f"{e['passed']} of {e['tests']} passed on {e['date']}", f"{e['date']} 通过 {e['passed']}/{e['tests']}")))
