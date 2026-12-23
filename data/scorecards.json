@@ -2528,7 +2528,7 @@
           "status": "Open"
         }
       ],
-      "published": null,
+      "published": "2026-12-22",
       "evaluated": "2026-12-22",
       "next": "2027-01-22",
       "reasons": {
@@ -2733,7 +2733,7 @@
         }
       ],
       "actions": [],
-      "published": null,
+      "published": "2026-12-22",
       "evaluated": "2026-12-22",
       "next": "2027-01-22",
       "reasons": {
@@ -2881,7 +2881,7 @@
       "date": "2026-12-22",
       "change": "First evaluation of the XL-01 robot and the website design",
       "change_zh": "首次评估 XL-01 桌宠和网页设计",
-      "approved": null,
+      "approved": "2026-12-22",
       "rules": "ed9b872377c5"
     }
   ],
