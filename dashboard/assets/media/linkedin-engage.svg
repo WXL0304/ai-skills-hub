@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" role="img" aria-label="LinkedIn Engagement — Engage 20, Add 35, Ask 25, Tone 20">
+<rect width="1200" height="750" fill="#102C3C"/>
+<rect x="0" y="690" width="1200" height="60" fill="#356B59"/>
+<text x="80" y="120" font-family="Georgia, 'Times New Roman', serif" font-size="64" fill="#F5F2EB">LinkedIn Engagement</text>
+<text x="82" y="175" font-family="Helvetica, Arial, sans-serif" font-size="26" letter-spacing="4" fill="#B69A62">PEER COMMENTS &amp; REPLIES</text>
+<g font-family="Helvetica, Arial, sans-serif" fill="#F5F2EB">
+<text x="80" y="270" font-size="34">Engage</text><rect x="340" y="242" width="373" height="30" fill="#356B59"/><text x="733" y="270" font-size="34">20</text>
+<text x="80" y="362" font-size="34">Add</text><rect x="340" y="334" width="560" height="30" fill="#B69A62"/><text x="920" y="362" font-size="34">35</text>
+<text x="80" y="454" font-size="34">Ask</text><rect x="340" y="426" width="466" height="30" fill="#F5F2EB"/><text x="826" y="454" font-size="34">25</text>
+<text x="80" y="546" font-size="34">Tone</text><rect x="340" y="518" width="373" height="30" fill="#356B59"/><text x="733" y="546" font-size="34">20</text>
+</g>
+<text x="80" y="650" font-family="Helvetica, Arial, sans-serif" font-size="30" fill="#B69A62">Gate: 80 · 1–2 peer posts a week</text></svg>

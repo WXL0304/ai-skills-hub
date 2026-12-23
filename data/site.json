@@ -76,7 +76,8 @@
       "projects": [
         "wf-carbon-intelligence",
         "wf-linkedin-weekly",
-        "wf-linkedin-benchmark"
+        "wf-linkedin-benchmark",
+        "wf-linkedin-engage"
       ],
       "skills": [
         "skill-carbon-market-research"

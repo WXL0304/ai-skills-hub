@@ -6415,6 +6415,291 @@
           }
         ]
       }
+    },
+    {
+      "id": "wf-linkedin-engage",
+      "name": "LinkedIn Engagement: Peer Comments & Replies",
+      "name_zh": "LinkedIn 评论与自动回复：同行互动",
+      "asset_type": "Workflow",
+      "description": "One to two substantive comments a week on peer carbon-market posts, plus a reply protocol for Carbon Intelligence discussion. Friendly, evidence-based, no self-promotion.",
+      "description_zh": "每周在一到两篇碳市场同行帖子下留下有内容的评论，并为 Carbon Intelligence 的讨论设回复规范。友好、有依据、不自我推销。",
+      "category": "F",
+      "tags": [
+        "Carbon Markets",
+        "LinkedIn",
+        "Engagement",
+        "Comments"
+      ],
+      "source": "Custom",
+      "author": "XLWave Labs",
+      "scope": "Project",
+      "command": "Peer engagement workflow",
+      "use_cases": [
+        "Peer comments",
+        "Comment replies",
+        "Discussion quality"
+      ],
+      "input": "Peer carbon-market LinkedIn posts and comments on Carbon Intelligence issues",
+      "input_zh": "碳市场同行 LinkedIn 帖子，以及 Carbon Intelligence 各期收到的评论",
+      "output": "Scored comments and replies, logged with outcomes",
+      "output_zh": "经评分的评论与回复，并记录结果",
+      "dependencies": [
+        "LinkedIn"
+      ],
+      "version": "Unknown",
+      "license": "All rights reserved",
+      "quality": {
+        "score": null,
+        "grade": "Unrated"
+      },
+      "test_status": "Partially Tested",
+      "test_note": "Templates and the 100-point comment standard were derived from comments on three high-engagement carbon-market posts studied on 22 December 2026; weekly runs start 23 December 2026.",
+      "test_note_zh": "模板与 100 分评论标准来自 2026 年 12 月 22 日对三篇碳市场高互动帖子评论的研究；周节奏自 2026 年 12 月 23 日开始。",
+      "last_updated": "2026-12-22",
+      "documentation": "https://www.linkedin.com/in/xuanliangwang/",
+      "source_url": "https://github.com/WXL0304/carbon-intelligence",
+      "project": {
+        "status": "Released",
+        "repo": "https://github.com/WXL0304/carbon-intelligence",
+        "headline": "Engage 20 · Add 35 · Ask 25 · Tone 20 — scored before posting",
+        "headline_zh": "承接 20 · 增量 35 · 提问 25 · 语气纪律 20——发送前先评分",
+        "problem": "Pure praise earns no engagement, and long essays bury the point. Comments that get read — and answered — acknowledge a specific point, add a reframe or evidence, and end with a concrete question.",
+        "problem_zh": "纯夸奖换不来互动，长篇大论又埋没观点。真正被读到、被回复的评论，是先承接一个具体观点，再补一个换框或证据，最后以具体问题收尾。",
+        "solution": "Comments on three high-engagement carbon-market posts were studied for what earned likes and author replies. The shared pattern became a 100-point comment standard and three templates: reframe, mechanism question, and data-add.",
+        "solution_zh": "研究三篇碳市场高互动帖子下的评论，看什么换来点赞与作者回复。共同规律定成 100 分评论标准和三式模板：换框型、问机制型、补数据型。",
+        "architecture": "Weekly selection of one to two peer posts, template-based drafting, a 100-point self-score with an 80-point gate, a reply protocol for discussion on Carbon Intelligence issues, and escalation of sensitive comments instead of automatic replies.",
+        "architecture_zh": "每周挑选一到两篇同行帖子，按模板起草，100 分自评、80 分门槛；Carbon Intelligence 讨论按回复规范处理，敏感评论升级人工判断、不自动回复。",
+        "workflow": [
+          "Select one to two peer posts",
+          "Draft from an approved template",
+          "Score against the standard",
+          "Post only at 80 or above",
+          "Reply to discussion; escalate sensitive comments"
+        ],
+        "workflow_zh": [
+          "挑选一到两篇同行帖子",
+          "按批准模板起草",
+          "按标准评分",
+          "80 分以上才发送",
+          "回复讨论；敏感评论升级"
+        ],
+        "results": [
+          "High-liked comments run 40–120 words",
+          "A specific question is what most often earns an author reply",
+          "Pure praise earned no engagement in the sample"
+        ],
+        "results_zh": [
+          "高赞评论多为 40–120 词",
+          "具体问题最容易换来作者回复",
+          "样本中纯夸奖互动为零"
+        ],
+        "impact": "Substantive peer discussion, week after week, in a friendly and objective voice — visibility earned by adding evidence, not by self-promotion.",
+        "impact_zh": "每周持续参与同行实质讨论，语气友好客观——靠补证据获得可见度，不靠自我推销。",
+        "limitations": [
+          "Templates require post-specific detail; generic comments are not posted",
+          "Sensitive comments are never answered automatically",
+          "Engagement also reflects the original author's audience"
+        ],
+        "limitations_zh": [
+          "模板必须填帖子特有细节；套话评论不发",
+          "敏感评论永不自动回复",
+          "互动量也受原帖作者受众影响"
+        ],
+        "future": [
+          "Run weekly and log replies and outcomes",
+          "Review templates after the first month of runs"
+        ],
+        "future_zh": [
+          "每周运行并记录回复与结果",
+          "运行满一个月后复盘模板"
+        ],
+        "layers": [
+          [
+            "Engage",
+            "20 points"
+          ],
+          [
+            "Add",
+            "35 points"
+          ],
+          [
+            "Ask",
+            "25 points"
+          ],
+          [
+            "Tone",
+            "20 points"
+          ],
+          [
+            "Gate",
+            "80"
+          ],
+          [
+            "Cadence",
+            "1–2 posts a week"
+          ]
+        ],
+        "layers_zh": [
+          [
+            "承接",
+            "20 分"
+          ],
+          [
+            "增量",
+            "35 分"
+          ],
+          [
+            "提问",
+            "25 分"
+          ],
+          [
+            "语气纪律",
+            "20 分"
+          ],
+          [
+            "门槛",
+            "80"
+          ],
+          [
+            "节奏",
+            "每周 1–2 篇"
+          ]
+        ],
+        "media": [
+          {
+            "src": "linkedin-engage.svg",
+            "alt": "LinkedIn engagement standard: Engage 20, Add 35, Ask 25, Tone 20",
+            "alt_zh": "LinkedIn 评论标准：承接 20、增量 35、提问 25、语气纪律 20",
+            "size": [
+              1200,
+              750
+            ]
+          }
+        ],
+        "story": [
+          {
+            "id": "overview",
+            "title": "The short version",
+            "title_zh": "先看结论",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "One to two substantive comments a week on peer carbon-market posts, plus a reply protocol for Carbon Intelligence discussion. Friendly, evidence-based, no self-promotion.",
+                "text_zh": "每周在一到两篇碳市场同行帖子下留下有内容的评论，并为 Carbon Intelligence 的讨论设回复规范。友好、有依据、不自我推销。"
+              },
+              {
+                "type": "text",
+                "text": "Comments that earn likes and author replies run 40–120 words: acknowledge a specific point, add a reframe or evidence, end with a concrete question. Pure praise earns nothing.",
+                "text_zh": "换来点赞与作者回复的评论多为 40–120 词：承接一个具体观点，补一个换框或证据，以具体问题收尾。纯夸奖换不来互动。"
+              }
+            ]
+          },
+          {
+            "id": "standard",
+            "title": "The standard — 100 points",
+            "title_zh": "标准——100 分",
+            "blocks": [
+              {
+                "type": "table",
+                "head": [
+                  "Dimension",
+                  "Items"
+                ],
+                "head_zh": [
+                  "维度",
+                  "条目"
+                ],
+                "rows": [
+                  [
+                    "Engage (20)",
+                    "Names a specific point or figure 10 · acknowledges or fairly restates it 10"
+                  ],
+                  [
+                    "Add (35)",
+                    "Reframe or counterpoint with evidence 15 · data point with source 10 · connects other evidence 10"
+                  ],
+                  [
+                    "Ask (25)",
+                    "Specific, answerable question 15 · aimed at the author's expertise 10"
+                  ],
+                  [
+                    "Tone & discipline (20)",
+                    "Friendly and objective 8 · 40–120 words 6 · no self-links, promotion or internal information 6"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "承接（20）",
+                    "点名帖子具体观点或数字 10 · 认同或公平复述 10"
+                  ],
+                  [
+                    "增量（35）",
+                    "换框或反点有依据 15 · 补数据带来源 10 · 连接其他证据 10"
+                  ],
+                  [
+                    "提问（25）",
+                    "具体可答的问题 15 · 指向作者专长 10"
+                  ],
+                  [
+                    "语气与纪律（20）",
+                    "友好客观 8 · 40–120 词 6 · 无自链、推销或内部信息 6"
+                  ]
+                ]
+              },
+              {
+                "type": "image",
+                "src": "linkedin-engage.svg",
+                "alt": "LinkedIn engagement standard: Engage 20, Add 35, Ask 25, Tone 20",
+                "alt_zh": "LinkedIn 评论标准：承接 20、增量 35、提问 25、语气纪律 20",
+                "caption": "Engage 20 · Add 35 · Ask 25 · Tone 20. Gate: 80.",
+                "caption_zh": "承接 20 · 增量 35 · 提问 25 · 语气纪律 20。门槛 80。"
+              }
+            ]
+          },
+          {
+            "id": "templates",
+            "title": "Templates",
+            "title_zh": "模板",
+            "blocks": [
+              {
+                "type": "list",
+                "items": [
+                  "Reframe: thank, name the helpful framing, add one angle with evidence, ask how it interacts with a specific mechanism",
+                  "Mechanism question: state what matches, name the open mechanism, ask how practitioners handle a specific case",
+                  "Data-add: offer a sourced figure alongside the post, ask whether it changes the picture"
+                ],
+                "items_zh": [
+                  "换框型：致谢、点名有帮助的框架、补一个有依据的角度、问它与具体机制如何相互作用",
+                  "问机制型：说明吻合之处、点名未解的机制、问从业者如何处理具体情形",
+                  "补数据型：给出带来源的数据与原帖并置、问它是否改变图景"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "replies",
+            "title": "Reply protocol",
+            "title_zh": "回复规范",
+            "blocks": [
+              {
+                "type": "list",
+                "items": [
+                  "Agreement: thank, name what landed, ask how they would weigh the trade-off",
+                  "Questions: answer only what the source supports; say so when it does not",
+                  "Disagreement: acknowledge the fair point, cite the source, name where scope or assumptions differ",
+                  "Sensitive comments are escalated, never answered automatically"
+                ],
+                "items_zh": [
+                  "认同：致谢、点名打动之处、问对方如何权衡取舍",
+                  "提问：只答原文可支持的；不支持就明说",
+                  "异议：认同合理之处、给出处、点名分歧在范围还是假设",
+                  "敏感评论升级人工判断，永不自动回复"
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }
