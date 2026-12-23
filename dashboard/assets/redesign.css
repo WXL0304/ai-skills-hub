@@ -48,7 +48,7 @@
 .rd-head h2 + p { color: var(--muted); margin-top: var(--s4); font-size: 1.05rem; }
 .rd-head .more { white-space: nowrap; }
 .rd :is(.rd-head, .rd-end) h2:lang(zh) { letter-spacing: 0; line-height: 1.25; }
-.rd h2:lang(zh) span { display: inline-block; }
+.rd :is(.rd-head, .rd-end) h2:lang(zh) { word-break: keep-all; overflow-wrap: anywhere; }   /* break after punctuation, not inside a word */
 
 /* Project rail */
 .rd .chips button { background: rgba(16, 28, 44, .6); border-color: var(--glass-line); border-radius: 999px; min-height: 2.75rem; }
