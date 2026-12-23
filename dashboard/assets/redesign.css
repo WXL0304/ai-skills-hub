@@ -32,14 +32,28 @@
 .rd-strip li::before { content: ""; display: inline-block; width: .6em; height: .6em; margin-right: .6em; background: var(--link); transform: rotate(45deg); }
 @keyframes rd-scroll { to { transform: translateX(-50%); } }
 
-/* The recorded demo gets a waveform, which moves for a moment when a question is chosen */
-.rd #try { padding-block: var(--s6); }
-.rd-wave { display: block; width: 100%; height: 40px; margin-bottom: var(--s4); }
-.rd-wave rect { fill: var(--link); transform-box: fill-box; transform-origin: center; opacity: .75; }
-.rd-wave.talk rect { animation: rd-talk .5s ease-in-out 3 alternate; }
-.rd-wave.talk rect:nth-child(3n) { animation-duration: .38s; }
-.rd-wave.talk rect:nth-child(4n+1) { animation-duration: .64s; }
-@keyframes rd-talk { to { transform: scaleY(.25); } }
+/* XL-01's stage: words on the left, the robot on the right, a beam from above and a light that follows the pointer */
+.rd-stage { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; align-items: center; min-height: 34rem;
+  background: #05080D; border: 1px solid var(--glass-line); border-radius: 20px; }
+.rd-stage::before { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(118deg, rgba(232, 237, 243, .2), rgba(232, 237, 243, .05) 34%, transparent 52%), radial-gradient(38% 60% at 75% 55%, rgba(95, 194, 164, .2), transparent 75%);
+  -webkit-mask-image: linear-gradient(#000, transparent 92%); mask-image: linear-gradient(#000, transparent 92%); }
+.rd-stage::after { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(11rem circle at var(--x, 50%) var(--y, 50%), rgba(232, 237, 243, .34), transparent 75%); }
+.rd-stage:hover::after { opacity: 1; }
+.rd-stage .rd-say { padding: var(--s7) 0 var(--s7) var(--s7); }
+.rd-stage h2 { font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.08; letter-spacing: -.025em; margin-block: var(--s2) var(--s4); color: #fff;
+  background: linear-gradient(#fff, #A9B7C9); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.rd-stage h2:lang(zh) { letter-spacing: 0; line-height: 1.25; }
+.rd-stage .rd-say > p:not(.rd-kicker) { color: #C3CFDD; font-size: 1.08rem; max-width: 30rem; }
+.rd-stage .actions { margin-top: var(--s5); }
+.rd-bot { position: relative; align-self: stretch; min-height: 24rem; }
+.rd-bot canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+.rd-bot img { position: absolute; inset: 0; margin: auto; width: 82%; height: auto; border-radius: 14px; }
+.rd-stage.live .rd-bot img { display: none; }
+.rd-ask { border: 0; font: 600 1rem/1.4 var(--font-body); cursor: pointer; }
+html:not(.js) .rd-ask { display: none; }
+.xl01.onstage:not(.open) { visibility: hidden; }
 
 /* Section headings */
 .showcase .rd-band { padding-block: var(--s8); }
@@ -136,10 +150,13 @@ html:not(.js) .rd-gauge input { display: none; }
 @media (max-width: 62rem) {
   .rd-story { grid-template-columns: 1fr; }
   .rd-stick { position: static; }
+  .rd-stage .rd-say { padding: var(--s6) 0 var(--s6) var(--s6); }
   .rd-steps, .rd-tiles { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 50rem) {
   .rd-hero { padding-block: var(--s7) var(--s6); }
+  .rd-stage { grid-template-columns: 1fr; }
+  .rd-stage .rd-say { padding: var(--s6) var(--s5) 0; }
   .rd-stats { grid-template-columns: 1fr 1fr; }
   .rd-stats li { padding: var(--s3) var(--s4); }
   .rd-stats li:nth-child(3) { border-left: 0; }

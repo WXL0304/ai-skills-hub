@@ -1,4 +1,4 @@
-// The home page only, in both languages. The page is complete without this file; it adds the moving points, the waveform, the typing terminal, the project filter, the rail arrows and the gauge.
+// The home page only, in both languages. The page is complete without this file; it adds the moving points, the robot's stage, the typing terminal, the project filter, the rail arrows and the gauge.
 "use strict";
 (() => {
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -57,21 +57,48 @@
     if (!still) new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && !raf) raf = requestAnimationFrame(loop); }).observe(net);
   }
 
-  // A waveform above the recorded answers. It is decoration: nothing is recorded or played.
-  const fields = document.querySelector("#try fieldset");
-  if (fields) {
-    const NS = "http://www.w3.org/2000/svg", wave = document.createElementNS(NS, "svg"), n = 64;
-    wave.setAttribute("class", "rd-wave");
-    wave.setAttribute("viewBox", `0 0 ${n * 10 - 5} 40`);
-    wave.setAttribute("preserveAspectRatio", "none");
-    wave.setAttribute("aria-hidden", "true");
-    for (let i = 0; i < n; i++) {
-      const h = 6 + 32 * Math.abs(Math.sin(i * .55) * Math.sin(i * .17 + .4)), r = document.createElementNS(NS, "rect");
-      for (const [k, v] of Object.entries({ x: i * 10, y: (40 - h) / 2, width: 5, height: h, rx: 2 })) r.setAttribute(k, v);
-      wave.append(r);
-    }
-    fields.before(wave);
-    fields.addEventListener("change", () => { wave.classList.remove("talk"); wave.getBoundingClientRect(); wave.classList.add("talk"); });
+  // XL-01 on its stage: the same robot as in the corner, larger. It loads when the stage comes near and rests off the screen.
+  // While it is on stage the small one leaves the corner, so there is only ever one.
+  const stage = document.getElementById("robot"), setup = document.querySelector("script[data-stage]");
+  if (stage && setup) {
+    const canvas = stage.querySelector("canvas"), dock = () => document.querySelector(".xl01");
+    let big = null, asked = false, seen = false;
+    const run = () => {
+      const on = seen && !document.hidden;
+      big?.pause(!on);
+      const box = dock();
+      if (!box) return;
+      box.classList.toggle("onstage", Boolean(big) && seen);
+      if (!box.classList.contains("away")) window.__xl01?.pause(document.hidden || (Boolean(big) && seen && !box.classList.contains("open")));
+    };
+    const load = () => {
+      if (asked) return;
+      asked = true;
+      import(new URL(setup.dataset.stage, document.baseURI).href).then(({ mount }) => {
+        big = mount(canvas, { mobile: matchMedia("(max-width: 640px), (pointer: coarse)").matches, reduced: still, cube: false });
+        if (!big) return;
+        stage.classList.add("live");
+        run();
+      }).catch(() => { /* the picture stays */ });
+    };
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) load(); }, { rootMargin: "300px" }).observe(stage);
+    new IntersectionObserver(([e]) => { seen = e.intersectionRatio > .35; run(); }, { threshold: [0, .35, .6] }).observe(stage);
+    document.addEventListener("visibilitychange", run);
+    addEventListener("pointermove", (e) => {
+      if (!seen) return;
+      const b = stage.getBoundingClientRect();
+      stage.style.setProperty("--x", `${e.clientX - b.left}px`);
+      stage.style.setProperty("--y", `${e.clientY - b.top}px`);
+      big?.pointer(e.clientX, e.clientY);
+    }, { passive: true });
+    document.documentElement.addEventListener("pointerleave", () => big?.leave());
+    canvas.addEventListener("click", () => big?.poke());
+    stage.querySelector(".rd-ask").addEventListener("click", () => {
+      const guide = window.__xl01dock;
+      if (dock()?.classList.contains("away")) document.querySelector(".xl01-tab").click();
+      guide?.setOpen(true);
+      run();
+    });
   }
 
   // The terminal types the code that calculates the scores, then runs the command, again and again. Both texts come from the page.

@@ -68,8 +68,8 @@ def guide(d):
         if d["site"].get("tour"):
             add(["demo", "video", "tour", "演示", "视频"], V(d["site"]["tour"], "text"), [{"label": T("Play the tour", "播放演示"), "url": "#tour"}])
         add(["try", "meeting copilot", "copilot", "试试", "会议助手"],
-            T("The Overview has a card with recorded answers of the meeting copilot that you can switch between.", "概览页有一张卡片，可以切换查看会议助手录好的回答。"),
-            [{"label": T("Try it", "试一试"), "url": "#try"}])
+            T("The page of the meeting copilot has a card with recorded answers that you can switch between.", "会议助手的项目页有一张卡片，可以切换查看录好的回答。"),
+            [{"label": T("Try it", "试一试"), "url": "projects/local-meeting-copilot/#recorded-answers"}])
         for n in d["lab"]["carbon"]["notes"]:
             add(["carbon", "corsia", "emission", "碳", "碳市场", "减排"], V(n, "summary"), [link(f'carbon/{n["slug"]}/', V(n, "title"))])
         for w in cases:

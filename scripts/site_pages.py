@@ -229,9 +229,19 @@ def try_card(p, d):
                     for i, x in enumerate(k["items"], 1))
     kinds = {"answer": ("Approved answer", "已批准的回答"), "fallback": ("Polite delay", "礼貌延后"), "silent": ("Stays silent", "保持安静"), "flaw": ("Right fact, clumsy wording", "事实对，措辞笨拙")}
     answers = "".join(f'<p class="ans a{i} k-{x["kind"]}"><span class="kind">{p.t(*kinds[x["kind"]])}</span>{escape(x["a"][lang])}</p>' for i, x in enumerate(k["items"], 1))
-    return (f'<section class="sx-band" id="try" data-sky="1"><div class="wrap"><div class="try glass"><h2>{escape(k["title"][lang])}</h2>'
+    return (f'<section class="tryband" id="recorded-answers"><div class="wrap"><div class="try"><h2>{escape(k["title"][lang])}</h2>'
             f'<fieldset><legend>{escape(k["label"][lang])}</legend><div class="picks">{picks}</div></fieldset>'
-            f'<div class="answers" aria-live="polite">{answers}</div><p class="try-note">{escape(k["caption"][lang])} <a href="{p.url(k["url"])}">{escape(k["more"][lang])}</a></p></div></div></section>')
+            f'<div class="answers" aria-live="polite">{answers}</div><p class="try-note">{escape(k["caption"][lang])}</p></div></div></section>')
+
+
+def robot_stage(p, d):
+    """XL-01, large, on the home page (redesign.js). The picture stays where the 3D robot cannot run."""
+    if not (d.get("xl01") or {}).get("stage"):
+        return ""
+    return (f'<section class="rd-band" id="xl01" data-sky="1"><div class="wrap"><div class="rd-stage" id="robot"><div class="rd-say"><p class="rd-kicker">{p.t("Interactive 3D", "可互动的 3D")}</p>'
+            f'<h2>{p.t("Meet XL-01", "认识 XL-01")}</h2><p>{p.t("The guide of this site. It looks at your pointer or finger, reacts when you click it, and answers questions from the site’s own pages.", "本站的向导。它会看向你的鼠标或手指，点一下会回应你，还能根据本站内容回答问题。")}</p>'
+            f'<p class="actions"><button type="button" class="button rd-ask">{p.t("Ask XL-01", "问问 XL-01")}</button><a class="button quiet" href="{p.url("projects/xl01-site-robot/")}">{p.t("How it was made", "它是怎么做的")}</a></p></div>'
+            f'<div class="rd-bot"><img src="{p.asset("media/xl01-hello.webp")}" alt="{p.t("XL-01, a 3D robot that folds out of a cube", "XL-01，由方块展开的 3D 机器人")}" width="800" height="500" loading="lazy" decoding="async"><canvas aria-hidden="true"></canvas></div></div></div></section>')
 
 
 def carbon_band(p, d):
@@ -303,7 +313,7 @@ def overview(p, d):
            f'<p class="lede">{p.t(*POSITION)} {p.t("Every project shows what was tested.", "每个项目都写明测试了什么。")}</p>{composer(p)}'
            f'<ul class="rd-stats">{stats}</ul><p class="rd-fine">{p.t("Verified means a real run passed, not only automated tests.", "“经实际运行验证”指真实运行通过，而不只是自动测试。")} '
            f'<a href="{p.url("research/")}#evaluation">{p.t("What each run covered", "每次运行覆盖了什么")}</a></p></div></section>',
-           word_strip(p, d), try_card(p, d)]
+           word_strip(p, d), robot_stage(p, d)]
     if cases:
         kinds = list(dict.fromkeys(w["project"].get("status", "In development") for w in cases))
         chips = f'<button type="button" data-show="" aria-pressed="true">{p.t("All", "全部")} {len(cases)}</button>' + "".join(
@@ -753,6 +763,8 @@ def project_page(p, d, w):
     ending = (f'<nav class="next" aria-label="{p.t("More", "更多")}"><a href="{p.url("projects/")}">{p.t("All projects", "全部项目")}</a>'
               f'<a href="{p.url(f"projects/{slug(later)}/")}">{p.t("Next", "下一个")}: {p.v(later, "name")}</a>'
               f'<a href="{p.url("about/")}#contact">{p.t("Get in touch", "联系我")}</a></nav>')
+    if name == "local-meeting-copilot":
+        top += try_card(p, d)
     return (top +
             f'<div class="wrap case"><aside><dl>{"".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in facts)}</dl>{contents}</aside><div{attr("class", "story" if contents else "")}>{body}{scorecard(p, d, w["id"])}{comments(p, d, name) if contents else ""}{ending}</div></div>')
 
@@ -961,6 +973,8 @@ def render(d, page, lang, base, version, analytics=""):
         showcase += f'<link rel="stylesheet" href="{p.asset("redesign.css")}">\n<script src="{p.asset("redesign.js")}" defer></script>\n'
     if any(path == f"projects/{n}/" for n in STUDIO):
         showcase = f'<link rel="stylesheet" href="{p.asset("studio.css")}">\n<script src="{p.asset("studio.js")}" defer></script>\n'
+    if path == "projects/local-meeting-copilot/":
+        showcase = f'<link rel="stylesheet" href="{p.asset("try.css")}">\n<script src="{p.asset("try.js")}" defer></script>\n'
     robot = d.get("xl01") or {}
     connect = " ".join(x for x in (analytics, robot.get("agent", "")) if x)
     csp = "default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'" + (f"; connect-src 'self' {connect}" if connect else "")

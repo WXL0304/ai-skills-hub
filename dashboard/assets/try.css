@@ -1,0 +1,36 @@
+/* The meeting copilot's project page only: the recorded answers, on a dark band under the title in both themes. */
+.tryband { --glass-line: rgba(169, 183, 201, .2); --link: #5FC2A4; --muted: #A9B7C9; --focus: #5FC2A4; margin: 0; padding-block: var(--s7);
+  background: radial-gradient(50% 80% at 50% 30%, rgba(95, 194, 164, .16), transparent 70%), #0A1420; }
+.tryband .try { background: rgba(18, 31, 48, .75); border: 1px solid var(--glass-line); border-radius: 20px; box-shadow: 0 24px 70px rgba(0, 0, 0, .35); }
+
+/* Try it: the meeting copilot's recorded answers. Radio buttons and :has() switch them; without :has() all answers show. */
+.try { max-width: 52rem; margin: 0 auto; padding: var(--s6); }
+.try h2 { font-size: clamp(1.3rem, 2.6vw, 1.7rem); margin-bottom: var(--s3); color: #fff; }
+.try fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.try legend { color: var(--muted); font-size: .95rem; margin-bottom: var(--s2); padding: 0; }
+.picks { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.picks input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.picks label { cursor: pointer; display: inline-flex; align-items: center; min-height: 2.6rem; padding: 0 .95rem; border: 1px solid var(--glass-line); border-radius: 999px; background: rgba(16, 28, 44, .45); color: #E8EDF3; }
+.picks label:hover { border-color: var(--link); }
+.picks input:checked + label { background: var(--link); border-color: var(--link); color: #06211B; font-weight: 600; }
+.picks input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: 2px; }
+.answers { margin-top: var(--s4); min-height: 7rem; }
+.ans { display: none; margin: 0; padding: var(--s4) var(--s5); border-radius: 18px 18px 18px 6px; background: #F5F2EB; color: #0D1726; font-size: 1.05rem; }
+.ans .kind { display: block; font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #226B57; margin-bottom: var(--s1); }
+.ans.k-fallback { background: #173D38; color: #fff; } .ans.k-fallback .kind { color: var(--link); }
+.ans.k-silent { background: none; color: var(--muted); border: 2px dashed var(--glass-line); font-style: italic; } .ans.k-silent .kind { color: var(--muted); font-style: normal; }
+.ans.k-flaw .kind { color: #8A5A00; }
+.try:has(#ask1:checked) .a1, .try:has(#ask2:checked) .a2, .try:has(#ask3:checked) .a3, .try:has(#ask4:checked) .a4, .try:has(#ask5:checked) .a5, .try:has(#ask6:checked) .a6 { display: block; }
+@supports not selector(:has(a)) { .ans { display: block; margin-bottom: var(--s2); } }
+.try .try-note { font-size: .92rem; color: var(--muted); margin: var(--s4) 0 0; }
+
+/* The recorded demo gets a waveform, which moves for a moment when a question is chosen */
+.try-wave { display: block; width: 100%; height: 40px; margin-bottom: var(--s4); }
+.try-wave rect { fill: var(--link); transform-box: fill-box; transform-origin: center; opacity: .75; }
+.try-wave.talk rect { animation: try-talk .5s ease-in-out 3 alternate; }
+.try-wave.talk rect:nth-child(3n) { animation-duration: .38s; }
+.try-wave.talk rect:nth-child(4n+1) { animation-duration: .64s; }
+@keyframes try-talk { to { transform: scaleY(.25); } }
+@media (max-width: 50rem) { .tryband .try { padding: var(--s5); } }
+@media (max-width: 50rem), (pointer: coarse) { .picks label { min-height: 2.75rem; } }
+@media (prefers-reduced-motion: reduce) { .try-wave rect { animation: none !important; } }

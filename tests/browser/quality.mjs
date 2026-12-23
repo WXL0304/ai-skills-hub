@@ -68,6 +68,18 @@ await on({}, "skills/", async (p) => {
 });
 await on({}, "skills/?q=risk", async (p) => ok(await p.eval("q.value === 'risk' && [...document.querySelectorAll('.skill')].filter(x => !x.hidden).length >= 1"), "the overview task box fills the search"));
 await on({}, "skills/#skill-kdp-quality-control", async (p) => ok(await p.eval("document.querySelector('#skill-kdp-quality-control details').open && !drawer.hidden"), "a link to a skill opens it"));
+for (const lang of ["", "zh/"]) {
+  await on({}, lang, async (p) => {
+    await p.eval("document.querySelector('#robot').scrollIntoView({ block: 'center', behavior: 'instant' })");
+    ok(await p.eval("new Promise((r) => { const end = Date.now() + 15000, t = setInterval(() => { const s = document.querySelector('#robot'), live = s.classList.contains('live') && document.querySelector('.xl01').classList.contains('onstage'); if (live || Date.now() > end) { clearInterval(t); r(live || !document.createElement('canvas').getContext('webgl2')); } }, 100); })"), `home ${lang || "en"}: XL-01 comes on stage and the corner robot steps aside`);
+    await p.eval("document.querySelector('.rd-ask').click()");
+    ok(await p.eval("!document.querySelector('.xl01-panel').hidden && getComputedStyle(document.querySelector('.xl01-panel')).visibility === 'visible'"), `home ${lang || "en"}: the stage button opens the guide`);
+  }, 900);
+  await on({}, lang + "projects/local-meeting-copilot/", async (p) => {
+    await p.eval("document.querySelector('#ask2').click()");
+    ok(await p.eval("(() => { const shown = [...document.querySelectorAll('.ans')].filter((a) => getComputedStyle(a).display !== 'none'); return shown.length === 1 && shown[0].classList.contains('a2') && !!document.querySelector('.try-wave'); })()"), `meeting copilot ${lang || "en"}: choosing a question shows its recorded answer`);
+  }, 900);
+}
 await on({}, "#wf-local-meeting-copilot", async (p) => ok((await p.eval("location.pathname")).endsWith("/projects/local-meeting-copilot/"), "version 2 project links still work"), 900);
 await on({}, "projects/", async (p) => {
   await p.eval("document.querySelector('[data-cap=cap-2]').click()");

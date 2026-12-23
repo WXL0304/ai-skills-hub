@@ -13,11 +13,6 @@
       "en": "Recorded answers from the public version with a local 7B model. All data is invented.",
       "zh": "公开版本配合本地 7B 模型的真实回答记录，数据都是虚构的。"
     },
-    "more": {
-      "en": "How it works",
-      "zh": "工作原理"
-    },
-    "url": "projects/local-meeting-copilot/",
     "items": [
       {
         "q": {
