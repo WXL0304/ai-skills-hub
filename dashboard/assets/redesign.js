@@ -114,26 +114,26 @@
     (async () => {
       for (;;) {
         clear(source.dataset.file);
-        await wait(500);
+        await wait(200);
         for (const [text, quoted, key, number] of code.matchAll(TOKEN)) {
           const cls = quoted ? (/^("""|#)/.test(text) ? "c" : "s") : key ? "k" : number ? "n" : "";
           await type(cls, text, 2, 26);
         }
-        await wait(1800);
+        await wait(500);
         clear("bash");
         cursor.before(make("span", "k", "$ "));
-        await wait(500);
+        await wait(200);
         await type("", command, 1, 45);
         await wait(500);
         cursor.before("\n");
         for (const l of lines) {
           cursor.before(make("span", "o", l));
           screen.scrollTop = screen.scrollHeight;
-          await wait(260);
+          await wait(140);
         }
         cursor.before(make("span", "k", "$ "));
         screen.scrollTop = screen.scrollHeight;
-        await wait(4500);
+        await wait(1200);
       }
     })();
   }

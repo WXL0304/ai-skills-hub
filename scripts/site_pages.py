@@ -320,14 +320,14 @@ def overview(p, d):
     results = [sc.evaluate(d["scorecards"], c) for c in cards]
     if results:
         # Without the script this is the command and what it prints; redesign.js replays it, after typing the code that makes the scores
-        command = "python scripts/scorecards.py --check" + t("", " --zh")
-        rows = "".join(f"<li>{escape(sc.printed(c, r, p.zh))}</li>" for c, r in zip(cards, results))
-        code = "\n\n".join(inspect.getsource(f).strip() for f in (sc.weights, sc.performance, sc.may_publish))
+        # It is code, so it is English in both languages
+        rows = "".join(f"<li>{escape(sc.printed(c, r))}</li>" for c, r in zip(cards, results))
+        code = "\n\n".join(inspect.getsource(f).strip() for f in (sc.weights, sc.performance, sc.evaluate, sc.may_publish))
         steps = "".join(f'<li class="glass"><p class="rd-kicker">{p.t(k, kz)}</p><h3>{p.t(h, hz)}</h3><p>{p.t(x, xz)}</p></li>' for k, kz, h, hz, x, xz in STEPS)
         out.append('<section class="rd-band" id="lab" data-sky="1"><div class="wrap rd-story"><div class="rd-stick">'
                    + head(p.t("Inside the lab", "实验室"), t("Agents run. <br>People <span>approve.</span> <br>Evidence stays.", "智能体执行，<br>由人<span>批准</span>，<br>证据留存。"))
-                   + f'<div class="rd-term" id="term"><div class="rd-said"><p><span aria-hidden="true">$ </span>{command}</p><ul>{rows}</ul></div>'
-                   f'<pre class="rd-code" data-file="scripts/scorecards.py" hidden>{escape(code)}</pre>'
+                   + f'<div class="rd-term" id="term"><div class="rd-said" lang="en"><p><span aria-hidden="true">$ </span>python scripts/scorecards.py --check</p><ul>{rows}</ul></div>'
+                   f'<pre class="rd-code" lang="en" data-file="scripts/scorecards.py" hidden>{escape(code)}</pre>'
                    f'<button type="button" class="rd-pause" data-play="{p.t("Play", "播放")}" hidden>{p.t("Pause", "暂停")}</button></div>'
                    f'<p class="rd-fine">{p.t("Real code and real scores from this repository.", "代码和得分都来自本仓库。")} '
                    f'<a href="{REPO_URL}/blob/main/docs/scorecards.md" rel="noopener">{p.t("Read the scorecards", "查看评分卡（英文）")}</a></p></div>'
