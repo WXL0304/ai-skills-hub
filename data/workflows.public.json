@@ -6741,13 +6741,13 @@
         "JavaScript",
         "Python"
       ],
-      "test_note": "2026-12-23, with the new look: 20 logic tests, 34 Lab checks in a browser and the site's own robot checks passed. Not tried on a real phone.",
-      "test_note_zh": "2026-12-23，换上新外观后：20 项逻辑测试、34 项 Lab 浏览器检查和网站的机器人检查全部通过，还没有在真实手机上试过。",
+      "test_note": "2026-12-23, with the new look: 20 logic tests, 35 Lab checks in a browser and the site's own robot checks passed. Not tried on a real phone.",
+      "test_note_zh": "2026-12-23，换上新外观后：20 项逻辑测试、35 项 Lab 浏览器检查和网站的机器人检查全部通过，还没有在真实手机上试过。",
       "project": {
         "status": "Released",
         "repo": "https://github.com/WXL0304/ai-skills-hub/tree/main/mascot",
-        "headline": "188 pairs of parts checked while it folds, none overlap",
-        "headline_zh": "变形过程检查了 188 对部件，没有一处重叠",
+        "headline": "496 pairs of parts checked while it folds, none overlap",
+        "headline_zh": "变形过程检查了 496 对部件，没有一处重叠",
         "problem": "A site with many projects is hard to explore, and a chat box alone feels cold and often needs a paid service.",
         "problem_zh": "项目多了以后，访客不容易找到想看的内容；只放一个聊天框又显得冷冰冰，还常常要用付费服务。",
         "solution": "A robot with a face and movements, whose answers come only from text that is already on the site.",
@@ -6773,12 +6773,12 @@
         "results": [
           "12 core movements and 8 expressions work",
           "20 rounds of folding and unfolding end where they started",
-          "217 KB to download, loaded after the page"
+          "219 KB to download, loaded after the page"
         ],
         "results_zh": [
           "12 个核心动作和 8 种表情都能正常使用",
           "连续折叠和展开 20 次，最后都回到起点",
-          "下载量 217 KB，在页面加载完之后才下载"
+          "下载量 219 KB，在页面加载完之后才下载"
         ],
         "impact": "Every page has a guide in two languages, with no server and no running cost.",
         "impact_zh": "每个页面都有中英文向导，不需要服务器，也没有运行费用。",
@@ -6901,16 +6901,29 @@
                 "caption_zh": "完整的打招呼过程，由实际运行的模型录制。"
               },
               {
+                "type": "clip",
+                "src": "xl01-repair.mp4",
+                "size": [
+                  800,
+                  500
+                ],
+                "sound": false,
+                "alt": "XL-01 takes a seedling from its back and holds it up, then finds a loose bolt on its chest and tightens it",
+                "alt_zh": "XL-01 从背后取出一株小苗举起来，然后发现胸口有颗螺栓松了，把它拧紧",
+                "caption": "It looks after a seedling, and it looks after itself. Both things go back to their place behind it.",
+                "caption_zh": "它照顾一株小苗，也照顾自己。用完后，两样东西都会挂回背后。"
+              },
+              {
                 "type": "image",
                 "src": "xl01-moves.webp",
                 "size": [
                   1200,
                   428
                 ],
-                "alt": "Four movements: waving, looking through a magnifier, cheering and reading a green book",
-                "alt_zh": "四个动作：挥手、用放大镜看、欢呼、读一本绿色的书",
-                "caption": "It waves, looks closer, cheers and reads. The magnifier and the book are kept inside its body.",
-                "caption_zh": "挥手、细看、欢呼和看书。放大镜和书平时都收在身体里。"
+                "alt": "Four movements: waving, holding up a seedling in an old can, tightening a bolt on its chest and reading a green book",
+                "alt_zh": "四个动作：挥手、举起旧罐子里的小苗、拧紧胸口的螺栓、读一本绿色的书",
+                "caption": "It waves, shows its seedling, mends itself and reads. The seedling and the tool hang on its back, and the book is kept inside its body.",
+                "caption_zh": "挥手、给你看小苗、修自己和看书。小苗和工具挂在背后，书收在身体里。"
               },
               {
                 "type": "image",
@@ -7054,7 +7067,7 @@
                   [
                     "Give it a history",
                     "The clean cartoon surface became worn paint with chips and rust. Each repair answers one old damage: staples hold a cracked head, a riveted plate covers a hole, and a spare gear replaces a lost shoulder joint.",
-                    "The joints and movements stayed the same, so nothing had to be taught again."
+                    "The joints stayed the same, so every older movement still works."
                   ]
                 ],
                 "items_zh": [
@@ -7076,7 +7089,7 @@
                   [
                     "给它一段经历",
                     "干净的卡通表面换成了掉漆、生锈的旧漆。每处修补都对应一次损坏：缝合钉固定开裂的头壳，铆钉补片盖住破洞，旧齿轮代替坏掉的肩关节。",
-                    "关节和动作都没有变，所以不用重新制作动作。"
+                    "关节没有变，所以原来的动作都还能用。"
                   ]
                 ]
               }
@@ -7119,6 +7132,11 @@
                     "“How do you make the puzzle book?” found nothing",
                     "The guide knew only the full project names",
                     "Everyday words for each project were added"
+                  ],
+                  [
+                    "The new shoulder gear hit a side wall while folding",
+                    "The wall rises exactly where the gear was added",
+                    "The gear now draws in together with the arm"
                   ]
                 ],
                 "rows_zh": [
@@ -7141,6 +7159,11 @@
                     "问“绘本是怎么做的”，它答不出来",
                     "向导只认识项目全名",
                     "为每个项目加入了日常用词"
+                  ],
+                  [
+                    "折叠时，新装的肩部齿轮撞到侧板",
+                    "侧板升起时正好经过齿轮的位置",
+                    "齿轮现在会跟着手臂一起收进去"
                   ]
                 ]
               }
@@ -7163,8 +7186,8 @@
                 ],
                 "rows": [
                   [
-                    "Pairs of parts checked at 51 moments of the fold",
-                    "188, with no overlap"
+                    "Pairs of parts checked at 51 moments of the fold (23 December, repair parts included)",
+                    "496, with no overlap"
                   ],
                   [
                     "Frames of the reading movement checked",
@@ -7172,7 +7195,7 @@
                   ],
                   [
                     "Download, compressed (23 December, new look)",
-                    "217 KB"
+                    "219 KB"
                   ],
                   [
                     "Speed on a desktop computer with a graphics card, before the new look",
@@ -7185,8 +7208,8 @@
                 ],
                 "rows_zh": [
                   [
-                    "折叠过程 51 个时刻检查的部件对数",
-                    "188 对，没有重叠"
+                    "折叠过程 51 个时刻检查的部件对数（12 月 23 日，包括修补件）",
+                    "496 对，没有重叠"
                   ],
                   [
                     "看书动作检查的帧数",
@@ -7194,7 +7217,7 @@
                   ],
                   [
                     "压缩后的下载量（12 月 23 日，新外观）",
-                    "217 KB"
+                    "219 KB"
                   ],
                   [
                     "在有显卡的台式电脑上的速度（换新外观之前）",
@@ -7217,13 +7240,11 @@
                 "type": "list",
                 "items": [
                   "It misses many questions that use other words. “What did you change last week?” found nothing.",
-                  "It stays in its corner. Walking works only in the Lab.",
-                  "The small repair parts added on 23 December were checked by eye while it folds. The automatic overlap check does not cover them yet."
+                  "It stays in its corner. Walking works only in the Lab."
                 ],
                 "items_zh": [
                   "换一种说法，它就常常听不懂。比如问“上周改了什么”，它找不到答案。",
-                  "它只待在角落里，走动目前只能在 Lab 里看到。",
-                  "12 月 23 日加上的小修补件，折叠时只用眼睛检查过，自动重叠检查还没有包括它们。"
+                  "它只待在角落里，走动目前只能在 Lab 里看到。"
                 ]
               }
             ]

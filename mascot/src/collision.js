@@ -24,6 +24,7 @@ export function pairs(rig) {
   for (const n of [...pocket, ...arms, "panelFront", "panelBack", "panelSideL", "panelSideR", ...shroud]) out.push(["head", n]);
   for (const a of arms) for (const n of [...pocket, ...shroud.filter((x) => /Top|Outer/.test(x))]) out.push([a, n]);
   for (const k of skirts) out.push([k, "chassis"]);
+  if (rig.fits) out.push(...rig.fits);      // the repair parts of the patched look, listed where they are made
   return out.filter(([a, b]) => P[a] && P[b]);
 }
 
@@ -82,7 +83,7 @@ export function clipReview(pet, name, fps = 30) {
   const P = pet.rig.parts, A = pet.rig.arms;
   const book = ["bookSpine", "bookCoverL", "bookCoverR", "bookPagesL", "bookPagesR"];
   const still = ["head", "body", "panelFront", "panelFrontSideL", "panelFrontSideR", "panelFrontLow", "panelSideL", "panelSideR", "pocketFront", "pocketWallL", "pocketWallR", "pocketTray",
-    "trackL", "trackR", "shroudOuterL0", "shroudOuterR0", "shroudFrontL0", "shroudFrontR0", "rimF", "rimL", "rimR"].filter((n) => P[n]);
+    "panelBack", "panelBackLow", "trackL", "trackR", "shroudOuterL0", "shroudOuterR0", "shroudFrontL0", "shroudFrontR0", "rimF", "rimL", "rimR", "gear", "gearHub", "door", "key", ...(name === "plant" ? ["driverGrip"] : name === "mend" ? ["potCan"] : ["potCan", "driverGrip"])].filter((n) => P[n]);
   const found = new Map(), note = (k, i) => { const r = found.get(k) || { pair: k, from: i / fps, to: i / fps, n: 0, at: [] }; r.to = i / fps; r.n++; if (r.at.length < 60) r.at.push(+(i / fps).toFixed(2)); found.set(k, r); };
   pet.play(name, { force: true });
   const dur = pet.motion.active[0]?.clip.dur ?? 0;

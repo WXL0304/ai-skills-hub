@@ -111,6 +111,7 @@ for (const name of MVP_CLIPS) {
 }
 { const b = document.createElement("button"); b.textContent = "变形臂·放大镜 · Morph Arm（P2）"; b.addEventListener("click", () => pet.play("inspect", { speed: +speedIn.value, force: true })); $("#clipButtons").append(b); }
 { const b = document.createElement("button"); b.textContent = "旋转舞 · Spin dance（加分项）"; b.addEventListener("click", () => pet.play("spin", { speed: +speedIn.value, force: true })); $("#clipButtons").append(b); }
+for (const n of ["plant", "mend"]) { const b = document.createElement("button"); b.textContent = CLIPS[n].label[1] + " · " + CLIPS[n].label[0]; b.addEventListener("click", () => pet.play(n, { speed: +speedIn.value, force: true })); $("#clipButtons").append(b); }
 $("#stopClips").addEventListener("click", () => { pet.motion.stopAll(); pet.target = null; });
 $("#driveDemo").addEventListener("click", () => { const pts = [[1.2, 0.8], [1.2, -1], [-1.2, -1], [-1.2, 0.8], [0, 0]]; let i = 0; pet.goTo(...pts[0], 0.5); const step = setInterval(() => { if (!pet.target) { if (++i >= pts.length) clearInterval(step); else pet.goTo(...pts[i], 0.5); } }, 100); });
 

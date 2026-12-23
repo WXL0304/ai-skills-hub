@@ -23,7 +23,7 @@ A single-file copy for review (no server needed) is produced by bundling `lab/la
 |---|---|
 | `src/pose.js` | The pose contract: every movable part is one named number (M01 to M12). Clips, transform and behaviour only write these numbers. |
 | `src/rig.js` | Procedural 3D blockout of V3.1, one addressable node per part (`NODE_CONTRACT`). A later GLB must keep these names. |
-| `src/patched.js` | The self-patched look: worn paint, rust and the repair parts (staples, plate, gears, cables, moss). It adds no joints; its small parts are not in the collision review. |
+| `src/patched.js` | The self-patched look: worn paint, rust and the repair parts (staples, plate, gears, cables, moss). It adds no joints; its solid parts are in the collision review (496 pairs), moss, leaves and rivets are not. It also hangs a seedling and a nut driver on the back for the clips `plant` and `mend`. |
 | `src/flexarm.js` | Flex arm, XL-01's permanent arm structure (see docs/flex-arm.zh.md): fixed socket, corrugated telescoping tube on a spline, cuff, claw turret. Driven by the claw pose, not by joints. |
 | `src/route.js` | Tube router: picks the tube's exit direction and bend so it stays clear of the body, head, props and the other arm. |
 | `src/face.js`, `src/expressions.js` | Face screen drawn as vector shapes on a canvas texture; 8 MVP presets as numbers that blend; seeded blinking. |

@@ -500,5 +500,15 @@ html:not(.js) .wb-bar .search { display: none; }
   .tools { gap: 0; }
   summary, .js .wb .skill summary, .log summary, .menu summary { padding-block: .65rem; min-height: 2.75rem; }
 }
+/* The bar's four items on a small phone: "Chinese" is longer than "英文". */
+@media (max-width: 26rem) {
+  .next a { white-space: normal; min-width: 0; }
+  .search { min-width: 0; flex-basis: 14rem; }
+  header .wrap { gap: var(--s1); padding-inline: var(--s3); }
+  header .tools { margin-left: auto; }
+  header .tools a, header .tools button { padding-inline: .5rem; }
+  header .menu summary { padding-inline: .6rem; }
+}
+@media (max-width: 22rem) { header .brand { font-size: 1rem; } header .brand .icon { display: none; } }
 /* The robot stands in the bottom-right corner, so the last line of the page stops short of it. */
 @media (min-width: 40.01rem) and (max-width: 98rem) { .js footer .wrap { padding-right: 10.5rem; } }

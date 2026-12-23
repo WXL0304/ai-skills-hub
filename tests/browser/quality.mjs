@@ -36,7 +36,7 @@ let views = 0;
 for (const path of pages) for (const [width, dark] of [[1280, false], [1280, true], [768, false], [375, false], [320, true]]) {
   await on({ width, height: 800, mobile: width < 700, dark }, path, async (p) => {
     const name = `${path || "home"} ${width}${dark ? " dark" : ""}`;
-    ok(await p.eval("document.documentElement.scrollWidth <= innerWidth"), `${name}: sideways overflow`);
+    ok(await p.eval(`document.documentElement.scrollWidth <= ${width}`), `${name}: sideways overflow`);
     ok(!p.errors.length, `${name}: console errors ${p.errors.join(" | ")}`);
     ok(!p.bad.length, `${name}: failed requests ${p.bad.join(" | ")}`);
     views++;

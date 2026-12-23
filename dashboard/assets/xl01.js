@@ -83,7 +83,7 @@
   }
 
   // ---------- what the robot does, through the 3D stage when it is there
-  const ACTS = [["wave", T("Wave", "挥手")], ["book", T("Read a book", "看书")], ["inspect", T("Magnifier", "放大镜")], ["tilt", T("Tilt head", "歪头")], ["cube", T("Fold into the cube", "变回方块")]];
+  const ACTS = [["wave", T("Wave", "挥手")], ["plant", T("Show the seedling", "看小盆栽")], ["mend", T("Mend itself", "修自己")], ["book", T("Read a book", "看书")], ["inspect", T("Magnifier", "放大镜")], ["tilt", T("Tilt head", "歪头")], ["cube", T("Fold into the cube", "变回方块")]];
   for (const [k, text] of ACTS) {
     const b = el("button", { type: "button", "data-act": k }, text);
     b.addEventListener("click", () => {

@@ -5,7 +5,7 @@ import * as THREE from "../vendor/three.js";
 import { Pet } from "../src/pet.js";
 
 const PX_PER_M = 250;          // how far the page pointer is from the robot, for its behaviour (startle, wave)
-const SITE_CLIPS = ["wave", "tilt", "observe", "peek", "celebrate", "spin", "inspect", "book"];
+const SITE_CLIPS = ["wave", "tilt", "observe", "peek", "celebrate", "spin", "inspect", "book", "plant", "mend"];
 
 export function mount(canvas, { mobile = false, reduced = false, cube = true, look = "patched", seed = (Date.now() % 100000) + 1 } = {}) {
   let renderer;

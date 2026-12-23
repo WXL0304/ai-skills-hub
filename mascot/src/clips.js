@@ -23,6 +23,13 @@ function hand(prefix, frames) {
   return out;
 }
 const both = (frames) => ({ ...hand("l", frames), ...hand("r", frames) });
+// Where the right hand picks things up behind the back (patched.js hangs them exactly there). The claw comes in level from
+// the side, so the tube loops round the corner of the body instead of through it. `SIDE` holds the claw level, its z axis up.
+const SIDE = { Hpitch: 0, Hroll: -PI / 2, Hspin: -PI / 2, Bend: 1 };
+export const BACK = { pot: { Hx: -0.29, Hy: 0, Hz: -0.52, ...SIDE }, driver: { Hx: -0.4, Hy: -0.18, Hz: -0.545, ...SIDE } };
+// out to the side, back past the corner, in to the thing; `take` runs it forwards, `leave` backwards
+const OUT = { Hx: 0.46, Hy: -0.02, Hz: 0.06, Hyaw: 0, ...SIDE, ExitYaw: 0, ExitPitch: 0 };
+const past = (b) => ({ ...OUT, Hx: 0.4, Hy: b.Hy, Hz: b.Hz });
 const UP = { Hpitch: PI, ExitPitch: -0.55 };   // claw pointing straight up, tube leaving the socket upward
 
 export const CLIPS = {
@@ -129,6 +136,26 @@ export const CLIPS = {
       headRoll: k(0, 0, 1.4, 0, 1.8, -0.12, 2.6, 0.08, 3.1, 0, 4.4, 0), headPitch: k(0, 0, 1.4, 0, 1.9, 0.06, 3.0, 0.06, 3.6, 0, 4.4, 0) },
     events: [[0.05, "face", "curious"], [1.9, "face", "surprised"], [2.3, "face", "curious"], [3.9, "face", "neutral"]] },
 };
+
+// The seedling and the repair: the right hand takes a thing from the back, where the visitor cannot see it, and puts it back there.
+{ const P = BACK.pot, side = past(P);
+  CLIPS.plant = { label: ["Show the seedling", "给你看小盆栽"], dur: 8.2, mask: [...R_ARM, ...HEAD, "pot"], priority: 4, cooldown: 4, relative: ["headYaw"],
+    keys: { ...hand("r", [[0, R0], [0.5, { ...OUT, Claw: 1 }], [0.9, side], [1.4, { ...P, Claw: 1 }], [1.6, { Claw: 0.8 }], [2.1, side], [2.5, OUT],
+        [3.2, { Hx: 0.26, Hy: 0.2, Hz: 0.42, Hyaw: 1.25, ExitYaw: 0.1, ExitPitch: -0.2 }], [3.9, { Hy: 0.25, Hyaw: 1.45 }], [4.6, { Hy: 0.21, Hyaw: 1.1 }], [5.2, { Hy: 0.23, Hyaw: 1.25 }],
+        [5.9, OUT], [6.3, side], [6.8, { ...P }], [7.0, { Claw: 1 }], [7.4, side], [7.75, OUT], [8.2, R0]]),
+      pot: [[0, 0], [1.6, 0], [1.61, 1], [6.8, 1], [6.81, 0], [8.2, 0]],
+      headYaw: k(0, 0, 1.0, 0.25, 2.4, 0.25, 3.2, 0.42, 5.2, 0.42, 6.1, 0, 8.2, 0), headRoll: k(0, 0, 2.8, 0, 3.4, -0.16, 5.1, -0.16, 5.8, 0, 8.2, 0), headPitch: k(0, 0, 2.8, 0, 3.4, 0.08, 5.1, 0.08, 5.8, 0, 8.2, 0) },
+    events: [[0.05, "face", "curious"], [2.9, "face", "happy"], [5.7, "face", "neutral"]] }; }
+{ const P = BACK.driver, side = past(P), at = { Hx: -0.097, Hy: -0.155, Hz: 0.59, Hyaw: -PI / 2, ExitYaw: 0.5, ExitPitch: 0.1, Bend: 1.3 }, turn = (n) => ({ Hspin: -PI / 2 + n });
+  CLIPS.mend = { label: ["Mend itself", "修自己"], dur: 11, mask: [...R_ARM, ...HEAD, "driver", "bolt"], priority: 4, cooldown: 6, relative: ["headYaw"],
+    keys: { ...hand("r", [[0, R0], [0.9, R0], [1.4, { ...OUT, Claw: 0.5 }], [1.8, side], [2.3, { ...P, Claw: 0.5 }], [2.5, { Claw: 0.12 }], [3.0, side], [3.4, OUT],
+        [4.0, { Hx: 0.12, Hy: -0.12, Hz: 0.6, Hyaw: -PI / 2, ExitYaw: 0.5, ExitPitch: 0.1, Bend: 1.3 }], [4.4, { ...at, Hz: at.Hz + 0.08 }], [4.7, at],
+        [5.15, { ...turn(1.5), Hz: at.Hz - 0.009 }], [5.4, turn(0)], [5.85, { ...turn(1.5), Hz: at.Hz - 0.018 }], [6.1, turn(0)], [6.55, { ...turn(1.5), Hz: at.Hz - 0.026 }], [6.8, turn(0)], [7.1, { Hz: at.Hz + 0.07 }], [7.5, { Hx: 0.16, Hy: -0.1, Hz: 0.62 }],
+        [8.2, OUT], [8.6, side], [9.1, { ...P }], [9.3, { Claw: 0.5 }], [9.8, side], [10.3, OUT], [11, R0]]),
+      driver: [[0, 0], [2.5, 0], [2.51, 1], [9.1, 1], [9.11, 0], [11, 0]],
+      bolt: k(0, 0, 0.15, 0, 0.3, 1, 0.4, 0.8, 0.5, 1, 4.7, 1, 5.15, 0.66, 5.4, 0.66, 5.85, 0.33, 6.1, 0.33, 6.55, 0, 11, 0),
+      headYaw: k(0, 0, 0.6, 0.2, 6.9, 0.2, 7.5, 0, 11, 0), headPitch: k(0, 0, 0.6, 0.28, 1.2, 0.28, 2.2, 0.05, 3.8, 0.05, 4.4, 0.3, 6.8, 0.3, 7.4, -0.08, 7.8, 0.1, 8.2, 0, 11, 0), headRoll: k(0, 0, 0.6, 0.12, 1.4, 0, 4.4, 0, 4.8, 0.1, 6.8, 0.1, 7.4, 0, 11, 0) },
+    events: [[0.3, "face", "surprised"], [1.0, "face", "thinking"], [6.95, "face", "happy"], [9, "face", "neutral"]] }; }
 
 for (const [name, clip] of Object.entries(CLIPS)) clip.name = name;
 

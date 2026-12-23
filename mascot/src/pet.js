@@ -154,8 +154,22 @@ export class Pet {
     if (this.gazeClip && !this.motion.playing.includes(this.gazeClip)) { this.face.clipGazeTo = { x: 0, y: 0 }; this.gazeClip = null; }
     this.#applyPose(pose, dt);
     this.#readGaze(pose);
+    this.#carry(dt);
     const e = this.face.update(dt); e.blush = Math.max(e.blush, this.blush);
     const ctx = this.rig.faceCanvas.getContext("2d"); drawFace(ctx, e, { time: this.time }); this.rig.faceTex.needsUpdate = true;
+  }
+
+  // The seedling and the nut driver hang on the back. A clip takes one exactly where the hand meets it; if the clip is cut
+  // short, the thing goes back in a fifth of a second, as the book does.
+  #carry(dt) {
+    const R = this.rig;
+    for (const [name, t] of Object.entries(R.things)) {
+      const want = this.pose[name] > 0.5 && this.motion.playing.includes(t.clip);
+      if (want && !t.held) { t.held = true; t.back = 0; R.arms.R.hand.add(t.obj); t.obj.position.copy(t.grip); t.obj.quaternion.identity(); }
+      else if (!want && t.held) { t.held = false; R.nodes.body.attach(t.obj); t.from = t.obj.position.clone(); t.fromQ = t.obj.quaternion.clone(); t.back = 0.2; }
+      if (t.back > 0) { t.back = Math.max(0, t.back - dt); const s = smooth(1 - t.back / 0.2); t.obj.position.lerpVectors(t.from, t.home, s); t.obj.quaternion.slerpQuaternions(t.fromQ, t.homeQ, s); }
+    }
+    if (R.bolt) { R.bolt.position.z = R.boltZ + this.pose.bolt * 0.026; R.bolt.rotation.z = -this.pose.bolt * 9; }
   }
 
   // Eyes on the page: aim from the middle of the face screen at the reading point, in the head's own frame.
@@ -227,6 +241,7 @@ export class Pet {
     const sink = P.headSink - R.neck * (1 - smooth(Math.min(1, P.headSink / 0.2)));   // a longer neck is pulled in first
     for (const f of R.folding) f.obj.scale.setScalar(Math.max(0.001, smooth(Math.min(1, Math.max(0, (D.head.h / 2 + f.y - sink) / 0.07)))));   // small parts on the head fold as they reach the rim
     for (const g of R.turning) g.obj.rotation.z = g.arm ? g.arm * P.lHy : this.reduced ? 0 : this.time * g.speed;
+    for (const s of R.shoulder || []) s.obj.position.x = s.out + s.travel * smooth(Math.min(1, P.lTuck * 1.7));      // the shoulder gear draws in with the arm, clear of the rising wall
     N.headMount.position.set(0, D.body.h + D.body.lid - sink, 0); N.headMount.rotation.y = P.headYaw;
     N.headTilt.rotation.set(P.headPitch, 0, P.headRoll);
     N.pocket.rotation.x = P.pocket;

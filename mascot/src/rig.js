@@ -123,7 +123,7 @@ export function buildRobot(opts = {}) {
   parts.panelBackLow = box("panelBackLow", body, D.body.w - 0.012, split - 0.012, lowT, 0.008, null, 0, split / 2 - 0.006, -lowZ);
   for (const [side, sx] of [["L", -1], ["R", 1]]) {
     parts["panelSide" + side] = box("panelSide" + side, body, 0.016, coreH - split - 0.012, D.body.d - 2 * t - 0.012, 0.006, null, sx * (W - 0.008), split + 0.012 + (coreH - split - 0.012) / 2, 0);
-    const slot = new THREE.Mesh(new THREE.BoxGeometry(0.004, 0.4, 0.15), gapM); slot.position.set(sx * (W + 0.001), D.arm.shoulderY - 0.07, 0.02); body.add(slot); // arm slot
+    const slot = new THREE.Mesh(new THREE.BoxGeometry(0.004, 0.4, aged ? 0.2 : 0.15), gapM); slot.position.set(sx * (W + 0.001), D.arm.shoulderY - 0.07, 0.02); body.add(slot); // arm slot
   }
   // top rim (the old lid line): thin frame around the head well
   for (const sz of [-1, 1]) box("rim" + (sz > 0 ? "F" : "B"), body, D.body.w, D.body.lid, t, 0.012, null, 0, coreH + D.body.lid / 2, sz * (Dp - t / 2));
@@ -270,7 +270,7 @@ export function buildRobot(opts = {}) {
   const bookHome = { parent: tray, position: book.position.clone(), quaternion: book.quaternion.clone() };
 
   // the aged look's repairs; `turning` and `folding` are moved by pet.js
-  const extra = aged ? dress({ nodes, parts, tracks, mats, D, rng }) : { turning: [], folding: [] };
+  const extra = aged ? dress({ nodes, parts, tracks, arms, mats, D, rng }) : { turning: [], folding: [], things: {}, fits: [] };
   if (aged) extra.folding.push(...headLeaves);
 
   return { ...extra, neck: aged ? NECK : 0, root, nodes, parts, tracks, arms, leaves, shrouds, skirts, faceCanvas, faceTex, book, bookHome, mats };
@@ -315,7 +315,7 @@ function buildTrack(T, rubber, mats, outline, seed, side) {
   }
   // treads: N blocks along the outer loop, shifted by `offset` metres each frame
   const N = 26, perim = 2 * (2 * c) + 2 * Math.PI * R;
-  const tread = new THREE.InstancedMesh(new THREE.BoxGeometry(T.w + 0.02, mats.copper ? 0.045 : 0.035, mats.copper ? 0.06 : 0.055), rubber, N); g.add(tread);
+  const tread = new THREE.InstancedMesh(mats.copper ? new RoundedBoxGeometry(T.w + 0.024, 0.05, 0.064, 2, 0.01) : new THREE.BoxGeometry(T.w + 0.02, 0.035, 0.055), rubber, N); g.add(tread);
   const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), v = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1);
   const place = (offset) => {
     for (let i = 0; i < N; i++) {
