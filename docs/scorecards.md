@@ -338,7 +338,7 @@ Gates, which no score can replace:
 
 | Gap | Cause | Corrective action | Done when | Status |
 |---|---|---|---|---|
-| All five tests are partial: docx and pptx were tested by editing existing files only | Their own scripts and new files need add-on packages that are not installed on this computer | Install the packages in a separate folder, then make one new document and one new deck with the skills' scripts | Both new files open without a repair message, and the skills' own check passes | Open |
+| All five tests are partial | Some scripts of docx, pptx and xlsx need LibreOffice, which is not installed on this computer; PDF forms and scanned pages have no sample yet | Test a PDF form and a scanned page first, then the LibreOffice scripts on a computer that has it | Each of these functions has a dated result | Open |
 
 Delivery, 92 of 100:
 
