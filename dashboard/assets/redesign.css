@@ -107,8 +107,8 @@ footer h2{font-size:clamp(40px,7vw,84px);letter-spacing:-.035em;line-height:1.02
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.reveal,.step{opacity:1;transform:none}#fx{display:none}}
 
 /* retained: light effects + XL-01 desk pet + light theme */
-body[data-theme="light"]{--bg:#eef3f6;--bg2:#fff;--surface:#fff;--surface2:#eef3f6;--line:rgba(10,30,45,.14);--text:#0d1b28;--muted:#4c6172}
-body[data-theme="light"] header{background:rgba(238,243,246,.8)}
+html[data-theme="light"] body.rd{--bg:#eef3f6;--bg2:#fff;--surface:#fff;--surface2:#eef3f6;--line:rgba(10,30,45,.14);--text:#0d1b28;--muted:#4c6172}
+html[data-theme="light"] body.rd header{background:rgba(238,243,246,.8)}
 .aurora{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 .aurora i{position:absolute;width:44vw;height:44vw;border-radius:50%;filter:blur(90px);opacity:.16;background:radial-gradient(circle,var(--mint),transparent 65%);animation:drift 16s ease-in-out infinite alternate}
 .aurora i:nth-child(2){right:-12vw;top:34%;background:radial-gradient(circle,#2dd4bf,transparent 65%);animation-delay:-6s}
