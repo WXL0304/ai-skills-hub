@@ -7,20 +7,21 @@ import { Pet } from "../src/pet.js";
 const PX_PER_M = 250;          // how far the page pointer is from the robot, for its behaviour (startle, wave)
 const SITE_CLIPS = ["wave", "tilt", "observe", "peek", "celebrate", "spin", "inspect", "book"];
 
-export function mount(canvas, { mobile = false, reduced = false, cube = true, seed = (Date.now() % 100000) + 1 } = {}) {
+export function mount(canvas, { mobile = false, reduced = false, cube = true, look = "toon", seed = (Date.now() % 100000) + 1 } = {}) {
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: !mobile, alpha: true, powerPreference: "low-power" }); }
   catch (e) { return null; }
   renderer.setClearColor(0x000000, 0);
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 40);
-  scene.add(new THREE.HemisphereLight(0xfff6ea, 0xb59a80, 1.5));
-  const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(2.5, 5, 4); scene.add(sun);
+  const smooth = look === "lacquer";                             // the painted look also gets light from its studio
+  scene.add(new THREE.HemisphereLight(0xfff6ea, 0xb59a80, smooth ? 0.7 : 1.5));
+  const sun = new THREE.DirectionalLight(0xffffff, smooth ? 2.1 : 2.2); sun.position.set(2.5, 5, 4); scene.add(sun);
   const shadowTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 64; const g = c.getContext("2d"); const r = g.createRadialGradient(32, 32, 2, 32, 32, 32); r.addColorStop(0, "rgba(40,30,20,.35)"); r.addColorStop(1, "rgba(40,30,20,0)"); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
   const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.5), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false }));
   shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.003; scene.add(shadow);
 
-  const pet = new Pet({ seed, outlines: true });
+  const pet = new Pet({ seed, outlines: true, look });
   pet.reduced = reduced; pet.autonomous = !reduced; pet.bounds = 0.25;
   pet.behavior.setMode(reduced ? "quiet" : "balanced");
   scene.add(pet.object);

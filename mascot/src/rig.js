@@ -5,6 +5,7 @@ import { RoundedBoxGeometry } from "../vendor/rounded-box.js";
 import { PALETTE } from "./palette.js";
 import { FACE_W, FACE_H } from "./face.js";
 import { buildFlexArm } from "./flexarm.js";
+import { lacquer } from "./lacquer.js";
 
 // Model units: metres. The robot faces +z, y is up, ground at y = 0.
 export const DIM = {
@@ -45,16 +46,18 @@ function shellTexture(seed) {
 }
 
 export function buildRobot(opts = {}) {
-  const outlines = opts.outlines !== false;
-  const mats = {
+  const smooth = opts.look === "lacquer", outlines = !smooth && opts.outlines !== false;
+  const mats = smooth ? lacquer(rng) : {
     shell: (seed) => new THREE.MeshToonMaterial({ map: shellTexture(seed), gradientMap: toonRamp }),
     flat: (color) => new THREE.MeshToonMaterial({ color, gradientMap: toonRamp }),
     line: new THREE.MeshBasicMaterial({ color: PALETTE.outline, side: THREE.BackSide }),
     seam: new THREE.MeshBasicMaterial({ color: PALETTE.outline }),
+    leaf: (color) => new THREE.MeshToonMaterial({ color, gradientMap: toonRamp, side: THREE.DoubleSide }),
+    screen: (map) => new THREE.MeshBasicMaterial({ map }),
   };
   const rubber = mats.flat(PALETTE.rubber), joint = mats.flat(PALETTE.joint), cavity = mats.flat(PALETTE.cavity);
-  const leaf = new THREE.MeshToonMaterial({ color: PALETTE.leaf, gradientMap: toonRamp, side: THREE.DoubleSide });
-  const leafDark = new THREE.MeshToonMaterial({ color: PALETTE.leafDark, gradientMap: toonRamp, side: THREE.DoubleSide });
+  const leaf = mats.leaf(PALETTE.leaf);
+  const leafDark = mats.leaf(PALETTE.leafDark);
   const vineMat = mats.flat(PALETTE.vine);
   let seed = 7;
   const nodes = {}, parts = {};
@@ -69,7 +72,7 @@ export function buildRobot(opts = {}) {
     const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 3, r), mat || mats.shell(seed++)); m.name = name; m.position.set(x, y, z); parent.add(m); return outline(m);
   };
   const seam = (parent, x1, y1, x2, y2, z, w = 0.012) => { // thin dark line on a front face
-    const len = Math.hypot(x2 - x1, y2 - y1), m = new THREE.Mesh(new THREE.BoxGeometry(len, w, 0.006), mats.seam);
+    const len = Math.hypot(x2 - x1, y2 - y1), m = new THREE.Mesh(new THREE.BoxGeometry(len, smooth ? w * 0.6 : w, 0.006), mats.seam);
     m.position.set((x1 + x2) / 2, (y1 + y2) / 2, z); m.rotation.z = Math.atan2(y2 - y1, x2 - x1); parent.add(m); return m;
   };
 
@@ -195,8 +198,8 @@ export function buildRobot(opts = {}) {
   const fw = D.face.w, fh = D.face.h, shape = roundedRect(fw, fh, 0.09);
   const fgeo = new THREE.ShapeGeometry(shape, 8); const uv = fgeo.attributes.uv, fp = fgeo.attributes.position;
   for (let i = 0; i < uv.count; i++) uv.setXY(i, fp.getX(i) / fw + 0.5, fp.getY(i) / fh + 0.5);
-  const face = new THREE.Mesh(fgeo, new THREE.MeshBasicMaterial({ map: faceTex })); face.name = "face"; face.position.set(0, -0.01, D.head.d / 2 + 0.004); head.add(face); nodes.face = face;
-  const bezel = new THREE.Mesh(new THREE.ShapeGeometry(roundedRect(fw + 0.03, fh + 0.03, 0.105), 8), mats.seam); bezel.position.set(0, -0.01, D.head.d / 2 + 0.002); head.add(bezel);
+  const face = new THREE.Mesh(fgeo, mats.screen(faceTex)); face.name = "face"; face.position.set(0, -0.01, D.head.d / 2 + 0.004); head.add(face); nodes.face = face;
+  const bezel = new THREE.Mesh(new THREE.ShapeGeometry(roundedRect(fw + 0.03, fh + 0.03, 0.105), 8), mats.bezel || mats.seam); bezel.position.set(0, -0.01, D.head.d / 2 + 0.002); head.add(bezel);
 
   // ---- flex arms (M05/M06, permanent since 2026-12-21): fixed socket -> corrugated telescoping tube -> cuff -> claw
   const arms = {};

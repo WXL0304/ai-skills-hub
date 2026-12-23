@@ -51,8 +51,8 @@ export const GAZE = { x: 0.42, y: 0.95 };   // radians of eye turn for gaze 1 (f
 const HALF_TRACK = DIM.track.x;
 
 export class Pet {
-  constructor({ seed = 1, outlines = true } = {}) {
-    this.rig = buildRobot({ outlines });
+  constructor({ seed = 1, outlines = true, look = "toon" } = {}) {
+    this.rig = buildRobot({ outlines, look });
     this.object = this.rig.root;
     this.seed = seed;
     this.face = new FaceState(mulberry32(seed + 1)); this.rand = mulberry32(seed + 2);
