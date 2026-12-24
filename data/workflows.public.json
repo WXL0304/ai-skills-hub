@@ -6773,12 +6773,12 @@
         "results": [
           "12 core movements and 8 expressions work",
           "20 rounds of folding and unfolding end where they started",
-          "221 KB to download, loaded after the page"
+          "245 KB to download, loaded after the page"
         ],
         "results_zh": [
           "12 个核心动作和 8 种表情都能正常使用",
           "连续折叠和展开 20 次，最后都回到起点",
-          "下载量 221 KB，在页面加载完之后才下载"
+          "下载量 245 KB，在页面加载完之后才下载"
         ],
         "impact": "Every page has a guide in two languages, with no server and no running cost.",
         "impact_zh": "每个页面都有中英文向导，不需要服务器，也没有运行费用。",
@@ -7195,7 +7195,7 @@
                   ],
                   [
                     "Download, compressed (23 December, new look)",
-                    "221 KB"
+                    "245 KB"
                   ],
                   [
                     "Speed on a desktop computer with a graphics card, before the new look",
@@ -7217,7 +7217,7 @@
                   ],
                   [
                     "压缩后的下载量（12 月 23 日，新外观）",
-                    "221 KB"
+                    "245 KB"
                   ],
                   [
                     "在有显卡的台式电脑上的速度（换新外观之前）",
