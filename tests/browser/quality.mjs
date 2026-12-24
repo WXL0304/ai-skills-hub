@@ -111,6 +111,9 @@ const robotReady = "new Promise((r) => { const t = setInterval(() => { if (windo
 // Without a GPU the robot is drawn in software and its moves take longer, so wait for the state itself, with a limit.
 const robotState = async (p, want, ms = 25000) => { for (const end = Date.now() + ms; Date.now() < end; await sleep(100)) if (await p.eval("__xl01.state") === want) return true; return false; };
 await on({}, "zh/?xl01idle=4", async (p) => {
+  // Before the 3D robot is there, its picture stands in exactly the same place: the closed box on a first visit.
+  const pic = await p.eval(`(async () => { const s = document.querySelector('.xl01-still'), c = document.querySelector('.xl01-pet canvas'), a = s.getBoundingClientRect(), b = c.getBoundingClientRect(), u = getComputedStyle(s).backgroundImage.slice(5, -2), i = new Image(); i.src = u; await i.decode(); return { u: u.split('/').pop(), w: i.naturalWidth, same: ['left', 'top', 'width', 'height'].every((k) => Math.abs(a[k] - b[k]) < 0.5) }; })()`);
+  ok(pic.u === "xl01-box.webp" && pic.w > 300 && pic.same, "XL-01: until it has loaded, a picture of the same closed box is in its place " + JSON.stringify(pic));
   ok(await p.eval(robotReady), "XL-01: the 3D robot loads after the page");
   ok(await p.eval("__xl01.state === 'cube' || __xl01.state === 'deploying'"), "XL-01: the first page starts from the cube");
   ok(await p.eval("new Promise((r) => { const end = Date.now() + 15000, t = setInterval(() => { const b = document.querySelector('.xl01-bubble'), said = !b.hidden && b.textContent.includes('XL-01'); if (said || Date.now() > end) { clearInterval(t); r(said); } }, 50); })"), "XL-01: it says hello");
