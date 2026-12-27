@@ -1,4 +1,4 @@
-// The home page only, in both languages. The page is complete without this file; it adds the moving points, the robot's stage, the typing terminal, the project filter, the rail arrows and the gauge.
+// The home page only, in both languages. The page is complete without this file; it adds the moving points, the robot's stage, the typing terminal, the project carousel with its filter, and the gauge.
 "use strict";
 (() => {
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -156,27 +156,129 @@
     })();
   }
 
+  // The project cards as a 3D carousel (the look is in redesign.css). It goes round without an end, by arrows, dots, keys, dragging or a tap on a side card.
+  // It moves on by itself until the reader takes over, and waits while the pointer or focus is on it or it is off the screen.
   const rail = document.getElementById("rail");
   if (rail) {
-    const slides = [...rail.querySelectorAll("li")], arrows = [...document.querySelectorAll(".rd-arrows button")], filter = document.getElementById("rail-filter");
-    const smooth = still ? "auto" : "smooth";
-    const ends = () => {
-      const [back, next] = arrows;
-      back.disabled = rail.scrollLeft < 8;
-      next.disabled = rail.scrollLeft > rail.scrollWidth - rail.clientWidth - 8;
+    const slides = [...rail.querySelectorAll("li")], filter = document.getElementById("rail-filter"), bar = document.querySelector(".rd-flow-bar");
+    const dots = bar.querySelector(".rd-dots"), count = bar.querySelector(".rd-count"), play = bar.querySelector(".rd-play"), pauseWord = play.textContent;
+    const aura = document.createElement("div");
+    let shown = slides, at = 0, playing = !still, seen = false, busy = false, from = null, moved = false;
+
+    aura.className = "rd-aura";
+    aura.setAttribute("aria-hidden", "true");
+    aura.append(new Image(), new Image());
+    rail.before(aura);
+    for (const s of slides) {
+      const shot = s.querySelector(".shot img"), dot = document.createElement("button");
+      if (shot) {
+        const back = shot.cloneNode();
+        back.className = "rd-back";
+        s.querySelector(".project").prepend(back);
+      }
+      dot.type = "button";
+      dot.setAttribute("aria-label", s.querySelector("h3").textContent);
+      dot.addEventListener("click", () => { take(); go(shown.indexOf(s)); });
+      dots.append(dot);
+    }
+
+    const mod = (x, n) => ((x % n) + n) % n;
+    const place = (pos) => {   // pos may lie between two cards while dragging
+      const n = shown.length;
+      shown.forEach((s, i) => {
+        const d = mod(i - pos + n / 2, n) - n / 2, before = s.style.getPropertyValue("--d");
+        // A card that goes round to the other side must not fly across the middle
+        const jump = before !== "" && Math.abs(d - before) > n / 2;
+        s.classList.toggle("jump", jump);
+        s.style.setProperty("--d", d.toFixed(3));
+        s.style.setProperty("--a", Math.abs(d).toFixed(3));
+        s.classList.toggle("far", Math.abs(d) > 2.6);
+        if (jump && !still && Math.abs(d) <= 2.6) s.animate([{ opacity: 0 }, { opacity: 1 }], 400);
+      });
     };
-    for (const b of arrows) b.addEventListener("click", () => rail.scrollBy({ left: b.dataset.by * rail.clientWidth * .8, behavior: smooth }));
-    rail.addEventListener("scroll", ends, { passive: true });
-    addEventListener("resize", ends);
+    const settle = () => {
+      const front = shown[at], src = front.querySelector(".shot img")?.src;
+      place(at);
+      slides.forEach((s, i) => {
+        s.classList.toggle("front", s === front);
+        s.querySelector(".project").inert = s !== front;   // only the front card can be focused or read; a side card only comes forward
+        const dot = dots.children[i];
+        dot.hidden = s.hidden;
+        s === front ? dot.setAttribute("aria-current", "true") : dot.removeAttribute("aria-current");
+      });
+      count.textContent = `${at + 1} / ${shown.length}`;
+      bar.classList.toggle("one", shown.length < 2);
+      const [a, b] = aura.children, next = a.classList.contains("on") ? b : a;
+      if (src) next.src = src;
+      for (const x of [a, b]) x.classList.toggle("on", x === next && Boolean(src));
+    };
+    const go = (i) => { at = mod(i, shown.length); settle(); };
+    const say = () => {
+      play.textContent = playing ? pauseWord : play.dataset.play;
+      rail.setAttribute("aria-live", playing ? "off" : "polite");
+    };
+    const take = () => { playing = false; say(); };
+
+    play.hidden = still;
+    play.addEventListener("click", () => { playing = !playing; say(); });
+    for (const b of bar.querySelectorAll(".rd-turn")) b.addEventListener("click", () => { take(); go(at + +b.dataset.by); });
+    rail.addEventListener("keydown", (e) => {
+      const by = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+      if (!by || e.altKey || e.ctrlKey || e.metaKey) return;
+      e.preventDefault();
+      const inside = rail.contains(document.activeElement) && document.activeElement !== rail;
+      take();
+      go(at + by);
+      if (inside) shown[at].querySelector("h3 a").focus({ preventScroll: true });   // the card that had the focus is now at the side
+    });
+
+    rail.addEventListener("dragstart", (e) => e.preventDefault());
+    rail.addEventListener("pointerdown", (e) => { moved = false; if (e.button === 0 && e.isPrimary && shown.length > 1) from = { x: e.clientX, id: e.pointerId, step: slides[0].offsetWidth * .8 }; });
+    rail.addEventListener("pointermove", (e) => {
+      if (!from || e.pointerId !== from.id) return;
+      const dx = e.clientX - from.x;
+      if (!moved && Math.abs(dx) < 8) return;
+      if (!moved) { moved = true; take(); rail.setPointerCapture(from.id); rail.classList.add("drag"); }
+      place(at - dx / from.step);
+    });
+    const drop = (e) => {
+      if (!from || e.pointerId !== from.id) return;
+      const by = -(e.clientX - from.x) / from.step;
+      from = null;
+      rail.classList.remove("drag");
+      if (moved) go(e.type === "pointerup" ? at + (Math.abs(by) < .5 ? (Math.abs(by) > .12 ? Math.sign(by) : 0) : Math.round(by)) : at);
+    };
+    rail.addEventListener("pointerup", drop);
+    rail.addEventListener("pointercancel", drop);
+    addEventListener("pointerup", (e) => { if (!moved) drop(e); });   // released outside before it became a drag
+    rail.addEventListener("click", (e) => {
+      if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; return; }
+      const s = e.target.closest("li");
+      if (s && s !== shown[at]) { e.preventDefault(); take(); go(shown.indexOf(s)); }
+    }, true);
+
     filter.addEventListener("click", (e) => {
       const b = e.target.closest("button");
       if (!b) return;
       for (const x of filter.children) x.setAttribute("aria-pressed", String(x === b));
-      for (const s of slides) s.hidden = Boolean(b.dataset.show) && s.dataset.status !== b.dataset.show;
-      rail.scrollLeft = 0;
-      ends();
+      for (const s of slides) {
+        s.hidden = Boolean(b.dataset.show) && s.dataset.status !== b.dataset.show;
+        s.style.removeProperty("--d");
+      }
+      shown = slides.filter((s) => !s.hidden);
+      go(0);
     });
-    ends();
+
+    const section = document.getElementById("projects");
+    const hold = () => { busy = rail.matches(":hover") || bar.matches(":hover") || section.contains(document.activeElement) && document.activeElement.matches(":focus-visible"); };
+    for (const type of ["pointerover", "pointerout", "focusin", "focusout"]) section.addEventListener(type, () => setTimeout(hold));
+    new IntersectionObserver(([x]) => { seen = x.isIntersecting; }, { threshold: .5 }).observe(rail);
+    setInterval(() => { if (playing && seen && !busy && !document.hidden && shown.length > 1) go(at + 1); }, 4500);
+
+    rail.classList.add("rd-flow");
+    rail.setAttribute("aria-roledescription", "carousel");
+    say();
+    settle();
   }
 
   const gauge = document.getElementById("gauge");

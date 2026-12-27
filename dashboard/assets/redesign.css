@@ -67,12 +67,7 @@
 .rd .chips button { background: rgba(16, 28, 44, .6); border-color: var(--glass-line); border-radius: 999px; min-height: 2.75rem; }
 .rd .chips button:hover { border-color: var(--link); }
 .rd .chips [aria-pressed=true], .rd .chips [aria-pressed=true]:hover { background: var(--link); border-color: var(--link); color: #06211B; font-weight: 600; }
-.rd-arrows { display: flex; gap: var(--s2); }
-.rd-arrows button { width: 3rem; height: 3rem; border-radius: 50%; border: 1px solid var(--glass-line); background: rgba(16, 28, 44, .6); color: #fff; font: 1.2rem var(--font-body); cursor: pointer; }
-.rd-arrows button:hover { border-color: var(--link); }
-.rd-arrows button:disabled { opacity: .4; cursor: default; }
-html:not(.js) .rd-arrows { display: none; }
-.rd-rail { overflow-x: auto; scroll-snap-type: x proximity; padding: var(--s2) 2px var(--s4); scrollbar-color: var(--ink-control) transparent; }
+.rd-rail { overflow-x: auto; --side: max(var(--s5), (100vw - 71rem) / 2); scroll-snap-type: x proximity; scroll-padding-inline: var(--side); padding: var(--s2) var(--side) var(--s4); scrollbar-color: var(--ink-control) transparent; }
 .rd-rail ul { display: flex; gap: var(--s5); width: max-content; margin: 0; padding: 0; list-style: none; }
 .rd-rail li { flex: none; width: min(22.5rem, 82vw); scroll-snap-align: start; display: flex; }
 .rd-rail li[hidden] { display: none; }
@@ -83,6 +78,54 @@ html:not(.js) .rd-arrows { display: none; }
 .rd-rail .project h3, .rd-rail .project:first-child h3 { font-size: 1.25rem; }
 .rd-rail .project p { color: var(--muted); font-size: .97rem; }
 .rd-rail .project .proof { margin-top: auto; padding-top: var(--s4); color: var(--deep-text); font-size: .88rem; }
+
+/* With the script the row becomes a 3D carousel: one card in front, its neighbours turned toward it, and the card's own picture as a soft glow behind.
+   redesign.js sets --d (places from the front, negative on the left) and --a (the same without the sign) on each card. */
+.rd-view, .rd-flow-bar { display: none; }
+#projects { position: relative; isolation: isolate; overflow: clip; }
+.rd-aura { position: absolute; inset: 38% 14% 6%; z-index: -1; filter: blur(70px); pointer-events: none; }
+.rd-aura img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1s; }
+.rd-aura img.on { opacity: .2; }
+.rd-rail.rd-flow { overflow: visible; padding: var(--s5) 0 var(--s6); touch-action: pan-y; cursor: grab; user-select: none; }
+.rd-rail.rd-flow.drag { cursor: grabbing; }
+.rd-rail.rd-flow ul { --w: min(25rem, 78vw); display: grid; grid-template-columns: var(--w); justify-content: center; width: auto; perspective: 1300px; }
+.rd-rail.rd-flow li { grid-area: 1 / 1; width: auto; position: relative; border-radius: 18px; z-index: calc(20 - var(--a) * 2);
+  transform: translateX(calc(var(--d) * 80%)) translateZ(calc(var(--a) * -110px)) rotateY(calc(var(--d) * -20deg));
+  transition: transform .7s cubic-bezier(.22, .8, .24, 1), opacity .5s; }
+.rd-rail.rd-flow li[hidden] { display: flex; visibility: hidden; }   /* still sets the height, so a filter does not move the page */
+.rd-rail.rd-flow li.far { opacity: 0; pointer-events: none; }
+.rd-rail.rd-flow.drag li, .rd-rail.rd-flow li.jump { transition: none; }
+.rd-rail.rd-flow li::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #070D16; opacity: min(.84, var(--a) * .56); transition: opacity .7s; pointer-events: none; }
+.rd-rail.rd-flow .project { background: #0B1524; backdrop-filter: none; overflow: hidden; }
+.rd-rail.rd-flow .front .project { border-color: rgba(95, 194, 164, .4); box-shadow: 0 30px 70px rgba(0, 0, 0, .55), 0 0 50px rgba(95, 194, 164, .14); }
+.rd-rail.rd-flow .rd-back { position: absolute; inset: -10%; width: 120%; height: 120%; max-width: none; object-fit: cover; filter: blur(26px); opacity: .5; }
+.rd-rail.rd-flow .shot { position: relative; background: none; -webkit-mask: linear-gradient(#000 78%, transparent); mask: linear-gradient(#000 78%, transparent); }
+.rd-rail.rd-flow .project > div { position: relative; align-items: center; text-align: center; padding: var(--s4) var(--s5) var(--s5); background: linear-gradient(transparent, rgba(7, 13, 22, .86) 28%); }
+.rd-rail.rd-flow li:not(.front) .project > div { background: none; }
+.rd-rail.rd-flow .project h3 { font-size: 1.4rem; line-height: 1.2; text-wrap: balance; }
+.rd-rail.rd-flow .project h3::after { content: ""; display: block; width: 2.2rem; height: 2px; margin: var(--s3) auto 0; background: var(--link); }
+.rd-rail.rd-flow .project p { color: #C3CEDB; }
+.rd-rail.rd-flow .project h3 + p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }   /* the project page has the full text */
+.rd-rail.rd-flow .project .proof { padding-top: var(--s3); color: var(--deep-text); }
+.rd-rail.rd-flow .rd-view { display: inline-block; margin-top: var(--s4); padding: .55rem 1.3rem; border-radius: 999px; background: var(--link); color: #06211B; font-weight: 600; font-size: .92rem; }
+.rd-rail.rd-flow .front .project:hover .rd-view { background: #7FD6BB; }
+/* The words of a card rise into place when it comes to the front */
+.rd-rail.rd-flow .project > div > * { opacity: 0; transform: translateY(1.1rem); transition: opacity .3s, transform .3s; }
+.rd-rail.rd-flow .front .project > div > * { opacity: 1; transform: none; transition: opacity .5s .2s, transform .6s .2s cubic-bezier(.22, .8, .24, 1); }
+.rd-rail.rd-flow .front .project > div > :nth-child(n+3) { transition-delay: .3s; }
+.rd-rail.rd-flow .front .project > div > :nth-child(n+5) { transition-delay: .4s; }
+.rd-rail.rd-flow + .rd-flow-bar { display: flex; align-items: center; justify-content: center; gap: var(--s4); }
+.rd-turn, .rd-play { height: 3rem; border-radius: 999px; border: 1px solid var(--glass-line); background: rgba(16, 28, 44, .8); color: #fff; font: 1.2rem var(--font-body); cursor: pointer; }
+.rd-turn { width: 3rem; }
+.rd-play { padding: 0 var(--s4); font-size: .88rem; }
+.rd-turn:hover, .rd-play:hover { border-color: var(--link); }
+.rd-dots { display: flex; }
+.rd-dots button { width: 1.5rem; height: 1.5rem; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; transition: width .3s; }
+.rd-dots button::before { content: ""; width: .5rem; height: .5rem; border-radius: 1rem; background: #7C8DA3; transition: width .3s, background-color .3s; }
+.rd-dots button[aria-current]::before { width: 1.6rem; background: var(--link); }
+.rd-dots button[aria-current] { width: 2.4rem; }
+.rd-dots button[hidden], .rd-flow-bar.one > * { display: none; }
+.rd-count { display: none; min-width: 4rem; text-align: center; color: var(--muted); font: .9rem var(--font-code); }
 
 /* How the work is done: the statement stays while the steps pass */
 .rd-story { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--s7); align-items: start; }
@@ -165,9 +208,13 @@ html:not(.js) .rd-gauge input { display: none; }
   .showcase .rd-band { padding-block: var(--s7); }
   .rd-steps, .rd-tiles, .rd-line { grid-template-columns: 1fr; }
   .rd-steps li { padding: var(--s5); }
-  .rd-arrows { display: none; }
   .rd #rail-filter { flex-wrap: nowrap; overflow-x: auto; padding-bottom: var(--s2); }
   .rd #rail-filter button { flex: none; }
+  .rd-rail.rd-flow .project > div { padding-inline: var(--s4); }
+  .rd-rail.rd-flow .project h3 { font-size: 1.3rem; }
+  .rd-dots { display: none; }   /* twelve dots are too small for fingers */
+  .rd-count { display: block; }
+  .rd-rail.rd-flow + .rd-flow-bar { justify-content: flex-start; gap: var(--s3); }   /* leaves the corner to XL-01 */
   .rd-term { padding: var(--s4); font-size: .78rem; }
   .rd-term.live { height: 24rem; }
 }
