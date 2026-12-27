@@ -262,7 +262,8 @@ def carbon_band(p, d):
     return (f'<section class="sx-carbon" id="carbon" data-sky="1"><div class="wrap"><p class="kicker">{p.t(k["name"], k["name_zh"])}</p>'
             f'<h2><a href="{url}">{title}</a></h2><div class="figs">{cells}</div><p class="fine">{p.t(k["figures_note"], k["figures_note_zh"])}</p>'
             f'<p class="actions"><a class="button" href="{url}">{p.t("Read the note", "阅读笔记（英文）")}</a>'
-            f'<a class="button quiet" href="{p.url("research/")}">{p.t("All research", "全部研究")}</a></p></div></section>')
+            f'<a class="button quiet" href="{p.url("research/")}">{p.t("All research", "全部研究")}</a></p>'
+            f'<p>{more(p, "projects/carbon-intelligence/", "See the research tool behind it: Carbon Intelligence", "看看研究工具：碳市场情报")}</p></div></section>')
 
 
 def tour_figure(p, d):
@@ -317,7 +318,9 @@ def overview(p, d):
     stats = "".join(f'<li><b>{pixel.svg(str(n), cls="pixel num", hidden=True)}<i class="sr">{n} </i></b><span>{p.t(en, zh)}</span></li>' for n, en, zh in headline_numbers(d))
     out = [f'<section class="sx-hero rd-hero" data-sky="0"><canvas id="rd-net" aria-hidden="true"></canvas><div class="wrap">'
            f'<h1>{pixel.svg(LAB, LAB, "pixel title")}<span class="tag" lang="en">Turning Ideas Into Intelligent Systems.</span></h1>'
-           f'<p class="lede">{p.t(*POSITION)} {p.t("Every project shows what was tested.", "每个项目都写明测试了什么。")}</p>{composer(p)}'
+           f'<p class="rd-what">{t("AI automation <span>you can test and check.</span>", "构建<span>可验证的</span> AI 自动化系统")}</p>'
+           f'<p class="lede">{p.t(*POSITION)} {p.t("Every project shows what was tested.", "每个项目都写明测试了什么。")}</p>'
+           f'<p class="actions"><a class="button" href="#projects">{p.t("See the projects", "看代表项目")}</a><a class="button quiet" href="#carbon">{p.t("Carbon market research", "碳市场研究")}</a></p>{composer(p)}'
            f'<ul class="rd-stats">{stats}</ul><p class="rd-fine">{p.t("Verified means a real run passed, not only automated tests.", "“经实际运行验证”指真实运行通过，而不只是自动测试。")} '
            f'<a href="{p.url("research/")}#evaluation">{p.t("What each run covered", "每次运行覆盖了什么")}</a></p></div></section>',
            word_strip(p, d), robot_stage(p, d)]
@@ -482,9 +485,14 @@ def health(p, value):
 
 
 def grid(p, label, head, rows, cls=""):
-    cols = "".join(f'<th scope="col">{h}</th>' for h in head)
-    return (f'<div class="fit" tabindex="0" role="region" aria-label="{label}"><table class="score{cls}"><thead><tr>{cols}</tr></thead><tbody>'
-            + "".join(f'<tr><th scope="row">{r[0]}</th>' + "".join(f"<td>{c}</td>" for c in r[1:]) + "</tr>" for r in rows) + "</tbody></table></div>")
+    """A table of results. On a phone each row becomes a card: data-label names the value there, and a column with longer
+    texts takes the full width. The roles keep it a table for screen readers when the layout changes."""
+    size = lambda c: len(re.sub(r"<[^>]+>", "", str(c)))
+    long = [any(size(r[i]) > (12 if p.zh else 22) for r in rows) for i in range(len(head))]
+    cols = "".join(f'<th scope="col" role="columnheader">{h}</th>' for h in head)
+    cell = lambda i, c: f'<td role="cell" data-label="{head[i]}"{attr("class", "long" if long[i] else "")}>{c}</td>'
+    return (f'<div class="fit" tabindex="0" role="region" aria-label="{label}"><table class="score{cls}" role="table"><thead role="rowgroup"><tr role="row">{cols}</tr></thead><tbody role="rowgroup">'
+            + "".join(f'<tr role="row"><th scope="row" role="rowheader">{r[0]}</th>' + "".join(cell(i, c) for i, c in enumerate(r[1:], 1)) + "</tr>" for r in rows) + "</tbody></table></div>")
 
 
 def result(d, ident):
@@ -744,6 +752,30 @@ def studio_hero(p, w, buttons):
             f'<div class="about">{status(p, pr.get("status", "In development"))}<h1>{p.v(w, "name")}</h1><p>{p.v(w, "description")}</p>{buttons}</div></div>')
 
 
+def summary(p, d, w):
+    """The project in half a minute, right under the title: the problem, up to three measured numbers, who did what, the limits
+    and the scores. The texts are in content/summaries.json; the scores come from the scorecard."""
+    x, lang = d.get("summaries", {}).get(w["id"]), "zh" if p.zh else "en"
+    if not x:
+        return ""
+    say = lambda v: escape(v if isinstance(v, str) else v[lang])
+    numbers = "".join(f'<li><strong>{say(n["value"])}</strong><span>{say(n["label"])}</span></li>' for n in x["numbers"])
+    who = [(p.t(en, zh), x[k]) for k, en, zh in (("me", "What I do", "我负责"), ("ai", "What AI does", "AI 负责"), ("limit", "Limits today", "目前局限")) if x.get(k)]
+    told = cards(p, d, w)
+
+    def scores(ident, anchor, _):
+        r = result(d, ident)[1]
+        # A page about two projects names each one, in the words the comparison on that page uses
+        who = f'<b>{p.t("The robot", "小机器人") if ident != w["id"] else p.t("The owl", "猫头鹰")}</b>' if len(told) > 1 else ""
+        marks = (f'<span>{p.t("Performance", "实际表现")} <b>{r["performance"]}</b></span><span>{p.t("Delivery", "交付质量")} <b>{r["delivery"]}</b></span><span>{p.t("Pass line", "及格线")} <b>{r["line"]}</b></span>'
+                 if r else "")
+        return f'<p class="brief-score">{who}{health(p, r["status"] if r else "Not evaluated")}{marks}<a href="#{anchor}">{p.t("See how it is scored", "查看评分依据")}</a></p>'
+
+    return (f'<section class="brief" id="summary"><div class="wrap"><h2>{p.t("In 30 seconds", "30 秒看懂")}</h2><p class="brief-why">{say(x["problem"])}</p><ul class="brief-num">{numbers}</ul>'
+            f'<dl>{"".join(f"<div><dt>{k}</dt><dd>{say(v)}</dd></div>" for k, v in who)}</dl>'
+            f'{"".join(scores(*c) for c in told)}</div></section>')
+
+
 def project_page(p, d, w):
     pr, name = w["project"], slug(w)
     release = next((r for r in d["releases"] if pr.get("repo", "").endswith("/" + r["repo"])), None)
@@ -797,6 +829,7 @@ def project_page(p, d, w):
     ending = (f'<nav class="next" aria-label="{p.t("More", "更多")}"><a href="{p.url("projects/")}">{p.t("All projects", "全部项目")}</a>'
               f'<a href="{p.url(f"projects/{slug(later)}/")}">{p.t("Next", "下一个")}: {p.v(later, "name")}</a>'
               f'<a href="{p.url("about/")}#contact">{p.t("Get in touch", "联系我")}</a></nav>')
+    top += summary(p, d, w)
     if name == "local-meeting-copilot":
         top += try_card(p, d)
     return (top +

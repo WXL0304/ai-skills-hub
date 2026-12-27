@@ -513,3 +513,35 @@ html:not(.js) .wb-bar .search { display: none; }
 @media (max-width: 22rem) { header .brand { font-size: 1rem; } header .brand .icon { display: none; } }
 /* The robot stands in the bottom-right corner, so the last line of the page stops short of it. */
 @media (min-width: 40.01rem) and (max-width: 98rem) { .js footer .wrap { padding-right: 10.5rem; } }
+
+/* A project in half a minute, right under its title */
+.brief { margin: 0; padding-block: var(--s6); background: var(--surface); border-bottom: 1px solid var(--line); }
+.brief h2 { font-size: 1.45rem; }
+.brief-why { margin-top: var(--s2); max-width: 46rem; font-size: 1.1rem; }
+.brief-num { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s5); margin-top: var(--s5); padding: 0; list-style: none; }
+.brief-num li { padding-top: var(--s3); border-top: 3px solid var(--accent); }
+.brief-num strong { display: block; font: 600 2rem/1.2 var(--font-head); }
+.brief-num span, .brief dt { color: var(--muted); font-size: .95rem; }
+.brief dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--s4) var(--s5); margin-top: var(--s5); }
+.brief dt { font-weight: 600; }
+.brief-score { max-width: none; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s5); margin-top: var(--s5); padding-top: var(--s4); border-top: 1px solid var(--line); }
+.brief-score + .brief-score { margin-top: var(--s2); padding-top: var(--s2); }
+.brief-score a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+@media (max-width: 46rem) {
+  .brief-num { grid-template-columns: 1fr; gap: var(--s3); }
+  .brief-num li { display: grid; grid-template-columns: 7.5rem 1fr; gap: var(--s3); align-items: baseline; border-top-width: 1px; border-color: var(--line); }
+  .brief-num strong { font-size: 1.45rem; }
+  .brief dl { grid-template-columns: 1fr; }
+}
+
+/* Result tables on a phone: each row is a card, so no value is hidden at the side (grid() in site_pages.py) */
+@media (max-width: 46rem) {
+  .score, .score.wide { display: block; min-width: 0; }
+  .score thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .score tbody { display: grid; gap: var(--s3); }
+  .score tbody tr { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2) var(--s4); padding: var(--s4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r2); }
+  .score.score tbody :is(th, td) { display: block; min-width: 0; padding: 0; border: 0; white-space: normal; overflow-wrap: anywhere; }
+  .score tbody th, .score td.long { grid-column: 1 / -1; }
+  .score.score tbody th { font-weight: 600; }
+  .score td::before { content: attr(data-label); display: block; color: var(--muted); font-size: .85rem; }
+}

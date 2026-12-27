@@ -1,0 +1,459 @@
+{
+  "wf-carbon-intelligence": {
+    "problem": {
+      "en": "Carbon market data is spread over registries, auction reports and laws, and figures are often quoted without a source or a date.",
+      "zh": "碳市场数据分散在登记处、拍卖报告和法规里，数字常被引用，却没有出处和日期。"
+    },
+    "numbers": [
+      {
+        "value": "12,015",
+        "label": {
+          "en": "projects from six registries, data to 31 October 2026",
+          "zh": "个项目，来自六个登记处，数据截至 2026 年 10 月 31 日"
+        }
+      },
+      {
+        "value": "26",
+        "label": {
+          "en": "California and Quebec auctions, August 2020 to November 2026, all matching the official totals",
+          "zh": "次加州和魁北克拍卖，2020 年 8 月至 2026 年 11 月，全部与官方汇总一致"
+        }
+      },
+      {
+        "value": "104",
+        "label": {
+          "en": "automated tests, all passed on Linux and Windows",
+          "zh": "项自动测试，在 Linux 和 Windows 上全部通过"
+        }
+      }
+    ],
+    "me": {
+      "en": "I set the goal, checked by hand the three records the AI could not open, and decide what is published.",
+      "zh": "确定目标，手工核对 AI 打不开的 3 条记录，决定发布什么。"
+    },
+    "ai": {
+      "en": "Claude wrote the code with me. A second AI compared 30 records with the official pages.",
+      "zh": "Claude 与我一起编写代码；另一个 AI 把 30 条记录与官方页面比对。"
+    },
+    "limit": {
+      "en": "The public demo holds fixed totals, not live prices. Time saved has not been measured.",
+      "zh": "公开演示是固定日期的汇总数字，不是实时行情；还没有测量能节省多少时间。"
+    }
+  },
+  "wf-local-meeting-copilot": {
+    "problem": {
+      "en": "Detailed questions in a live meeting need a correct answer within seconds, often in a second language, without sending the talk to the cloud.",
+      "zh": "会议中被问到细节，要在几秒内答对，往往还要用第二语言，又不能把对话传到云端。"
+    },
+    "numbers": [
+      {
+        "value": "43 / 45",
+        "label": {
+          "en": "invented questions matched to the right card, public version",
+          "zh": "道虚构问题找到正确卡片（公开版本）"
+        }
+      },
+      {
+        "value": "5 / 5",
+        "label": {
+          "en": "questions without a card were not answered with a guess",
+          "zh": "道没有卡片的问题没有硬答"
+        }
+      },
+      {
+        "value": {
+          "en": "2–2.4 s",
+          "zh": "2–2.4 秒"
+        },
+        "label": {
+          "en": "from the end of a question to the first sentence, private version with synthetic speech",
+          "zh": "从问完到第一句建议出现（私有版本，合成语音测试）"
+        }
+      }
+    ],
+    "me": {
+      "en": "I approve every answer card and decide what is said in the meeting.",
+      "zh": "批准每张回答卡片，并决定在会上说什么。"
+    },
+    "ai": {
+      "en": "A local 7B model words the answer. Plain rules decide when to answer and which card fits.",
+      "zh": "本地 7B 模型组织语句；何时回答、用哪张卡片，由规则判断。"
+    },
+    "limit": {
+      "en": "The check covers numbers and banned phrases only, so a person must judge every suggestion.",
+      "zh": "自动检查只覆盖数字和禁用语，每条建议仍要由人判断。"
+    }
+  },
+  "wf-activity-book-production": {
+    "problem": {
+      "en": "A seek-and-find book has dozens of pages, and every list and answer must match its picture exactly.",
+      "zh": "找物书有几十页，每张清单和答案都必须与插图完全一致。"
+    },
+    "numbers": [
+      {
+        "value": "$7.99",
+        "label": {
+          "en": "list price on Amazon, where the book is on sale",
+          "zh": "Amazon 售价，图书已上架"
+        }
+      },
+      {
+        "value": "144 / 144",
+        "label": {
+          "en": "things to find sit inside the picture, over 24 story scenes, with answer pages at the back",
+          "zh": "件要找的物品都在画框内，共 24 个故事场景，书后附答案"
+        }
+      },
+      {
+        "value": "64",
+        "label": {
+          "en": "inside pages passed the print rules, with 12 low-resolution warnings",
+          "zh": "页内页通过印刷规则检查，另有 12 条低分辨率提示"
+        }
+      }
+    ],
+    "me": {
+      "en": "I chose the title and price, accepted the pages and published the book.",
+      "zh": "决定书名和价格，验收页面并发布。"
+    },
+    "ai": {
+      "en": "Claude drafted the story, puzzles and scripts. ChatGPT drew the line art and the cover.",
+      "zh": "Claude 起草故事、谜题和脚本；ChatGPT 绘制线稿和封面。"
+    },
+    "limit": {
+      "en": "The method covers one book layout, and no printed copy was checked before publishing.",
+      "zh": "目前只适用于一种图书版式；上架前没有检查实体样书。"
+    }
+  },
+  "wf-animated-explainer-video": {
+    "problem": {
+      "en": "Explainer videos in two languages and two shapes usually mean repeated hand editing and paid tools.",
+      "zh": "双语、横竖两种画幅的科普视频，通常要反复手工剪辑，还要用付费工具。"
+    },
+    "numbers": [
+      {
+        "value": "4",
+        "label": {
+          "en": "videos from one storyboard: two languages, two shapes",
+          "zh": "个视频来自同一份分镜：两种语言、两种画幅"
+        }
+      },
+      {
+        "value": {
+          "en": "1 min 49 s",
+          "zh": "1 分 49 秒"
+        },
+        "label": {
+          "en": "for voice, animation and subtitles, measured on 16 December 2026",
+          "zh": "完成配音、动画和字幕，2026 年 12 月 16 日实测"
+        }
+      },
+      {
+        "value": "0",
+        "label": {
+          "en": "layout warnings in the four versions",
+          "zh": "条排版警告，四个版本都没有"
+        }
+      }
+    ],
+    "me": {
+      "en": "I check the facts, listen to the voice and decide what is published.",
+      "zh": "核对事实，试听配音，决定是否发布。"
+    },
+    "ai": {
+      "en": "Claude drafts the script and storyboard. Local voice models read the lines.",
+      "zh": "Claude 起草脚本和分镜；本地配音模型朗读台词。"
+    },
+    "limit": {
+      "en": "The Chinese voice needs an NVIDIA graphics card, and the picture types are simple.",
+      "zh": "中文配音需要 NVIDIA 显卡；画面类型还比较简单。"
+    }
+  },
+  "wf-3d-host-explainer-video": {
+    "problem": {
+      "en": "A long video with only charts feels cold, and filming a person means a new shoot for every change.",
+      "zh": "较长的视频只有图形会显得冷淡，真人出镜又每改一次都要重拍。"
+    },
+    "numbers": [
+      {
+        "value": {
+          "en": "5 min 46 s",
+          "zh": "5 分 46 秒"
+        },
+        "label": {
+          "en": "the longest finished film, with 31 shots of the host and about 8 hours of rendering",
+          "zh": "最长的成片，含 31 个主持人镜头，渲染约 8 小时"
+        }
+      },
+      {
+        "value": {
+          "en": "13 s",
+          "zh": "13 秒"
+        },
+        "label": {
+          "en": "the sample on this page, rendered in about 40 minutes",
+          "zh": "本页示例的长度，渲染约 40 分钟"
+        }
+      },
+      {
+        "value": {
+          "en": "0.03 s",
+          "zh": "0.03 秒"
+        },
+        "label": {
+          "en": "the largest gap between beak and voice in 47 shots",
+          "zh": "47 个镜头中，嘴形与声音的最大误差"
+        }
+      }
+    ],
+    "me": {
+      "en": "I check the facts, watch every film and decide what is published.",
+      "zh": "核对事实，看完每部片子，决定是否发布。"
+    },
+    "ai": {
+      "en": "Claude drafts the script and writes the performance code. A local voice model reads the lines.",
+      "zh": "Claude 起草脚本并编写表演代码；本地配音模型朗读台词。"
+    },
+    "limit": {
+      "en": "One second of the host takes about 3 minutes to render, and the beak follows loudness, not exact sounds.",
+      "zh": "主持人的每一秒画面要渲染约 3 分钟；嘴巴只跟随音量，不对应准确发音。"
+    }
+  },
+  "wf-3d-character-creation": {
+    "problem": {
+      "en": "AI draws the same character a little differently every time, and a picture cannot move or answer a visitor.",
+      "zh": "AI 每次画同一个角色都有差别，而且图片不会动，也不能回应访客。"
+    },
+    "numbers": [
+      {
+        "value": {
+          "en": "1 day",
+          "zh": "1 天"
+        },
+        "label": {
+          "en": "from the owl's first sketch to its first speaking test",
+          "zh": "猫头鹰从第一批草图到第一次说话测试"
+        }
+      },
+      {
+        "value": "16",
+        "label": {
+          "en": "expressions and mouth positions for the owl",
+          "zh": "种猫头鹰的表情和口型"
+        }
+      },
+      {
+        "value": "546",
+        "label": {
+          "en": "pairs of the robot's parts checked while it folds, none overlapping",
+          "zh": "对小机器人部件在折叠过程中检查过，没有重叠"
+        }
+      }
+    ],
+    "me": {
+      "en": "I chose both designs, pointed out what looked wrong and approved each version of the robot before it went live.",
+      "zh": "选定两个角色的外观，指出不对劲的地方；小机器人的每个版本上线前由我批准。"
+    },
+    "ai": {
+      "en": "Stable Diffusion XL drew the owl's concepts. Claude wrote the code for both models.",
+      "zh": "Stable Diffusion XL 绘制猫头鹰的概念图；两个模型的代码都由 Claude 编写。"
+    },
+    "limit": {
+      "en": "The owl cannot walk. The robot matches words and does not understand whole sentences.",
+      "zh": "猫头鹰还不能走路；小机器人只匹配词语，不理解整句话。"
+    }
+  },
+  "wf-skills-hub-maintenance": {
+    "problem": {
+      "en": "AI skills sit in many folders, plugins and accounts, and publishing the raw list could leak private details.",
+      "zh": "AI 技能分散在各个目录、插件和账户里，直接公开清单可能泄露隐私。"
+    },
+    "numbers": [
+      {
+        "value": "45 / 88",
+        "label": {
+          "en": "records were public on 16 December 2026, each approved by its exact wording",
+          "zh": "条记录在 2026 年 12 月 16 日公开，每条都按准确文字批准"
+        }
+      },
+      {
+        "value": "27 / 27",
+        "label": {
+          "en": "tests of the original skills passed",
+          "zh": "项原创技能测试通过"
+        }
+      },
+      {
+        "value": "110",
+        "label": {
+          "en": "page checks in a browser, phone and computer sizes, no problems",
+          "zh": "次浏览器页面检查，含手机和电脑尺寸，没有问题"
+        }
+      }
+    ],
+    "me": {
+      "en": "I read the preview and approve the exact words that become public.",
+      "zh": "阅读预览，批准公开的每一处文字。"
+    },
+    "ai": {
+      "en": "Claude writes descriptions, code and tests. Scripts scan, score and block private terms.",
+      "zh": "Claude 编写说明、代码和测试；脚本负责扫描、评分和拦截隐私词。"
+    },
+    "limit": {
+      "en": "Most official skills on the list have no recorded test yet.",
+      "zh": "清单上的多数官方技能还没有测试记录。"
+    }
+  },
+  "wf-linkedin-weekly": {
+    "problem": {
+      "en": "Carbon market news often loses its source, date and limits when figures are repeated.",
+      "zh": "碳市场数字在转述中常常丢掉出处、日期和局限。"
+    },
+    "numbers": [
+      {
+        "value": "4",
+        "label": {
+          "en": "weekly issues published on time in December 2026",
+          "zh": "期已在 2026 年 12 月按周发布"
+        }
+      },
+      {
+        "value": "4 / 4",
+        "label": {
+          "en": "issues had every figure checked against the original before publishing",
+          "zh": "期在发布前逐项核对了每个数字"
+        }
+      },
+      {
+        "value": "10",
+        "label": {
+          "en": "likes over the four issues, with no comments or reposts yet",
+          "zh": "个点赞，四期合计；还没有评论和转发"
+        }
+      }
+    ],
+    "me": {
+      "en": "I confirm every issue before it is published.",
+      "zh": "每期发布前由我确认。"
+    },
+    "ai": {
+      "en": "ChatGPT makes the summary pictures.",
+      "zh": "ChatGPT 制作配图摘要。"
+    },
+    "limit": {
+      "en": "The column is new and its audience is small. It is not investment advice.",
+      "zh": "栏目刚起步，读者还不多；内容不构成投资建议。"
+    }
+  },
+  "wf-linkedin-benchmark": {
+    "problem": {
+      "en": "An accurate, sourced post can still go unread, and without a fixed standard each issue is judged by feel.",
+      "zh": "有来源、准确的帖子也可能没人看；没有固定标准，每期只能凭感觉判断。"
+    },
+    "numbers": [
+      {
+        "value": "3",
+        "label": {
+          "en": "carbon-market posts studied, with 118 to 126 reactions each",
+          "zh": "篇碳市场帖子作为样本，各有 118 至 126 个反应"
+        }
+      },
+      {
+        "value": "5",
+        "label": {
+          "en": "areas scored: theme, text, visuals, credibility and timing",
+          "zh": "个评分维度：主题、文字、画面、可信度、时机"
+        }
+      },
+      {
+        "value": "80",
+        "label": {
+          "en": "points out of 100 to publish, after a line of 75 for the first four issues",
+          "zh": "分为发布门槛，满分 100；前四期为 75 分"
+        }
+      }
+    ],
+    "limit": {
+      "en": "Three samples are a starting point, not a law, and the project itself has not been evaluated yet.",
+      "zh": "三篇样本只是起点，不是定律；这个项目本身还没有评估。"
+    }
+  },
+  "wf-linkedin-engage": {
+    "problem": {
+      "en": "Plain praise earns no reply, and a long comment hides its own point.",
+      "zh": "纯夸奖换不来回复，长篇大论又会埋没观点。"
+    },
+    "numbers": [
+      {
+        "value": "40–120",
+        "label": {
+          "en": "words in most of the well-liked comments studied",
+          "zh": "个英文词，是样本中多数高赞评论的长度"
+        }
+      },
+      {
+        "value": "3",
+        "label": {
+          "en": "comment patterns: reframe, ask about the mechanism, add data",
+          "zh": "种评论模板：换框、问机制、补数据"
+        }
+      },
+      {
+        "value": "80",
+        "label": {
+          "en": "points out of 100 before a comment is sent",
+          "zh": "分才发送，满分 100"
+        }
+      }
+    ],
+    "me": {
+      "en": "Sensitive comments are judged by a person and never answered automatically.",
+      "zh": "敏感评论由人判断，永不自动回复。"
+    },
+    "limit": {
+      "en": "Engagement also depends on the audience of the original post, and the project has not been evaluated yet.",
+      "zh": "互动量也受原帖作者的受众影响；这个项目还没有评估。"
+    }
+  },
+  "wf-website-design": {
+    "problem": {
+      "en": "One style can hardly attract a first-time visitor and also help a returning reader find things fast.",
+      "zh": "同一种风格，很难既吸引第一次来的访客，又方便老访客快速查找。"
+    },
+    "numbers": [
+      {
+        "value": "90",
+        "label": {
+          "en": "lowest Lighthouse performance score out of 100",
+          "zh": "分，Lighthouse 性能最低分，满分 100"
+        }
+      },
+      {
+        "value": "96",
+        "label": {
+          "en": "lowest Lighthouse accessibility score out of 100",
+          "zh": "分，Lighthouse 无障碍最低分，满分 100"
+        }
+      },
+      {
+        "value": "0",
+        "label": {
+          "en": "of 424 buttons lower than 44 pixels on a phone",
+          "zh": "个按钮低于 44 像素，手机上共检查 424 个"
+        }
+      }
+    ],
+    "me": {
+      "en": "I chose the direction and approve each preview before it goes live.",
+      "zh": "选定方向，每次上线前审看预览并批准。"
+    },
+    "ai": {
+      "en": "Claude wrote the design rules, the pages and the checks with me.",
+      "zh": "Claude 与我一起编写设计规则、页面和检查程序。"
+    },
+    "limit": {
+      "en": "Checked in Chrome only. Whether visitors find things faster has not been measured.",
+      "zh": "只在 Chrome 中检查过；还没有测量访客是否更快找到内容。"
+    }
+  }
+}
