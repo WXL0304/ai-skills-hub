@@ -11,7 +11,7 @@ import datetime as dt
 import itertools
 import re
 
-from common import (DATA, PUBLIC_FIELDS, UNKNOWN, WEIGHTS, grade, load, private_dir,
+from common import (DATA, MERGED, PUBLIC_FIELDS, UNKNOWN, WEIGHTS, grade, load, private_dir,
                     save_if_changed, sha, utf8_stdout)
 
 # Fallback only: reviewed wording in curation.json always wins.
@@ -124,7 +124,7 @@ def stats(assets):
             "custom_skills": sum(a["source"] == "Custom" for a in skills),
             "third_party_skills": sum(a["source"] != "Custom" for a in skills),
             "verified_skills": sum(a["test_status"] == "Verified" for a in skills),
-            "active_workflows": sum(a["asset_type"] == "Workflow" for a in assets),
+            "active_workflows": sum(a["asset_type"] == "Workflow" and a["id"].removeprefix("wf-") not in MERGED for a in assets),
             "skill_categories": len({a["category"] for a in skills})}
 
 

@@ -13,7 +13,7 @@ from html import escape
 
 import pixel
 import scorecards as sc
-from common import REPO
+from common import MERGED, REPO
 
 REPO_URL = "https://github.com/WXL0304/ai-skills-hub"
 SITE = "https://wxl0304.github.io/"   # this site; old links to it are written as links inside the site
@@ -495,12 +495,12 @@ def result(d, ident):
 
 def self_check(p, d):
     """The overview of all projects, then how the evaluation works."""
-    data, pages = d["scorecards"], {w["id"]: f"projects/{slug(w)}/" for w in d["cases"]}
+    data, pages = d["scorecards"], {w["id"]: f"projects/{slug(w)}/#self-check" for w in d["cases"]} | {w["id"]: "projects/{}/#self-check-{}".format(*MERGED[slug(w)]) for w in d["merged"]}
     rows = []
     for c in (c for c in data["projects"] if c["id"] in pages):
         r = sc.evaluate(data, c)
-        rows.append((f'<a href="{p.url(pages[c["id"]])}#self-check" data-result="{escape(sc.marker(c, r))}">{p.v(c, "name")}</a>', health(p, r["status"]), r["performance"], r["delivery"], r["line"], sc.open_actions(data, c), c["next"]))
-    rows += [(f'<a href="{p.url(pages[c["id"]])}#self-check">{p.v(c, "name")}</a>', health(p, "Not evaluated"), "—", "—", "—", "—", c["by"]) for c in data.get("waiting", []) if c["id"] in pages]
+        rows.append((f'<a href="{p.url(pages[c["id"]])}" data-result="{escape(sc.marker(c, r))}">{p.v(c, "name")}</a>', health(p, r["status"]), r["performance"], r["delivery"], r["line"], sc.open_actions(data, c), c["next"]))
+    rows += [(f'<a href="{p.url(pages[c["id"]])}">{p.v(c, "name")}</a>', health(p, "Not evaluated"), "—", "—", "—", "—", c["by"]) for c in data.get("waiting", []) if c["id"] in pages]
     rows += [(p.v(c, "name"), health(p, "Not started"), "—", "—", c["line"], "—", "—") for c in data["planned"]]
     head = (p.t("Project", "项目"), p.t("Status", "状态"), p.t("Performance", "实际表现"), p.t("Delivery", "交付质量"), p.t("Pass line", "及格线"), p.t("Open actions", "待办纠正措施"), p.t("Next evaluation", "下次评估"))
     base = data["base"]
@@ -519,12 +519,13 @@ def self_check(p, d):
                    f'<h3>{p.t("Targets for projects that have not started", "未开始项目的评估基准")}</h3>{baselines}', "", "self-check")
 
 
-def scorecard(p, d, ident):
+def scorecard(p, d, ident, anchor="self-check", title=None):
     """One project's full scorecard, or why it has none yet."""
+    title = title or p.t("Project evaluation", "项目评估")
     data, (c, r) = d["scorecards"], result(d, ident)
     if c is None:
         c = next((c for c in data.get("waiting", []) if c["id"] == ident), None)
-        return (f'<section id="self-check"><h2>{p.t("Project evaluation", "项目评估")}</h2><p class="points">{health(p, "Not evaluated")}</p><p>{p.v(c, "reason")}</p>'
+        return (f'<section id="{anchor}"><h2>{title}</h2><p class="points">{health(p, "Not evaluated")}</p><p>{p.v(c, "reason")}</p>'
                 f'<p><a href="{p.url("projects/")}#self-check">{p.t("How projects are evaluated", "评估方法说明")}</a>{p.t(". First evaluation by ", "。首次评估不晚于 ")}{c["by"]}</p></section>') if c else ""
     w, names = sc.weights(c), {m["id"]: p.v(m, "text") for m in c["metrics"]}
     points = lambda m: f'<span class="nowrap">{w[m["id"]] * sc.share(m):.1f} / {w[m["id"]]:.1f}</span>'.replace(".0", "") if m["id"] in w else "—"
@@ -538,7 +539,7 @@ def scorecard(p, d, ident):
     raised = "".join(p.t(f", +{f['points']} because {f['text']}", f"，{f['text_zh']} +{f['points']}") for f in (data["factors"][k] for k in c["raise"]))
     why = p.t("The line of 90 comes from the project's own rules.", "及格线 90 来自项目原有规定。") if c.get("line") else p.t(f"The line starts at {data['base']}{raised}.", f"及格线从 {data['base']} 分起算{raised}。")
     note = p.t(f" {r['missing']} not evaluated yet.", f"其中 {r['missing']} 项尚未评估。") if r["missing"] else ""
-    return (f'<section id="self-check" data-result="{escape(sc.marker(c, r))}"><h2>{p.t("Project evaluation", "项目评估")}</h2>'
+    return (f'<section id="{anchor}" data-result="{escape(sc.marker(c, r))}"><h2>{title}</h2>'
             f'<p class="points">{health(p, r["status"])}<span><strong>{r["performance"]}</strong> {p.t("Performance", "实际表现")}</span><span><strong>{r["delivery"]}</strong> {p.t("Delivery", "交付质量")}</span><span><strong>{r["line"]}</strong> {p.t("Pass line", "及格线")}</span></p>'
             f'<p>{p.v(c, "goal")}</p><p>{p.v(c, "rule")}{p.t(" ", "")}{why}</p>'
             f'<h3>{p.t("Performance: target and measured value", "实际表现：目标值与实测值")}</h3><p>{p.t("Points are the weight times the share of the target that was reached.", "得分 = 权重 × 目标达成比例。")}{note}</p>'
@@ -640,6 +641,8 @@ def story_block(p, b, name):
     kind, items = b["type"], p.raw(b, "items")
     if kind == "text":
         return f'<p>{p.v(b, "text")}</p>'
+    if kind == "heading":
+        return f'<h3 class="part">{p.v(b, "text")}</h3>'
     if kind == "list":
         return bullets(items)
     if kind == "image":
@@ -668,19 +671,30 @@ def story_block(p, b, name):
 
 
 def number_steps(sections):
-    """Give each list of steps in a section the number that follows the list before it."""
+    """Give each list of steps in a section the number that follows the list before it. A subheading starts again at 1."""
     for s in sections:
         n = 1
         for b in s["blocks"]:
+            if b["type"] == "heading":
+                n = 1
             if b["type"] == "steps":
                 yield id(b), n
                 n += len(b["items"])
 
 
-def story(p, pr, name):
+def cards(p, d, w):
+    """The scorecards a page shows, as (project, anchor, title): its own, then those of projects told on the same page."""
+    label = p.t("Project evaluation", "项目评估")
+    extra = [m for m in d["merged"] if MERGED[slug(m)][0] == slug(w)]
+    if not extra:
+        return [(w["id"], "self-check", label)]
+    return [(w["id"], "self-check", p.t("Evaluation: the owl", "项目评估：猫头鹰"))] + [(m["id"], "self-check-" + MERGED[slug(m)][1], p.t("Evaluation: the robot", "项目评估：小机器人")) for m in extra]
+
+
+def story(p, pr, name, evaluations=()):
     """The long case study: (contents list, sections)."""
     starts = dict(number_steps(pr["story"]))
-    contents = "".join(f'<li><a href="#{s["id"]}">{p.v(s, "title")}</a></li>' for s in pr["story"]) + f'<li><a href="#self-check">{p.t("Project evaluation", "项目评估")}</a></li>'
+    contents = "".join(f'<li><a href="#{s["id"]}">{p.v(s, "title")}</a></li>' for s in pr["story"]) + "".join(f'<li><a href="#{anchor}">{title}</a></li>' for _, anchor, title in evaluations)
     body = "".join(f'<section id="{s["id"]}"><h2>{p.v(s, "title")}</h2>' + "".join(story_block(p, {**b, "start": starts.get(id(b), 1)}, name) for b in s["blocks"]) + "</section>" for s in pr["story"])
     return f'<nav class="contents" aria-label="{p.t("On this page", "本页内容")}"><strong>{p.t("On this page", "本页内容")}</strong><ol>{contents}</ol></nav>', body
 
@@ -702,13 +716,20 @@ def comments(p, d, name):
 
 # The 3D character project opens on a studio stage: big stretchy letters, owl stickers and a turning box of expressions.
 STUDIO = {"3d-character-creation"}
+VIDEOS_AFTER = {"3d-character-creation": 3}   # behind the owl's own sections
 
 
 def studio_hero(p, w, buttons):
     pr = w["project"]
     pills = (f'<a class="pill wide" href="{p.url("projects/")}"><span>{p.t("Projects", "项目")}</span><span>{p.t("Back", "返回")}</span></a>'
-             f'<a class="pill" href="#play">{p.t("Play", "玩一玩")}</a><a class="pill" href="#making">{p.t("How it was made", "制作过程")}</a>'
+             f'<a class="pill" href="#owl">{p.t("The owl", "猫头鹰")}</a><a class="pill" href="#xl01">{p.t("The robot", "小机器人")}</a>'
              f'<a class="pill" href="#result">{p.t("Results", "实测结果")}</a>')
+    # The two characters: 24 views each, turned by the pointer, by dragging or with the arrow keys
+    figures = "".join(
+        f'<div class="figure {kind}"><div class="turn" role="slider" tabindex="0" aria-label="{label}" aria-valuemin="0" aria-valuemax="345" aria-valuenow="0" aria-valuetext="0°"><div class="ground"></div><div class="frame"></div></div>'
+        f'<a class="tag" href="#{to}"><strong>{who}</strong><span>{job}</span></a></div>' for kind, to, label, who, job in (
+            ("owl", "owl", p.t("Turn the owl", "转动猫头鹰"), p.t("The owl", "猫头鹰"), p.t("Hosts films", "主持视频")),
+            ("robot", "xl01", p.t("Turn the robot", "转动小机器人"), p.t("The robot XL-01", "小机器人 XL-01"), p.t("Guides visitors", "给访客带路"))))
     # Background word: each glyph in its own cell, stretched tall; the script stretches it further near the pointer
     word, base, size, tall = ("3D角色创立", 330, 200, 1.6) if p.zh else ("3D CHARACTER", 360, 132, 3.1)
     cell = 1200 / len(word)
@@ -718,7 +739,7 @@ def studio_hero(p, w, buttons):
             f'<svg class="word{" zh" if p.zh else ""}" viewBox="0 -40 1200 410" data-base="{base}" preserveAspectRatio="xMidYMax meet" aria-hidden="true">{letters}</svg>'
             f'<img class="sticker s1" src="{p.asset("media/character-sticker-happy.webp")}" alt="" width="332" height="295" decoding="async">'
             f'<img class="sticker s2" src="{p.asset("media/character-sticker-wink.webp")}" alt="" width="332" height="318" decoding="async">'
-            f'<div class="owl"><div class="owl-shadow"></div><div class="owl-frame" id="owl" role="img" aria-label="{p.t("The 3D owl. Move the pointer or drag to turn it.", "3D 猫头鹰。移动鼠标或拖动可以转动它。")}"></div></div>'
+            f'<div class="cast">{figures}</div>'
             f'<div class="sign">{pixel.dots("XLWave", "XLWave")}</div>'
             f'<div class="about">{status(p, pr.get("status", "In development"))}<h1>{p.v(w, "name")}</h1><p>{p.v(w, "description")}</p>{buttons}</div></div>')
 
@@ -761,10 +782,12 @@ def project_page(p, d, w):
              (p.t("Business impact", "业务价值"), f'<p>{p.v(pr, "impact")}</p>'), (p.t("Limitations", "局限"), bullets(p.raw(pr, "limitations"))),
              (p.t("Next steps", "后续改进"), bullets(p.raw(pr, "future")))]
     hero = clip(p, {**media[0], "src": media[0]["clip"], "src_zh": ""}) if media and media[0].get("clip") else picture(p, media[0], True, "") if media else ""
-    contents, body = story(p, pr, name) if pr.get("story") else ("", "".join(f"<section><h2>{a}</h2>{b}</section>" for a, b in parts if b))
-    if videos:   # right after the first section, and second in the contents list
-        body = body.replace("</section>", "</section>" + videos, 1)
-        contents = contents.replace("</li>", f'</li><li><a href="#videos">{p.t("Published on YouTube", "已在 YouTube 发布")}</a></li>', 1)
+    evaluations = cards(p, d, w)
+    contents, body = story(p, pr, name, evaluations) if pr.get("story") else ("", "".join(f"<section><h2>{a}</h2>{b}</section>" for a, b in parts if b))
+    if videos:   # right after the first section, unless VIDEOS_AFTER says a later one
+        n = VIDEOS_AFTER.get(name, 1)
+        body = "</section>".join(body.split("</section>", n)[:n]) + "</section>" + videos + body.split("</section>", n)[n]
+        contents = "</li>".join(contents.split("</li>", n)[:n]) + f'</li><li><a href="#videos">{p.t("Published on YouTube", "已在 YouTube 发布")}</a></li>' + contents.split("</li>", n)[n]
     if name in STUDIO:
         top = studio_hero(p, w, buttons)
     else:
@@ -777,7 +800,7 @@ def project_page(p, d, w):
     if name == "local-meeting-copilot":
         top += try_card(p, d)
     return (top +
-            f'<div class="wrap case"><aside><dl>{"".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in facts)}</dl>{contents}</aside><div{attr("class", "story" if contents else "")}>{body}{scorecard(p, d, w["id"])}{comments(p, d, name) if contents else ""}{ending}</div></div>')
+            f'<div class="wrap case"><aside><dl>{"".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in facts)}</dl>{contents}</aside><div{attr("class", "story" if contents else "")}>{body}{"".join(scorecard(p, d, *e) for e in evaluations)}{comments(p, d, name) if contents else ""}{ending}</div></div>')
 
 
 # Workflows, research, activity, about

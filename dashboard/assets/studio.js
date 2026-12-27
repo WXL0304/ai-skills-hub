@@ -1,23 +1,39 @@
-// The 3D character project only. The background word stretches near the pointer; the owl turns toward it, spins slowly
-// on its own and can be dragged. The owl is 24 rendered views of the real model. Without scripts it faces the reader.
+// The 3D character project only. The background word stretches near the pointer; the owl and the robot turn toward it, spin
+// slowly on their own and can be dragged or turned with the arrow keys. Each is 24 rendered views of the real model.
+// Without scripts both face the reader.
 "use strict";
 (() => {
   const stage = document.getElementById("stage");
   if (!stage) return;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const owl = document.getElementById("owl"), frames = 24, cols = 6, rows = 4;
-  const show = (deg) => {
-    const n = ((Math.round((deg / 360) * frames) % frames) + frames) % frames;
-    owl.style.backgroundPosition = `${(n % cols) * 100 / (cols - 1)}% ${Math.floor(n / cols) * 100 / (rows - 1)}%`;
+  const frames = 24, cols = 6, rows = 4;
+  const cast = [...stage.querySelectorAll(".turn")].map((box) => ({ box, frame: box.querySelector(".frame"), n: -1, turn: 0, spin: 0, drag: null, held: false }));
+  const show = (c) => {
+    const n = ((Math.round(((c.spin + c.turn) / 360) * frames) % frames) + frames) % frames;
+    if (n === c.n) return;
+    c.n = n;
+    c.frame.style.backgroundPosition = `${(n % cols) * 100 / (cols - 1)}% ${Math.floor(n / cols) * 100 / (rows - 1)}%`;
+    if (c.held) say(c);
   };
+  const say = (c) => { c.box.setAttribute("aria-valuenow", c.n * 15); c.box.setAttribute("aria-valuetext", `${c.n * 15}°`); };
   const word = stage.querySelector(".word"), letters = [...word.querySelectorAll(".lt")], base = +word.dataset.base;
-  const st = { px: null, py: 0, turn: 0, aim: 0, spin: 0, drag: null, k: letters.map(() => 1) };
+  const st = { px: null, k: letters.map(() => 1) };
 
   // Drag to turn, also with reduced motion
-  owl.parentElement.addEventListener("pointerdown", (e) => { st.drag = { x: e.clientX, spin: st.spin }; owl.parentElement.setPointerCapture(e.pointerId); });
-  owl.parentElement.addEventListener("pointermove", (e) => { if (st.drag) { st.spin = st.drag.spin + (e.clientX - st.drag.x) * .9; if (still) show(st.spin); } });
-  for (const end of ["pointerup", "pointercancel"]) owl.parentElement.addEventListener(end, () => { st.drag = null; });
-  show(0);
+  for (const c of cast) {
+    c.box.addEventListener("pointerdown", (e) => { c.drag = { x: e.clientX, spin: c.spin }; c.box.setPointerCapture(e.pointerId); });
+    c.box.addEventListener("pointermove", (e) => { if (c.drag) { c.spin = c.drag.spin + (e.clientX - c.drag.x) * .9; if (still) show(c); } });
+    for (const end of ["pointerup", "pointercancel"]) c.box.addEventListener(end, () => { c.drag = null; });
+    // With the keyboard: it holds still while it has the focus, and each arrow key shows the next view
+    c.box.addEventListener("focus", () => { if (c.box.matches(":focus-visible")) { c.held = true; say(c); } });
+    c.box.addEventListener("blur", () => { c.held = false; });
+    c.box.addEventListener("keydown", (e) => {
+      const step = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+      if (!step && e.key !== "Home") return;
+      e.preventDefault(); c.held = true; c.spin = (step ? (c.n + step) * 360 / frames : 0) - c.turn; show(c); say(c);
+    });
+    show(c);
+  }
   if (still) return;
 
   let last = performance.now(), raf = 0, seen = true;
@@ -35,16 +51,20 @@
       st.k[i] += (goal - st.k[i]) * a;
       g.setAttribute("transform", `translate(0 ${base}) scale(1 ${st.k[i].toFixed(4)}) translate(0 -${base})`);
     });
-    // The owl looks toward the pointer (up to a half turn either way) and drifts round at 6° a second
-    const r = stage.getBoundingClientRect();
-    st.aim = st.px === null ? 0 : (((st.px - r.left) / r.width) * 2 - 1) * -150;
-    st.turn += (st.aim - st.turn) * b;
-    if (!st.drag) st.spin += dt * 6;
-    show(st.spin + st.turn);
+    // Each looks toward the pointer (up to a half turn either way) and drifts round at 6° a second
+    const width = stage.getBoundingClientRect().width;
+    for (const c of cast) {
+      if (c.held) continue;
+      const r = c.box.getBoundingClientRect();
+      const aim = st.px === null ? 0 : Math.max(-150, Math.min(150, ((st.px - r.left - r.width / 2) / width) * -300));
+      c.turn += (aim - c.turn) * b;
+      if (!c.drag) c.spin += dt * 6;
+      show(c);
+    }
     raf = seen && !document.hidden ? requestAnimationFrame(frame) : 0;
   };
   const wake = () => { if (!raf && seen && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } };
-  stage.addEventListener("pointermove", (e) => { st.px = e.clientX; st.py = e.clientY; });
+  stage.addEventListener("pointermove", (e) => { st.px = e.clientX; });
   stage.addEventListener("pointerleave", () => { st.px = null; });
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(stage);
   document.addEventListener("visibilitychange", wake);

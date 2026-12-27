@@ -15,7 +15,7 @@ import datetime as dt
 import re
 import sys
 
-from common import DATA, REPO, dumps, load, save_if_changed, sha, utf8_stdout
+from common import DATA, MERGED, REPO, dumps, load, save_if_changed, sha, utf8_stdout
 
 AREAS = {"Documentation": 15, "Reproducibility": 20, "Testing": 20, "Business value": 20, "Security": 15, "Maintainability": 10}
 AREAS_ZH = {"Documentation": "文档完整性", "Reproducibility": "可复现性", "Testing": "测试", "Business value": "业务价值", "Security": "安全", "Maintainability": "可维护性"}
@@ -231,6 +231,12 @@ def problems(data, history=None, projects=None, planned=None):
     return out
 
 
+def home_page(ident):
+    """The slug of the page that shows this project."""
+    name = ident.removeprefix("wf-")
+    return MERGED.get(name, (name,))[0]
+
+
 def marker(card, r):
     return f'{card["id"]}/{r["performance"]}/{r["delivery"]}/{r["line"]}/{r["status"]}'
 
@@ -241,7 +247,7 @@ def page_problems(folder, data):
     for lang in ("", "zh/"):
         for card in data["projects"]:
             want = marker(card, evaluate(data, card))
-            for page in (f"{lang}projects/index.html", f"{lang}projects/{card['id'].removeprefix('wf-')}/index.html"):
+            for page in (f"{lang}projects/index.html", f"{lang}projects/{home_page(card['id'])}/index.html"):
                 f = folder / page
                 shown = re.findall(rf'data-result="({re.escape(card["id"])}/[^"]*)"', f.read_text(encoding="utf-8")) if f.is_file() else []
                 if not shown or set(shown) != {want}:
