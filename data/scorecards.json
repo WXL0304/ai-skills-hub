@@ -2397,13 +2397,13 @@
           "text_zh": "压缩后的下载量（KB）",
           "target": "At most 2,048",
           "target_zh": "不超过 2,048",
-          "actual": "221",
-          "actual_zh": "221",
+          "actual": "245",
+          "actual_zh": "245",
           "better": "down",
           "full": 2048,
-          "value": 221,
-          "evidence": "Measured from the built site, 23 December 2026",
-          "evidence_zh": "2026 年 12 月 23 日，从生成的网站测量"
+          "value": 245,
+          "evidence": "Measured from the built site, with the first picture, 23 December 2026",
+          "evidence_zh": "2026 年 12 月 23 日，从生成的网站测量，包括首张图片"
         },
         {
           "id": "desktop",

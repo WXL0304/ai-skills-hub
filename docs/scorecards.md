@@ -421,7 +421,7 @@ Taken from the acceptance list in the robot's own project brief. It sets no weig
 | Core movements that work | 11 | 12 | 12 | 11.1 | Met | Lab browser check and logic tests, 22 December 2026 |
 | Folding rounds in a row that end where they started | 11 | 20 | 20 | 11.1 | Met | Lab browser check, 22 December 2026 |
 | Overlapping parts while it folds | 11 | 0 | 0 | 11.1 | Met | 546 pairs of parts at 51 moments, 23 December 2026 |
-| Download size, compressed (KB) | 11 | At most 2,048 | 221 | 11.1 | Met | Measured from the built site, 23 December 2026 |
+| Download size, compressed (KB) | 11 | At most 2,048 | 245 | 11.1 | Met | Measured from the built site, with the first picture, 23 December 2026 |
 | Frames a second on a desktop computer | 11 | 60 | 132 | 11.1 | Met | 10 seconds of movement on one computer with a graphics card, 22 December 2026 |
 | Frames a second on a real phone | 11 | 30 | - | 0.0 | Not evaluated |  |
 | Links or buttons the robot covers for good | 11 | 0 | 0 | 11.1 | Met | Every page scrolled to its end at two widths, 22 December 2026. Before the fix, it covered the last link on wide pages |

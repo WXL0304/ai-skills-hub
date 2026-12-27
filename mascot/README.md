@@ -74,6 +74,11 @@ npx esbuild <repo>/mascot/lab/lab.js --bundle --minify --format=iife --outfile=l
 ```
 then inline `lab.css` and `lab.bundle.js` into `lab/index.html` (and drop its CSP line) to get one HTML file.
 
+## Pictures before the robot loads
+
+The site shows a picture of the closed box (or the standing robot) until the 3D one has drawn its first frame. After a change to the look, the box or
+the camera, make both again: `node mascot/tools/still.mjs`.
+
 ## Roll back
 
 On the site: drop the `xl01(...)` line from `render()` in `scripts/site_pages.py` (or `copy_robot` in `generate_dashboard.py`) and the robot is gone

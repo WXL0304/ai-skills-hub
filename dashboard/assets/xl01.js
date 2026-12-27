@@ -24,7 +24,7 @@
   const petBtn = el("button", { type: "button", class: "xl01-pet", "aria-expanded": "false", "aria-controls": "xl01-panel" });
   const canvas = el("canvas", { "aria-hidden": "true" });
   const label = el("span", { class: "sr" }, T("Open the XL-01 site guide", "打开 XL-01 网站向导"));
-  const still = el("span", { class: "xl01-still", "aria-hidden": "true" });       // a drawn closed cube until (or instead of) the 3D robot
+  const still = el("span", { class: "xl01-still", "aria-hidden": "true" });       // a picture of the robot until (or instead of) the 3D one
   petBtn.append(still, canvas, label);
   const hide = el("button", { type: "button", class: "xl01-hide" }, "×"); hide.setAttribute("aria-label", T("Put XL-01 away", "收起 XL-01"));
   const tab = el("button", { type: "button", class: "xl01-tab" }, "XL-01"); tab.setAttribute("aria-label", T("Bring XL-01 back", "叫回 XL-01"));
@@ -48,6 +48,8 @@
   let guide = null, robot = null, open = false, lastActive = Date.now();
   const saidState = () => store.get(SS, "xl01.state");
   const first = !store.get(SS, "xl01.seen");
+  const cube = reduced ? false : first ? true : saidState() !== "deployed";      // how it starts on this page
+  still.classList.toggle("up", !cube);
   store.set(SS, "xl01.seen", "1");
 
   function say(text, who = "bot", links = []) {
@@ -154,10 +156,9 @@
   function start(now = false) {
     if (started || root.classList.contains("away")) return; started = true;
     const go = () => import(new URL(cfg.stage, document.baseURI).href).then(({ mount }) => {
-      const cube = reduced ? false : first ? true : saidState() !== "deployed";
       robot = mount(canvas, { mobile, reduced, cube });
       if (!robot) { root.dataset.state = "still"; return; }
-      root.dataset.state = robot.state; root.classList.add("live");
+      root.dataset.state = robot.state; requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add("live")));      // the picture goes once the robot is drawn
       robot.onState = (s) => { root.dataset.state = s; if (s === "deployed") touch(); if (s === "cube" || s === "deployed") store.set(SS, "xl01.state", s); };
       if (first && !reduced) setTimeout(() => { entered = true; robot.enter(); pop(guide ? guide[zh ? "zh" : "en"].greet : "Hi! I'm XL-01.", 7000); }, 700);
       if (document.hidden) robot.pause(true);
