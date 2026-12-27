@@ -194,11 +194,11 @@ def flow(p, steps, label):
 
 # Overview
 
-def project_card(p, w, caps="", level="h3", shot_no=0):
+def project_card(p, w, caps="", level="h3", shot_no=0, more=""):
     pr, link = w["project"], p.url(f"projects/{slug(w)}/")
     shot = f'<a class="shot" href="{link}" tabindex="-1" aria-hidden="true">{picture(p, pr["media"][min(shot_no, len(pr["media"]) - 1)], alt="")}</a>' if pr.get("media") else ""
     return (f'<article class="project"{attr("data-caps", caps)}>{shot}<div>{status(p, pr.get("status", "In development"))}'
-            f'<{level}><a href="{link}" data-event="project/{slug(w)}">{p.v(w, "name")}</a></{level}><p>{p.v(w, "description")}</p><p class="proof">{p.v(pr, "headline")}</p></div></article>')
+            f'<{level}><a href="{link}" data-event="project/{slug(w)}">{p.v(w, "name")}</a></{level}><p>{p.v(w, "description")}</p><p class="proof">{p.v(pr, "headline")}</p>{more}</div></article>')
 
 
 # Overview: the one showcase page. A living sky behind it (showcase.js), pixel display type and glass cards.
@@ -325,14 +325,18 @@ def overview(p, d):
         kinds = list(dict.fromkeys(w["project"].get("status", "In development") for w in cases))
         chips = f'<button type="button" data-show="" aria-pressed="true">{p.t("All", "全部")} {len(cases)}</button>' + "".join(
             f'<button type="button" data-show="{escape(k)}" aria-pressed="false">{p.t(k)}</button>' for k in kinds)
-        slides = "".join(f'<li data-status="{escape(w["project"].get("status", "In development"))}">{project_card(p, w)}</li>' for w in cases)
-        arrows = (f'<div class="rd-arrows"><button type="button" data-by="-1" aria-label="{p.t("Previous projects", "上一组项目")}">←</button>'
-                  f'<button type="button" data-by="1" aria-label="{p.t("Next projects", "下一组项目")}">→</button></div>')
+        view = f'<span class="rd-view" aria-hidden="true">{p.t("View project", "查看项目")} →</span>'   # the title link covers the whole card
+        slides = "".join(f'<li data-status="{escape(w["project"].get("status", "In development"))}">{project_card(p, w, more=view)}</li>' for w in cases)
+        # Hidden without the script, when the cards are a plain row that scrolls sideways. The dots are made by redesign.js.
+        controls = (f'<div class="rd-flow-bar wrap"><button type="button" class="rd-turn" data-by="-1" aria-label="{p.t("Previous project", "上一个项目")}">←</button>'
+                    f'<div class="rd-dots" role="group" aria-label="{p.t("Choose a project", "选择项目")}"></div><span class="rd-count" aria-hidden="true"></span>'
+                    f'<button type="button" class="rd-turn" data-by="1" aria-label="{p.t("Next project", "下一个项目")}">→</button>'
+                    f'<button type="button" class="rd-play" data-play="{p.t("Play", "播放")}">{p.t("Pause", "暂停")}</button></div>')
         out.append(f'<section class="rd-band" id="projects" data-sky="1"><div class="wrap">'
                    + head(p.t("Projects", "项目"), t("Proof, <span>not promises.</span>", "用结果<span>说话。</span>"),
-                          f'{p.t("Real output, a measured result and the limits for each one.", "每个项目都有真实输出、实测结果和局限说明。")} {more(p, "projects/", "All projects", "全部项目")}', arrows)
-                   + f'<div class="chips" id="rail-filter" role="group" aria-label="{p.t("Filter projects by status", "按状态筛选项目")}">{chips}</div>'
-                   f'<div class="rd-rail" id="rail" role="region" aria-label="{p.t("Projects, scrolls sideways", "项目，可左右滑动")}" tabindex="0"><ul class="glassy">{slides}</ul></div></div></section>')
+                          f'{p.t("Real output, a measured result and the limits for each one.", "每个项目都有真实输出、实测结果和局限说明。")} {more(p, "projects/", "All projects", "全部项目")}')
+                   + f'<div class="chips" id="rail-filter" role="group" aria-label="{p.t("Filter projects by status", "按状态筛选项目")}">{chips}</div></div>'
+                   f'<div class="rd-rail" id="rail" role="region" aria-label="{p.t("Projects, scrolls sideways", "项目，可左右滑动")}" tabindex="0"><ul class="glassy">{slides}</ul></div>{controls}</section>')
     cards = (d.get("scorecards") or {}).get("projects", [])
     results = [sc.evaluate(d["scorecards"], c) for c in cards]
     if results:

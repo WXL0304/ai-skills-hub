@@ -85,6 +85,36 @@ for (const lang of ["", "zh/"]) {
     ok(await p.eval("(() => { const shown = [...document.querySelectorAll('.ans')].filter((a) => getComputedStyle(a).display !== 'none'); return shown.length === 1 && shown[0].classList.contains('a2') && !!document.querySelector('.try-wave'); })()"), `meeting copilot ${lang || "en"}: choosing a question shows its recorded answer`);
   }, 900);
 }
+// The project carousel on the home page
+for (const lang of ["", "zh/"]) for (const mobile of [false, true]) await on({ width: mobile ? 375 : 1280, mobile }, lang, async (p) => {
+  const name = `home ${lang || "en"}${mobile ? " phone" : ""}: carousel`;
+  const front = () => p.eval("(() => { const f = [...document.querySelectorAll('#rail li')].filter((x) => !x.querySelector('.project').inert); return f.length === 1 && f[0].classList.contains('front') ? [...document.querySelectorAll('#rail li:not([hidden])')].indexOf(f[0]) : -1; })()");
+  const total = await p.eval("document.querySelectorAll('#rail li').length");
+  await p.eval("document.querySelector('#rail').scrollIntoView({ block: 'center', behavior: 'instant' }); document.querySelector('.rd-play').click()");
+  ok(await front() === 0, `${name} opens on the first project, and only that one can be focused`);
+  await p.eval("document.querySelector('.rd-turn').click()"); ok(await front() === total - 1, `${name} goes round without an end`);
+  await p.eval("document.querySelectorAll('.rd-turn')[1].click()"); ok(await front() === 0, `${name} next`);
+  await p.eval("document.querySelectorAll('#rail li')[1].click()"); ok(await front() === 1 && await p.eval("location.hash === '' && !!document.querySelector('#rail')"), `${name}: a side card comes forward and does not open`);
+  await p.eval("document.querySelector('#rail').focus({ preventScroll: true })");
+  await p.send("Input.dispatchKeyEvent", { type: "keyDown", key: "ArrowRight", code: "ArrowRight", windowsVirtualKeyCode: 39 }); ok(await front() === 2, `${name}: arrow keys`);
+  await sleep(900);
+  const at = await p.eval("(() => { const r = document.querySelector('#rail .front').getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + 100, w: r.width }; })()");
+  const mouse = (type, x) => p.send("Input.dispatchMouseEvent", { type, x, y: at.y, button: "left", buttons: 1, clickCount: 1 });
+  await mouse("mousePressed", at.x); for (const f of [.1, .25, .4]) await mouse("mouseMoved", at.x - at.w * f); await mouse("mouseReleased", at.x - at.w * .4);
+  ok(await front() === 3 && await p.eval("!!document.querySelector('#rail')"), `${name}: dragging moves one card and opens nothing`);
+  for (const [i, n] of await p.eval("[...document.querySelectorAll('#rail-filter button')].map((b, i) => [i, [...document.querySelectorAll('#rail li')].filter((s) => !b.dataset.show || s.dataset.status === b.dataset.show).length])")) {
+    await p.eval(`document.querySelectorAll('#rail-filter button')[${i}].click()`);
+    ok(await front() === 0 && await p.eval("document.querySelectorAll('#rail li:not([hidden])').length") === n, `${name}: filter ${i}`);
+  }
+  ok(!p.errors.length, `${name}: errors ${p.errors.join(" | ")}`);
+}, 900);
+await on({}, "", async (p) => {
+  await p.eval("document.querySelector('#rail').scrollIntoView({ block: 'center', behavior: 'instant' })");
+  await sleep(5600); ok(await p.eval("!document.querySelector('#rail li').classList.contains('front')"), "the carousel moves on by itself");
+  await p.eval("document.querySelector('.rd-play').click(); window.was = document.querySelector('#rail .front')");
+  await sleep(5000); ok(await p.eval("window.was === document.querySelector('#rail .front')"), "the carousel can be paused");
+}, 900);
+await on({ reduced: true }, "", async (p) => ok(await p.eval("document.querySelector('.rd-play').hidden"), "reduced motion: the carousel does not move by itself"));
 await on({}, "#wf-local-meeting-copilot", async (p) => ok((await p.eval("location.pathname")).endsWith("/projects/local-meeting-copilot/"), "version 2 project links still work"), 900);
 await on({}, "projects/", async (p) => {
   await p.eval("document.querySelector('[data-cap=cap-2]').click()");
