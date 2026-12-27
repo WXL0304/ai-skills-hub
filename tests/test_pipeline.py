@@ -22,7 +22,7 @@ import site_check  # noqa: E402
 import site_pages  # noqa: E402
 import traffic as tr  # noqa: E402
 import validate_inventory as va  # noqa: E402
-from common import DATA, REPO, WEIGHTS, frontmatter, load, sha  # noqa: E402
+from common import DATA, MERGED, REPO, WEIGHTS, frontmatter, load, sha  # noqa: E402
 
 
 def record(**kw):
@@ -512,6 +512,19 @@ class PublicData(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(io.StringIO()):
             cl.write_public(Path(d), assets, True, "2026-01-01")
             self.assertIn("skill-x: grade does not match score", va.validate(d))
+
+
+class SummaryTest(unittest.TestCase):
+    def test_every_public_project_has_a_summary_in_both_languages(self):
+        texts = json.loads((REPO / "content" / "summaries.json").read_text(encoding="utf-8"))
+        projects = {w["id"] for w in json.loads((REPO / "data" / "workflows.public.json").read_text(encoding="utf-8"))["assets"] if w.get("project") and w["id"].removeprefix("wf-") not in MERGED}
+        self.assertEqual(set(texts), projects)
+        for ident, x in texts.items():
+            self.assertEqual(len(x["numbers"]), 3, ident)
+            pairs = [x["problem"], x["limit"], *(x[k] for k in ("me", "ai") if k in x), *(n["label"] for n in x["numbers"])]
+            for pair in pairs:
+                self.assertTrue(pair["en"] and pair["zh"], ident)
+                self.assertNotRegex(pair["en"], "[\u4e00-\u9fff]", ident)
 
 
 if __name__ == "__main__":

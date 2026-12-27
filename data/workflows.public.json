@@ -1196,13 +1196,9 @@
               {
                 "type": "list",
                 "items": [
-                  "The 13-second sample took about 40 minutes to render",
-                  "A finished film of 5 minutes 46 seconds used 31 shots of the host and about 8 hours of rendering",
                   "No paid API is called"
                 ],
                 "items_zh": [
-                  "这段 13 秒的示例渲染了约 40 分钟",
-                  "一部 5 分 46 秒的成片用了 31 个主持人镜头，渲染约 8 小时",
                   "不调用付费 API"
                 ]
               }
@@ -1899,11 +1895,9 @@
               {
                 "type": "list",
                 "items": [
-                  "24 story scenes, 144 things to find, and answer pages at the back",
                   "About $1.16 estimated royalty for each copy sold on Amazon.com"
                 ],
                 "items_zh": [
-                  "24 个故事场景、144 个要找的物品，书后附答案",
                   "在 Amazon.com 每卖出一本，预计版税约 $1.16"
                 ]
               },
@@ -2883,12 +2877,10 @@
               {
                 "type": "list",
                 "items": [
-                  "One storyboard, 4 videos, rendered in 1 minute 49 seconds on 16 December 2026",
                   "Voice, animation and editing all run on one desktop computer",
                   "No paid API is called"
                 ],
                 "items_zh": [
-                  "一份分镜、4 个视频，2026 年 12 月 16 日实测共用 1 分 49 秒",
                   "配音、动画和合成都在一台台式电脑上完成",
                   "不调用付费 API"
                 ]
@@ -3737,14 +3729,10 @@
               {
                 "type": "list",
                 "items": [
-                  "12,015 projects from six registries, with data to 31 October 2026",
-                  "26 California and Quebec auctions, from August 2020 to November 2026",
                   "10 policy records, each linked to an official page",
                   "The code, method, results and sources are public. The data files are not."
                 ],
                 "items_zh": [
-                  "六个登记处的 12,015 个项目，数据截至 2026 年 10 月 31 日",
-                  "26 次加州和魁北克拍卖，从 2020 年 8 月到 2026 年 11 月",
                   "10 条政策记录，每条都链接到官方页面",
                   "代码、方法、成果和资料来源公开，数据文件不公开"
                 ]
@@ -4940,12 +4928,10 @@
               {
                 "type": "list",
                 "items": [
-                  "About 2 to 2.4 seconds from the end of a question to the first suggested sentence",
                   "59 answers in the last long simulation, with no invented facts and 4 that needed care",
                   "The language model runs locally, with no paid API"
                 ],
                 "items_zh": [
-                  "从对方问完到第一句建议出现，约 2 到 2.4 秒",
                   "最后一轮长时间模拟共作答 59 次，没有编造，4 次需要注意",
                   "语言模型在本机运行，不用付费 API"
                 ]
@@ -5162,48 +5148,6 @@
                 "type": "text",
                 "text": "These are possible uses of the method.",
                 "text_zh": "以上是这个方法的可能用途。"
-              }
-            ]
-          },
-          {
-            "id": "ask",
-            "title": "Ask it something",
-            "title_zh": "问它一个问题",
-            "blocks": [
-              {
-                "type": "picker",
-                "label": "Choose a question",
-                "label_zh": "选择一个问题",
-                "caption": "Recorded answers from the public version with a local 7B model. All data is invented.",
-                "caption_zh": "公开版本配合本地 7B 模型的真实回答记录，数据都是虚构的。",
-                "small": false,
-                "sound": false,
-                "items": [
-                  {
-                    "label": "How much is the pilot?",
-                    "label_zh": "试用多少钱？",
-                    "text": "It answers: “The pilot costs 450 dollars a month with no setup fee.” The fact comes from an approved card.",
-                    "text_zh": "它回答：“The pilot costs 450 dollars a month with no setup fee.”（试用每月 450 美元，没有安装费。）内容来自已批准的卡片。"
-                  },
-                  {
-                    "label": "Do you have an office in Germany?",
-                    "label_zh": "你们在德国有办公室吗？",
-                    "text": "No card covers this, so it suggests: “I want to give you the right answer, so let me check and come back to you today.”",
-                    "text_zh": "没有对应的卡片，所以它建议说：“I want to give you the right answer, so let me check and come back to you today.”（我想给您准确的答案，请让我确认后今天回复您。）"
-                  },
-                  {
-                    "label": "Thanks, that sounds good.",
-                    "label_zh": "谢谢，听起来不错。",
-                    "text": "It stays silent, because this is not a question.",
-                    "text_zh": "它保持安静，因为这不是提问。"
-                  },
-                  {
-                    "label": "Is the pilot free?",
-                    "label_zh": "试用免费吗？",
-                    "text": "It answers: “No, the pilot does not cost free; it costs 450 dollars a month with no setup fee.” The fact is right, but the wording is clumsy.",
-                    "text_zh": "它回答：“No, the pilot does not cost free; it costs 450 dollars a month with no setup fee.” 事实正确，但英文说法不太通顺。"
-                  }
-                ]
               }
             ]
           },
@@ -5748,12 +5692,10 @@
               {
                 "type": "list",
                 "items": [
-                  "88 records on the private list, 45 of them public on 16 December 2026",
                   "Every public record is approved by its exact wording",
                   "No server, no database and no paid service"
                 ],
                 "items_zh": [
-                  "2026 年 12 月 16 日，私有清单有 88 条记录，其中 45 条公开",
                   "每条公开记录都按准确文字批准",
                   "不用服务器、数据库或付费服务"
                 ]

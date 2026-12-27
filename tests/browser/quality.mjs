@@ -85,6 +85,19 @@ for (const lang of ["", "zh/"]) {
     ok(await p.eval("(() => { const shown = [...document.querySelectorAll('.ans')].filter((a) => getComputedStyle(a).display !== 'none'); return shown.length === 1 && shown[0].classList.contains('a2') && !!document.querySelector('.try-wave'); })()"), `meeting copilot ${lang || "en"}: choosing a question shows its recorded answer`);
   }, 900);
 }
+// A phone shows whole tables and keeps the robot off the text; every project starts with its summary
+await Promise.all(pages.filter((x) => /^(zh\/)?projects\/./.test(x)).map((path) => on({ width: 375, mobile: true }, path, async (p) => {
+  ok(await p.eval("document.querySelectorAll('#summary .brief-num li').length === 3 && !!document.querySelector('#summary dl')"), `${path}: the summary has three numbers and the limits`);
+  ok(await p.eval("[...document.querySelectorAll('.score')].every((t) => t.scrollWidth <= t.parentElement.clientWidth + 1)"), `${path}: no result table is wider than a phone`);
+})));
+await on({ width: 375, height: 812, mobile: true }, "zh/", async (p) => {
+  const edge = () => p.eval("innerWidth - document.querySelector('.xl01').getBoundingClientRect().left");
+  ok(await edge() <= 24, "phone: XL-01 waits inside the page's margin");
+  ok(await p.eval("[...document.querySelectorAll('.rd-hero .actions a')].every((a) => a.getBoundingClientRect().bottom < innerHeight && !!document.querySelector(a.getAttribute('href')))"), "phone: both ways in are on the first screen and lead somewhere");
+  await p.eval("document.querySelector('.xl01-pet').click()"); await sleep(600);
+  ok(await p.eval("!document.querySelector('.xl01-panel').hidden && document.querySelector('.xl01-panel').getBoundingClientRect().right <= innerWidth"), "phone: a tap brings XL-01 out and opens the guide");
+  await p.eval("document.querySelector('.xl01-close').click()"); await sleep(600); ok(await edge() <= 24, "phone: closing the guide sends XL-01 back to the edge");
+});
 // The project carousel on the home page
 for (const lang of ["", "zh/"]) for (const mobile of [false, true]) await on({ width: mobile ? 375 : 1280, mobile }, lang, async (p) => {
   const name = `home ${lang || "en"}${mobile ? " phone" : ""}: carousel`;

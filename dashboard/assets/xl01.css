@@ -46,7 +46,13 @@
   .xl01-still { right: 10px; bottom: 8px; width: 40px; height: 48px; }
   .xl01-hide { bottom: 98px; opacity: 1; width: 24px; height: 24px; }
   .xl01-panel { max-height: calc(100vh - 170px); }
+  /* Waiting at the edge: only a slice shows, narrower than the page's margin, so it never lies on the text (tuck() in xl01.js) */
+  .xl01 { transition: transform .35s cubic-bezier(.22, .8, .24, 1); }
+  .xl01.tucked { transform: translateX(calc(100% + max(12px, env(safe-area-inset-right)) - 22px)); }
+  .xl01.tucked .xl01-pet { margin-right: 0; }
+  .xl01.tucked .xl01-hide { visibility: hidden; }
 }
+@media (prefers-reduced-motion: reduce) { .xl01 { transition: none; } }
 @media print { .xl01 { display: none; } }
 /* The Overview's glass colours are see-through; the guide needs a solid card there. */
 .showcase .xl01-panel, .showcase .xl01-bubble { background: #142235; }

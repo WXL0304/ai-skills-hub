@@ -223,3 +223,10 @@ html:not(.js) .rd-gauge input { display: none; }
   .rd-strip ul { flex: 1; min-width: 0; flex-wrap: wrap; justify-content: center; row-gap: var(--s2); }
   .rd-strip ul + ul { display: none; }
 }
+
+/* What the lab does, said plainly under the slogan, with the two ways in */
+.rd-what { max-width: 52rem; margin: var(--s4) auto 0; color: #fff; font: 600 clamp(1.6rem, 4vw, 2.7rem)/1.25 var(--font-head); text-wrap: balance; }
+.rd-what span { color: var(--link); }
+.rd-hero .actions { justify-content: center; max-width: none; margin: var(--s5) auto 0; }
+.rd-hero .composer { margin-top: var(--s6); }
+.showcase.rd .rd-hero .tag { margin-top: var(--s4); font-size: clamp(1rem, 1.8vw, 1.2rem); color: #C3CFDD; }

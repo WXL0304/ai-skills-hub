@@ -56,7 +56,10 @@
     log.append(m); log.scrollTop = log.scrollHeight;
   }
   function link(url) { return /^https:\/\//.test(url) ? url : (cfg.home || "./") + url; }
-  function pop(text, ms = 4200) { bubble.textContent = text; bubble.hidden = false; clearTimeout(pop.t); pop.t = setTimeout(() => (bubble.hidden = true), ms); }
+  function pop(text, ms = 4200) { bubble.textContent = text; bubble.hidden = false; clearTimeout(pop.t); pop.t = setTimeout(() => { bubble.hidden = true; tuck(true); }, ms); }
+  // On a phone the robot would stand on the text. So it waits at the edge, inside the page's empty margin, and comes out to
+  // say hello on the first visit and whenever it is tapped. Scrolling sends it back.
+  function tuck(v) { if (!mobile || (v && open)) return; root.classList.toggle("tucked", v); if (v) bubble.hidden = true; }
 
   // ---------- answers: from the site's own pages (local), or an agent endpoint if the site config names one
   const norm = (s) => s.toLowerCase().replace(/[\s?？!！。.,，、:：'"“”‘’()（）]+/g, " ").trim();
@@ -98,6 +101,7 @@
 
   function setOpen(v) {
     open = v; panel.hidden = !v; petBtn.setAttribute("aria-expanded", String(v)); root.classList.toggle("open", v);
+    tuck(!v);
     if (v) { bubble.hidden = true; if (!log.childElementCount && guide) say(guide[zh ? "zh" : "en"].hello); if (!mobile) input.focus(); }
   }
   petBtn.addEventListener("click", () => {
@@ -115,7 +119,7 @@
   function put(away) {
     store.set(LS, "xl01.away", away ? "1" : ""); root.classList.toggle("away", away);
     if (away) { setOpen(false); robot?.pause(true); tab.focus(); }
-    else { start(true); robot?.pause(false); petBtn.focus(); }
+    else { tuck(false); start(true); robot?.pause(false); petBtn.focus(); }
   }
   hide.addEventListener("click", () => put(true));
   tab.addEventListener("click", () => put(false));
@@ -123,6 +127,7 @@
   // ---------- idle: no input for a minute -> fold into the cube; coming back near it -> unfold and greet
   function touch() { lastActive = Date.now(); }
   for (const ev of ["keydown", "scroll", "touchstart", "click"]) addEventListener(ev, touch, { passive: true, capture: true });
+  if (mobile) { tuck(true); let from = scrollY; addEventListener("scroll", () => { if (root.classList.contains("tucked")) from = scrollY; else if (Math.abs(scrollY - from) > 60) tuck(true); }, { passive: true }); }
   let pending = null, moveRaf = 0;
   addEventListener("pointermove", (e) => {
     touch(); if (!robot || mobile) return;
@@ -159,7 +164,7 @@
       if (!robot) { root.dataset.state = "still"; return; }
       root.dataset.state = robot.state; root.classList.add("live");
       robot.onState = (s) => { root.dataset.state = s; if (s === "deployed") touch(); if (s === "cube" || s === "deployed") store.set(SS, "xl01.state", s); };
-      if (first && !reduced) setTimeout(() => { entered = true; robot.enter(); pop(guide ? guide[zh ? "zh" : "en"].greet : "Hi! I'm XL-01.", 7000); }, 700);
+      if (first && !reduced) setTimeout(() => { entered = true; robot.enter(); if (scrollY < 80) tuck(false); if (!root.classList.contains("tucked")) pop(guide ? guide[zh ? "zh" : "en"].greet : "Hi! I'm XL-01.", 7000); }, 700);
       if (document.hidden) robot.pause(true);
       window.__xl01 = robot;
     }).catch(() => { root.dataset.state = "still"; });
