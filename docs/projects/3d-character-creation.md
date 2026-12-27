@@ -1,54 +1,57 @@
 # 3D character creation
 
-Turns AI concept pictures into a 3D owl with fur, expressions and movements.
+Two 3D characters made with AI: an owl with fur that hosts films, and a small robot that guides visitors on this site.
 
 ## Business problem
 
-AI pictures of one character never match exactly, so they cannot be used for a film.
+AI pictures of one character never match exactly, and a picture cannot move or answer a visitor.
 
 ## Solution
 
-Use AI pictures to choose a design, then build it once as a 3D model in code.
+Settle the look with pictures, then build each character once as a 3D model in code.
 
 ## Architecture
 
-A Python script builds the body, fur, glasses and wings in Blender. Expressions are pictures placed on the head, and movements are numbers that change over time.
+A Python script builds the owl in Blender, where its movements are rendered as film. The robot is made from simple shapes in JavaScript and drawn live with Three.js.
 
 ## Workflow
 
-- Draw concept pictures
-- Choose one design
-- Build the 3D model
-- Add fur
+- Settle the look
+- Build it from simple shapes
+- Add fur or worn paint
 - Add faces and movements
-- Test it speaking
+- Test it
+- Put it to work
 
 ## Test results
 
 - 3 December 2026: first concept pictures at 1:01 PM and first speaking test at 6:49 PM
 - 16 December 2026: 24 views rendered in 4 minutes 14 seconds
+- 23 December 2026: 546 pairs of the robot's parts checked while it folds, none overlap
 
 ## Business impact
 
-One character can host every new video without being drawn again.
+The owl hosts two public films, and the robot greets visitors on every page of this site.
 
 ## Limitations
 
 - From the side, the bow tie floats in front of the fur
 - The owl cannot walk
+- The robot matches words and does not understand a sentence
 
 ## Future improvements
 
 - Attach the bow tie to the body
 - Draw side views of the faces
+- Measure the robot on real phones
 
 ## Technology
 
-Python, Blender, Stable Diffusion XL
+Python, Blender, Stable Diffusion XL, Three.js, JavaScript
 
 ## Test status
 
-Partially Tested. 2026-12-16: the model script was run again and rendered 24 views. Expressions and movements come from the renders of 2026-12-03.
+Partially Tested. Owl, 2026-12-16: the model script was run again and rendered 24 views. Robot, 2026-12-23: 20 logic tests and 36 Lab checks passed, but it was not tried on a real phone.
 
 <!-- self-check:start -->
 ## Published on YouTube

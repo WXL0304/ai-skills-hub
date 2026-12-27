@@ -396,6 +396,22 @@ class ProjectEvaluation(unittest.TestCase):
         self.assertLess(once.index("old"), once.index("## Limits"))
 
 
+class Merged(unittest.TestCase):
+    """A project told on another project's page keeps its scorecard, and its old address forwards."""
+
+    def test_page_scorecards_and_forwarding(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = ge.build(DATA, Path(tmp) / "site")
+            for lang in ("", "zh/"):
+                page = (out / lang / "projects/3d-character-creation/index.html").read_text(encoding="utf-8")
+                for card in ("wf-3d-character-creation/", "wf-xl01-site-robot/"):
+                    self.assertEqual(page.count(f'data-result="{card}'), 1)
+                self.assertIn('id="xl01"', page)
+                old = (out / lang / "projects/xl01-site-robot/index.html").read_text(encoding="utf-8")
+                self.assertIn(f'/{lang}projects/3d-character-creation/#xl01"', old)
+            self.assertNotIn("xl01-site-robot", (out / "sitemap.xml").read_text(encoding="utf-8"))
+
+
 class Story(unittest.TestCase):
     def test_renders_safely_and_numbers_steps_across_pictures(self):
         step = {"type": "steps", "items": [["<b>A", "do", "why"]], "items_zh": [["甲", "做", "因"]]}

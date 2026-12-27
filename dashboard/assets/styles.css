@@ -173,6 +173,7 @@ html:not(.js) :is(.loop button, .spin label) { display: none; }
 .plain:disabled { opacity: .6; cursor: default; }
 .fit { overflow-x: auto; }
 .fit td { vertical-align: top; }
+.story .part:not(h2 + .part) { margin-top: var(--s6); }
 .howto { counter-reset: none; display: grid; gap: var(--s5); }
 .case .howto li { display: list-item; list-style: decimal; margin: 0 0 0 1.6rem; padding-left: var(--s2); }
 .howto li::marker { font: 600 1.1rem var(--font-head); color: var(--link); }

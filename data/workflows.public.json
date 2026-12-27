@@ -8,13 +8,15 @@
       "name": "3D character creation",
       "name_zh": "3D 角色创立",
       "asset_type": "Workflow",
-      "description": "Turns AI concept pictures into a 3D owl with fur, expressions and movements.",
-      "description_zh": "把 AI 概念图变成有毛发、表情和动作的 3D 猫头鹰。",
+      "description": "Two 3D characters made with AI: an owl with fur that hosts films, and a small robot that guides visitors on this site.",
+      "description_zh": "用 AI 做出两个 3D 角色：主持视频的毛绒猫头鹰，和在本站带路的小机器人。",
       "category": "G",
       "tags": [
         "Video",
         "3D",
-        "Automation"
+        "Automation",
+        "Web",
+        "Mascots"
       ],
       "source": "Custom",
       "author": "XLWave Labs, with Claude",
@@ -22,16 +24,19 @@
       "command": "Project scripts",
       "use_cases": [
         "Video hosts",
-        "Mascots"
+        "Mascots",
+        "Site guide"
       ],
       "input": "A written idea and concept pictures",
       "input_zh": "文字想法和概念图",
-      "output": "A 3D character with faces and movements",
-      "output_zh": "带表情和动作的 3D 角色",
+      "output": "3D characters with faces and movements, as film or live in a browser",
+      "output_zh": "带表情和动作的 3D 角色，可以渲染成视频，也可以在浏览器里实时活动",
       "dependencies": [
         "Python",
         "Blender",
-        "Stable Diffusion XL"
+        "Stable Diffusion XL",
+        "Three.js",
+        "JavaScript"
       ],
       "version": "Unknown",
       "license": "All rights reserved",
@@ -40,105 +45,111 @@
         "grade": "Unrated"
       },
       "test_status": "Partially Tested",
-      "test_note": "2026-12-16: the model script was run again and rendered 24 views. Expressions and movements come from the renders of 2026-12-03.",
-      "test_note_zh": "2026-12-16：重新运行模型脚本，渲染了 24 个角度。表情和动作来自 2026-12-03 的渲染。",
-      "last_updated": "2026-12-16",
+      "test_note": "Owl, 2026-12-16: the model script was run again and rendered 24 views. Robot, 2026-12-23: 20 logic tests and 36 Lab checks passed, but it was not tried on a real phone.",
+      "test_note_zh": "猫头鹰，2026-12-16：重新运行模型脚本，渲染了 24 个角度。小机器人，2026-12-23：20 项逻辑测试和 36 项 Lab 检查全部通过，还没有在真实手机上试过。",
+      "last_updated": "2026-12-26",
       "documentation": "Unknown",
       "source_url": "Unknown",
       "project": {
         "status": "Working prototype",
-        "headline": "From first sketch to first speaking test in one day",
-        "headline_zh": "从第一批草图到第一次说话测试，只用一天",
-        "problem": "AI pictures of one character never match exactly, so they cannot be used for a film.",
-        "problem_zh": "AI 画的同一角色每张都有差别，无法直接用于视频。",
-        "solution": "Use AI pictures to choose a design, then build it once as a 3D model in code.",
-        "solution_zh": "先用 AI 图片选定设计，再用代码制作一个 3D 模型。",
-        "architecture": "A Python script builds the body, fur, glasses and wings in Blender. Expressions are pictures placed on the head, and movements are numbers that change over time.",
-        "architecture_zh": "Python 脚本在 Blender 中生成身体、毛发、眼镜和翅膀；表情是贴在头部的图片，动作是随时间变化的数值。",
+        "headline": "One hosts films, one works live on every page of this site",
+        "headline_zh": "一个主持视频，一个在本站每个页面实时活动",
+        "problem": "AI pictures of one character never match exactly, and a picture cannot move or answer a visitor.",
+        "problem_zh": "AI 画的同一角色每张都有差别，而且图片不会动，也不能回应访客。",
+        "solution": "Settle the look with pictures, then build each character once as a 3D model in code.",
+        "solution_zh": "先用图片确定外观，再用代码把每个角色做成一个 3D 模型。",
+        "architecture": "A Python script builds the owl in Blender, where its movements are rendered as film. The robot is made from simple shapes in JavaScript and drawn live with Three.js.",
+        "architecture_zh": "猫头鹰由 Python 脚本在 Blender 中生成，动作渲染成视频；小机器人由 JavaScript 用简单形状搭成，用 Three.js 实时绘制。",
         "workflow": [
-          "Draw concept pictures",
-          "Choose one design",
-          "Build the 3D model",
-          "Add fur",
+          "Settle the look",
+          "Build it from simple shapes",
+          "Add fur or worn paint",
           "Add faces and movements",
-          "Test it speaking"
+          "Test it",
+          "Put it to work"
         ],
         "workflow_zh": [
-          "绘制概念图",
-          "选定设计",
-          "制作 3D 模型",
-          "添加毛发",
+          "确定外观",
+          "用简单形状搭建",
+          "加上毛发或旧漆",
           "加入表情和动作",
-          "测试说话"
+          "测试",
+          "投入使用"
         ],
         "results": [
           "3 December 2026: first concept pictures at 1:01 PM and first speaking test at 6:49 PM",
-          "16 December 2026: 24 views rendered in 4 minutes 14 seconds"
+          "16 December 2026: 24 views rendered in 4 minutes 14 seconds",
+          "23 December 2026: 546 pairs of the robot's parts checked while it folds, none overlap"
         ],
         "results_zh": [
           "2026-12-03：13:01 出第一批概念图，18:49 完成第一次说话测试",
-          "2026-12-16：24 个角度渲染用时 4 分 14 秒"
+          "2026-12-16：24 个角度渲染用时 4 分 14 秒",
+          "2026-12-23：检查了小机器人折叠过程中的 546 对部件，没有一处重叠"
         ],
-        "impact": "One character can host every new video without being drawn again.",
-        "impact_zh": "一个角色可以主持每部新视频，不用重新画。",
+        "impact": "The owl hosts two public films, and the robot greets visitors on every page of this site.",
+        "impact_zh": "猫头鹰主持了两部公开视频，小机器人在本站每个页面迎接访客。",
         "limitations": [
           "From the side, the bow tie floats in front of the fur",
-          "The owl cannot walk"
+          "The owl cannot walk",
+          "The robot matches words and does not understand a sentence"
         ],
         "limitations_zh": [
           "从侧面看，领结悬在毛发前面",
-          "猫头鹰不能走路"
+          "猫头鹰不能走路",
+          "小机器人只匹配词语，并不理解整句话"
         ],
         "future": [
           "Attach the bow tie to the body",
-          "Draw side views of the faces"
+          "Draw side views of the faces",
+          "Measure the robot on real phones"
         ],
         "future_zh": [
           "把领结贴合到身体上",
-          "为表情补画侧面图"
+          "为表情补画侧面图",
+          "在真实手机上测量小机器人的速度"
         ],
         "layers": [
           [
-            "Design",
-            "204 AI pictures, one choice"
+            "Look",
+            "AI pictures or one reference picture"
           ],
           [
             "Model",
-            "Simple shapes made by a script"
+            "Simple shapes made by code"
           ],
           [
-            "Fur",
-            "Length and color for each part"
+            "Surface",
+            "Fur, or worn paint and plants"
           ],
           [
             "Face",
-            "16 drawn faces"
+            "16 drawn faces, or 8 drawn live"
           ],
           [
             "Motion",
-            "9 short movements"
+            "Rendered as film, or played live"
           ]
         ],
         "layers_zh": [
           [
-            "设计",
-            "204 张 AI 图，选定一个"
+            "外观",
+            "AI 概念图或一张参考图"
           ],
           [
             "模型",
-            "由脚本生成的简单形状"
+            "由代码生成的简单形状"
           ],
           [
-            "毛发",
-            "各部位的长度和颜色"
+            "表面",
+            "毛发，或旧漆和植物"
           ],
           [
             "表情",
-            "16 张画好的脸"
+            "16 张画好的脸，或 8 种实时绘制的表情"
           ],
           [
             "动作",
-            "9 段短动作"
+            "渲染成视频，或实时播放"
           ]
         ],
         "media": [
@@ -156,47 +167,224 @@
         "story": [
           {
             "id": "overview",
-            "title": "The short version",
-            "title_zh": "先看结论",
+            "title": "Two characters, two ways to build",
+            "title_zh": "两个角色，两种做法",
             "blocks": [
               {
                 "type": "text",
-                "text": "This project created an owl host from nothing: first as AI pictures, then as a real 3D model with fur, changing faces and movements. The first speaking test was ready on the same day as the first sketches.",
-                "text_zh": "这个项目从零创造了一只猫头鹰主持人：先用 AI 画出概念图，再做成有毛发、能换表情、会动的真正 3D 模型。从第一批草图到第一段说话测试，当天就完成了。"
+                "text": "One person made both characters with Claude. The owl is soft and was made for films. XL-01 is the opposite: hard panels, tracks and a screen for a face, and it moves live in the browser. It also stands in the corner of this page.",
+                "text_zh": "两个角色都由一个人和 Claude 一起完成。猫头鹰是柔软的，为视频而做。XL-01 正好相反：硬质面板、履带、屏幕脸，直接在浏览器里实时活动，它就站在本页的角落。"
               },
               {
-                "type": "spin",
-                "src": "character-turn.webp",
-                "size": [
-                  2640,
-                  1760
+                "type": "table",
+                "head": [
+                  "Compared",
+                  "The owl",
+                  "The robot XL-01"
                 ],
-                "cols": 6,
-                "frames": 24,
-                "label": "Turn the owl",
-                "label_zh": "转动猫头鹰",
-                "alt": "The owl seen from all sides: brown fur, round gold glasses and a green bow tie",
-                "alt_zh": "从各个方向看到的猫头鹰：棕色毛发、金边圆眼镜和绿色领结",
-                "caption": "Drag the owl or move the slider to see all 24 views.",
-                "caption_zh": "拖动猫头鹰或滑块，可以查看 24 个角度。"
+                "head_zh": [
+                  "对比",
+                  "猫头鹰",
+                  "小机器人 XL-01"
+                ],
+                "rows": [
+                  [
+                    "Use",
+                    "Hosts explainer videos",
+                    "Guides visitors on this site"
+                  ],
+                  [
+                    "Made with",
+                    "Python and Blender",
+                    "JavaScript and Three.js"
+                  ],
+                  [
+                    "Hardest part",
+                    "Fur, feelings and the same look from every side",
+                    "Joints, folding and moving live"
+                  ],
+                  [
+                    "Face",
+                    "16 drawn faces and mouth positions",
+                    "8 expressions drawn live on a screen"
+                  ],
+                  [
+                    "Movements",
+                    "9, rendered as film",
+                    "12 core movements, played live"
+                  ],
+                  [
+                    "Could also be",
+                    "A brand mascot, or a character for books and games",
+                    "A guide for a company or school site, a shop or a show"
+                  ],
+                  [
+                    "Status",
+                    "Working prototype",
+                    "Released"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "用途",
+                    "主持科普视频",
+                    "给本站访客带路"
+                  ],
+                  [
+                    "制作工具",
+                    "Python 和 Blender",
+                    "JavaScript 和 Three.js"
+                  ],
+                  [
+                    "最难的地方",
+                    "毛发、情绪，以及各个角度保持一致",
+                    "关节、折叠和实时活动"
+                  ],
+                  [
+                    "表情",
+                    "16 张画好的表情和口型",
+                    "8 种表情，在屏幕上实时绘制"
+                  ],
+                  [
+                    "动作",
+                    "9 段，渲染成视频",
+                    "12 个核心动作，实时播放"
+                  ],
+                  [
+                    "还可以用作",
+                    "品牌吉祥物，图书和游戏角色",
+                    "公司或学校网站、门店和展览的向导"
+                  ],
+                  [
+                    "状态",
+                    "可运行原型",
+                    "已发布"
+                  ]
+                ]
               },
               {
-                "type": "list",
+                "type": "text",
+                "text": "AI can draw a lovely character in seconds, but the next picture never matches exactly. A 3D model is built once and then looks the same from every side. Claude wrote the code for both models. A person chose the looks and said what felt wrong, because charm cannot be measured by a program.",
+                "text_zh": "AI 几秒钟就能画出可爱的角色，但下一张总会有些不同。3D 模型只做一次，从任何角度看都是同一个样子。两个模型的代码都由 Claude 编写；人负责选定外观、指出不对劲的地方，因为可爱与否，程序无法衡量。"
+              }
+            ]
+          },
+          {
+            "id": "owl",
+            "title": "How the owl was made",
+            "title_zh": "猫头鹰是怎样做出来的",
+            "blocks": [
+              {
+                "type": "steps",
                 "items": [
-                  "16 expressions and mouth positions, and 9 movements",
-                  "Made with free tools on one desktop computer"
+                  [
+                    "Draw many ideas",
+                    "Stable Diffusion XL, running on a desktop computer, made 204 test pictures in 5 rounds. Some lost the glasses or changed the eyes, so they served only as a guide.",
+                    "Describe the parts that must stay: glasses, bow tie, round body."
+                  ]
                 ],
                 "items_zh": [
-                  "16 种表情和口型，9 段动作",
-                  "全部使用免费工具，在一台台式电脑上完成"
+                  [
+                    "多画一些想法",
+                    "在台式电脑上运行的 Stable Diffusion XL 分 5 轮画了 204 张测试图。有些图丢了眼镜或变了眼睛，所以只作参考。",
+                    "写清楚必须保留的特征：眼镜、领结、圆身体。"
+                  ]
+                ]
+              },
+              {
+                "type": "image",
+                "src": "character-concepts.webp",
+                "alt": "Three AI concept pictures: a soft brown owl, a white owl and a classic owl, all with glasses",
+                "alt_zh": "三张 AI 概念图：棕色毛绒猫头鹰、白色猫头鹰和经典猫头鹰，都戴着眼镜",
+                "caption": "AI-generated concept pictures. The soft toy on the left became the model.",
+                "caption_zh": "AI 生成的概念图，左边的毛绒造型最终做成了模型。",
+                "size": [
+                  1200,
+                  420
+                ]
+              },
+              {
+                "type": "steps",
+                "items": [
+                  [
+                    "Build the body from simple shapes",
+                    "A Python script of about 800 lines starts with a ball, then adds wings, feet, glasses and a bow tie.",
+                    "Simple shapes are easy to correct."
+                  ],
+                  [
+                    "Grow the fur",
+                    "The script sets the length, color and direction of the fur for each part. It looked patchy with the fast render engine, so the slower one is used.",
+                    "Short fur on the face keeps the eyes clear."
+                  ],
+                  [
+                    "Give it a face that can change",
+                    "The first owl had solid glass eyes. They looked real but could not show feelings. The second has 16 drawn faces on the 3D head.",
+                    "Test emotions early. They matter more than details."
+                  ]
+                ],
+                "items_zh": [
+                  [
+                    "用简单形状搭出身体",
+                    "约 800 行的 Python 脚本先做一个球，再加上翅膀、脚、眼镜和领结。",
+                    "形状越简单，越容易修改。"
+                  ],
+                  [
+                    "长出毛发",
+                    "脚本为每个部位设定毛发的长度、颜色和方向。用快速引擎渲染时毛发斑驳，所以改用较慢的引擎。",
+                    "脸部毛发要短，才不会挡住眼睛。"
+                  ],
+                  [
+                    "做出会变化的脸",
+                    "第一版是立体的玻璃眼睛，看起来真实，却没有情绪。第二版改为把 16 张画好的脸贴在 3D 头部上。",
+                    "尽早测试情绪表达，它比细节更重要。"
+                  ]
+                ]
+              },
+              {
+                "type": "image",
+                "src": "character-eyes.webp",
+                "alt": "Two owls: the first with glass eyes, the second with drawn eyes and eyebrows",
+                "alt_zh": "两只猫头鹰：第一版是玻璃眼睛，第二版是画出来的眼睛和眉毛",
+                "caption": "Left: the first model. Right: the version used now.",
+                "caption_zh": "左：第一版模型。右：现在使用的版本。",
+                "size": [
+                  1200,
+                  615
+                ]
+              },
+              {
+                "type": "steps",
+                "items": [
+                  [
+                    "Make it move",
+                    "Wings, beak, head and body each have a few numbers to change. A movement is a list of those numbers over time.",
+                    "Small, slow movements look more natural."
+                  ],
+                  [
+                    "Let it speak",
+                    "The loudness of the voice opens the beak. This was the first full test of the character.",
+                    "Add blinking, or the stare feels strange."
+                  ]
+                ],
+                "items_zh": [
+                  [
+                    "让它动起来",
+                    "翅膀、嘴巴、头和身体各有几个可以调整的数值，动作就是这些数值随时间的变化。",
+                    "幅度小、速度慢的动作更自然。"
+                  ],
+                  [
+                    "让它开口说话",
+                    "声音的大小控制嘴巴开合，这是角色的第一次完整测试。",
+                    "记得加上眨眼，否则一直盯着人会很奇怪。"
+                  ]
                 ]
               }
             ]
           },
           {
             "id": "play",
-            "title": "Play with the character",
-            "title_zh": "和角色玩一玩",
+            "title": "The owl at work",
+            "title_zh": "看猫头鹰表演",
             "blocks": [
               {
                 "type": "picker",
@@ -373,156 +561,6 @@
                     ]
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "id": "why",
-            "title": "Why I made it",
-            "title_zh": "为什么做这个项目",
-            "blocks": [
-              {
-                "type": "text",
-                "text": "AI can draw a lovely character in seconds, but the next picture never matches exactly. The glasses change, the colors shift, and a film needs thousands of matching frames.",
-                "text_zh": "AI 几秒钟就能画出可爱的角色，但下一张总会有些不同：眼镜变了，颜色也变了。而一部视频需要几千帧完全一致的画面。"
-              },
-              {
-                "type": "text",
-                "text": "A 3D model solves this. It is built once, so the owl looks the same from every side, in every light and in every film.",
-                "text_zh": "3D 模型解决了这个问题。模型只做一次，猫头鹰从任何角度、在任何灯光和任何一部视频里都是同一个样子。"
-              }
-            ]
-          },
-          {
-            "id": "feasible",
-            "title": "Why AI makes it possible",
-            "title_zh": "为什么 AI 让它变得可行",
-            "blocks": [
-              {
-                "type": "text",
-                "text": "Building a 3D character usually takes years of practice with complex software. Here Claude wrote the model as a Python script of about 800 lines, and I judged the result by looking at pictures.",
-                "text_zh": "制作 3D 角色通常需要多年的软件经验。在这里，Claude 用约 800 行 Python 脚本写出了模型，我通过看图来判断效果。"
-              },
-              {
-                "type": "table",
-                "head": [
-                  "Who",
-                  "What they do",
-                  "Why"
-                ],
-                "head_zh": [
-                  "由谁做",
-                  "做什么",
-                  "原因"
-                ],
-                "rows": [
-                  [
-                    "Stable Diffusion XL, on this computer",
-                    "Draws concept pictures",
-                    "Many ideas can be compared quickly"
-                  ],
-                  [
-                    "Claude",
-                    "Writes the script that builds the body, fur, faces and movements",
-                    "Every change is one edited line"
-                  ],
-                  [
-                    "Blender, a free 3D program",
-                    "Runs the script and renders the pictures",
-                    "The same script always gives the same owl"
-                  ],
-                  [
-                    "A person",
-                    "Chooses the design and says what feels wrong",
-                    "Charm cannot be measured by a program"
-                  ]
-                ],
-                "rows_zh": [
-                  [
-                    "本机运行的 Stable Diffusion XL",
-                    "绘制概念图",
-                    "可以快速比较很多想法"
-                  ],
-                  [
-                    "Claude",
-                    "编写脚本，生成身体、毛发、表情和动作",
-                    "每次修改只要改一行代码"
-                  ],
-                  [
-                    "免费 3D 软件 Blender",
-                    "运行脚本并渲染画面",
-                    "相同的脚本总是得到相同的猫头鹰"
-                  ],
-                  [
-                    "人",
-                    "选择设计，指出不对劲的地方",
-                    "可爱与否，程序无法衡量"
-                  ]
-                ]
-              }
-            ]
-          },
-          {
-            "id": "value",
-            "title": "Project value",
-            "title_zh": "项目价值",
-            "blocks": [
-              {
-                "type": "text",
-                "text": "A character is something you can keep using. Once the owl exists, every new video, cover or sticker can use it without drawing it again.",
-                "text_zh": "角色是可以长期使用的资产。猫头鹰做好之后，新的视频、封面或贴纸都能直接使用，不用重新画。"
-              },
-              {
-                "type": "table",
-                "head": [
-                  "Possible use",
-                  "Who it helps",
-                  "What this project provides"
-                ],
-                "head_zh": [
-                  "可能的用途",
-                  "适合谁",
-                  "这个项目能提供什么"
-                ],
-                "rows": [
-                  [
-                    "A video host",
-                    "Educational channels",
-                    "Expressions and movements ready to use"
-                  ],
-                  [
-                    "A brand mascot",
-                    "Small businesses",
-                    "The same look in every picture"
-                  ],
-                  [
-                    "Characters for books and games",
-                    "Independent creators",
-                    "A method to repeat with another animal"
-                  ]
-                ],
-                "rows_zh": [
-                  [
-                    "视频主持人",
-                    "科普频道",
-                    "现成的表情和动作"
-                  ],
-                  [
-                    "品牌吉祥物",
-                    "小企业",
-                    "每张图都保持同样的形象"
-                  ],
-                  [
-                    "图书和游戏角色",
-                    "独立创作者",
-                    "可以换成其他动物的制作方法"
-                  ]
-                ]
-              },
-              {
-                "type": "text",
-                "text": "The owl is already the host of my 3D explainer videos.",
-                "text_zh": "这只猫头鹰已经是我的 3D 科普视频主持人。"
               },
               {
                 "type": "projects",
@@ -544,176 +582,195 @@
             ]
           },
           {
-            "id": "making",
-            "title": "How the owl was made",
-            "title_zh": "猫头鹰是怎样做出来的",
+            "id": "xl01",
+            "title": "How the robot was made",
+            "title_zh": "小机器人是怎样做出来的",
             "blocks": [
               {
                 "type": "steps",
                 "items": [
                   [
-                    "Draw many ideas",
-                    "A local AI model made 204 test pictures in 5 rounds, in three directions: soft toy, white owl and classic owl.",
-                    "Describe the parts that must stay: glasses, bow tie, round body."
+                    "Settle the look first",
+                    "One picture became the only reference: a screen for a face, two flexible arms, a front drawer, tracks and a green vine.",
+                    "Compare every later change with that picture."
+                  ],
+                  [
+                    "Build it from the ground up",
+                    "Code makes the tracks, body, arms and head from simple shapes. Every joint has a name and one number.",
+                    "Give a part its own joint before you try to move it."
                   ]
                 ],
                 "items_zh": [
                   [
-                    "多画一些想法",
-                    "本地 AI 模型分 5 轮画了 204 张测试图，有三个方向：毛绒玩具、白色猫头鹰和经典猫头鹰。",
-                    "写清楚必须保留的特征：眼镜、领结、圆身体。"
+                    "先确定外观",
+                    "选定一张图作为唯一参考：屏幕脸、两只软管手臂、胸前抽屉、履带和绿色藤蔓。",
+                    "之后每次修改，都和这张图对比。"
+                  ],
+                  [
+                    "从下往上搭建",
+                    "用代码把简单形状做成履带、机身、手臂和头。每个关节都有名称和一个数值。",
+                    "想让哪个部件动，就先给它一个关节。"
                   ]
                 ]
               },
               {
                 "type": "image",
-                "src": "character-concepts.webp",
-                "alt": "Three AI concept pictures: a soft brown owl, a white owl and a classic owl, all with glasses",
-                "alt_zh": "三张 AI 概念图：棕色毛绒猫头鹰、白色猫头鹰和经典猫头鹰，都戴着眼镜",
-                "caption": "AI-generated concept pictures. The soft toy on the left became the model.",
-                "caption_zh": "AI 生成的概念图，左边的毛绒造型最终做成了模型。",
+                "src": "xl01-build.webp",
                 "size": [
-                  1200,
-                  420
-                ]
+                  1500,
+                  500
+                ],
+                "alt": "Five stages: tracks, then the body, the arms, the head with its screen, and last the plants and repairs",
+                "alt_zh": "五个阶段：履带、机身、手臂、带屏幕的头，最后是植物和修补件",
+                "caption": "The real model, with its parts shown one group at a time.",
+                "caption_zh": "这是真实的模型，部件一组一组地显示出来。"
               },
               {
                 "type": "steps",
                 "items": [
                   [
-                    "Build the body from simple shapes",
-                    "The script starts with a ball, then adds wings, feet, glasses and a bow tie.",
-                    "Simple shapes are easy to correct."
-                  ],
-                  [
-                    "Grow the fur",
-                    "The script sets the length, color and direction of the fur for each part of the body.",
-                    "Short fur on the face keeps the eyes clear."
-                  ],
-                  [
-                    "Give it a face that can change",
-                    "The first owl had solid glass eyes. They looked real but could not smile. The second has drawn faces on the 3D head.",
-                    "Test emotions early. They matter more than details."
+                    "Fold it into a box",
+                    "The arms go in, the head sinks and the side walls slide down. The first path had 16 overlapping parts, so it was changed step by step until none were left.",
+                    "Play the same path backwards to unfold."
                   ]
                 ],
                 "items_zh": [
                   [
-                    "用简单形状搭出身体",
-                    "脚本先做一个球，再加上翅膀、脚、眼镜和领结。",
-                    "形状越简单，越容易修改。"
-                  ],
-                  [
-                    "长出毛发",
-                    "脚本为身体各个部位设定毛发的长度、颜色和方向。",
-                    "脸部毛发要短，才不会挡住眼睛。"
-                  ],
-                  [
-                    "做出会变化的脸",
-                    "第一版是立体的玻璃眼睛，看起来真实，却不会笑。第二版改为把画好的表情贴在 3D 头部上。",
-                    "尽早测试情绪表达，它比细节更重要。"
+                    "让它折成箱子",
+                    "手臂收进身体，头部下沉，侧板向下滑出。第一版有 16 处部件重叠，后来逐步修改路径，直到一处不剩。",
+                    "展开时，把同一条路径倒着放。"
                   ]
                 ]
               },
               {
                 "type": "image",
-                "src": "character-eyes.webp",
-                "alt": "Two owls: the first with glass eyes, the second with drawn eyes and eyebrows",
-                "alt_zh": "两只猫头鹰：第一版是玻璃眼睛，第二版是画出来的眼睛和眉毛",
-                "caption": "Left: the first model. Right: the version used now.",
-                "caption_zh": "左：第一版模型。右：现在使用的版本。",
+                "src": "xl01-fold.webp",
                 "size": [
                   1200,
-                  615
-                ]
+                  660
+                ],
+                "alt": "Six stages in which the robot lowers its head, slides out its side walls and becomes a closed box",
+                "alt_zh": "六个阶段：机器人低头、伸出侧板，最后变成封闭的方块",
+                "caption": "Six moments of the fold. No panel shrinks or disappears. Only the leaves and staples on its head fold away as they reach the rim.",
+                "caption_zh": "折叠过程中的六个瞬间。没有面板缩小或消失，只有头上的叶子和缝合钉在碰到箱口时会收起来。"
               },
               {
                 "type": "steps",
                 "items": [
                   [
-                    "Make it move",
-                    "Wings, beak, head and body each have a few numbers to change. A movement is a list of those numbers over time.",
-                    "Small, slow movements look more natural."
+                    "Test it in the Lab",
+                    "A separate page has sliders, six views and buttons that check for overlapping parts.",
+                    "Fix a fault here before it can reach a visitor."
                   ],
                   [
-                    "Let it speak",
-                    "The loudness of the voice opens the beak. This was the first full test of the character.",
-                    "Add blinking, or the stare feels strange."
+                    "Put it on the site",
+                    "The page loads first and the robot follows. The first release did not go online, because GitHub's test computer has no graphics card. The tests now draw it in software.",
+                    "Without 3D graphics a drawn box appears, and the guide still answers."
+                  ],
+                  [
+                    "Give it a history",
+                    "Worn paint and rust replaced the clean surface, and each repair answers one old damage. The new shoulder gear hit a side wall while folding, so it now draws in together with the arm.",
+                    "The joints stayed the same, so every older movement still works."
                   ]
                 ],
                 "items_zh": [
                   [
-                    "让它动起来",
-                    "翅膀、嘴巴、头和身体各有几个可以调整的数值，动作就是这些数值随时间的变化。",
-                    "幅度小、速度慢的动作更自然。"
+                    "在 Lab 中测试",
+                    "单独的测试页有滑杆、六个视角，还有检查部件是否重叠的按钮。",
+                    "问题在这里改好，不会带给访客。"
                   ],
                   [
-                    "让它开口说话",
-                    "声音的大小控制嘴巴开合，这是角色的第一次完整测试。",
-                    "记得加上眨眼，否则一直盯着人会很奇怪。"
+                    "放到网站上",
+                    "先加载页面，再下载机器人。第一次发布没有成功上线，因为 GitHub 的测试电脑没有显卡；测试后来改用软件绘制。",
+                    "设备不支持 3D 时会显示画好的箱子，向导照样能回答。"
+                  ],
+                  [
+                    "给它一段经历",
+                    "掉漆和锈迹取代了干净的表面，每处修补都对应一次损坏。新装的肩部齿轮在折叠时撞到侧板，所以现在会跟着手臂一起收进去。",
+                    "关节没有变，所以原来的动作都还能用。"
                   ]
                 ]
               }
             ]
           },
           {
-            "id": "failures",
-            "title": "What went wrong on the way",
-            "title_zh": "过程中出过的问题",
+            "id": "xl01-play",
+            "title": "The robot at work",
+            "title_zh": "看小机器人活动",
             "blocks": [
               {
-                "type": "table",
-                "head": [
-                  "Problem",
-                  "Cause",
-                  "Fix"
-                ],
-                "head_zh": [
-                  "问题",
-                  "原因",
-                  "解决办法"
-                ],
-                "rows": [
-                  [
-                    "AI pictures lost the glasses or changed the eyes",
-                    "Each picture is drawn again from zero",
-                    "Use the pictures only as a guide, then build a 3D model"
-                  ],
-                  [
-                    "The first owl could not show feelings",
-                    "Its eyes were solid glass balls",
-                    "Replaced them with 16 drawn faces"
-                  ],
-                  [
-                    "The fur looked patchy with the fast engine",
-                    "That engine simplifies fur",
-                    "Use the slower engine"
-                  ]
-                ],
-                "rows_zh": [
-                  [
-                    "AI 图片会丢掉眼镜或改变眼睛",
-                    "每张图都是从零重新画的",
-                    "图片只作参考，再制作 3D 模型"
-                  ],
-                  [
-                    "第一版猫头鹰没有情绪",
-                    "眼睛是固定的玻璃球",
-                    "换成 16 张画好的脸"
-                  ],
-                  [
-                    "用快速引擎渲染时毛发斑驳",
-                    "该引擎会简化毛发",
-                    "改用较慢的引擎"
-                  ]
+                "type": "text",
+                "text": "Every answer it gives is a sentence that is already on this site, with a link to the page. What you type stays in your browser, and once you put it away it stays away.",
+                "text_zh": "它的每个回答都是网站上已有的句子，并附上页面链接。你输入的内容只留在自己的浏览器里；把它收起来后，它不会自己出现。"
+              },
+              {
+                "type": "picker",
+                "label": "Choose a film",
+                "label_zh": "选择短片",
+                "caption": "Recorded from the working model. It checks that the coast is clear before it comes out, and it looks after a seedling and itself.",
+                "caption_zh": "由实际运行的模型录制。它要先确认没有危险才肯出来，还会照顾一盆小苗，也照顾自己。",
+                "sound": false,
+                "items": [
+                  {
+                    "src": "xl01-hello.mp4",
+                    "size": [
+                      800,
+                      500
+                    ],
+                    "alt": "Only the eyes of XL-01 rise out of a closed box and look left and right, then it unfolds, waves and folds up again",
+                    "alt_zh": "XL-01 先从箱子里只露出眼睛左右张望，然后展开、挥手，再折回箱子",
+                    "label": "Arrive",
+                    "label_zh": "出场"
+                  },
+                  {
+                    "src": "xl01-repair.mp4",
+                    "size": [
+                      800,
+                      500
+                    ],
+                    "alt": "XL-01 takes a potted seedling out of its chest drawer, strokes a leaf, turns the pot and puts it back, then finds a loose bolt on its chest and tightens it",
+                    "alt_zh": "XL-01 从胸前口袋里取出一盆小苗，摸摸叶子、转一转花盆再放回去，然后发现胸口有颗螺栓松了，把它拧紧",
+                    "label": "Care and repair",
+                    "label_zh": "照料和修理"
+                  }
                 ]
+              },
+              {
+                "type": "image",
+                "src": "xl01-moves.webp",
+                "size": [
+                  1200,
+                  428
+                ],
+                "alt": "Four movements: waving, touching a seedling in a red pot, tightening a bolt on its chest and reading a green book",
+                "alt_zh": "四个动作：挥手、轻碰红色花盆里的小苗、拧紧胸口的螺栓、读一本绿色的书",
+                "caption": "It waves, looks after its seedling, mends itself and reads.",
+                "caption_zh": "挥手、照料小苗、修自己和看书。"
+              },
+              {
+                "type": "image",
+                "src": "xl01-faces.webp",
+                "size": [
+                  1200,
+                  488
+                ],
+                "alt": "Eight faces: neutral, happy, curious, thinking, surprised, scared, sleepy and asleep",
+                "alt_zh": "八种表情：平静、开心、好奇、思考、惊讶、害怕、困倦、睡着",
+                "caption": "Eight expressions, drawn from the same few shapes so that one can melt into the next.",
+                "caption_zh": "八种表情由同一组简单图形画成，所以能自然地从一种变成另一种。"
               }
             ]
           },
           {
             "id": "result",
-            "title": "Measured results",
-            "title_zh": "实测结果",
+            "title": "Tests and limits",
+            "title_zh": "实测与局限",
             "blocks": [
+              {
+                "type": "heading",
+                "text": "The owl",
+                "text_zh": "猫头鹰"
+              },
               {
                 "type": "table",
                 "head": [
@@ -772,44 +829,96 @@
               {
                 "type": "text",
                 "text": "Times come from the saved files. On 16 December 2026 the 24 views at the top of this page were rendered in 4 minutes 14 seconds.",
-                "text_zh": "时间来自保存的文件。2026 年 12 月 16 日，本页顶部的 24 个角度用 4 分 14 秒渲染完成。"
-              }
-            ]
-          },
-          {
-            "id": "lessons",
-            "title": "What is not good enough yet",
-            "title_zh": "还不够好的地方",
-            "blocks": [
+                "text_zh": "时间来自保存的文件。2026 年 12 月 16 日，本页顶部猫头鹰的 24 个角度用 4 分 14 秒渲染完成。"
+              },
               {
                 "type": "list",
                 "items": [
                   "From the side, the bow tie floats in front of the fur. Turn the owl above to see it.",
                   "The feet are fixed, so the owl cannot walk.",
-                  "The faces are drawn for a front view and look flat from the side."
+                  "The faces are drawn for a front view and look flat from the side.",
+                  "Next: attach the bow tie to the body and draw side views of the faces."
                 ],
                 "items_zh": [
                   "从侧面看，领结悬在毛发前面。转动上面的猫头鹰就能看到。",
                   "脚是固定的，所以猫头鹰不能走路。",
-                  "表情是按正面绘制的，从侧面看会显得平。"
+                  "表情是按正面绘制的，从侧面看会显得平。",
+                  "下一步：把领结贴合到身体上，为表情补画侧面图。"
                 ]
-              }
-            ]
-          },
-          {
-            "id": "next",
-            "title": "What comes next",
-            "title_zh": "下一步",
-            "blocks": [
+              },
+              {
+                "type": "heading",
+                "text": "The robot",
+                "text_zh": "小机器人"
+              },
+              {
+                "type": "table",
+                "head": [
+                  "What was measured on 22 December 2026",
+                  "Result"
+                ],
+                "head_zh": [
+                  "2026 年 12 月 22 日测量的项目",
+                  "结果"
+                ],
+                "rows": [
+                  [
+                    "Pairs of parts checked at 51 moments of the fold (23 December, repair parts included)",
+                    "546, with no overlap"
+                  ],
+                  [
+                    "Frames of the reading movement checked",
+                    "1,130, and the book is always held"
+                  ],
+                  [
+                    "Download, compressed (23 December, new look)",
+                    "221 KB"
+                  ],
+                  [
+                    "Speed on a desktop computer with a graphics card, before the new look",
+                    "132 frames a second"
+                  ],
+                  [
+                    "New questions that led to the right page",
+                    "11 of 20"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "折叠过程 51 个时刻检查的部件对数（12 月 23 日，包括修补件）",
+                    "546 对，没有重叠"
+                  ],
+                  [
+                    "看书动作检查的帧数",
+                    "1,130 帧，书始终有手拿着"
+                  ],
+                  [
+                    "压缩后的下载量（12 月 23 日，新外观）",
+                    "221 KB"
+                  ],
+                  [
+                    "在有显卡的台式电脑上的速度（换新外观之前）",
+                    "每秒 132 帧"
+                  ],
+                  [
+                    "新问题中找对页面的数量",
+                    "20 个中有 11 个"
+                  ]
+                ]
+              },
               {
                 "type": "list",
                 "items": [
-                  "Attach the bow tie to the body.",
-                  "Draw side views of the faces."
+                  "It misses many questions that use other words. “What did you change last week?” found nothing.",
+                  "It stays in its corner. Walking works only in the Lab.",
+                  "On a phone it is smaller and moves at 30 frames a second at most.",
+                  "Next: teach the guide more everyday words, and measure its speed on real phones."
                 ],
                 "items_zh": [
-                  "把领结贴合到身体上。",
-                  "为表情补画侧面图。"
+                  "换一种说法，它就常常听不懂。比如问“上周改了什么”，它找不到答案。",
+                  "它只待在角落里，走动目前只能在 Lab 里看到。",
+                  "在手机上画面更小，最多每秒 30 帧。",
+                  "下一步：让向导认识更多日常用词，并在真实手机上测量速度。"
                 ]
               }
             ]
@@ -819,6 +928,11 @@
             "title": "Make your own",
             "title_zh": "自己试一试",
             "blocks": [
+              {
+                "type": "heading",
+                "text": "A character for film",
+                "text_zh": "用于视频的角色"
+              },
               {
                 "type": "steps",
                 "items": [
@@ -861,6 +975,49 @@
                 "url": "https://www.blender.org/download/",
                 "label": "Download Blender",
                 "label_zh": "下载 Blender"
+              },
+              {
+                "type": "heading",
+                "text": "A character for a website",
+                "text_zh": "用于网页的角色"
+              },
+              {
+                "type": "text",
+                "text": "The robot's code is public under the MIT license. Its Lab runs on your own computer and needs only Python and a browser.",
+                "text_zh": "小机器人的代码以 MIT 许可公开。Lab 在你自己的电脑上运行，只需要 Python 和浏览器。"
+              },
+              {
+                "type": "steps",
+                "items": [
+                  [
+                    "Download the project",
+                    "Open the GitHub page of ai-skills-hub, choose Code, then Download ZIP, and unpack it.",
+                    "The robot is in the folder named mascot."
+                  ],
+                  [
+                    "Start the Lab",
+                    "In the unpacked folder run python -m http.server 8000, then open http://localhost:8000/mascot/lab/",
+                    "Opening the file directly does not work, because browsers block it."
+                  ]
+                ],
+                "items_zh": [
+                  [
+                    "下载项目",
+                    "打开 ai-skills-hub 的 GitHub 页面，点 Code，再点 Download ZIP，然后解压。",
+                    "机器人在 mascot 文件夹里。"
+                  ],
+                  [
+                    "启动 Lab",
+                    "在解压后的文件夹里运行 python -m http.server 8000，再打开 http://localhost:8000/mascot/lab/",
+                    "直接双击文件打不开，浏览器会拦截。"
+                  ]
+                ]
+              },
+              {
+                "type": "link",
+                "url": "https://github.com/WXL0304/ai-skills-hub/blob/main/mascot/README.md",
+                "label": "Read the technical notes",
+                "label_zh": "阅读技术说明"
               }
             ]
           }
@@ -6854,463 +7011,6 @@
             ],
             "alt": "Only the eyes of XL-01 rise out of a closed box and look left and right, then it unfolds, waves and folds up again",
             "alt_zh": "XL-01 先从箱子里只露出眼睛左右张望，然后展开、挥手，再折回箱子"
-          }
-        ],
-        "story": [
-          {
-            "id": "overview",
-            "title": "The short version",
-            "title_zh": "先看结论",
-            "blocks": [
-              {
-                "type": "text",
-                "text": "XL-01 is the robot in the corner of this page. It arrives as a box, peeks out, unfolds, waves and then waits. Click it to ask about the projects, skills and research here.",
-                "text_zh": "XL-01 就是本页右下角的机器人。它先是一个箱子，探出眼睛看一看，再展开挥挥手，然后等在那里。点一下，就可以问它这里的项目、技能和研究。"
-              },
-              {
-                "type": "list",
-                "items": [
-                  "It is live on every page, in English and Chinese",
-                  "What you type stays in your browser",
-                  "You can put it away, and it stays away"
-                ],
-                "items_zh": [
-                  "已放在每个页面上，中英文都能用",
-                  "你输入的内容只留在自己的浏览器里",
-                  "可以把它收起来，换页后也不会自己出现"
-                ]
-              }
-            ]
-          },
-          {
-            "id": "play",
-            "title": "See it move",
-            "title_zh": "看它动起来",
-            "blocks": [
-              {
-                "type": "clip",
-                "src": "xl01-hello.mp4",
-                "size": [
-                  800,
-                  500
-                ],
-                "sound": false,
-                "alt": "Only the eyes of XL-01 rise out of a closed box and look left and right, then it unfolds, waves and folds up again",
-                "alt_zh": "XL-01 先从箱子里只露出眼睛左右张望，然后展开、挥手，再折回箱子",
-                "caption": "The whole entrance, recorded from the working model. It checks that the coast is clear before it comes out.",
-                "caption_zh": "完整的出场过程，由实际运行的模型录制。它要先确认没有危险，才肯出来。"
-              },
-              {
-                "type": "clip",
-                "src": "xl01-repair.mp4",
-                "size": [
-                  800,
-                  500
-                ],
-                "sound": false,
-                "alt": "XL-01 takes a potted seedling out of its chest drawer, strokes a leaf, turns the pot and puts it back, then finds a loose bolt on its chest and tightens it",
-                "alt_zh": "XL-01 从胸前口袋里取出一盆小苗，摸摸叶子、转一转花盆再放回去，然后发现胸口有颗螺栓松了，把它拧紧",
-                "caption": "It looks after a seedling, and it looks after itself. The seedling goes back into the drawer, the tool goes back behind it.",
-                "caption_zh": "它照顾一盆小苗，也照顾自己。用完后，小苗放回口袋，工具挂回背后。"
-              },
-              {
-                "type": "image",
-                "src": "xl01-moves.webp",
-                "size": [
-                  1200,
-                  428
-                ],
-                "alt": "Four movements: waving, touching a seedling in a red pot, tightening a bolt on its chest and reading a green book",
-                "alt_zh": "四个动作：挥手、轻碰红色花盆里的小苗、拧紧胸口的螺栓、读一本绿色的书",
-                "caption": "It waves, looks after its seedling, mends itself and reads. The seedling and the book share the chest drawer, and the tool hangs on its back.",
-                "caption_zh": "挥手、照料小苗、修自己和看书。小苗和书一起放在胸前口袋里，工具挂在背后。"
-              },
-              {
-                "type": "image",
-                "src": "xl01-faces.webp",
-                "size": [
-                  1200,
-                  488
-                ],
-                "alt": "Eight faces: neutral, happy, curious, thinking, surprised, scared, sleepy and asleep",
-                "alt_zh": "八种表情：平静、开心、好奇、思考、惊讶、害怕、困倦、睡着",
-                "caption": "Eight expressions, drawn from the same few shapes so that one can melt into the next.",
-                "caption_zh": "八种表情由同一组简单图形画成，所以能自然地从一种变成另一种。"
-              }
-            ]
-          },
-          {
-            "id": "why",
-            "title": "Why I made it",
-            "title_zh": "为什么做这个项目",
-            "blocks": [
-              {
-                "type": "text",
-                "text": "The site grew quickly, and a first visitor had to guess where to look. I wanted a guide that is pleasant to meet and that never makes anything up.",
-                "text_zh": "网站内容增加得很快，第一次来的人只能猜该看哪里。我想要一个讨人喜欢、又不会编造内容的向导。"
-              },
-              {
-                "type": "text",
-                "text": "Every answer is a sentence that is already on the site, together with a link to the page. When XL-01 finds nothing, it says so and offers four places to start.",
-                "text_zh": "它的每个回答都是网站上已有的句子，并附上对应页面的链接。找不到时它会直说，并给出四个可以开始看的地方。"
-              }
-            ]
-          },
-          {
-            "id": "value",
-            "title": "Project value",
-            "title_zh": "项目价值",
-            "blocks": [
-              {
-                "type": "table",
-                "head": [
-                  "Where it could help",
-                  "What this project provides"
-                ],
-                "head_zh": [
-                  "可以用在哪里",
-                  "这个项目能提供什么"
-                ],
-                "rows": [
-                  [
-                    "A company or school site",
-                    "A friendly guide with answers taken from approved text"
-                  ],
-                  [
-                    "A brand character",
-                    "One 3D model for web pages, pictures and short clips"
-                  ],
-                  [
-                    "A shop or a show",
-                    "Movements and expressions that respond to a visitor"
-                  ]
-                ],
-                "rows_zh": [
-                  [
-                    "公司或学校网站",
-                    "亲切的向导，回答取自审核过的文字"
-                  ],
-                  [
-                    "品牌形象",
-                    "同一个 3D 模型，可用于网页、图片和短片"
-                  ],
-                  [
-                    "门店或展览",
-                    "会对访客作出反应的动作和表情"
-                  ]
-                ]
-              }
-            ]
-          },
-          {
-            "id": "making",
-            "title": "How it was made",
-            "title_zh": "制作过程",
-            "blocks": [
-              {
-                "type": "steps",
-                "items": [
-                  [
-                    "Settle the look first",
-                    "One picture was chosen as the only reference: a screen for a face, two flexible arms, a front drawer, tracks and a green vine.",
-                    "Every later change is compared with that picture."
-                  ],
-                  [
-                    "Build it from parts",
-                    "Code makes each part from simple shapes. Every joint has a name and one number.",
-                    "A movement can never bend a part that has no joint."
-                  ]
-                ],
-                "items_zh": [
-                  [
-                    "先确定外观",
-                    "选定一张图作为唯一参考：屏幕脸、两只软管手臂、胸前翻斗、履带和绿色藤蔓。",
-                    "之后的每次修改都和这张图对比。"
-                  ],
-                  [
-                    "用部件搭建",
-                    "用代码把简单形状做成每个部件，每个关节都有名称和一个数值。",
-                    "没有关节的部件，动作就无法让它弯曲。"
-                  ]
-                ]
-              },
-              {
-                "type": "image",
-                "src": "xl01-fold.webp",
-                "size": [
-                  1200,
-                  660
-                ],
-                "alt": "Six stages in which the robot lowers its head, slides out its side walls and becomes a closed box",
-                "alt_zh": "六个阶段：机器人低头、伸出侧板，最后变成封闭的方块",
-                "caption": "Six moments of the fold. No panel shrinks or disappears. Only the leaves and staples on its head fold away as they reach the rim.",
-                "caption_zh": "折叠过程中的六个瞬间。没有面板缩小或消失，只有头上的叶子和缝合钉在碰到箱口时会收起来。"
-              },
-              {
-                "type": "steps",
-                "items": [
-                  [
-                    "Fold it into a box",
-                    "The arms go in, the head sinks, the side walls slide out and down, and the body settles between them.",
-                    "The same path is played backwards to unfold, so it can turn around at any moment."
-                  ],
-                  [
-                    "Test it in the Lab",
-                    "A separate page has sliders, six views and buttons that check for overlapping parts.",
-                    "A fault is fixed here before it can reach a visitor."
-                  ],
-                  [
-                    "Put it on the site",
-                    "The page loads first, and the robot is fetched afterwards. It folds up after 60 seconds without input.",
-                    "Without 3D graphics a drawn box appears, and the guide still answers."
-                  ],
-                  [
-                    "Give it a history",
-                    "The clean cartoon surface became worn paint with chips and rust. Each repair answers one old damage: staples hold a cracked head, a riveted plate covers a hole, and a spare gear replaces a lost shoulder joint.",
-                    "The joints stayed the same, so every older movement still works."
-                  ]
-                ],
-                "items_zh": [
-                  [
-                    "设计折叠过程",
-                    "手臂收进身体，头部下沉，侧板向外、向下滑出，机身落到侧板之间。",
-                    "展开时把同一路径倒着放，所以任何时刻都能掉头。"
-                  ],
-                  [
-                    "在 Lab 中测试",
-                    "单独的测试页有滑杆、六个视角，还有检查部件是否重叠的按钮。",
-                    "问题在这里改好，不会带给访客。"
-                  ],
-                  [
-                    "放到网站上",
-                    "先加载页面，再下载机器人。60 秒没有操作，它就折回方块。",
-                    "设备不支持 3D 时会显示画好的方块，向导照样能回答。"
-                  ],
-                  [
-                    "给它一段经历",
-                    "干净的卡通表面换成了掉漆、生锈的旧漆。每处修补都对应一次损坏：缝合钉固定开裂的头壳，铆钉补片盖住破洞，旧齿轮代替坏掉的肩关节。",
-                    "关节没有变，所以原来的动作都还能用。"
-                  ]
-                ]
-              }
-            ]
-          },
-          {
-            "id": "failures",
-            "title": "What went wrong on the way",
-            "title_zh": "过程中出过的问题",
-            "blocks": [
-              {
-                "type": "table",
-                "head": [
-                  "Problem",
-                  "Cause",
-                  "Fix"
-                ],
-                "head_zh": [
-                  "问题",
-                  "原因",
-                  "解决办法"
-                ],
-                "rows": [
-                  [
-                    "The first fold had 16 overlapping parts",
-                    "The head, arms and lid needed the same space",
-                    "The path was changed step by step until no parts overlapped"
-                  ],
-                  [
-                    "The first release did not go online",
-                    "GitHub's test computer has no graphics card, so the robot did not start",
-                    "The tests now draw it in software and wait for each state"
-                  ],
-                  [
-                    "The robot covered the last link on wide pages",
-                    "The line at the bottom ran under its corner",
-                    "The line now stops short of the robot"
-                  ],
-                  [
-                    "“How do you make the puzzle book?” found nothing",
-                    "The guide knew only the full project names",
-                    "Everyday words for each project were added"
-                  ],
-                  [
-                    "The new shoulder gear hit a side wall while folding",
-                    "The wall rises exactly where the gear was added",
-                    "The gear now draws in together with the arm"
-                  ]
-                ],
-                "rows_zh": [
-                  [
-                    "第一版折叠有 16 处部件重叠",
-                    "头、手臂和上盖要占用同一处空间",
-                    "逐步修改路径，直到没有部件重叠"
-                  ],
-                  [
-                    "第一次发布没有成功上线",
-                    "GitHub 的测试电脑没有显卡，机器人启动不了",
-                    "测试改用软件绘制，并等待每个状态出现"
-                  ],
-                  [
-                    "在宽屏上，机器人挡住了页面最后一个链接",
-                    "页脚文字延伸到了它所在的角落",
-                    "页脚现在会在机器人之前结束"
-                  ],
-                  [
-                    "问“绘本是怎么做的”，它答不出来",
-                    "向导只认识项目全名",
-                    "为每个项目加入了日常用词"
-                  ],
-                  [
-                    "折叠时，新装的肩部齿轮撞到侧板",
-                    "侧板升起时正好经过齿轮的位置",
-                    "齿轮现在会跟着手臂一起收进去"
-                  ]
-                ]
-              }
-            ]
-          },
-          {
-            "id": "result",
-            "title": "Measured results",
-            "title_zh": "实测结果",
-            "blocks": [
-              {
-                "type": "table",
-                "head": [
-                  "What was measured on 22 December 2026",
-                  "Result"
-                ],
-                "head_zh": [
-                  "2026 年 12 月 22 日测量的项目",
-                  "结果"
-                ],
-                "rows": [
-                  [
-                    "Pairs of parts checked at 51 moments of the fold (23 December, repair parts included)",
-                    "546, with no overlap"
-                  ],
-                  [
-                    "Frames of the reading movement checked",
-                    "1,130, and the book is always held"
-                  ],
-                  [
-                    "Download, compressed (23 December, new look)",
-                    "221 KB"
-                  ],
-                  [
-                    "Speed on a desktop computer with a graphics card, before the new look",
-                    "132 frames a second"
-                  ],
-                  [
-                    "New questions that led to the right page",
-                    "11 of 20"
-                  ]
-                ],
-                "rows_zh": [
-                  [
-                    "折叠过程 51 个时刻检查的部件对数（12 月 23 日，包括修补件）",
-                    "546 对，没有重叠"
-                  ],
-                  [
-                    "看书动作检查的帧数",
-                    "1,130 帧，书始终有手拿着"
-                  ],
-                  [
-                    "压缩后的下载量（12 月 23 日，新外观）",
-                    "221 KB"
-                  ],
-                  [
-                    "在有显卡的台式电脑上的速度（换新外观之前）",
-                    "每秒 132 帧"
-                  ],
-                  [
-                    "新问题中找对页面的数量",
-                    "20 个中有 11 个"
-                  ]
-                ]
-              }
-            ]
-          },
-          {
-            "id": "lessons",
-            "title": "What is not good enough yet",
-            "title_zh": "还不够好的地方",
-            "blocks": [
-              {
-                "type": "list",
-                "items": [
-                  "It misses many questions that use other words. “What did you change last week?” found nothing.",
-                  "It stays in its corner. Walking works only in the Lab."
-                ],
-                "items_zh": [
-                  "换一种说法，它就常常听不懂。比如问“上周改了什么”，它找不到答案。",
-                  "它只待在角落里，走动目前只能在 Lab 里看到。"
-                ]
-              }
-            ]
-          },
-          {
-            "id": "next",
-            "title": "What comes next",
-            "title_zh": "下一步",
-            "blocks": [
-              {
-                "type": "list",
-                "items": [
-                  "Teach the guide more everyday words, then test it with new questions.",
-                  "Measure its speed on real phones."
-                ],
-                "items_zh": [
-                  "让向导认识更多日常用词，再用新问题测试。",
-                  "在真实手机上测量速度。"
-                ]
-              }
-            ]
-          },
-          {
-            "id": "try",
-            "title": "Try the method",
-            "title_zh": "自己试一试",
-            "blocks": [
-              {
-                "type": "text",
-                "text": "The code is public under the MIT license. The Lab runs on your own computer and needs only Python and a browser.",
-                "text_zh": "代码以 MIT 许可公开。Lab 在你自己的电脑上运行，只需要 Python 和浏览器。"
-              },
-              {
-                "type": "steps",
-                "items": [
-                  [
-                    "Download the project",
-                    "Open the GitHub page of ai-skills-hub, choose Code, then Download ZIP, and unpack it.",
-                    "The robot is in the folder named mascot."
-                  ],
-                  [
-                    "Start the Lab",
-                    "In the unpacked folder run python -m http.server 8000, then open http://localhost:8000/mascot/lab/",
-                    "Opening the file directly does not work, because browsers block it."
-                  ]
-                ],
-                "items_zh": [
-                  [
-                    "下载项目",
-                    "打开 ai-skills-hub 的 GitHub 页面，点 Code，再点 Download ZIP，然后解压。",
-                    "机器人在 mascot 文件夹里。"
-                  ],
-                  [
-                    "启动 Lab",
-                    "在解压后的文件夹里运行 python -m http.server 8000，再打开 http://localhost:8000/mascot/lab/",
-                    "直接双击文件打不开，浏览器会拦截。"
-                  ]
-                ]
-              },
-              {
-                "type": "link",
-                "url": "https://github.com/WXL0304/ai-skills-hub/blob/main/mascot/README.md",
-                "label": "Read the technical notes",
-                "label_zh": "阅读技术说明"
-              }
-            ]
           }
         ]
       }

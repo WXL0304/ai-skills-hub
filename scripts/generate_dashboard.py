@@ -9,10 +9,11 @@ import re
 import shutil
 from pathlib import Path
 
+import redirects
 import site_pages
 import xl01_guide
 from classify_skills import stats
-from common import DATA, REPO, dumps, load, sha, utf8_stdout
+from common import DATA, MERGED, REPO, dumps, load, sha, utf8_stdout
 
 
 def changelog(text):
@@ -66,9 +67,9 @@ def build(data, out):
     version = sha("".join(sha(f.read_bytes()) for f in sorted((out / "assets").rglob("*")) if f.is_file()))[:10]
     releases, site = public["releases.json"], public["site.json"]
     order = site.get("featured", [])
-    cases = sorted((w for w in workflows["assets"] if w.get("project")), key=lambda w: order.index(w["id"]) if w["id"] in order else len(order))
+    cases = sorted((w for w in workflows["assets"] if w.get("project") and site_pages.slug(w) not in MERGED), key=lambda w: order.index(w["id"]) if w["id"] in order else len(order))
     d = {"skills": skills["assets"], "workflows": workflows["assets"], "cases": cases, "site": site, "releases": releases, "comments": config.get("comments"), "counting": bool(config["analytics_endpoint"]),
-         "scorecards": public["scorecards.json"], "scorehistory": public["scorecard_history.json"], "evaluations": public["evaluations.json"]["results"], "lab": load(REPO / "content" / "lab.json"), "changelog": public["changelog.json"], "categories": public["categories.json"]["categories"],
+         "merged": [w for w in workflows["assets"] if site_pages.slug(w) in MERGED], "scorecards": public["scorecards.json"], "scorehistory": public["scorecard_history.json"], "evaluations": public["evaluations.json"]["results"], "lab": load(REPO / "content" / "lab.json"), "changelog": public["changelog.json"], "categories": public["categories.json"]["categories"],
          "preview": skills["preview"] or workflows["preview"], "stats": stats(skills["assets"] + workflows["assets"]),
          "updated": max([skills["updated"], workflows["updated"]] + [r["date"] for r in releases])}
     d["xl01"] = {"stage": robot, "agent": config.get("agent_endpoint", "")}
@@ -77,6 +78,9 @@ def build(data, out):
     for page in pages:
         for lang, folder in (("en", out), ("zh", out / "zh")):
             write(folder / page[0] / "index.html", site_pages.render(d, page, lang, config["base_url"], version, config["analytics_endpoint"]))
+    for old, (page, section) in MERGED.items():
+        for folder in ("", "zh/"):
+            write(out / folder / "projects" / old / "index.html", redirects.moved(f"{config['base_url']}/{folder}projects/{page}/#{section}", folder))
     write(out / "sitemap.xml", site_pages.sitemap(config["base_url"], [p[0] for p in pages], d["updated"], ["demos/explainer.html"]))
     shutil.copyfile(REPO / "dashboard" / "404.html", out / "404.html")
     write(out / "robots.txt", f"User-agent: *\nAllow: /\nSitemap: {config['base_url']}/sitemap.xml\n")

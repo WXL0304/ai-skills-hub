@@ -52,7 +52,10 @@ def check(folder):
     base = load(REPO / "dashboard" / "site.config.json")["base_url"]
     for f in sorted(folder.rglob("index.html")):
         r = Reader()
-        r.feed(f.read_text(encoding="utf-8"))
+        text = f.read_text(encoding="utf-8")
+        if 'http-equiv="refresh"' in text:   # an old address that forwards
+            continue
+        r.feed(text)
         pages[f.relative_to(folder).as_posix()] = r
     seen = {}
     for name, r in pages.items():
