@@ -1,4 +1,4 @@
-# LinkedIn Benchmark: What High-Engagement Carbon Posts Do Differently
+# LinkedIn post scoring
 
 Three carbon-market posts, 118–126 reactions each, three different formats: a 50-word text-only reveal, a 430-word numbered argument with an infographic, and a 280-word position piece that drew 39 comments.
 

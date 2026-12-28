@@ -69,7 +69,7 @@ def build(data, out):
     order = site.get("featured", [])
     cases = sorted((w for w in workflows["assets"] if w.get("project") and site_pages.slug(w) not in MERGED), key=lambda w: order.index(w["id"]) if w["id"] in order else len(order))
     d = {"skills": skills["assets"], "workflows": workflows["assets"], "cases": cases, "site": site, "releases": releases, "comments": config.get("comments"), "counting": bool(config["analytics_endpoint"]),
-         "merged": [w for w in workflows["assets"] if site_pages.slug(w) in MERGED], "scorecards": public["scorecards.json"], "scorehistory": public["scorecard_history.json"], "evaluations": public["evaluations.json"]["results"], "lab": load(REPO / "content" / "lab.json"), "summaries": load(REPO / "content" / "summaries.json"), "changelog": public["changelog.json"], "categories": public["categories.json"]["categories"],
+         "merged": [w for w in workflows["assets"] if site_pages.slug(w) in MERGED], "scorecards": public["scorecards.json"], "scorehistory": public["scorecard_history.json"], "evaluations": public["evaluations.json"]["results"], "lab": load(REPO / "content" / "lab.json"), "summaries": load(REPO / "content" / "summaries.json"), "covers": load(REPO / "content" / "covers.json", {}), "changelog": public["changelog.json"], "categories": public["categories.json"]["categories"],
          "preview": skills["preview"] or workflows["preview"], "stats": stats(skills["assets"] + workflows["assets"]),
          "updated": max([skills["updated"], workflows["updated"]] + [r["date"] for r in releases])}
     d["xl01"] = {"stage": robot, "agent": config.get("agent_endpoint", "")}

@@ -1,4 +1,4 @@
-# LinkedIn Engagement: Peer Comments & Replies
+# LinkedIn peer comments
 
 One to two substantive comments a week on peer carbon-market posts, plus a reply protocol for Carbon Intelligence discussion. Friendly, evidence-based, no self-promotion.
 

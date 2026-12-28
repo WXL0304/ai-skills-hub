@@ -37,7 +37,8 @@ Spacing steps run from `--s1` (4 px) to `--s9` (96 px). Corners are 8, 10 or 14 
 
 ## Components
 
-- **Project card:** real output as the picture, status, name, one sentence, one measured result.
+- **Project cover:** every project has the same 16:9 cover, on the projects page and in the home page carousel. Left, on ink: the kind (AI tools, Creative, Web systems, Market research, Content) and the project's name, which is the card's heading and link. Right, on deep green: one square picture of real output, or of facts already on the project page, drawn large enough to read on a phone. No logs, tiny screens, scores, dates or logos. The name and kind are live text, the picture is `cover-<project>-<en|zh>.webp`. Kinds are in `content/covers.json`; the pictures come from `scripts/covers/panels.html` and `node scripts/covers/render.mjs`, which also makes the share pictures.
+- **Project card:** the cover, then status, one sentence on what the project does, and one result that can be checked. The three never repeat each other. At most 42 Chinese characters or 20 English words for the sentence.
 - **Skill card:** name, purpose, source, verification, category, grade. Details open in place.
 - **Status:** a symbol and a word, so colour is never the only signal.
 - **Buttons:** one solid and one outlined at most in a group. At least 44 px high; on a phone this holds for every button, filter and menu. `node tests/browser/measure.mjs` lists the ones that are lower.
@@ -84,4 +85,4 @@ The task box on the overview is a GET form to `skills/?q=…`; the skills page r
 
 ## Share images
 
-1200 × 630 PNG, under 150 KB: name at top left, project title, one sentence, one measured result, and real output at the right.
+1200 × 630 PNG, under 150 KB: name at top left, kind, project title, one sentence, one measured result, and the project's cover picture at the right. `scripts/covers/render.mjs` makes them; run it again when a name, sentence or result changes.

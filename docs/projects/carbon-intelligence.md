@@ -1,6 +1,6 @@
 # Carbon Intelligence
 
-Brings carbon credit supply, auction prices and policy together, with a source for every figure in the brief.
+Combines carbon credit supply, auction prices and policy in one brief, with a source for every figure.
 
 ## Business problem
 

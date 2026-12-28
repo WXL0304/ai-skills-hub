@@ -1,6 +1,6 @@
 # 2D animated explainer video
 
-Turns one storyboard into animated explainer videos with moving titles, diagrams and numbers.
+Turns one storyboard into animated explainer videos in English and Chinese, wide and tall.
 
 ## Business problem
 

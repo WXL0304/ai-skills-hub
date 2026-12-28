@@ -71,13 +71,10 @@
 .rd-rail ul { display: flex; gap: var(--s5); width: max-content; margin: 0; padding: 0; list-style: none; }
 .rd-rail li { flex: none; width: min(22.5rem, 82vw); scroll-snap-align: start; display: flex; }
 .rd-rail li[hidden] { display: none; }
-.rd-rail .project, .rd-rail .project:first-child { flex: 1; min-width: 0; flex-direction: column; align-items: stretch; }
-.rd-rail .project:first-child .shot { flex: none; align-self: auto; }
-.rd-rail .project:first-child .shot img { height: auto; }
-.rd-rail .project > div, .rd-rail .project:first-child > div { flex: 1; display: flex; flex-direction: column; padding: var(--s5); }
-.rd-rail .project h3, .rd-rail .project:first-child h3 { font-size: 1.25rem; }
-.rd-rail .project p { color: var(--muted); font-size: .97rem; }
-.rd-rail .project .proof { margin-top: auto; padding-top: var(--s4); color: var(--deep-text); font-size: .88rem; }
+.rd-rail .project { flex: 1; min-width: 0; }
+.rd-rail .project > div { padding: var(--s5); }
+.rd-rail .project > div p { color: var(--muted); font-size: .97rem; }
+.rd-rail .project > div .proof { margin-top: auto; padding-top: var(--s4); color: var(--deep-text); font-size: .88rem; }
 
 /* With the script the row becomes a 3D carousel: one card in front, its neighbours turned toward it, and the card's own picture as a soft glow behind.
    redesign.js sets --d (places from the front, negative on the left) and --a (the same without the sign) on each card. */
@@ -96,17 +93,13 @@
 .rd-rail.rd-flow li.far { opacity: 0; pointer-events: none; }
 .rd-rail.rd-flow.drag li, .rd-rail.rd-flow li.jump { transition: none; }
 .rd-rail.rd-flow li::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #070D16; opacity: min(.84, var(--a) * .56); transition: opacity .7s; pointer-events: none; }
-.rd-rail.rd-flow .project { background: #0B1524; backdrop-filter: none; overflow: hidden; }
+.rd-rail.rd-flow .project { isolation: isolate; background: #0B1524; backdrop-filter: none; overflow: hidden; }
 .rd-rail.rd-flow .front .project { border-color: rgba(95, 194, 164, .4); box-shadow: 0 30px 70px rgba(0, 0, 0, .55), 0 0 50px rgba(95, 194, 164, .14); }
-.rd-rail.rd-flow .rd-back { position: absolute; inset: -10%; width: 120%; height: 120%; max-width: none; object-fit: cover; filter: blur(26px); opacity: .5; }
-.rd-rail.rd-flow .shot { position: relative; background: none; -webkit-mask: linear-gradient(#000 78%, transparent); mask: linear-gradient(#000 78%, transparent); }
-.rd-rail.rd-flow .project > div { position: relative; align-items: center; text-align: center; padding: var(--s4) var(--s5) var(--s5); background: linear-gradient(transparent, rgba(7, 13, 22, .86) 28%); }
+.rd-rail.rd-flow .rd-back { position: absolute; z-index: -1; inset: -10%; width: 120%; height: 120%; max-width: none; object-fit: cover; filter: blur(26px); opacity: .5; }
+.rd-rail.rd-flow .project > div { align-items: center; text-align: center; padding: var(--s4) var(--s5) var(--s5); background: linear-gradient(transparent, rgba(7, 13, 22, .86) 28%); }
 .rd-rail.rd-flow li:not(.front) .project > div { background: none; }
-.rd-rail.rd-flow .project h3 { font-size: 1.4rem; line-height: 1.2; text-wrap: balance; }
-.rd-rail.rd-flow .project h3::after { content: ""; display: block; width: 2.2rem; height: 2px; margin: var(--s3) auto 0; background: var(--link); }
-.rd-rail.rd-flow .project p { color: #C3CEDB; }
-.rd-rail.rd-flow .project h3 + p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }   /* the project page has the full text */
-.rd-rail.rd-flow .project .proof { padding-top: var(--s3); color: var(--deep-text); }
+.rd-rail.rd-flow .project > div p { color: #C3CEDB; }
+.rd-rail.rd-flow .project > div .proof { padding-top: var(--s3); color: var(--deep-text); }
 .rd-rail.rd-flow .rd-view { display: inline-block; margin-top: var(--s4); padding: .55rem 1.3rem; border-radius: 999px; background: var(--link); color: #06211B; font-weight: 600; font-size: .92rem; }
 .rd-rail.rd-flow .front .project:hover .rd-view { background: #7FD6BB; }
 /* The words of a card rise into place when it comes to the front */
@@ -211,8 +204,7 @@ html:not(.js) .rd-gauge input { display: none; }
   .rd #rail-filter { flex-wrap: nowrap; overflow-x: auto; padding-bottom: var(--s2); }
   .rd #rail-filter button { flex: none; }
   .rd-rail.rd-flow .project > div { padding-inline: var(--s4); }
-  .rd-rail.rd-flow .project h3 { font-size: 1.3rem; }
-  .rd-dots { display: none; }   /* twelve dots are too small for fingers */
+    .rd-dots { display: none; }   /* twelve dots are too small for fingers */
   .rd-count { display: block; }
   .rd-rail.rd-flow + .rd-flow-bar { justify-content: flex-start; gap: var(--s3); }   /* leaves the corner to XL-01 */
   .rd-term { padding: var(--s4); font-size: .78rem; }

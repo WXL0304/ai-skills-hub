@@ -1,6 +1,6 @@
 # Website design
 
-The design of this site: one showcase page, clear tool pages, two languages, and the same care on a phone.
+The design of this site: a home page that shows the work, clear pages for finding things, in two languages.
 
 ## Business problem
 

@@ -1,6 +1,6 @@
 # Local meeting copilot
 
-Suggests answers and next questions during live meetings, using models that run on the local computer.
+Listens to a live meeting and suggests replies from answers you approved. The models run on your own computer.
 
 ## Business problem
 

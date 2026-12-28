@@ -21,6 +21,7 @@ The Quality workflow fails when a project evaluation is overdue. Measure again, 
 | A project's results | `data/scorecards.json` | `scorecards.py --record`, `scorecards.py`, then `propose` |
 | A new project | Copy the [project charter](templates/project-charter.md) | Add its scorecard first; the checks fail without one |
 | A new project picture | Run the program, save 1200 × 750 WebP in `dashboard/assets/media`, name it in `media` with a description | Look at it for private details, then the same |
+| A project's cover, name or sentence | `scripts/covers/panels.html`, `content/covers.json`, `data/workflows.public.json` | `node scripts/covers/render.mjs`, look at the pictures, then the same |
 | Colours, fonts, layout | `dashboard/assets` | Browser checks below |
 | A release on GitHub | Nothing | `propose` reads the releases itself |
 

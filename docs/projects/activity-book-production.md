@@ -1,6 +1,6 @@
 # Activity book production
 
-Produces print-ready children's seek-and-find activity books, from puzzle design to cover.
+Turns a story outline into a print-ready seek-and-find coloring book for children.
 
 ## Business problem
 

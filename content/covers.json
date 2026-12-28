@@ -1,0 +1,46 @@
+{
+  "wf-local-meeting-copilot": {
+    "kind": "AI tools",
+    "kind_zh": "智能工具"
+  },
+  "wf-activity-book-production": {
+    "kind": "Creative",
+    "kind_zh": "创意制作"
+  },
+  "wf-3d-host-explainer-video": {
+    "kind": "Creative",
+    "kind_zh": "创意制作"
+  },
+  "wf-animated-explainer-video": {
+    "kind": "Creative",
+    "kind_zh": "创意制作"
+  },
+  "wf-3d-character-creation": {
+    "kind": "Creative",
+    "kind_zh": "创意制作"
+  },
+  "wf-skills-hub-maintenance": {
+    "kind": "Web systems",
+    "kind_zh": "网站系统"
+  },
+  "wf-carbon-intelligence": {
+    "kind": "Market research",
+    "kind_zh": "市场研究"
+  },
+  "wf-linkedin-weekly": {
+    "kind": "Content",
+    "kind_zh": "内容运营"
+  },
+  "wf-linkedin-benchmark": {
+    "kind": "Content",
+    "kind_zh": "内容运营"
+  },
+  "wf-linkedin-engage": {
+    "kind": "Content",
+    "kind_zh": "内容运营"
+  },
+  "wf-website-design": {
+    "kind": "Web systems",
+    "kind_zh": "网站系统"
+  }
+}
