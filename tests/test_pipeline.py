@@ -396,20 +396,21 @@ class ProjectEvaluation(unittest.TestCase):
         self.assertLess(once.index("old"), once.index("## Limits"))
 
 
-class Merged(unittest.TestCase):
-    """A project told on another project's page keeps its scorecard, and its old address forwards."""
+class DeskPet(unittest.TestCase):
+    """How XL-01 was modelled and how it behaves are two projects, each with its own page and scorecard."""
 
-    def test_page_scorecards_and_forwarding(self):
+    def test_two_pages_that_link_to_each_other(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = ge.build(DATA, Path(tmp) / "site")
             for lang in ("", "zh/"):
-                page = (out / lang / "projects/3d-character-creation/index.html").read_text(encoding="utf-8")
-                for card in ("wf-3d-character-creation/", "wf-xl01-site-robot/"):
-                    self.assertEqual(page.count(f'data-result="{card}'), 1)
-                self.assertIn('id="xl01"', page)
-                old = (out / lang / "projects/xl01-site-robot/index.html").read_text(encoding="utf-8")
-                self.assertIn(f'/{lang}projects/3d-character-creation/#xl01"', old)
-            self.assertNotIn("xl01-site-robot", (out / "sitemap.xml").read_text(encoding="utf-8"))
+                pages = {n: (out / lang / f"projects/{n}/index.html").read_text(encoding="utf-8") for n in ("3d-character-creation", "xl01-site-robot")}
+                for name, other in (("3d-character-creation", "xl01-site-robot"), ("xl01-site-robot", "3d-character-creation")):
+                    self.assertEqual(pages[name].count("data-result="), 1)
+                    self.assertIn(f'data-result="wf-{name}/', pages[name])
+                    self.assertIn(f'projects/{other}/"><strong>', pages[name])
+                self.assertIn('id="xl01"', pages["3d-character-creation"])   # older links point here
+                self.assertIn('data-xl01-act="wave"', pages["xl01-site-robot"])
+            self.assertIn("projects/xl01-site-robot/", (out / "sitemap.xml").read_text(encoding="utf-8"))
 
 
 class Story(unittest.TestCase):

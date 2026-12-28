@@ -1,4 +1,4 @@
-/* The meeting copilot's project page only: the recorded answers, on a dark band under the title in both themes. */
+/* The project pages of the meeting copilot (recorded answers) and of XL-01 (buttons that wake the robot): a dark band under the title in both themes. */
 .tryband { --glass-line: rgba(169, 183, 201, .2); --link: #5FC2A4; --muted: #A9B7C9; --focus: #5FC2A4; margin: 0; padding-block: var(--s7);
   background: radial-gradient(50% 80% at 50% 30%, rgba(95, 194, 164, .16), transparent 70%), #0A1420; }
 .tryband .try { background: rgba(18, 31, 48, .75); border: 1px solid var(--glass-line); border-radius: 20px; box-shadow: 0 24px 70px rgba(0, 0, 0, .35); }
@@ -34,3 +34,12 @@
 @media (max-width: 50rem) { .tryband .try { padding: var(--s5); } }
 @media (max-width: 50rem), (pointer: coarse) { .picks label { min-height: 2.75rem; } }
 @media (prefers-reduced-motion: reduce) { .try-wave rect { animation: none !important; } }
+
+/* XL-01's page: the same band with real buttons */
+.try .try-lead { margin: 0 0 var(--s4); color: #E8EDF3; }
+.picks + .picks { margin-top: var(--s3); }
+.picks button { cursor: pointer; min-height: 2.75rem; padding: 0 .95rem; border: 1px solid var(--glass-line); border-radius: 999px; background: rgba(16, 28, 44, .45); color: #E8EDF3; font: inherit; }
+.picks button:hover { border-color: var(--link); }
+.picks button.ask { border-color: transparent; background: var(--link); color: #06211B; font-weight: 600; }
+.picks button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+html:not(.js) .picks button { display: none; }

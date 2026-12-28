@@ -11,7 +11,7 @@ DATA = REPO / "data"
 UNKNOWN = "Unknown"
 
 # Projects told on another project's page: slug -> (that page's slug, section). The record and its scorecard stay; the old address forwards.
-MERGED = {"xl01-site-robot": ("3d-character-creation", "xl01")}
+MERGED = {}
 
 ASSET_TYPES = ["Skill", "Command", "Agent", "MCP", "Hook", "Script", "Prompt Template", "Workflow"]
 SOURCES = ["Official", "Custom", "Third-Party"]

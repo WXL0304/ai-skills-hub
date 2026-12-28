@@ -37,13 +37,11 @@ The owl hosts two public films, and the robot greets visitors on every page of t
 
 - From the side, the bow tie floats in front of the fur
 - The owl cannot walk
-- The robot matches words and does not understand a sentence
 
 ## Future improvements
 
 - Attach the bow tie to the body
 - Draw side views of the faces
-- Measure the robot on real phones
 
 ## Technology
 

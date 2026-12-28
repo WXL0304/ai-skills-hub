@@ -42,5 +42,9 @@
   "wf-website-design": {
     "kind": "Web systems",
     "kind_zh": "网站系统"
+  },
+  "wf-xl01-site-robot": {
+    "kind": "Web systems",
+    "kind_zh": "网站系统"
   }
 }

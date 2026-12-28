@@ -259,8 +259,8 @@
       "zh": "Stable Diffusion XL 绘制猫头鹰的概念图；两个模型的代码都由 Claude 编写。"
     },
     "limit": {
-      "en": "The owl cannot walk. The robot matches words and does not understand whole sentences.",
-      "zh": "猫头鹰还不能走路；小机器人只匹配词语，不理解整句话。"
+      "en": "The owl cannot walk, and its faces look flat from the side.",
+      "zh": "猫头鹰还不能走路，表情从侧面看会显得平。"
     }
   },
   "wf-skills-hub-maintenance": {
@@ -454,6 +454,47 @@
     "limit": {
       "en": "Checked in Chrome only. Whether visitors find things faster has not been measured.",
       "zh": "只在 Chrome 中检查过；还没有测量访客是否更快找到内容。"
+    }
+  },
+  "wf-xl01-site-robot": {
+    "problem": {
+      "en": "On a site with many projects, visitors do not know where to start, and a plain chat box feels cold.",
+      "zh": "网站上的项目多了，访客不知道从哪里看起；只放一个聊天框，又显得冷冰冰。"
+    },
+    "numbers": [
+      {
+        "value": "7",
+        "label": {
+          "en": "actions you can ask it for",
+          "zh": "个可以点选的动作"
+        }
+      },
+      {
+        "value": "220 KB",
+        "label": {
+          "en": "to download, roughly, after the page itself has loaded",
+          "zh": "左右的下载量，等网页加载完才开始下载"
+        }
+      },
+      {
+        "value": "11 / 20",
+        "label": {
+          "en": "new questions that led to the right page; the goal is 18",
+          "zh": "个新问题找对了页面，目标是 18 个"
+        }
+      }
+    ],
+    "me": {
+      "en": "I decide its look, story and character, what each version is for, and when it goes live.",
+      "zh": "决定它的外观、来历和性格，确定每个版本做什么，并批准上线。"
+    },
+    "ai": {
+      "en": "Claude writes the code and the tests. The robot itself uses no AI model.",
+      "zh": "Claude 编写代码和测试。小机器人本身不使用大模型。"
+    },
+    "limit": {
+      "en": "It matches words instead of understanding sentences, and it does not walk on the page yet.",
+      "zh": "它只匹配词语，不理解整句话；目前也还不会在网页上走动。"
     }
   }
 }

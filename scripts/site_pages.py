@@ -246,6 +246,18 @@ def try_card(p, d):
             f'<div class="answers" aria-live="polite">{answers}</div><p class="try-note">{escape(k["caption"][lang])}</p></div></div></section>')
 
 
+def pet_card(p):
+    """The desk pet's project page only: buttons that wake XL-01 in the corner of the page. xl01.js answers them."""
+    acts = (("wave", "Wave", "挥手"), ("plant", "Tend the seedling", "照料盆栽"), ("mend", "Mend itself", "修自己"), ("book", "Read a book", "看书"),
+            ("inspect", "Magnifier", "放大镜"), ("tilt", "Tilt head", "歪头"), ("cube", "Fold into the cube", "变回方块"))
+    asks = (("What is XLWave Labs?", "XLWave Labs 是做什么的？"), ("How was the owl made?", "猫头鹰是怎么做的？"))
+    return (f'<section class="tryband" id="try-xl01"><div class="wrap"><div class="try"><h2>{p.t("Try it now", "现在就试")}</h2>'
+            f'<p class="try-lead">{p.t("XL-01 is in the bottom-right corner of this page. Give it something to do, or ask it a question.", "XL-01 就在本页右下角。让它做个动作，或者问它一个问题。")}</p>'
+            f'<div class="picks" role="group" aria-label="{p.t("Ask XL-01 to", "让 XL-01")}">{"".join(f"""<button type="button" data-xl01-act="{k}">{p.t(en, zh)}</button>""" for k, en, zh in acts)}</div>'
+            f'<div class="picks" role="group" aria-label="{p.t("Ask a question", "问一个问题")}">{"".join(f"""<button type="button" class="ask" data-xl01-ask>{p.t(en, zh)}</button>""" for en, zh in asks)}</div>'
+            f'<noscript><p class="try-note">{p.t("XL-01 needs JavaScript.", "XL-01 需要启用 JavaScript。")}</p></noscript></div></div></section>')
+
+
 NEXBOT = "https://community.spline.design/file/615b9422-9985-43f6-8593-d7d7bc3b0be1"
 
 
@@ -843,6 +855,8 @@ def project_page(p, d, w):
     top += summary(p, d, w)
     if name == "local-meeting-copilot":
         top += try_card(p, d)
+    if name == "xl01-site-robot":
+        top += pet_card(p)
     return (top +
             f'<div class="wrap case"><aside><dl>{"".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in facts)}</dl>{contents}</aside><div{attr("class", "story" if contents else "")}>{body}{"".join(scorecard(p, d, *e) for e in evaluations)}{comments(p, d, name) if contents else ""}{ending}</div></div>')
 
@@ -1053,6 +1067,8 @@ def render(d, page, lang, base, version, analytics=""):
         showcase = f'<link rel="stylesheet" href="{p.asset("studio.css")}">\n<script src="{p.asset("studio.js")}" defer></script>\n'
     if path == "projects/local-meeting-copilot/":
         showcase = f'<link rel="stylesheet" href="{p.asset("try.css")}">\n<script src="{p.asset("try.js")}" defer></script>\n'
+    if path == "projects/xl01-site-robot/":
+        showcase = f'<link rel="stylesheet" href="{p.asset("try.css")}">\n'
     robot = d.get("xl01") or {}
     connect = " ".join(x for x in (analytics, robot.get("agent", "")) if x)
     csp = "default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'" + (f"; connect-src 'self' {connect}" if connect else "")

@@ -47,7 +47,7 @@
       "test_status": "Partially Tested",
       "test_note": "Owl, 2026-12-16: the model script was run again and rendered 24 views. Robot, 2026-12-23: 20 logic tests and 36 Lab checks passed, but it was not tried on a real phone.",
       "test_note_zh": "猫头鹰，2026-12-16：重新运行模型脚本，渲染了 24 个角度。小机器人，2026-12-23：20 项逻辑测试和 36 项 Lab 检查全部通过，还没有在真实手机上试过。",
-      "last_updated": "2026-12-26",
+      "last_updated": "2026-12-28",
       "documentation": "Unknown",
       "source_url": "Unknown",
       "project": {
@@ -90,23 +90,19 @@
         "impact_zh": "猫头鹰主持了两部公开视频，小机器人在本站每个页面迎接访客。",
         "limitations": [
           "From the side, the bow tie floats in front of the fur",
-          "The owl cannot walk",
-          "The robot matches words and does not understand a sentence"
+          "The owl cannot walk"
         ],
         "limitations_zh": [
           "从侧面看，领结悬在毛发前面",
-          "猫头鹰不能走路",
-          "小机器人只匹配词语，并不理解整句话"
+          "猫头鹰不能走路"
         ],
         "future": [
           "Attach the bow tie to the body",
-          "Draw side views of the faces",
-          "Measure the robot on real phones"
+          "Draw side views of the faces"
         ],
         "future_zh": [
           "把领结贴合到身体上",
-          "为表情补画侧面图",
-          "在真实手机上测量小机器人的速度"
+          "为表情补画侧面图"
         ],
         "layers": [
           [
@@ -172,8 +168,8 @@
             "blocks": [
               {
                 "type": "text",
-                "text": "One person made both characters with Claude. The owl is soft and was made for films. XL-01 is the opposite: hard panels, tracks and a screen for a face, and it moves live in the browser. It also stands in the corner of this page.",
-                "text_zh": "两个角色都由一个人和 Claude 一起完成。猫头鹰是柔软的，为视频而做。XL-01 正好相反：硬质面板、履带、屏幕脸，直接在浏览器里实时活动，它就站在本页的角落。"
+                "text": "One person made both characters with Claude. The owl is soft and was made for films. XL-01 is the opposite: hard panels, tracks and a screen for a face, and it moves live in the browser.",
+                "text_zh": "两个角色都由一个人和 Claude 一起完成。猫头鹰是柔软的，为视频而做。XL-01 正好相反：硬质面板、履带、屏幕脸，直接在浏览器里实时活动。"
               },
               {
                 "type": "table",
@@ -695,46 +691,9 @@
           },
           {
             "id": "xl01-play",
-            "title": "The robot at work",
-            "title_zh": "看小机器人活动",
+            "title": "The robot's movements and faces",
+            "title_zh": "小机器人的动作和表情",
             "blocks": [
-              {
-                "type": "text",
-                "text": "Every answer it gives is a sentence that is already on this site, with a link to the page. What you type stays in your browser, and once you put it away it stays away.",
-                "text_zh": "它的每个回答都是网站上已有的句子，并附上页面链接。你输入的内容只留在自己的浏览器里；把它收起来后，它不会自己出现。"
-              },
-              {
-                "type": "picker",
-                "label": "Choose a film",
-                "label_zh": "选择短片",
-                "caption": "Recorded from the working model. It checks that the coast is clear before it comes out, and it looks after a seedling and itself.",
-                "caption_zh": "由实际运行的模型录制。它要先确认没有危险才肯出来，还会照顾一盆小苗，也照顾自己。",
-                "sound": false,
-                "items": [
-                  {
-                    "src": "xl01-hello.mp4",
-                    "size": [
-                      800,
-                      500
-                    ],
-                    "alt": "Only the eyes of XL-01 rise out of a closed box and look left and right, then it unfolds, waves and folds up again",
-                    "alt_zh": "XL-01 先从箱子里只露出眼睛左右张望，然后展开、挥手，再折回箱子",
-                    "label": "Arrive",
-                    "label_zh": "出场"
-                  },
-                  {
-                    "src": "xl01-repair.mp4",
-                    "size": [
-                      800,
-                      500
-                    ],
-                    "alt": "XL-01 takes a potted seedling out of its chest drawer, strokes a leaf, turns the pot and puts it back, then finds a loose bolt on its chest and tightens it",
-                    "alt_zh": "XL-01 从胸前口袋里取出一盆小苗，摸摸叶子、转一转花盆再放回去，然后发现胸口有颗螺栓松了，把它拧紧",
-                    "label": "Care and repair",
-                    "label_zh": "照料和修理"
-                  }
-                ]
-              },
               {
                 "type": "image",
                 "src": "xl01-moves.webp",
@@ -758,6 +717,23 @@
                 "alt_zh": "八种表情：平静、开心、好奇、思考、惊讶、害怕、困倦、睡着",
                 "caption": "Eight expressions, drawn from the same few shapes so that one can melt into the next.",
                 "caption_zh": "八种表情由同一组简单图形画成，所以能自然地从一种变成另一种。"
+              },
+              {
+                "type": "projects",
+                "items": [
+                  [
+                    "xl01-site-robot",
+                    "XL-01 desk pet and site guide",
+                    "Play with the robot and see what it does on this site"
+                  ]
+                ],
+                "items_zh": [
+                  [
+                    "xl01-site-robot",
+                    "XL-01 桌宠与网站向导",
+                    "和它互动，看看它在本站做什么"
+                  ]
+                ]
               }
             ]
           },
@@ -869,18 +845,6 @@
                   [
                     "Frames of the reading movement checked",
                     "1,130, and the book is always held"
-                  ],
-                  [
-                    "Download, compressed (23 December, new look)",
-                    "221 KB"
-                  ],
-                  [
-                    "Speed on a desktop computer with a graphics card, before the new look",
-                    "132 frames a second"
-                  ],
-                  [
-                    "New questions that led to the right page",
-                    "11 of 20"
                   ]
                 ],
                 "rows_zh": [
@@ -891,35 +855,13 @@
                   [
                     "看书动作检查的帧数",
                     "1,130 帧，书始终有手拿着"
-                  ],
-                  [
-                    "压缩后的下载量（12 月 23 日，新外观）",
-                    "221 KB"
-                  ],
-                  [
-                    "在有显卡的台式电脑上的速度（换新外观之前）",
-                    "每秒 132 帧"
-                  ],
-                  [
-                    "新问题中找对页面的数量",
-                    "20 个中有 11 个"
                   ]
                 ]
               },
               {
-                "type": "list",
-                "items": [
-                  "It misses many questions that use other words. “What did you change last week?” found nothing.",
-                  "It stays in its corner. Walking works only in the Lab.",
-                  "On a phone it is smaller and moves at 30 frames a second at most.",
-                  "Next: teach the guide more everyday words, and measure its speed on real phones."
-                ],
-                "items_zh": [
-                  "换一种说法，它就常常听不懂。比如问“上周改了什么”，它找不到答案。",
-                  "它只待在角落里，走动目前只能在 Lab 里看到。",
-                  "在手机上画面更小，最多每秒 30 帧。",
-                  "下一步：让向导认识更多日常用词，并在真实手机上测量速度。"
-                ]
+                "type": "text",
+                "text": "Its speed, download size and answers are measured on the desk pet's own page.",
+                "text_zh": "它的速度、下载量和问答效果，在桌宠自己的项目页里测量。"
               }
             ]
           },
@@ -6812,14 +6754,14 @@
         "grade": "Unrated"
       },
       "test_status": "Partially Tested",
-      "last_updated": "2026-12-23",
+      "last_updated": "2026-12-28",
       "documentation": "Unknown",
       "source_url": "Unknown",
       "id": "wf-xl01-site-robot",
       "name": "XL-01 desk pet and site guide",
       "name_zh": "XL-01 桌宠与网站向导",
-      "description": "A small 3D robot that lives in the corner of this site, greets visitors and points them to the right page.",
-      "description_zh": "住在网站右下角的 3D 小机器人，会打招呼，也能带访客找到想看的页面。",
+      "description": "A small 3D robot in the corner of this site. It plays, reacts to you and shows you the way.",
+      "description_zh": "住在网站右下角的 3D 小机器人，会互动，也会带路。",
       "category": "G",
       "tags": [
         "3D",
@@ -6845,8 +6787,8 @@
       "project": {
         "status": "Released",
         "repo": "https://github.com/WXL0304/ai-skills-hub/tree/main/mascot",
-        "headline": "546 pairs of parts checked while it folds, none overlap",
-        "headline_zh": "变形过程检查了 546 对部件，没有一处重叠",
+        "headline": "About 220 KB to download, and nothing you type leaves your browser",
+        "headline_zh": "下载量约 220 KB，你输入的内容不会离开浏览器",
         "problem": "A site with many projects is hard to explore, and a chat box alone feels cold and often needs a paid service.",
         "problem_zh": "项目多了以后，访客不容易找到想看的内容；只放一个聊天框又显得冷冰冰，还常常要用付费服务。",
         "solution": "A robot with a face and movements, whose answers come only from text that is already on the site.",
@@ -6872,12 +6814,12 @@
         "results": [
           "12 core movements and 8 expressions work",
           "20 rounds of folding and unfolding end where they started",
-          "221 KB to download, loaded after the page"
+          "About 220 KB to download, loaded after the page"
         ],
         "results_zh": [
           "12 个核心动作和 8 种表情都能正常使用",
           "连续折叠和展开 20 次，最后都回到起点",
-          "下载量 221 KB，在页面加载完之后才下载"
+          "下载量约 220 KB，在页面加载完之后才下载"
         ],
         "impact": "Every page has a guide in two languages, with no server and no running cost.",
         "impact_zh": "每个页面都有中英文向导，不需要服务器，也没有运行费用。",
@@ -6892,12 +6834,14 @@
           "在手机上画面更小，最多每秒 30 帧"
         ],
         "future": [
-          "Understand more ways to ask the same thing",
-          "Measure it on real phones"
+          "Small talk, and understanding more ways to ask",
+          "Walking in the empty parts of a page on computers",
+          "Leading visitors to what they ask for"
         ],
         "future_zh": [
-          "听懂同一个问题的更多问法",
-          "在真实手机上测量"
+          "会闲聊，也能听懂更多问法",
+          "在电脑上，走进网页的空白处",
+          "带访客走到想看的内容旁边"
         ],
         "layers": [
           [
@@ -6953,6 +6897,484 @@
             ],
             "alt": "Only the eyes of XL-01 rise out of a closed box and look left and right, then it unfolds, waves and folds up again",
             "alt_zh": "XL-01 先从箱子里只露出眼睛左右张望，然后展开、挥手，再折回箱子"
+          }
+        ],
+        "story": [
+          {
+            "id": "world",
+            "title": "Where XL-01 comes from",
+            "title_zh": "XL-01 的来历",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "In XL-01's story, people have moved to space, and the service robots were left behind on a ruined Earth. XL-01 is one of them. Its rust, vines and patched shell come from that life, and so does its habit of mending itself and tending one small seedling.",
+                "text_zh": "在 XL-01 的世界里，人类已经移居太空，服务型机器人被留在了废土般的地球上。XL-01 就是其中之一。它身上的锈迹、藤蔓和补丁都来自那段日子，修理自己、照顾一盆小苗的习惯也是。"
+              },
+              {
+                "type": "text",
+                "text": "Now it lives in the corner of this site. It was built to serve, so when a visitor arrives it still comes out to help, once it has checked that the coast is clear.",
+                "text_zh": "现在它住在这个网站的角落里。它天生就是为人服务的，所以有访客来时，它会先确认没有危险，再出来帮忙。"
+              }
+            ]
+          },
+          {
+            "id": "features",
+            "title": "What version 1 can do",
+            "title_zh": "版本 1 能做什么",
+            "blocks": [
+              {
+                "type": "table",
+                "head": [
+                  "When you…",
+                  "XL-01…"
+                ],
+                "head_zh": [
+                  "你做什么",
+                  "XL-01 会怎样"
+                ],
+                "rows": [
+                  [
+                    "Arrive on the site",
+                    "Peeks out of its closed box, looks around, then unfolds, waves and says hello"
+                  ],
+                  [
+                    "Move the pointer",
+                    "Follows it with its head and eyes. A sudden rush toward it gives it a fright"
+                  ],
+                  [
+                    "Click it and ask",
+                    "Looks for an answer on this site and links to the right page"
+                  ],
+                  [
+                    "Choose an action",
+                    "Waves, tends its seedling, mends itself, reads, takes out a magnifier, tilts its head or folds into a cube"
+                  ],
+                  [
+                    "Just read the page",
+                    "Keeps itself busy: it looks around, and now and then checks its seedling or a loose bolt"
+                  ],
+                  [
+                    "Do nothing for 60 seconds",
+                    "Folds into its cube. Bring the pointer near and it unfolds to welcome you back"
+                  ],
+                  [
+                    "Press × beside it",
+                    "Goes away and stays away on every page, until you press the XL-01 tab"
+                  ],
+                  [
+                    "Visit on a phone",
+                    "Waits at the edge of the screen. Tap it to bring it out, scroll to send it back"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "第一次进入网站",
+                    "先从箱子里露出眼睛张望，再展开、挥手、打招呼"
+                  ],
+                  [
+                    "移动鼠标",
+                    "头和眼睛跟着鼠标转；鼠标突然冲过来，它会吓一跳"
+                  ],
+                  [
+                    "点它并提问",
+                    "在本站内容里找答案，并附上对应页面的链接"
+                  ],
+                  [
+                    "选一个动作",
+                    "挥手、照料盆栽、修自己、看书、拿出放大镜、歪头，或变回方块"
+                  ],
+                  [
+                    "只看网页，不理它",
+                    "自己找事做：四处张望，偶尔照料盆栽，或拧紧松掉的螺栓"
+                  ],
+                  [
+                    "60 秒没有任何操作",
+                    "折回方块休息；鼠标一靠近，它就展开，欢迎你回来"
+                  ],
+                  [
+                    "点旁边的 ×",
+                    "收起来，换页也不会出现；点“XL-01”标签就能叫回来"
+                  ],
+                  [
+                    "用手机访问",
+                    "在屏幕边缘等着，点一下就出来，继续滑动页面它就退回去"
+                  ]
+                ]
+              },
+              {
+                "type": "image",
+                "src": "xl01-guide-en.webp",
+                "src_zh": "xl01-guide-zh.webp",
+                "size": [
+                  1200,
+                  750
+                ],
+                "alt": "XL-01 stands below its open guide, which has answered a question with a link and shows seven action buttons",
+                "alt_zh": "XL-01 站在打开的向导下方，向导用一个链接回答了问题，还有七个动作按钮",
+                "caption": "The guide after one question. The buttons at the bottom make XL-01 act.",
+                "caption_zh": "提问一次后的向导面板，下方的按钮可以让 XL-01 做动作。"
+              },
+              {
+                "type": "picker",
+                "label": "Choose a film",
+                "label_zh": "选择短片",
+                "caption": "Recorded from the working robot. It looks after a seedling, and it looks after itself.",
+                "caption_zh": "由实际运行的机器人录制。它照顾一盆小苗，也照顾自己。",
+                "sound": false,
+                "items": [
+                  {
+                    "src": "xl01-hello.mp4",
+                    "size": [
+                      800,
+                      500
+                    ],
+                    "alt": "Only the eyes of XL-01 rise out of a closed box and look left and right, then it unfolds, waves and folds up again",
+                    "alt_zh": "XL-01 先从箱子里只露出眼睛左右张望，然后展开、挥手，再折回箱子",
+                    "label": "Arrive",
+                    "label_zh": "出场"
+                  },
+                  {
+                    "src": "xl01-repair.mp4",
+                    "size": [
+                      800,
+                      500
+                    ],
+                    "alt": "XL-01 takes a potted seedling out of its chest drawer, strokes a leaf, turns the pot and puts it back, then finds a loose bolt on its chest and tightens it",
+                    "alt_zh": "XL-01 从胸前口袋里取出一盆小苗，摸摸叶子、转一转花盆再放回去，然后发现胸口有颗螺栓松了，把它拧紧",
+                    "label": "Care and repair",
+                    "label_zh": "照料和修理"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "character",
+            "title": "Its character and its manners",
+            "title_zh": "性格与分寸",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Six traits, each from 0 to 100, decide what it is likely to do next. Chance does the rest, so it does not repeat one fixed show.",
+                "text_zh": "六项性格数值（0 到 100）决定它接下来更可能做什么，再加上一点随机，所以它不会一直重复同一套表演。"
+              },
+              {
+                "type": "table",
+                "head": [
+                  "Trait",
+                  "Value",
+                  "How it shows"
+                ],
+                "head_zh": [
+                  "性格",
+                  "数值",
+                  "表现"
+                ],
+                "rows": [
+                  [
+                    "Curious",
+                    "98",
+                    "Studies whatever is near, sometimes with a magnifier"
+                  ],
+                  [
+                    "Friendly",
+                    "96",
+                    "Waves to visitors"
+                  ],
+                  [
+                    "Likes to show off",
+                    "92",
+                    "Performs when somebody is around"
+                  ],
+                  [
+                    "Lively",
+                    "85",
+                    "Seldom stands still for long"
+                  ],
+                  [
+                    "Timid",
+                    "80",
+                    "Startles at sudden movement, then peeks out again"
+                  ],
+                  [
+                    "Mature",
+                    "35",
+                    "Still a little childish"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "好奇",
+                    "98",
+                    "看看周围有什么，有时还会拿出放大镜"
+                  ],
+                  [
+                    "友善",
+                    "96",
+                    "向访客挥手"
+                  ],
+                  [
+                    "爱表现",
+                    "92",
+                    "有人在的时候会表演"
+                  ],
+                  [
+                    "活泼",
+                    "85",
+                    "很少长时间站着不动"
+                  ],
+                  [
+                    "胆小",
+                    "80",
+                    "动静太突然会吓一跳，过一会儿再探头看"
+                  ],
+                  [
+                    "成熟",
+                    "35",
+                    "还有点孩子气"
+                  ]
+                ]
+              },
+              {
+                "type": "heading",
+                "text": "What it will not do",
+                "text_zh": "它不会做的事"
+              },
+              {
+                "type": "list",
+                "items": [
+                  "Make up an answer. When it finds nothing, it says so and offers four places to start.",
+                  "Send what you type anywhere. It uses no AI model and no outside service.",
+                  "Come back by itself after you have put it away.",
+                  "Play sounds, open its guide unasked or move you to another page.",
+                  "Move about when your device asks for less motion. Where 3D cannot run, a drawn box takes its place and the guide still answers."
+                ],
+                "items_zh": [
+                  "编造答案。找不到时，它会直说，并给出四个可以开始看的地方。",
+                  "把你输入的内容发出去。它不用大模型，也不用任何外部服务。",
+                  "被你收起后，自己又跑出来。",
+                  "自己播放声音、弹出向导或跳转页面。",
+                  "在设备设置了减少动态效果时自己活动。显示不了 3D 时，会换成一个画好的箱子，向导照样能回答。"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "roadmap",
+            "title": "Version by version",
+            "title_zh": "版本路线",
+            "blocks": [
+              {
+                "type": "table",
+                "head": [
+                  "Version",
+                  "What it adds"
+                ],
+                "head_zh": [
+                  "版本",
+                  "新增内容"
+                ],
+                "rows": [
+                  [
+                    "1: It is there (live)",
+                    "Arrives, reacts, plays, keeps itself busy and answers questions about this site"
+                  ],
+                  [
+                    "1.x: It can talk (next)",
+                    "Small talk, more ways to ask the same thing, and a clear “I don't know” when it is unsure"
+                  ],
+                  [
+                    "2: It walks (planned)",
+                    "Walks in the empty parts of a page and never across the text. On phones it stays at the edge"
+                  ],
+                  [
+                    "3: It comes along (planned)",
+                    "Knows which project you are reading and leads you to what you ask for"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "1：来到网站（已上线）",
+                    "出场、互动、表演、自己找事做，并回答关于本站的问题"
+                  ],
+                  [
+                    "1.x：会交流（下一步）",
+                    "会闲聊，听懂同一个问题的更多问法，没把握时直说不知道"
+                  ],
+                  [
+                    "2：走动起来（计划中）",
+                    "只在网页的空白处走动，不穿过正文；手机上不走动，仍在屏幕边缘等着"
+                  ],
+                  [
+                    "3：成为伙伴（计划中）",
+                    "知道你在看哪个项目，并带你走到想看的内容旁边"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "result",
+            "title": "Tests and limits",
+            "title_zh": "实测与局限",
+            "blocks": [
+              {
+                "type": "table",
+                "head": [
+                  "What was measured",
+                  "Result",
+                  "Date"
+                ],
+                "head_zh": [
+                  "测量项目",
+                  "结果",
+                  "日期"
+                ],
+                "rows": [
+                  [
+                    "New questions that led to the right page",
+                    "11 of 20",
+                    "22 December 2026"
+                  ],
+                  [
+                    "Network requests caused by 40 questions",
+                    "0",
+                    "22 December 2026"
+                  ],
+                  [
+                    "Links or buttons it covers for good, on every page at two widths",
+                    "0",
+                    "22 December 2026"
+                  ],
+                  [
+                    "Speed on a desktop computer with a graphics card, before its new look",
+                    "132 frames a second",
+                    "22 December 2026"
+                  ],
+                  [
+                    "Download, compressed",
+                    "221 KB",
+                    "23 December 2026"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "新问题中找对页面的数量",
+                    "20 个中有 11 个",
+                    "2026-12-22"
+                  ],
+                  [
+                    "40 个问题产生的网络请求",
+                    "0 次",
+                    "2026-12-22"
+                  ],
+                  [
+                    "在每个页面、两种宽度下，一直被它挡住的链接或按钮",
+                    "0 个",
+                    "2026-12-22"
+                  ],
+                  [
+                    "在有显卡的台式电脑上的速度（换新外观之前）",
+                    "每秒 132 帧",
+                    "2026-12-22"
+                  ],
+                  [
+                    "压缩后的下载量",
+                    "221 KB",
+                    "2026-12-23"
+                  ]
+                ]
+              },
+              {
+                "type": "list",
+                "items": [
+                  "It matches words and does not understand a sentence. “What did you change last week?” found nothing.",
+                  "It stays in its corner and cannot make small talk yet.",
+                  "It has not been measured on a real phone, where it is smaller and runs at 30 frames a second at most.",
+                  "No visitor's opinion has been collected yet."
+                ],
+                "items_zh": [
+                  "它只匹配词语，并不理解整句话。比如问“上周改了什么”，它找不到答案。",
+                  "它只待在角落里，也还不会闲聊。",
+                  "还没有在真实手机上测过。手机上它的画面更小，最多每秒 30 帧。",
+                  "还没有收集过访客的意见。"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "changes",
+            "title": "Changes so far, and the code",
+            "title_zh": "更新记录与代码",
+            "blocks": [
+              {
+                "type": "table",
+                "head": [
+                  "Date",
+                  "Change"
+                ],
+                "head_zh": [
+                  "日期",
+                  "更新"
+                ],
+                "rows": [
+                  [
+                    "21 December 2026",
+                    "Joined every page as a greeter and guide"
+                  ],
+                  [
+                    "23 December 2026",
+                    "Became an old, patched robot that peeks out before it unfolds, tends a seedling and mends itself"
+                  ],
+                  [
+                    "27 December 2026",
+                    "On phones it now waits at the edge of the screen instead of standing on the text"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "2026-12-21",
+                    "来到每个页面，负责迎接和带路"
+                  ],
+                  [
+                    "2026-12-23",
+                    "变成满身补丁的旧机器人：先探头再展开，会照料小苗，也会修自己"
+                  ],
+                  [
+                    "2026-12-27",
+                    "在手机上改为在屏幕边缘等着，不再站在文字上"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "How its body, faces and movements were made is a project of its own. The robot's code is public under the MIT license.",
+                "text_zh": "它的身体、表情和动作是怎么做出来的，属于另一个项目。小机器人的代码以 MIT 许可公开。"
+              },
+              {
+                "type": "projects",
+                "items": [
+                  [
+                    "3d-character-creation",
+                    "3D character creation",
+                    "See how the robot was modelled"
+                  ]
+                ],
+                "items_zh": [
+                  [
+                    "3d-character-creation",
+                    "3D 角色创立",
+                    "看小机器人的建模过程"
+                  ]
+                ]
+              },
+              {
+                "type": "link",
+                "url": "https://github.com/WXL0304/ai-skills-hub/blob/main/mascot/README.md",
+                "label": "Read the technical notes",
+                "label_zh": "阅读技术说明"
+              }
+            ]
           }
         ]
       }

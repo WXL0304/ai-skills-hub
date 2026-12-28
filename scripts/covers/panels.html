@@ -31,6 +31,8 @@ img { display: block; }
 .cut { background-size: 600% 400%; }
 .shade { border-radius: 50%; background: radial-gradient(closest-side, rgba(5, 14, 20, .55), transparent); }
 
+.hello { left: 48px; top: 36px; padding: 20px 36px; border-radius: 34px 34px 34px 8px; font-size: 50px; white-space: nowrap; }
+
 .steps { left: 60px; top: 54px; width: 600px; padding: 12px 42px; }
 .steps li { display: flex; align-items: center; gap: 30px; height: 118px; font-size: 52px; border-bottom: 3px solid var(--line); list-style: none; }
 .steps li:last-child { border: 0; }
@@ -83,6 +85,9 @@ const panels = {
   "3d-character-creation": `<div class="shade" style="left:20px;top:560px;width:400px;height:80px"></div><div class="shade" style="left:380px;top:588px;width:330px;height:80px"></div>
     <div class="cut" style="left:-86px;top:110px;width:600px;height:600px;background-image:url(${media}character-turn-cut.webp)"></div>
     <div class="cut" style="left:248px;top:88px;width:600px;height:600px;background-image:url(${media}xl01-turn-cut.webp)"></div>`,
+  "xl01-site-robot": `<div class="shade" style="left:130px;top:640px;width:460px;height:70px"></div>
+    <div class="cut" style="left:50px;top:132px;width:620px;height:620px;background-image:url(${media}xl01-turn-cut.webp)"></div>
+    <p class="paper hello">${t("Hi! I’m XL-01.", "你好！我是 XL-01")}</p>`,
   "skills-hub-maintenance": list("steps", [t("Scan", "扫描"), t("Test", "测试"), t("Privacy check", "隐私审查"), t("Human approval", "人工批准"), t("Publish", "发布")].map((x) => `<b></b>${x}`)),
   "carbon-intelligence": `<div class="paper price"><p class="label">${t("Auction price, Nov 2026", "拍卖价，2026 年 11 月")}</p><strong>$32.88</strong>
     <svg viewBox="0 0 680 370"><polygon points="48,370 ${line} 633,370" fill="#368F76" opacity=".16"/><polyline points="${line}" fill="none" stroke="#368F76" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${dots.at(-1)[0]}" cy="${dots.at(-1)[1]}" r="17" fill="#0D1726"/></svg></div>`,
