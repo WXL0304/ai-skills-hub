@@ -1,4 +1,4 @@
-# LinkedIn weekly: Carbon Intelligence
+# LinkedIn carbon weekly: Carbon Intelligence
 
 A weekly English LinkedIn column on carbon markets and carbon finance. Every figure is checked against its original source before publishing.
 

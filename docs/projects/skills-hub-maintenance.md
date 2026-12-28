@@ -1,6 +1,6 @@
 # Skills hub maintenance
 
-Keeps this site current: scan, test, review for privacy, approve, then publish.
+Turns scattered AI skills into a public library: scanned and tested by scripts, published only after a person approves.
 
 ## Business problem
 

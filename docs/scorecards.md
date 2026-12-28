@@ -11,11 +11,11 @@ Written by `scripts/scorecards.py` from `data/scorecards.json`. See the [evaluat
 | 3D character creation | Attention | 33 | 75 | 75 | 10 | 2027-01-22 |
 | Carbon Intelligence | On track | 99 | 90 | 85 | 3 | 2027-01-22 |
 | Skills hub maintenance | On track | 100 | 92 | 85 | 3 | 2027-01-22 |
-| LinkedIn weekly: Carbon Intelligence | On track | 100 | 92 | 85 | 3 | 2027-01-22 |
+| LinkedIn carbon weekly | On track | 100 | 92 | 85 | 3 | 2027-01-22 |
 | XL-01 desk pet and site guide | On track | 84 | 88 | 80 | 5 | 2027-01-22 |
 | Website design | On track | 100 | 92 | 80 | 2 | 2027-01-22 |
-| LinkedIn Benchmark: What High-Engagement Carbon Posts Do Differently | Not evaluated | - | - | - | - | 2027-01-05 |
-| LinkedIn Engagement: Peer Comments & Replies | Not evaluated | - | - | - | - | 2027-01-05 |
+| LinkedIn post scoring | Not evaluated | - | - | - | - | 2027-01-05 |
+| LinkedIn peer comments | Not evaluated | - | - | - | - | 2027-01-05 |
 | AI project manager | Not started | - | - | 80 | - | - |
 | Book production skill | Not started | - | - | 90 | - | - |
 
@@ -358,7 +358,7 @@ Where points were lost, and how to win them back:
 | Business value | -4 | The time saved was not measured | Time the next 3 updates, from scan to publication, and one update of the same list by hand. | The 3 times and the manual time are on this page |
 | Business value | -4 | Nobody else has set it up | Ask one person to follow the user guide on another computer. Note every step where they stop. | A second person builds the site, and the guide is corrected |
 
-## LinkedIn weekly: Carbon Intelligence
+## LinkedIn carbon weekly
 
 ### Project evaluation
 
@@ -504,11 +504,11 @@ Where points were lost, and how to win them back:
 | Business value | -4 | It was not measured whether visitors find things faster | Ask 5 people who have not seen the site to find one project and its score. Time each one. | The 5 times are on this page |
 | Business value | -4 | No opinions from visitors have been collected | Ask the same 5 people what the site is about after 10 seconds, and what confused them. | The answers and the changes made are recorded |
 
-## LinkedIn Benchmark: What High-Engagement Carbon Posts Do Differently
+## LinkedIn post scoring
 
 Not evaluated yet. This page was added on 22 December 2026. Its targets have not been agreed and its results have not been checked, so no score is shown. First evaluation by 2027-01-05.
 
-## LinkedIn Engagement: Peer Comments & Replies
+## LinkedIn peer comments
 
 Not evaluated yet. This page was added on 22 December 2026. Its targets have not been agreed and its results have not been checked, so no score is shown. First evaluation by 2027-01-05.
 

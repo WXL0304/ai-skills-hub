@@ -1,6 +1,6 @@
 # 3D character creation
 
-Two 3D characters made with AI: an owl with fur that hosts films, and a small robot that guides visitors on this site.
+Two 3D characters made with AI: an owl that hosts videos, and a small robot that guides visitors here.
 
 ## Business problem
 

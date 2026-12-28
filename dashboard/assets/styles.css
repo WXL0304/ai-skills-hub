@@ -84,22 +84,21 @@ footer p:first-child { margin-right: auto; font-family: var(--font-head); color:
 .stats dt { color: var(--on-deep); }
 
 /* Projects */
-.bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--s5); }
-.project { grid-column: span 2; background: var(--surface); border-radius: var(--r3); overflow: hidden; display: flex; flex-direction: column; }
-.project > div { padding: var(--s5) var(--s5) var(--s6); }
-.project h2, .project h3 { font-size: 1.35rem; margin-block: var(--s2); }
-.project h2 a, .project h3 a { color: var(--text); }
-.project .shot { overflow: hidden; background: var(--ink); }
-.project .shot img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; }
-.project:first-child { grid-column: 1 / -1; flex-direction: row; align-items: center; }
-.project:first-child .shot { flex: 1.35; align-self: stretch; }
-.project:first-child .shot img { height: 100%; }
-.project:first-child > div { flex: 1; padding: var(--s6); }
-.project:first-child h2, .project:first-child h3 { font-size: 1.7rem; }
-.bento:not(.filtered) :is(.project:nth-child(3n+5):nth-last-child(2), .project:nth-child(3n+5) + .project:last-child) { grid-column: span 3; }
+.project { container-type: inline-size; background: var(--surface); border-radius: var(--r3); overflow: hidden; display: flex; flex-direction: column; }
+.project > div { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: var(--s4) var(--s4) var(--s5); }
+.project > div p { font-size: .97rem; margin-top: var(--s2); }
+.project > div .proof { margin-top: auto; padding-top: var(--s4); font-size: .88rem; }
+.project > div .proof:lang(zh) { font-family: var(--font-body); font-weight: 500; }
+/* The cover is one shape, 16 to 9, at every size: cqw is a hundredth of the card's width. Always dark, so it is the same picture in both themes and on the home page. */
+.cover { display: grid; grid-template-columns: 7fr 9fr; aspect-ratio: 16 / 9; align-items: center; overflow: hidden; background: var(--ink); }
+.cover > div { padding: 0 2cqw 0 5cqw; }
+.cover img { width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; }
+.cover .kind { display: flex; align-items: center; gap: 1.6cqw; color: #5FC2A4; font-size: max(.72rem, 3.1cqw); line-height: 1.3; font-weight: 600; }
+.cover .kind::before { content: ""; flex: none; width: 1.8cqw; height: 1.8cqw; border-radius: 50%; background: currentColor; }
+.cover h2, .cover h3 { margin: 2cqw 0 0; font-size: 5.4cqw; line-height: 1.15; letter-spacing: -.015em; text-wrap: balance; }
+.cover :is(h2, h3):lang(zh) { font-size: 5.7cqw; line-height: 1.3; letter-spacing: 0; }
+.cover :is(h2, h3) a { color: #fff; text-decoration: none; }
 .project[hidden] { display: none; }
-.filtered .project { grid-column: span 2; flex-direction: column; align-items: stretch; }
-.filtered .project .shot, .filtered .project > div { flex: none; }
 .proof { margin-top: var(--s3); font-size: .9rem; color: var(--deep-text); }
 .status { display: inline-block; font-size: .88rem; font-weight: 600; color: var(--link); }
 .status::before { content: ""; display: inline-block; width: .6em; height: .6em; border-radius: 50%; margin-right: .5em; border: 2px solid currentColor; }
@@ -278,15 +277,12 @@ main .method, .prose ul { list-style: disc; padding-left: 1.2rem; }
   .cap > div:first-child { grid-column: 1 / -1; }
   .case { grid-template-columns: 1fr; gap: var(--s6); }
   .case aside dl { position: static; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 var(--s5); }
-  .bento .project { grid-column: span 3; }
   [data-view=list] .skill { grid-template-columns: 1fr; gap: var(--s1); }
 }
 @media (max-width: 46rem) {
   .hero .wrap, .casehero .wrap > div, .pair, .caps, .rows li { grid-template-columns: 1fr; }
   .hero .wrap { padding-top: var(--s6); gap: var(--s6); }
   section { margin-top: var(--s7); }
-  .bento .project, .bento .project:first-child { grid-column: 1 / -1; flex-direction: column; align-items: stretch; }
-  .project:first-child > div { padding: var(--s5); }
   .stats { padding-inline: var(--s5); }
   .stats div { flex-basis: 45%; }
   .feed li { grid-template-columns: 7rem 1fr; }
@@ -394,14 +390,9 @@ main > div.wrap.wb { padding-bottom: var(--s9); }
 .wb-body { padding-bottom: var(--s9); }
 .wb-body .lead { color: var(--muted); padding-block: var(--s4); }
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s4); }
-.cards .project, .cards .project:first-child { grid-column: auto; flex-direction: column; align-items: stretch; border: 1px solid var(--line); }
-.cards .project:first-child .shot, .cards .project:first-child > div { flex: none; padding: var(--s4) var(--s4) var(--s5); }
-.cards .project:first-child .shot { padding: 0; }
-.cards .project:first-child h2 { font-size: 1.2rem; }
-.cards .project > div { padding: var(--s4) var(--s4) var(--s5); }
-.cards .project h2 { font-size: 1.2rem; }
-.cards .project p { font-size: .94rem; }
-.cards .project .shot img { aspect-ratio: 16 / 9; }
+.cards .project { position: relative; border: 1px solid var(--line); }
+.cards .project:hover { border-color: var(--accent); }
+.cards .cover a::before { content: ""; position: absolute; inset: 0; }   /* the whole card opens the project */
 #project-views[data-view=cards] .compare-wrap, #project-views[data-view=table] .cards, html:not(.js) .compare-wrap { display: none; }
 .compare-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r2); }
 .compare { width: 100%; border-collapse: collapse; font-size: .92rem; }

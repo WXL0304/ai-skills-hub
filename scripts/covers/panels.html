@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cover pictures</title>
+<!-- The picture side of every project cover, 720 x 720, in both languages. render.mjs photographs each <section>.
+     Only real output, or facts already on the project page, drawn large enough to read at 190 pixels. -->
+<link rel="stylesheet" href="../../dashboard/assets/tokens.css">
+<style>
+* { box-sizing: border-box; margin: 0; }
+body { width: 720px; font-family: "Space Grotesk", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-weight: 600; color: var(--ink); }
+section { position: relative; width: 720px; height: 720px; overflow: hidden; background: radial-gradient(circle at 70% 15%, #24584F, var(--deep) 62%); }
+section > * { position: absolute; }
+img { display: block; }
+.paper { background: var(--beige); border-radius: 26px; box-shadow: 0 26px 60px rgba(5, 14, 20, .42); }
+.window { overflow: hidden; border-radius: 22px; border: 3px solid rgba(245, 242, 235, .85); box-shadow: 0 26px 60px rgba(5, 14, 20, .5); }
+.window img { width: 100%; }
+.label { font-size: 32px; color: var(--link); }
+.play { width: 112px; height: 112px; border-radius: 50%; background: var(--accent-bright); box-shadow: 0 10px 30px rgba(5, 14, 20, .45); }
+.play::after { content: ""; position: absolute; left: 43px; top: 32px; border: solid transparent; border-width: 24px 0 24px 38px; border-left-color: var(--ink); }
+.track { height: 12px; border-radius: 6px; background: linear-gradient(90deg, var(--accent-bright) 55%, rgba(245, 242, 235, .3) 0); }
+
+.ask { white-space: nowrap; right: 50px; top: 74px; padding: 28px 36px; border-radius: 34px 34px 8px 34px; background: var(--ink); color: #fff; font-size: 50px; }
+.wave { left: 60px; top: 232px; width: 600px; height: 84px; display: flex; align-items: center; justify-content: space-between; }
+.wave i { width: 10px; border-radius: 5px; background: var(--accent-bright); }
+.answer { left: 50px; top: 348px; width: 600px; padding: 32px 38px 38px; border-radius: 34px 34px 34px 8px; font-size: 50px; line-height: 1.25; }
+.answer .label { margin-bottom: 10px; }
+
+.book { width: 390px; height: 509px; border-radius: 8px; background-image: url(../../dashboard/assets/media/book-cover.webp); background-size: 939.8px auto; box-shadow: 0 24px 50px rgba(5, 14, 20, .5); }
+
+.cut { background-size: 600% 400%; }
+.shade { border-radius: 50%; background: radial-gradient(closest-side, rgba(5, 14, 20, .55), transparent); }
+
+.steps { left: 60px; top: 54px; width: 600px; padding: 12px 42px; }
+.steps li { display: flex; align-items: center; gap: 30px; height: 118px; font-size: 52px; border-bottom: 3px solid var(--line); list-style: none; }
+.steps li:last-child { border: 0; }
+.steps b { flex: none; width: 60px; height: 60px; border-radius: 50%; background: var(--accent); }
+.steps b::after { content: ""; display: block; width: 15px; height: 28px; margin: 10px auto 0; border: solid #fff; border-width: 0 7px 7px 0; transform: rotate(42deg); }
+
+.price { left: 40px; top: 60px; width: 740px; height: 600px; padding: 40px 48px; }
+.price strong { display: block; font-size: 100px; line-height: 1.1; letter-spacing: -.02em; }
+.price svg { position: absolute; left: 0; bottom: 0; width: 680px; height: 370px; }
+
+.issues { left: 50px; top: 54px; width: 620px; padding: 12px 38px; }
+.issues li { height: 148px; padding-top: 25px; list-style: none; border-bottom: 3px solid var(--line); font-size: 48px; line-height: 1.2; white-space: nowrap; }
+.issues li:last-child { border: 0; }
+.issues .label { display: block; font-size: 30px; }
+
+.bars { left: 50px; top: 54px; width: 620px; padding: 24px 40px; }
+.bars li { list-style: none; display: grid; grid-template-columns: 1fr auto; height: 112px; align-content: center; font-size: 44px; line-height: 1.15; }
+.bars i { grid-column: 1 / -1; height: 22px; margin-top: 8px; border-radius: 11px; background: var(--accent); }
+
+.post { left: 50px; top: 56px; width: 520px; height: 176px; border-radius: 26px; background: var(--ink); }
+.post i { position: absolute; height: 20px; border-radius: 10px; background: var(--ink-control); }
+.post i:first-child { left: 36px; top: 36px; width: 104px; height: 104px; border-radius: 50%; background: var(--accent); }
+.reply { left: 130px; top: 268px; width: 540px; padding: 22px 40px; border-radius: 34px 8px 34px 34px; }
+.reply li { list-style: none; display: flex; align-items: center; gap: 26px; height: 114px; font-size: 50px; white-space: nowrap; }
+.reply b { flex: none; width: 66px; height: 66px; border-radius: 50%; background: var(--deep); color: #fff; font-size: 38px; line-height: 66px; text-align: center; }
+</style>
+</head>
+<body>
+<script>
+const zh = new URLSearchParams(location.search).get("lang") === "zh", lang = zh ? "zh" : "en", t = (en, cn) => zh ? cn : en;
+document.documentElement.lang = zh ? "zh-CN" : "en";
+const media = "../../dashboard/assets/media/", list = (cls, rows) => `<ul class="paper ${cls}">${rows.map((r) => `<li>${r}</li>`).join("")}</ul>`;
+
+// Settlement prices of the 26 California and Quebec joint auctions, August 2020 to November 2026 (dashboard/demos/carbon.html)
+const prices = [16.68, 16.93, 17.8, 18.8, 23.3, 28.26, 29.15, 30.85, 27, 26.8, 27.85, 30.33, 35.2, 38.73, 41.76, 37.02, 30.24, 31.91, 29.27, 25.87, 28.76, 28.32, 27.94, 28.81, 32.48, 32.88];
+const dots = prices.map((v, i) => [48 + i * 23.4, 350 - (v - 12) * 10.6]), line = dots.map((d) => d.map((n) => n.toFixed(1)).join()).join(" ");
+
+const panels = {
+  // The recorded demo answer of the public version (content/lab.json)
+  "local-meeting-copilot": `<p class="ask">${t("How much is the pilot?", "试用多少钱？")}</p>
+    <div class="wave">${Array.from({ length: 27 }, (_, i) => `<i style="height:${Math.round(16 + 64 * Math.abs(Math.sin(i * .8) * Math.cos(i * .23)))}px"></i>`).join("")}</div>
+    <div class="paper answer"><p class="label">${t("Approved answer", "已批准的回答")}</p>${t("450 dollars a month, no setup fee.", "每月 450 美元，<br>没有安装费。")}</div>`,
+  "activity-book-production": `<div class="book" style="right:26px;top:158px;background-position:-485.6px -39.2px;transform:rotate(5deg)"></div>
+    <div class="book" style="left:36px;top:66px;background-position:-61.1px -39.2px;transform:rotate(-4deg)"></div>`,
+  "3d-host-explainer-video": `<div class="window" style="left:44px;top:94px;width:960px"><img src="assets/host-frame.webp"></div>
+    <div class="play" style="left:44px;bottom:42px"></div><div class="track" style="left:186px;right:44px;bottom:92px"></div>`,
+  "animated-explainer-video": `<div class="window" style="left:44px;top:66px;width:760px"><img src="assets/video2d-wide-${lang}.webp"></div>
+    <div class="window" style="right:36px;top:262px;width:246px"><img src="assets/video2d-tall-${lang}.webp"></div>
+    <div class="play" style="left:44px;bottom:56px"></div><div class="track" style="left:186px;width:190px;bottom:106px"></div>`,
+  "3d-character-creation": `<div class="shade" style="left:20px;top:560px;width:400px;height:80px"></div><div class="shade" style="left:380px;top:588px;width:330px;height:80px"></div>
+    <div class="cut" style="left:-86px;top:110px;width:600px;height:600px;background-image:url(${media}character-turn-cut.webp)"></div>
+    <div class="cut" style="left:248px;top:88px;width:600px;height:600px;background-image:url(${media}xl01-turn-cut.webp)"></div>`,
+  "skills-hub-maintenance": list("steps", [t("Scan", "扫描"), t("Test", "测试"), t("Privacy check", "隐私审查"), t("Human approval", "人工批准"), t("Publish", "发布")].map((x) => `<b></b>${x}`)),
+  "carbon-intelligence": `<div class="paper price"><p class="label">${t("Auction price, Nov 2026", "拍卖价，2026 年 11 月")}</p><strong>$32.88</strong>
+    <svg viewBox="0 0 680 370"><polygon points="48,370 ${line} 633,370" fill="#368F76" opacity=".16"/><polyline points="${line}" fill="none" stroke="#368F76" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${dots.at(-1)[0]}" cy="${dots.at(-1)[1]}" r="17" fill="#0D1726"/></svg></div>`,
+  "linkedin-weekly": list("issues", [["005", "Carbon at Risk", "Carbon at Risk"], ["004", "Singapore’s channel", "新加坡抵扣渠道"], ["003", "First EU purchases", "欧盟首批采购"], ["002", "Article 6 supply", "第六条供给"]].map(([n, a, b]) => `<span class="label">No.${n}</span>${t(a, b)}`)),
+  "linkedin-benchmark": list("bars", [["Theme", "主题", 25], ["Text", "文字", 30], ["Visuals", "画面", 15], ["Credibility", "可信度", 20], ["Timing", "时机", 10]].map(([a, b, n]) => `<span>${t(a, b)}</span><span>${n}</span><i style="width:${n / 30 * 100}%"></i>`)),
+  "linkedin-engage": `<div class="post"><i></i><i style="left:172px;top:50px;width:290px"></i><i style="left:172px;top:98px;width:200px"></i></div>`
+    + list("reply", [t("Name the point", "承接观点"), t("Add evidence", "补充依据"), t("Ask a question", "提出问题")].map((x, i) => `<b>${i + 1}</b>${x}`)),
+  "website-design": `<div class="window" style="left:44px;top:60px;width:760px"><img src="assets/site-desktop-${lang}.webp"></div>
+    <div class="window" style="right:44px;top:286px;width:250px;border-radius:32px"><img src="assets/site-phone-${lang}.webp"></div>`,
+};
+document.body.insertAdjacentHTML("beforeend", Object.entries(panels).map(([k, v]) => `<section id="${k}">${v}</section>`).join(""));
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Share picture</title>
+<link rel="stylesheet" href="../../dashboard/assets/tokens.css">
+<style>
+* { box-sizing: border-box; margin: 0; }
+body { width: 1200px; height: 630px; overflow: hidden; display: flex; background: var(--ink); color: #fff; font-family: var(--font-body); }
+main { flex: 1; padding: 54px 44px 50px 60px; display: flex; flex-direction: column; }
+.brand { display: flex; gap: 12px; align-items: center; font: 600 24px var(--font-head); }
+.brand svg { width: 34px; height: 34px; fill: none; stroke: var(--accent-bright); stroke-width: 1.7; }
+#kind { margin-top: 56px; color: var(--accent-bright); font-size: 23px; font-weight: 600; }
+h1 { margin: 10px 0 18px; font: 700 58px/1.08 var(--font-head); letter-spacing: -.02em; }
+#text { color: var(--on-ink); font-size: 24px; line-height: 1.45; }
+#proof { margin-top: auto; padding-left: 16px; border-left: 4px solid var(--accent); font-size: 21px; line-height: 1.4; color: #E8EDF3; }
+img { width: 630px; height: 630px; }
+</style>
+</head>
+<body>
+<main><p class="brand"><svg viewBox="0 0 24 24"><path d="M5 19V7M5 19l7-12 7 12"/><circle cx="19" cy="6" r="2.2"/></svg>XLWave Labs</p>
+<p id="kind"></p><h1 id="name"></h1><p id="text"></p><p id="proof"></p></main><img id="picture" alt="">
+<script>
+async function show(c) {
+  for (const k of ["kind", "name", "text", "proof"]) document.getElementById(k).textContent = c[k];
+  picture.src = c.picture;
+  await Promise.all([picture.decode(), document.fonts.ready]);
+}
+</script>
+</body>
+</html>

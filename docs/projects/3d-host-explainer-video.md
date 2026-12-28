@@ -1,6 +1,6 @@
 # 3D host explainer video
 
-A 3D owl presents a topic from a news desk, with animated charts beside it.
+Explainer videos hosted by a talking 3D owl, with animated charts beside it.
 
 ## Business problem
 

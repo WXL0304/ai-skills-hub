@@ -527,5 +527,19 @@ class SummaryTest(unittest.TestCase):
                 self.assertNotRegex(pair["en"], "[\u4e00-\u9fff]", ident)
 
 
+class CoverTest(unittest.TestCase):
+    def test_every_public_project_has_the_same_kind_of_cover(self):
+        covers = json.loads((REPO / "content" / "covers.json").read_text(encoding="utf-8"))
+        projects = {w["id"]: w for w in json.loads((REPO / "data" / "workflows.public.json").read_text(encoding="utf-8"))["assets"] if w.get("project") and w["id"].removeprefix("wf-") not in MERGED}
+        self.assertEqual(set(covers), set(projects))
+        for ident, c in covers.items():
+            w, name = projects[ident], ident.removeprefix("wf-")
+            self.assertTrue(c["kind"] and c["kind_zh"], ident)
+            for f in (f"media/cover-{name}-en.webp", f"media/cover-{name}-zh.webp", f"og/{name}.png"):
+                self.assertTrue((REPO / "dashboard" / "assets" / f).is_file(), f)
+            self.assertLessEqual(len(w["description"].split()), 20, ident)
+            self.assertLessEqual(len(w["description_zh"]), 42, ident)
+
+
 if __name__ == "__main__":
     unittest.main()

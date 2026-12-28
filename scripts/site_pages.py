@@ -194,11 +194,23 @@ def flow(p, steps, label):
 
 # Overview
 
-def project_card(p, w, caps="", level="h3", shot_no=0, more=""):
-    pr, link = w["project"], p.url(f"projects/{slug(w)}/")
-    shot = f'<a class="shot" href="{link}" tabindex="-1" aria-hidden="true">{picture(p, pr["media"][min(shot_no, len(pr["media"]) - 1)], alt="")}</a>' if pr.get("media") else ""
-    return (f'<article class="project"{attr("data-caps", caps)}>{shot}<div>{status(p, pr.get("status", "In development"))}'
-            f'<{level}><a href="{link}" data-event="project/{slug(w)}">{p.v(w, "name")}</a></{level}><p>{p.v(w, "description")}</p><p class="proof">{p.v(pr, "headline")}</p>{more}</div></article>')
+def cover(p, d, w, level):
+    """The same cover for every project: kind and name on the left, real output on the right. The name is the card's heading and link.
+    content/covers.json gives the kind; the picture is made by scripts/covers. A project without them gets its first picture."""
+    name, c, lang = slug(w), d["covers"].get(w["id"], {}), "zh" if p.zh else "en"
+    shot = f"media/cover-{name}-{lang}.webp"
+    if not (REPO / "dashboard" / "assets" / shot).is_file():
+        shot = "media/" + p.raw(w["project"]["media"][0], "src")
+    title = p.v(w, "name").replace("LinkedIn ", "LinkedIn <br>")   # Chinese lines can break anywhere, so say where
+    kind = f'<p class="kind">{p.v(c, "kind")}</p>' if c else ""
+    return (f'<figure class="cover shot"><div>{kind}<{level}><a href="{p.url(f"projects/{name}/")}" data-event="project/{name}">{title}</a></{level}></div>'
+            f'<img src="{p.asset(shot)}" alt="" width="720" height="720" loading="lazy" decoding="async"></figure>')
+
+
+def project_card(p, d, w, level="h3", more="", attrs=""):
+    pr = w["project"]
+    return (f'<article class="project"{attrs}>{cover(p, d, w, level)}<div>{status(p, pr.get("status", "In development"))}'
+            f'<p>{p.v(w, "description")}</p><p class="proof">{p.v(pr, "headline")}</p>{more}</div></article>')
 
 
 # Overview: the one showcase page. A living sky behind it (showcase.js), pixel display type and glass cards.
@@ -329,7 +341,7 @@ def overview(p, d):
         chips = f'<button type="button" data-show="" aria-pressed="true">{p.t("All", "全部")} {len(cases)}</button>' + "".join(
             f'<button type="button" data-show="{escape(k)}" aria-pressed="false">{p.t(k)}</button>' for k in kinds)
         view = f'<span class="rd-view" aria-hidden="true">{p.t("View project", "查看项目")} →</span>'   # the title link covers the whole card
-        slides = "".join(f'<li data-status="{escape(w["project"].get("status", "In development"))}">{project_card(p, w, more=view)}</li>' for w in cases)
+        slides = "".join(f'<li data-status="{escape(w["project"].get("status", "In development"))}">{project_card(p, d, w, more=view)}</li>' for w in cases)
         # Hidden without the script, when the cards are a plain row that scrolls sideways. The dots are made by redesign.js.
         controls = (f'<div class="rd-flow-bar wrap"><button type="button" class="rd-turn" data-by="-1" aria-label="{p.t("Previous project", "上一个项目")}">←</button>'
                     f'<div class="rd-dots" role="group" aria-label="{p.t("Choose a project", "选择项目")}"></div><span class="rd-count" aria-hidden="true"></span>'
@@ -600,8 +612,7 @@ def projects_page(p, d):
                 f'<td>{escape(", ".join(w["dependencies"])) or "—"}</td><td>{code}</td></tr>')
     cases = d["cases"]
     states = [s for s in ["Released", "Working prototype", "In development"] if any(w["project"].get("status", "In development") == s for w in cases)]
-    cards = "".join(f'<article class="project" data-caps="{caps_of(w)}" data-status="{escape(w["project"].get("status", "In development"))}">'
-                    + project_card(p, w, "", "h2").split(">", 1)[1] for w in cases)
+    cards = "".join(project_card(p, d, w, "h2", attrs=f' data-caps="{caps_of(w)}" data-status="{escape(w["project"].get("status", "In development"))}"') for w in cases)
     head = [p.t(en, zh) for en, zh in (("Project", "项目"), ("Stage", "阶段"), ("Evaluation", "评估状态"), ("Performance / delivery / line", "表现 / 交付 / 及格线"), ("Measured result", "实测结果"), ("Capability", "能力方向"), ("Built with", "使用技术"), ("Code", "代码"))]
     table = (f'<div class="compare-wrap"><table class="compare"><caption class="sr">{p.t("All projects side by side", "全部项目对比")}</caption><thead><tr>'
              + "".join(f'<th scope="col">{h}</th>' for h in head) + f'</tr></thead><tbody>{"".join(map(row, cases))}</tbody></table></div>')
