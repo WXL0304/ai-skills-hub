@@ -31,6 +31,8 @@ const pages = [...readFileSync(join(root, "sitemap.xml"), "utf8").matchAll(/<loc
 const failures = [], ok = (test, name) => { if (!test) { failures.push(name); console.log("FAIL", name); } };
 const browser = await launch();
 const on = async (options, path, work, settle = 250) => { const p = await browser.page(options); try { await p.goto(site + path, settle); await work(p); } finally { await p.close(); } };
+// Waits for a condition instead of a fixed time: on a busy CI machine timers and animations can be seconds late.
+const until = (p, test, limit = 30000) => p.eval(`new Promise((r) => { const end = Date.now() + ${limit}, t = setInterval(() => { const done = Boolean(${test}); if (done || Date.now() > end) { clearInterval(t); r(done); } }, 100); })`);
 
 let views = 0;
 for (const path of pages) for (const [width, dark] of [[1280, false], [1280, true], [768, false], [375, false], [320, true]]) {
@@ -94,9 +96,9 @@ await on({ width: 375, height: 812, mobile: true }, "zh/", async (p) => {
   const edge = () => p.eval("innerWidth - document.querySelector('.xl01').getBoundingClientRect().left");
   ok(await edge() <= 24, "phone: XL-01 waits inside the page's margin");
   ok(await p.eval("[...document.querySelectorAll('.rd-hero .actions a')].every((a) => a.getBoundingClientRect().bottom < innerHeight && !!document.querySelector(a.getAttribute('href')))"), "phone: both ways in are on the first screen and lead somewhere");
-  await p.eval("document.querySelector('.xl01-pet').click()"); await sleep(600);
-  ok(await p.eval("!document.querySelector('.xl01-panel').hidden && document.querySelector('.xl01-panel').getBoundingClientRect().right <= innerWidth"), "phone: a tap brings XL-01 out and opens the guide");
-  await p.eval("document.querySelector('.xl01-close').click()"); await sleep(600); ok(await edge() <= 24, "phone: closing the guide sends XL-01 back to the edge");
+  await p.eval("document.querySelector('.xl01-pet').click()");
+  ok(await until(p, "!document.querySelector('.xl01-panel').hidden && document.querySelector('.xl01-panel').getBoundingClientRect().right <= innerWidth"), "phone: a tap brings XL-01 out and opens the guide");
+  await p.eval("document.querySelector('.xl01-close').click()"); ok(await until(p, "innerWidth - document.querySelector('.xl01').getBoundingClientRect().left <= 24"), "phone: closing the guide sends XL-01 back to the edge");
 });
 // The project carousel on the home page
 for (const lang of ["", "zh/"]) for (const mobile of [false, true]) await on({ width: mobile ? 375 : 1280, mobile }, lang, async (p) => {
@@ -114,7 +116,7 @@ for (const lang of ["", "zh/"]) for (const mobile of [false, true]) await on({ w
   const at = await p.eval("(() => { const r = document.querySelector('#rail .front').getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + 100, w: r.width }; })()");
   const mouse = (type, x) => p.send("Input.dispatchMouseEvent", { type, x, y: at.y, button: "left", buttons: 1, clickCount: 1 });
   await mouse("mousePressed", at.x); for (const f of [.1, .25, .4]) await mouse("mouseMoved", at.x - at.w * f); await mouse("mouseReleased", at.x - at.w * .4);
-  ok(await front() === 3 && await p.eval("!!document.querySelector('#rail')"), `${name}: dragging moves one card and opens nothing`);
+  const card = await front(); ok(card === 3 && await p.eval("!!document.querySelector('#rail')"), `${name}: dragging moves one card and opens nothing (front card ${card}, expected 3)`);
   for (const [i, n] of await p.eval("[...document.querySelectorAll('#rail-filter button')].map((b, i) => [i, [...document.querySelectorAll('#rail li')].filter((s) => !b.dataset.show || s.dataset.status === b.dataset.show).length])")) {
     await p.eval(`document.querySelectorAll('#rail-filter button')[${i}].click()`);
     ok(await front() === 0 && await p.eval("document.querySelectorAll('#rail li:not([hidden])').length") === n, `${name}: filter ${i}`);
@@ -123,7 +125,7 @@ for (const lang of ["", "zh/"]) for (const mobile of [false, true]) await on({ w
 }, 900);
 await on({}, "", async (p) => {
   await p.eval("document.querySelector('#rail').scrollIntoView({ block: 'center', behavior: 'instant' })");
-  await sleep(5600); ok(await p.eval("!document.querySelector('#rail li').classList.contains('front')"), "the carousel moves on by itself");
+  ok(await until(p, "!document.querySelector('#rail li').classList.contains('front')"), "the carousel moves on by itself");
   await p.eval("document.querySelector('.rd-play').click(); window.was = document.querySelector('#rail .front')");
   await sleep(5000); ok(await p.eval("window.was === document.querySelector('#rail .front')"), "the carousel can be paused");
 }, 900);
