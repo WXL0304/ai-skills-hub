@@ -56,7 +56,7 @@
     log.append(m); log.scrollTop = log.scrollHeight;
   }
   function link(url) { return /^https:\/\//.test(url) ? url : (cfg.home || "./") + url; }
-  function pop(text, ms = 4200) { bubble.textContent = text; bubble.hidden = false; clearTimeout(pop.t); pop.t = setTimeout(() => { bubble.hidden = true; tuck(true); }, ms); }
+  function pop(text, ms = 4200) { bubble.textContent = text; bubble.hidden = false; clearTimeout(pop.t); pop.t = setTimeout(() => { bubble.hidden = true; if (!robot?.busy) tuck(true); }, ms); }
   // On a phone the robot would stand on the text. So it waits at the edge, inside the page's empty margin, and comes out to
   // say hello on the first visit and whenever it is tapped. Scrolling sends it back.
   function tuck(v) { if (!mobile || (v && open)) return; root.classList.toggle("tucked", v); if (v) bubble.hidden = true; }
@@ -89,15 +89,23 @@
   const ACTS = [["wave", T("Wave", "挥手")], ["plant", T("Tend the seedling", "照料盆栽")], ["mend", T("Mend itself", "修自己")], ["book", T("Read a book", "看书")], ["inspect", T("Magnifier", "放大镜")], ["tilt", T("Tilt head", "歪头")], ["cube", T("Fold into the cube", "变回方块")]];
   for (const [k, text] of ACTS) {
     const b = el("button", { type: "button", "data-act": k }, text);
-    b.addEventListener("click", () => {
-      touch();
-      if (!robot) return pop(T("The 3D robot is not available here, but the guide works.", "这里显示不了 3D 机器人，向导还能用。"));
-      if (k === "cube") { robot.stow(); return; }
-      if (robot.state === "cube") { robot.deploy(); pop(T("Unfolding first…", "先展开…")); return; }
-      const r = robot.play(k); if (!r.ok && r.reason === "reduced motion") pop(T("Skipped: your device asks for less motion.", "你的设备设置了减少动态效果，这个动作先不播放。"));
-    });
+    b.addEventListener("click", () => act(k));
     acts.append(b);
   }
+  let wanted = null;         // an action asked for while XL-01 is still loading or folded: it follows once it has unfolded
+  function act(k) {
+    touch(); wanted = null;
+    if (!robot && root.dataset.state === "loading") { wanted = k; start(true); return; }
+    if (!robot) return pop(T("The 3D robot is not available here, but the guide works.", "这里显示不了 3D 机器人，向导还能用。"));
+    if (k === "cube") { robot.stow(); return; }
+    if (robot.state !== "deployed") { wanted = k; if (robot.state === "cube") robot.deploy(); pop(T("Unfolding first…", "先展开…")); return; }
+    tuck(false); const r = robot.play(k); if (!r.ok && r.reason === "reduced motion") pop(T("Skipped: your device asks for less motion.", "你的设备设置了减少动态效果，这个动作先不播放。"));
+  }
+  // Buttons on XL-01's own project page work the same robot
+  for (const b of document.querySelectorAll("[data-xl01-act], [data-xl01-ask]")) b.addEventListener("click", () => {
+    if (root.classList.contains("away")) put(false);
+    if (b.dataset.xl01Act) { tuck(false); act(b.dataset.xl01Act); } else { setOpen(true); input.value = b.textContent; form.requestSubmit(); }
+  });
 
   function setOpen(v) {
     open = v; panel.hidden = !v; petBtn.setAttribute("aria-expanded", String(v)); root.classList.toggle("open", v);
@@ -161,10 +169,11 @@
     const go = () => import(new URL(cfg.stage, document.baseURI).href).then(({ mount }) => {
       const cube = reduced ? false : first ? true : saidState() !== "deployed";
       robot = mount(canvas, { mobile, reduced, cube });
-      if (!robot) { root.dataset.state = "still"; return; }
+      if (!robot) { root.dataset.state = "still"; if (wanted) act(wanted); return; }
       root.dataset.state = robot.state; root.classList.add("live");
-      robot.onState = (s) => { root.dataset.state = s; if (s === "deployed") touch(); if (s === "cube" || s === "deployed") store.set(SS, "xl01.state", s); };
+      robot.onState = (s) => { root.dataset.state = s; if (s === "deployed") { touch(); if (wanted) { const k = wanted; wanted = null; setTimeout(() => act(k), 0); } } if (s === "cube" || s === "deployed") store.set(SS, "xl01.state", s); };
       if (first && !reduced) setTimeout(() => { entered = true; robot.enter(); if (scrollY < 80) tuck(false); if (!root.classList.contains("tucked")) pop(guide ? guide[zh ? "zh" : "en"].greet : "Hi! I'm XL-01.", 7000); }, 700);
+      else if (wanted) act(wanted);
       if (document.hidden) robot.pause(true);
       window.__xl01 = robot;
     }).catch(() => { root.dataset.state = "still"; });

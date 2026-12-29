@@ -12,7 +12,8 @@ MASCOT_URL = sp.REPO_URL + "/tree/main/mascot"
 TOPICS = {
     "activity-book-production": ["book", "books", "puzzle", "amazon", "kdp", "children", "书", "绘本", "图书", "谜题", "亚马逊", "儿童"],
     "local-meeting-copilot": ["meeting", "meetings", "call", "会议", "开会"],
-    "3d-character-creation": ["owl", "character", "blender", "猫头鹰", "角色", "desk pet", "3d robot", "mascot", "桌宠", "吉祥物"],
+    "3d-character-creation": ["owl", "character", "blender", "3d model", "3d modelling", "猫头鹰", "角色", "建模"],
+    "xl01-site-robot": ["desk pet", "3d robot", "mascot", "桌宠", "桌面宠物", "吉祥物"],
     "3d-host-explainer-video": ["host", "presenter", "主持人"],
     "animated-explainer-video": ["explainer", "explainer video", "animation", "animated", "科普", "科普视频", "动画"],
     "carbon-intelligence": ["carbon price", "carbon data", "carbon market data", "market data", "supply", "碳价", "碳市场数据", "碳价格"],
@@ -47,7 +48,7 @@ def guide(d):
               "For now I answer only from what is on these pages; I'm not connected to an AI model.",
               "我是 XL-01，XLWave Labs 的机器人向导。我可以带你去看网站上的项目、技能、研究和动态。"
               "现在我只用网站上已有的内容回答，还没有连接大模型。"),
-            [link("projects/3d-character-creation/#xl01", T("How I was made", "我是怎么做出来的")), {"label": T("My code on GitHub", "我的代码（GitHub）"), "url": MASCOT_URL}])
+            [link("projects/xl01-site-robot/", T("What I can do", "我会做什么")), link("projects/3d-character-creation/#xl01", T("How I was made", "我是怎么做出来的")), {"label": T("My code on GitHub", "我的代码（GitHub）"), "url": MASCOT_URL}])
         add(["xlwave", "this site", "what is this", "lab", "about you", "这个网站", "这是什么", "实验室", "做什么"],
             (sp.POSITION[1] if zh else sp.POSITION[0]) + " " + T(f"There are {s['active_workflows']} projects, {s['custom_skills']} original skills ({verified} verified by a real run) and {s['total_skills'] - s['custom_skills']} official skills in use.",
                 f"这里有 {s['active_workflows']} 个项目、{s['custom_skills']} 个原创技能（其中 {verified} 个经实际运行验证），以及 {s['total_skills'] - s['custom_skills']} 个在用的官方技能。"),

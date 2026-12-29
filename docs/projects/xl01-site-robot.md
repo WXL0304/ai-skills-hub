@@ -1,6 +1,6 @@
 # XL-01 desk pet and site guide
 
-A small 3D robot that lives in the corner of this site, greets visitors and points them to the right page.
+A small 3D robot in the corner of this site. It plays, reacts to you and shows you the way.
 
 ## Business problem
 
@@ -27,7 +27,7 @@ The robot is built from simple shapes in code and drawn with Three.js. Each join
 
 - 12 core movements and 8 expressions work
 - 20 rounds of folding and unfolding end where they started
-- 221 KB to download, loaded after the page
+- About 220 KB to download, loaded after the page
 
 ## Business impact
 
@@ -41,8 +41,9 @@ Every page has a guide in two languages, with no server and no running cost.
 
 ## Future improvements
 
-- Understand more ways to ask the same thing
-- Measure it on real phones
+- Small talk, and understanding more ways to ask
+- Walking in the empty parts of a page on computers
+- Leading visitors to what they ask for
 
 ## Technology
 
