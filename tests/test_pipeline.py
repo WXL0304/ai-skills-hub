@@ -4,6 +4,7 @@ import io
 import gzip
 import json
 import re
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -207,6 +208,30 @@ class Site(unittest.TestCase):
                 for imp in re.findall(r'from "(\.[^"]+)"', f.read_text(encoding="utf-8")):
                     self.assertTrue((f.parent / imp).resolve().is_file(), f"{f.name} -> {imp}")
             self.assertNotIn("collision", " ".join(p.name for p in folder.rglob("*")))   # Lab-only tools stay out
+
+    def test_visitor_answers(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = ge.build(DATA, Path(d) / "out")
+            for lang in ("en", "zh"):
+                facts = json.loads((out / "data" / f"examples.{lang}.json").read_text(encoding="utf-8"))["facts"]
+                short = json.loads((out / "data" / f"answers.{lang}.json").read_text(encoding="utf-8"))
+                self.assertEqual([(f["id"], f["text"]) for f in short["facts"]], [(f["id"], f["text"]) for f in facts])
+                self.assertEqual(bool(short["table"]), (out / "data" / f"table.{lang}.bin").is_file())
+                self.assertEqual(len({f["id"] for f in facts}), len(facts))
+                for f in facts:
+                    self.assertTrue(f["ask"], f["id"])
+                    says = f["text"]
+                    self.assertNotRegex(re.sub(r"\{[^{}]*\|[^{}]*\}", "", says), r"[{}|]", f["id"])   # every choice is closed and every count filled in
+                    self.assertEqual(bool(re.search(r"[\u4e00-\u9fff]", says)), lang == "zh", f["id"])   # one language per answer
+                    first = re.sub(r"\{([^{}|]*)\|[^{}]*\}", r"\1", says)   # the owner's rule: at least two sentences
+                    self.assertGreaterEqual(len([x for x in re.split(r"[。！？]" if lang == "zh" else r"[.!?](?:\s|$)", first) if x.strip()]), 2, f["id"])
+                    for l in f.get("links", []):
+                        if not l["url"].startswith("https://"):
+                            self.assertTrue((out / ("zh" if lang == "zh" else "") / l["url"].partition("#")[0] / "index.html").is_file(), l["url"])
+            r = subprocess.run(["node", "tests/answers/measure.mjs", str(out)], cwd=REPO, capture_output=True, text=True, encoding="utf-8")
+            right, total, invented = map(int, re.search(r"all: (\d+) of (\d+) right, (\d+) made up", r.stdout + r.stderr).groups())
+            self.assertGreaterEqual(right / total, .95, r.stdout)
+            self.assertEqual(invented, 0, r.stdout)
 
     def test_install_command_only_for_published_mit_skills(self):
         skills = {a["name"]: a for a in load(DATA / "skills.public.json")["assets"]}

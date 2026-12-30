@@ -1045,7 +1045,7 @@ def xl01(p, robot):
     if not robot.get("stage"):
         return ""
     return (f'<link rel="stylesheet" href="{p.asset("xl01.css")}">\n'
-            f'<script src="{p.asset("xl01.js")}" data-stage="{p.root}assets/{robot["stage"]}" data-guide="{p.root}data/guide.json?v={p.version}" '
+            f'<script src="{p.asset("xl01.js")}" data-stage="{p.root}assets/{robot["stage"]}" data-guide="{p.root}data/guide.json?v={p.version}" data-answers="{p.asset("answers.js")}" data-facts="{p.root}data/answers.{"zh" if p.zh else "en"}.json?v={p.version}" '
             f'data-home="{p.url("")}" data-lang="{"zh" if p.zh else "en"}"{attr("data-agent", escape(robot.get("agent", "")))} defer></script>\n')
 
 

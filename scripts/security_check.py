@@ -34,6 +34,8 @@ MEDIA = {".png", ".webp", ".woff2", ".mp4"}
 # Packed 3D models, by name (scripts/pack_robot.py). Each is unpacked: its text part is searched like any text file, and
 # the rest must be exactly the numbers that part describes, so nothing else can travel in the file.
 MODELS = {"nexbot.bin"}
+# What XL-01 learned (scripts/xl01_learn.mjs): one line of JSON with the words, then one number for each word and answer.
+TABLES = {"table.en.bin", "table.zh.bin"}
 TEXT = {".py", ".js", ".mjs", ".json", ".md", ".html", ".css", ".yml", ".yaml", ".txt", ".csv", ".srt", ".svg", ".xml", ""}
 
 
@@ -64,6 +66,16 @@ def model_text(f):
         return None
 
 
+def table_text(f):
+    """The words of a learned table, or None when the file holds anything besides its table."""
+    try:
+        text, _, rest = gzip.decompress(f.read_bytes()).partition(b"\n")
+        table = json.loads(text)
+        return text.decode() if len(rest) == len(table["words"]) * len(table["start"]) else None
+    except (OSError, EOFError, ValueError, KeyError, TypeError):
+        return None
+
+
 def check(paths, terms=(), allow=None):
     findings, count, every = [], 0, terms
     for f in files(paths):
@@ -77,7 +89,7 @@ def check(paths, terms=(), allow=None):
                 findings.append((f, 0, "personal path"))
             findings += [(f, 0, "private term") for t in terms if len(t.encode()) > 4 and t.lower().encode() in raw]
             continue
-        packed = model_text(f) if f.name in MODELS and "assets" in f.parts else None
+        packed = model_text(f) if f.name in MODELS and "assets" in f.parts else table_text(f) if f.name in TABLES and {"answers", "data"} & set(f.parts) else None
         if packed is None and f.suffix.lower() not in TEXT and f.name != ".gitignore":
             findings.append((f, 0, "unexpected file type"))
             continue

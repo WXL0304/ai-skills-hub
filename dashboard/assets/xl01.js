@@ -62,16 +62,23 @@
   function tuck(v) { if (!mobile || (v && open)) return; root.classList.toggle("tucked", v); if (v) bubble.hidden = true; }
 
   // ---------- answers: from the site's own pages (local), or an agent endpoint if the site config names one
-  const norm = (s) => s.toLowerCase().replace(/[\s?？!！。.,，、:：'"“”‘’()（）]+/g, " ").trim();
-  function local(question) {
-    const g = guide[zh ? "zh" : "en"], s = norm(question), compact = s.replace(/ /g, "");
-    let best = null, score = 0;
-    for (const e of g.entries) {
-      let n = 0;
-      for (const k of e.keys) { const kk = k.toLowerCase(); if (kk.length >= 2 && (s.includes(kk) || compact.includes(kk.replace(/ /g, "")))) n += kk.length; }
-      if (n > score) { score = n; best = e; }
-    }
-    return best ? { text: best.text, links: best.links || [] } : { text: g.unknown, links: g.fallback };
+  let answerer = null;       // assets/answers.js: matches a question to an approved fact, in this browser, without an AI model
+  let loading = null;
+  function prepare() {       // when the panel opens for the first time: the answers and what was learned about them (scripts/xl01_learn.mjs)
+    const get = (name) => fetch(new URL(name, new URL(cfg.facts, document.baseURI)).href + new URL(cfg.facts, document.baseURI).search).then((r) => { if (!r.ok) throw new Error(name); return r; });
+    const lang = zh ? "zh" : "en";
+    return loading ||= Promise.all([fetch(cfg.facts).then((r) => r.json()), import(new URL(cfg.answers, document.baseURI).href)]).then(async ([answers, m]) => {
+      const table = answers.table ? await get(answers.table).then((r) => r.arrayBuffer()).then(m.unpack).catch(() => null) : null;
+      if (!table) answers = await get(`examples.${lang}.json`).then((r) => r.json());
+      const a = m.createAnswerer({ ...guide[lang], answers }, lang, { page: location.pathname, table });
+      // Without the table it learns here, in small slices, so that the page never stops
+      for (let t = performance.now(); !a.learn();) if (performance.now() - t > 12) { await new Promise((go) => setTimeout(go)); t = performance.now(); }
+      answerer = a;
+    }).catch(() => { loading = null; });
+  }
+  async function local(question) {
+    await prepare(); const g = guide[zh ? "zh" : "en"];
+    return answerer ? answerer.ask(question) : { kind: "unknown", text: g.unknown, links: g.fallback };
   }
   async function ask(question) {
     if (cfg.agent) {
@@ -110,7 +117,7 @@
   function setOpen(v) {
     open = v; panel.hidden = !v; petBtn.setAttribute("aria-expanded", String(v)); root.classList.toggle("open", v);
     tuck(!v);
-    if (v) { bubble.hidden = true; if (!log.childElementCount && guide) say(guide[zh ? "zh" : "en"].hello); if (!mobile) input.focus(); }
+    if (v) { bubble.hidden = true; if (!log.childElementCount && guide) say(guide[zh ? "zh" : "en"].hello); if (!mobile) input.focus(); if (guide) prepare(); }
   }
   petBtn.addEventListener("click", () => {
     touch();
@@ -122,7 +129,7 @@
   form.addEventListener("submit", async (e) => {
     e.preventDefault(); const v = input.value.trim(); if (!v || !guide) return; input.value = ""; touch();
     say(v, "you"); const a = await ask(v); say(a.text, "bot", a.links);
-    if (robot && robot.state === "deployed") robot.face(a.links.length ? "happy" : "curious");
+    if (robot && robot.state === "deployed") robot.face(a.kind === "unknown" ? "curious" : "happy");
   });
   function put(away) {
     store.set(LS, "xl01.away", away ? "1" : ""); root.classList.toggle("away", away);

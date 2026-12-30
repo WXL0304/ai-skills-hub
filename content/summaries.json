@@ -477,10 +477,10 @@
         }
       },
       {
-        "value": "11 / 20",
+        "value": "175 / 200",
         "label": {
-          "en": "new questions that led to the right page; the goal is 18",
-          "zh": "个新问题找对了页面，目标是 18 个"
+          "en": "new questions answered well enough to pass, graded by ChatGPT; average 91.8 of 100",
+          "zh": "道新题答得及格，由 ChatGPT 出题并打分，平均 91.8 分"
         }
       }
     ],

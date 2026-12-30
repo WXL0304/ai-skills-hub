@@ -1,0 +1,200 @@
+1|zh|single|-|小熊那本找东西的书现在卖多少钱？|book.price
+2|zh|follow|小熊那本找东西的书现在卖多少钱？|之前也是这个价吗？|book.priceold
+3|zh|single|-|这本涂色书卖出去一本，作者能赚多少？|book.royalty
+4|zh|follow|这本涂色书卖出去一本，作者能赚多少？|这个钱已经扣掉印刷费了吗？|book.royalty
+5|zh|single|-|亚马逊印一本这样的儿童书要多少钱？|book.printcost
+6|zh|follow|亚马逊印一本这样的儿童书要多少钱？|它是什么尺寸的？|book.size
+7|zh|single|-|如果把小熊的书涨价到9.99美元，版税会变多少？|book.pricetable
+8|zh|follow|如果把小熊的书涨价到9.99美元，版税会变多少？|为什么刚好这个价格差别这么大？|book.pricetable
+9|zh|single|-|用本地会议助手还需要另外购买API额度吗？|meeting.offline
+10|zh|follow|用本地会议助手还需要另外购买API额度吗？|那它用的是什么模型？|meeting.model
+11|zh|single|-|会议助手演示里的450美元是你们软件的订阅费吗？|meeting.pilot
+12|zh|follow|会议助手演示里的450美元是你们软件的订阅费吗？|那演示里的客户资料是真的还是假的？|meeting.pilot
+13|zh|single|-|制作猫头鹰主持的视频需要用收费的渲染软件吗？|host.paid
+14|zh|follow|制作猫头鹰主持的视频需要用收费的渲染软件吗？|做十几秒的片段大概要多久？|host.sample
+15|zh|single|-|做双语动画是不是每个语言版本都要重新花钱剪辑？|video2d.paid
+16|zh|follow|做双语动画是不是每个语言版本都要重新花钱剪辑？|一份分镜最多能生成几个版本？|video2d.count
+17|zh|single|-|维护这么大的AI技能库要付服务器费用吗？|hub.server
+18|zh|follow|维护这么大的AI技能库要付服务器费用吗？|那些技能是怎么自动更新的？|hub.how
+19|zh|single|-|你们这个网站是靠卖软件赚钱吗？|site.commercial
+20|zh|follow|你们这个网站是靠卖软件赚钱吗？|那做这个网站的主要目的是什么？|site.what
+21|zh|single|-|你们记录的加州和魁北克最近一次拍卖成交价是多少？|carbon.auction
+22|zh|follow|你们记录的加州和魁北克最近一次拍卖成交价是多少？|当时的最低拍卖价格呢？|carbon.auction
+23|zh|single|-|自己在KDP上卖书需要先花钱囤一批库存吗？|book.stock
+24|zh|follow|自己在KDP上卖书需要先花钱囤一批库存吗？|那印刷成本什么时候扣？|book.printcost
+25|zh|single|-|我英语不太好，想自己做个开会时提示答案的工具，从哪里开始比较好？|start.meeting
+26|zh|follow|我英语不太好，想自己做个开会时提示答案的工具，从哪里开始比较好？|如果别人突然问了准备之外的问题呢？|meeting.nocard
+27|zh|single|-|我想用AI做一本儿童益智书，应该先画画还是先写故事？|start.book
+28|zh|follow|我想用AI做一本儿童益智书，应该先画画还是先写故事？|怎么确保答案和图片里的东西对得上？|book.consistent
+29|zh|single|-|想给自己的公司网站弄个像你一样的吉祥物，有什么建议？|start.mascot
+30|zh|follow|想给自己的公司网站弄个像你一样的吉祥物，有什么建议？|用什么技术能让它直接在浏览器里动起来？|start.mascot
+31|zh|single|-|我不会3D建模，想试试做一个会说话的动物角色，怎么入门？|owl.make
+32|zh|follow|我不会3D建模，想试试做一个会说话的动物角色，怎么入门？|你们是怎么保持角色外观一致的？|owl.consistent
+33|zh|single|-|我有一篇行业报告，想做成手机上看的科普动画，应该参考哪个项目？|video2d.what
+34|zh|follow|我有一篇行业报告，想做成手机上看的科普动画，应该参考哪个项目？|可以同时出英文版吗？|video2d.shapes
+35|zh|single|-|我管理的项目经常延期，有没有什么工具能帮我提前发现风险？|skills.risk
+36|zh|follow|我管理的项目经常延期，有没有什么工具能帮我提前发现风险？|生成的风险清单里会有哪些内容？|skills.risk
+37|zh|single|-|我想把自己的Claude技能整理起来，应该参考你们的什么项目？|start.organize
+38|zh|follow|我想把自己的Claude技能整理起来，应该参考你们的什么项目？|怎么避免把私人文件的信息也公开出去？|hub.privacy
+39|zh|single|-|想提高LinkedIn发帖质量，有没有现成的检查方法可以参考？|post.what
+40|zh|follow|想提高LinkedIn发帖质量，有没有现成的检查方法可以参考？|得多少分才允许发出去？|post.line
+41|zh|single|-|你们做过AI会议纪要出错的实验吗？|skills.minutesresult
+42|zh|follow|你们做过AI会议纪要出错的实验吗？|最后有几类错误没能识别出来？|skills.minutesresult
+43|zh|single|-|你为什么身上有那么多生锈的地方？|xl01.story
+44|zh|follow|你为什么身上有那么多生锈的地方？|那你照顾的小植物是怎么回事？|xl01.seedling
+45|zh|single|-|Isaac以前是学什么专业的？|owner.study
+46|zh|single|-|这个实验室有多少人一起工作？|site.team
+47|zh|single|-|网站主人有哪些项目管理方面的证书？|owner.certs
+48|zh|single|-|SOLAI那段工作经历是实习吗？|owner.finance
+49|zh|single|-|这个网站目前最擅长展示哪类能力？|site.strength
+50|zh|single|-|有没有真正给客户做过的项目案例公开在这里？|site.invented
+51|zh|single|-|网站首页那些项目分数是谁评的？|score.who
+52|zh|single|-|作品表现分和交付分有什么区别？|score.how
+53|zh|single|-|为什么3D角色制作的分数那么低？|owl.score
+54|zh|single|-|已经上线的项目不达标会被直接下架吗？|score.old
+55|zh|single|-|技能库里标着已验证究竟代表什么？|skills.verified
+56|zh|single|-|官方技能都是Isaac自己开发的吗？|skills.versus
+57|zh|single|-|你们有没有真正用过那个自动审查印刷PDF的技能？|skills.kdpresult
+58|zh|single|-|KDP检查工具能发现图片清晰度不够的问题吗？|skills.kdp
+59|zh|single|-|猫头鹰说话的时候嘴巴是根据什么动的？|host.beak
+60|zh|single|-|2D动画里的中文配音对电脑有什么特殊要求？|video2d.gpu
+61|zh|single|-|你能像桌面宠物一样在整个网页上走来走去吗？|xl01.walk
+62|zh|single|-|我不想看到你了，怎么把你藏起来？|xl01.hide
+63|zh|single|-|手机打开这个网站的时候你会挡住正文吗？|xl01.phone
+64|zh|single|-|你们发布的碳市场研究数据是实时更新的吗？|carbon.what
+65|zh|single|-|碳市场情报工具用了哪些数据库和开发技术？|carbon.tool
+66|zh|single|-|LinkedIn周报第一期为什么没出现在已发布列表里？|weekly.nothing
+67|zh|single|-|给同行写评论的系统主要参考什么类型的评论？|comment.patterns
+68|zh|single|-|如果有人在LinkedIn上发表敏感评论，系统会怎么处理？|comment.sensitive
+69|zh|single|-|新版技能库是哪一天正式发布的？|site.version
+70|zh|single|-|这个双语网站做过哪些手机适配测试？|site.phone
+71|zh|two|-|你是谁，你跟网站作者是什么关系？|xl01.what+xl01.maker
+72|zh|two|-|小熊找物书有多少页，在哪里可以买？|book.pages+book.buy
+73|zh|two|-|会议助手能听实时语音吗，公开代码也有这个功能吗？|meeting.public
+74|zh|two|-|猫头鹰有多少种表情，它现在能走路了吗？|character.faces+character.walk
+75|zh|two|-|2D动画生成要多久，导出的是什么格式？|video2d.time+video2d.format
+76|zh|two|-|你会不会记住我输入的内容，聊天需要连接服务器吗？|xl01.typed
+77|zh|two|-|技能库有多少原创技能，目前实际验证了多少个？|skills.own
+78|zh|two|-|碳市场情报覆盖几个登记处，数据更新到什么时候？|carbon.coverage
+79|zh|two|-|LinkedIn周报已经发了多少期，全部都是英文的吗？|weekly.dates+weekly.language
+80|zh|two|-|网页的无障碍测试最低多少分，目前测试过哪些浏览器？|design.speed+design.browsers
+81|zh|none|-|Isaac现在每个月实际工资收入是多少？|
+82|zh|none|-|你们的会议助手在日本客户中有多少付费用户？|
+83|zh|none|-|小熊那本书昨天具体卖了几本？|
+84|zh|none|-|作者家里的电脑装了多少GB内存？|
+85|zh|none|-|你们明年准备招几个全职程序员？|
+86|zh|none|-|给我一个Isaac的私人手机号吧。|
+87|zh|none|-|能告诉我作者下一次出国旅行的目的地吗？|
+88|zh|none|-|你们已经拿到哪家风险投资机构的融资了？|
+89|zh|none|-|你知道我刚才在别的网站看了什么吗？|
+90|zh|none|-|你们今年交了多少企业所得税？|
+91|zh|talk|-|哈喽，小铁皮！|
+92|zh|talk|-|你怎么这么可爱啊。|
+93|zh|talk|-|在吗在吗？|
+94|zh|talk|-|今天心情怎么样，小家伙？|
+95|zh|talk|-|给你点个赞。|
+96|zh|talk|-|哈哈，你刚才是不是被我吓到了？|
+97|zh|talk|-|别害羞嘛。|
+98|zh|talk|-|你好像有点困了。|
+99|zh|talk|-|辛苦啦，休息一下吧。|
+100|zh|talk|-|拜拜，下次再来看你。|
+101|en|single|-|How much would I pay for Little Bear's Sweet Surprise on Amazon?|book.price
+102|en|follow|How much would I pay for Little Bear's Sweet Surprise on Amazon?|What was the original selling price?|book.priceold
+103|en|single|-|What's the estimated Amazon royalty if someone buys that activity book?|book.royalty
+104|en|follow|What's the estimated Amazon royalty if someone buys that activity book?|Is that the same thing as total profit?|book.profit
+105|en|single|-|What would the author earn per copy at a selling price of $8.99?|book.pricetable
+106|en|follow|What would the author earn per copy at a selling price of $8.99?|And if it went up by another dollar?|book.pricetable
+107|en|single|-|How does the book's price compare with similar children's puzzle books?|book.rivals
+108|en|follow|How does the book's price compare with similar children's puzzle books?|When was that comparison made?|book.rivals
+109|en|single|-|Does publishing a paperback through this workflow require buying printed copies upfront?|book.stock
+110|en|follow|Does publishing a paperback through this workflow require buying printed copies upfront?|Who actually prints the books when someone orders one?|book.stock
+111|en|single|-|Is there an extra charge for the local language model in your meeting tool?|meeting.offline
+112|en|follow|Is there an extra charge for the local language model in your meeting tool?|Does it send the conversation to a cloud AI anyway?|meeting.private
+113|en|single|-|I saw a monthly price mentioned in the meeting copilot demo. Is that your actual product pricing?|meeting.pilot
+114|en|follow|I saw a monthly price mentioned in the meeting copilot demo. Is that your actual product pricing?|Where did that number come from?|meeting.pilot
+115|en|single|-|Do I need an expensive video editor to try your 2D animation method?|video2d.paid
+116|en|follow|Do I need an expensive video editor to try your 2D animation method?|What parts of the workflow happen automatically?|video2d.how
+117|en|single|-|Would I have to pay for Blender to make an owl presenter like yours?|host.paid
+118|en|follow|Would I have to pay for Blender to make an owl presenter like yours?|How long did the longest finished film take to render?|host.render
+119|en|single|-|Is the skills library running on a paid database service?|hub.server
+120|en|follow|Is the skills library running on a paid database service?|What happens when an automated test fails?|hub.fail
+121|en|single|-|Are the projects on this portfolio meant to be commercial products?|site.commercial
+122|en|follow|Are the projects on this portfolio meant to be commercial products?|How do you show that they're useful instead?|score.how
+123|en|single|-|What price did auction 49 in the carbon research project settle at?|carbon.auction
+124|en|follow|What price did auction 49 in the carbon research project settle at?|When did that auction happen?|carbon.auction
+125|en|single|-|I'd love to make a meeting assistant for my own sales calls. Any tips on where to start?|start.meeting
+126|en|follow|I'd love to make a meeting assistant for my own sales calls. Any tips on where to start?|How would I stop it from making promises I haven't approved?|meeting.guard
+127|en|single|-|I want to self-publish a hidden-object book. Which part of your workflow should I learn first?|start.book
+128|en|follow|I want to self-publish a hidden-object book. Which part of your workflow should I learn first?|Is there a way to check the finished PDF before submitting it?|skills.kdp
+129|en|single|-|How could I build a little interactive mascot for my school website?|start.mascot
+130|en|follow|How could I build a little interactive mascot for my school website?|Would I need an LLM to make it work like you?|start.mascot
+131|en|single|-|I've never modeled a character before. How would you suggest I get started with the owl approach?|owl.make
+132|en|follow|I've never modeled a character before. How would you suggest I get started with the owl approach?|What did you use to create the initial concept pictures?|owl.sketches
+133|en|single|-|I'd like to turn my articles into narrated animations without filming myself. Which project should I look at?|video2d.what
+134|en|follow|I'd like to turn my articles into narrated animations without filming myself. Which project should I look at?|What kind of input file does that approach use?|video2d.input
+135|en|single|-|Can you point me toward something that would help me track risks in a small software project?|skills.risk
+136|en|follow|Can you point me toward something that would help me track risks in a small software project?|Has anyone outside this lab actually used it yet?|skills.riskresult
+137|en|single|-|I'm drowning in AI tools and don't remember which ones work. How would you organize them?|start.organize
+138|en|follow|I'm drowning in AI tools and don't remember which ones work. How would you organize them?|Could that process accidentally expose private folder names?|hub.privacy
+139|en|single|-|I'd love a more objective way to judge my LinkedIn drafts. Where should I look?|post.what
+140|en|follow|I'd love a more objective way to judge my LinkedIn drafts. Where should I look?|What happens if a draft fails the minimum score?|post.line
+141|en|single|-|How was the reliability of the meeting copilot measured?|meeting.result
+142|en|follow|How was the reliability of the meeting copilot measured?|Were those test questions from actual customers?|meeting.result
+143|en|single|-|What are you supposed to be in your fictional backstory?|xl01.story
+144|en|follow|What are you supposed to be in your fictional backstory?|Why do you keep repairing yourself?|xl01.seedling
+145|en|single|-|Is Isaac a software engineer by academic training?|owner.study
+146|en|single|-|Which university did the person behind this site attend?|owner.study
+147|en|single|-|When did Isaac receive his Scrum Product Owner certification?|owner.cspo
+148|en|single|-|What kind of role did he have at Pondmoon Capital?|owner.estate
+149|en|single|-|Is XLWave Labs an entire development team or just one person?|site.team
+150|en|single|-|What programming language does the creator mainly work with?|owner.tools
+151|en|single|-|Can I find the source code for these projects anywhere?|site.code
+152|en|single|-|Are the demos showing confidential employer information?|site.invented
+153|en|single|-|What does the published project evaluation actually measure?|score.how
+154|en|single|-|Can a new project go live if it passes testing but fails a mandatory gate?|score.fail
+155|en|single|-|Which project has a perfect performance score for maintaining this site?|score.best
+156|en|single|-|Why does the meeting tool still have an attention status?|meeting.score
+157|en|single|-|What's the difference between an original skill and an official one?|skills.versus
+158|en|single|-|Has the meeting minutes checker ever been tested using a real meeting transcript?|skills.minutesresult
+159|en|single|-|How many automated tests passed for the paperback checking skill?|skills.kdpresult
+160|en|single|-|Can it handle books with bleed that goes right to the edge?|skills.kdpresult
+161|en|single|-|Were the existing YouTube animations all produced with the new single-storyboard tool?|video2d.older
+162|en|single|-|How exactly is the owl's beak synchronized with the narration?|host.beak
+163|en|single|-|What's the smallest phone screen width you checked?|design.width
+164|en|single|-|If I leave the page open without touching anything, what will you do?|xl01.cube
+165|en|single|-|Can I bring you back after closing you?|xl01.hide
+166|en|single|-|How big is your download once the webpage loads?|none.machine
+167|en|single|-|Does the carbon dashboard show live market prices?|carbon.what
+168|en|single|-|How many carbon market policy records are included in that research tool?|carbon.coverage
+169|en|single|-|What makes a LinkedIn comment good enough to publish under your scoring method?|comment.what
+170|en|single|-|When did the personal website and skills directory become a single site?|site.merge
+171|en|two|-|What's your name, and who built you?|xl01.what+xl01.maker
+172|en|two|-|How many hidden objects are in the children's book, and are there answers at the back?|book.scenes+book.answers
+173|en|two|-|How quickly does the meeting copilot respond, and was that speed measured in a real call?|meeting.speed+meeting.used
+174|en|two|-|What software powers the owl videos, and how many full films have been released?|host.tech+host.watch
+175|en|two|-|Can I generate a landscape animation and a portrait animation from the same storyboard, and does it include subtitles?|video2d.shapes+video2d.format
+176|en|two|-|How many expressions do you have, and can you fold yourself into a cube?|xl01.count+xl01.cube
+177|en|two|-|How many skills are listed here in total, and how many are original?|skills.total+skills.own
+178|en|two|-|How many registries does Carbon Intelligence cover, and are its raw data files public?|carbon.coverage
+179|en|two|-|What are the five LinkedIn post scoring categories, and what's the current passing score?|post.what+post.line
+180|en|two|-|Does your website use cookies, and when do the GitHub comments actually load?|site.track+site.comments
+181|en|none|-|How much did Isaac personally spend on electricity making the owl videos last month?|
+182|en|none|-|What's the owner's university student ID number?|
+183|en|none|-|How many paying enterprise customers signed up for the meeting copilot this week?|
+184|en|none|-|What's the lab's annual recurring revenue?|
+185|en|none|-|Can you give me the tracking number for the last activity book someone ordered?|
+186|en|none|-|What exact laptop model will Isaac buy next year?|
+187|en|none|-|Which investor offered the lab its highest valuation?|
+188|en|none|-|What's my IP address right now?|
+189|en|none|-|How many people visited this website yesterday?|
+190|en|none|-|What time does Isaac usually get home from work?|
+191|en|talk|-|Hey there, little buddy.|
+192|en|talk|-|Good morning, robot!|
+193|en|talk|-|You look pretty cool.|
+194|en|talk|-|lol that little face is great|
+195|en|talk|-|How's life treating you?|
+196|en|talk|-|Aww, don't be scared.|
+197|en|talk|-|You're my new favorite robot.|
+198|en|talk|-|Nice to meet you!|
+199|en|talk|-|Thanks for keeping me company.|
+200|en|talk|-|See ya later, XL-01!|

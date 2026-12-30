@@ -1,0 +1,17 @@
+# What visitors call each subject. subject -> its page: English words | Chinese words
+meeting -> projects/local-meeting-copilot/: meeting meetings copilot call calls zoom google-meet conference meeting-assistant meeting-helper meeting-copilot meeting-tool | 会议 开会 会议助手 开会助手 会议软件 会议工具 助手
+book -> projects/activity-book-production/: book books bear coloring colouring paperback activity-book seek-and-find puzzle-book kdp amazon little-bear picture-book | 书 绘本 小熊 涂色书 活动书 找物书 图书 涂色 找物 亚马逊 kdp 这本书 小熊书
+host -> projects/3d-host-explainer-video/: host hosted owl presenter 3d-video 3d-videos 3d-host 3d-film | 猫头鹰 主持人 3d视频 3d主持人
+video2d -> projects/animated-explainer-video/: 2d animated animation animations explainer explainers storyboard 2d-video animation-tool | 2d 动画 分镜 科普动画 科普视频 2d动画
+owl -> projects/3d-character-creation/: owl character characters 3d-model 3d-character figure rig | 猫头鹰 角色 3d角色 3d模型 模型角色 3d建模
+xl01 -> projects/xl01-site-robot/: robot bot mascot mascots xl-01 xl01 desk-pet you yourself guide | 机器人 桌宠 吉祥物 小机器人 xl-01 xl01 你 向导 你身上
+hub -> projects/skills-hub-maintenance/: hub skills-hub catalog catalogue skills-library publishing-pipeline library pipeline | 技能库 技能清单 技能站 技能列表 发布流程
+skills -> skills/: skill skills | 技能 skill
+design -> projects/website-design/: website-design web-design site-design layout | 网页设计 网站设计
+post -> projects/linkedin-benchmark/: linkedin linkedin-post post posts draft | linkedin 领英 帖子 草稿
+comment -> projects/linkedin-engage/: linkedin comment comments linkedin-comment | linkedin 领英 评论
+weekly -> projects/linkedin-weekly/: linkedin column newsletter weekly | linkedin 领英 专栏 周报
+carbon -> projects/carbon-intelligence/: carbon corsia carbon-intelligence duckdb streamlit | carbon 碳市场 碳价 碳信用 碳情报 碳 duckdb streamlit
+site -> about/: site website webpage web-site portfolio page lab xlwave | 网站 网页 这里 本站 实验室 xlwave 页面
+owner -> about/: owner isaac wang author creator developer founder he his him | 站长 isaac 作者 他 创始人 wang
+score -> projects/: evaluation pass-line | 评估 及格线 项目

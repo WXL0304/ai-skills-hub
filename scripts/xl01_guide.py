@@ -3,6 +3,13 @@
 Every answer is a sentence already on the site (a page or project description, a skill summary, the counts on the
 Overview) plus links into the site. Nothing here is invented for the robot. Output: data/guide.json, {"en": ..., "zh": ...}.
 """
+import gzip
+import hashlib
+import json
+import re
+import shutil
+from pathlib import Path
+
 import site_pages as sp
 
 MASCOT_URL = sp.REPO_URL + "/tree/main/mascot"
@@ -21,6 +28,64 @@ TOPICS = {
     "linkedin-weekly": ["linkedin column", "weekly column", "领英", "周报", "专栏"],
     "website-design": ["design", "website design", "layout", "colour", "color", "设计", "网页设计", "配色"],
 }
+
+
+ANSWERS = Path(__file__).resolve().parent.parent / "content" / "answers"
+ENGINE = ANSWERS.parent.parent / "dashboard" / "assets" / "answers.js"
+
+
+def _lines(name):
+    return [x for x in (ANSWERS / name).read_text(encoding="utf-8").splitlines() if x.strip() and not x.startswith("# ")]
+
+
+def answers(d, lang):
+    """content/answers/ for one language, with the counts filled in from the site's data. See docs/visitor-answers.md."""
+    s = d["stats"]
+    counts = {"projects": s["active_workflows"], "custom": s["custom_skills"], "official": s["total_skills"] - s["custom_skills"],
+              "verified": sum(x["source"] == "Custom" and x["test_status"] == "Verified" for x in d["skills"])}
+    side = int(lang == "zh")
+    facts, topic = [], ""
+    for x in _lines("facts.txt"):
+        if x.startswith("## "):
+            topic = x[3:].strip()
+        elif x.startswith("= "):
+            facts.append({"id": x[2:].strip(), "topic": topic})
+        elif x.startswith(lang + "? "):
+            facts[-1]["ask"] = [q.strip() for q in x[4:].split(";") if q.strip()]
+        elif x.startswith(lang + "+ "):
+            facts[-1]["then"] = [q.strip() for q in x[4:].split(";") if q.strip()]
+        elif x.startswith(lang + ": "):
+            facts[-1]["text"] = re.sub(r"\{(projects|custom|official|verified)\}", lambda m: str(counts[m[1]]), x[4:].strip())
+        elif x.startswith("link: "):
+            facts[-1]["links"] = [{"label": "GitHub: " + u.split("/")[4] if u.count("/") > 3 and "github.com" in u else "", "url": u} for u in x[6:].split()]
+    words, topics = {}, {}
+    for x in _lines("words.txt"):
+        name, _, both = x.partition(": ")
+        words[name] = both.split(" | ")[side].split()
+    for x in _lines("subjects.txt"):
+        name, _, both = x.partition(": ")
+        name, _, url = name.partition(" -> ")
+        topics[name] = {"url": url, "words": both.split(" | ")[side].split()}
+    return {"key": answers_key(), "words": words, "topics": topics, "facts": facts}
+
+
+def answers_key():
+    """Names the state of the answers and of the program that learns them: a table made from another state is not used."""
+    files = [ANSWERS / n for n in ("facts.txt", "words.txt", "subjects.txt")] + [ENGINE]
+    return hashlib.sha256(b"".join(f.read_bytes().replace(b"\r\n", b"\n") for f in files)).hexdigest()[:16]
+
+
+def write_answers(d, lang, folder, write, dumps):
+    """answers.<lang>.json is what a visitor loads: the answers, and the table learned from the examples (scripts/xl01_learn.mjs).
+    examples.<lang>.json also holds the examples, for a browser that cannot read the table or when the table is out of date."""
+    full, table = answers(d, lang), ANSWERS / f"table.{lang}.bin"
+    write(folder / f"examples.{lang}.json", dumps(full))
+    fresh = table.exists() and json.loads(gzip.decompress(table.read_bytes()).split(b"\n", 1)[0])["key"] == full["key"]
+    if fresh:
+        shutil.copyfile(table, folder / table.name)
+    else:
+        print(f"Note: content/answers/{table.name} is out of date; XL-01 starts slower. Run node scripts/xl01_learn.mjs, then build again.")
+    write(folder / f"answers.{lang}.json", dumps({**full, "table": table.name if fresh else "", "facts": [{k: v for k, v in f.items() if k not in ("ask", "then")} for f in full["facts"]]}))
 
 
 def _skill_words(a):
@@ -78,11 +143,15 @@ def guide(d):
             add(_skill_words(a), f'{a["name"]}: {V(a, "description")}', [{"label": a["name"], "url": f'skills/#{a["id"]}'}])
         out[lang] = {
             "entries": e,
+            "titles": {**{path: title(path) for path in pages}, "about/#contact": T("Contact", "联系方式"), "about/#background": T("Background", "背景"),
+                       "https://www.amazon.com/dp/B0HVB7R5KZ": T("The book on Amazon.com", "Amazon.com 上的商品页"),
+                       "projects/#self-check": T("How projects are scored", "项目如何评分"), "projects/local-meeting-copilot/#recorded-answers": T("Try it", "试一试")},
             "hello": T("Hi, I'm XL-01. Ask me about this site, or pick a question below.", "你好，我是 XL-01。可以问我这个网站的内容，也可以点下面的问题。"),
             "greet": T("Hi! I'm XL-01. Click me if you need a guide.", "你好！我是 XL-01，需要向导就点我。"),
             "back": T("Oh, you're back!", "你回来啦！"),
-            "unknown": T("I didn't find that on this site. I only know what is on these pages so far. Try one of these:",
-                         "我在网站上没找到相关内容。我现在只知道这些页面上的内容，可以试试这些："),
+            "unknown": T("I can't answer that one yet. Let me show you around instead; these pages are a good place to start:",
+                         "这个问题我还答不上来。要不先随便逛逛，可以从这几页开始："),
+            "unknown_detail": T("I'm not sure about that detail, and I don't want to guess. Here is what I can tell you:", "这个细节我不太确定，就不乱猜了。先说说我知道的："),
             "fallback": [link("projects/"), link("skills/"), link("research/"), link("about/")],
             "suggest": [T("What is XLWave Labs?", "XLWave Labs 是做什么的？"), T("Show me the projects", "带我看看项目"),
                         T("Which skills can I install?", "有哪些技能可以安装？"), T("Who are you?", "你是谁？")],

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- XL-01 answers visitors' questions from approved facts, understands follow-ups and two questions in one sentence, chats a little, and says so when the site has no answer; no AI model is used. In an exam of 200 new questions written and graded by ChatGPT, the answers averaged 91.8 of 100
+
 ## 3.1.0 (2026-12-22)
 
 - The home page is now a showcase; the skills and projects pages have a search bar, filters with counts and a compare table

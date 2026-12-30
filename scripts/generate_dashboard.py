@@ -74,6 +74,8 @@ def build(data, out):
          "updated": max([skills["updated"], workflows["updated"]] + [r["date"] for r in releases])}
     d["xl01"] = {"stage": robot, "agent": config.get("agent_endpoint", "")}
     write(out / "data" / "guide.json", dumps(xl01_guide.guide(d)))
+    for lang in ("en", "zh"):   # what XL-01 knows; loaded only when a visitor opens its panel
+        xl01_guide.write_answers(d, lang, out / "data", write, dumps)
     pages = site_pages.page_list(d)
     for page in pages:
         for lang, folder in (("en", out), ("zh", out / "zh")):

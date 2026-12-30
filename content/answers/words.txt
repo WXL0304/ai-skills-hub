@@ -1,0 +1,142 @@
+# Words that mean the same when a visitor asks. idea: English words | Chinese words. A hyphen joins a phrase (how-much).
+price: price prices cost costs expensive cheap fee fees pay paid charge money dollars bucks pricey how-much | 多少钱 价格 售价 定价 收费 费用 贵 几块 多少刀 美元 花钱 付费 要钱 价位 啥价 几刀
+free: free gratis | 免费 不要钱 白嫖
+buy: buy purchase order get-a-copy shop store | 买 购买 下单 入手 买到
+time: how-long duration hours minutes days take-long took-long time-to | 多久 多长时间 几天 几小时 用时 耗时 花了多长 多少时间
+when: when date what-day which-day what-year | 什么时候 哪天 哪年 哪一年 几号 何时 日期 啥时候 哪一天
+speed: fast quick speed latency slow delay response-time quickly lag | 多快 速度 延迟 反应 响应 快不快 慢 几秒
+make: make made build built create created produce produced creating making building develop developed | 做 制作 开发 做出来 生成 搭建 创建 打造 弄 做成
+how: how-do how-does how-is how-was how-are how-did how-can | 怎么 如何 怎样 咋
+why: why reason how-come purpose motivation | 为什么 为啥 为何 原因 干嘛要 目的
+who: who whose whom | 谁 哪位
+where: where | 哪里 哪儿 在哪 哪能
+count: how-many number-of amount total count | 多少个 几个 多少 几种 几张 多少张 多少种 一共 总共 几部 几期 数量
+code: code source github repo repository repositories open-source opensource | 代码 源码 开源 仓库 github 源代码
+license: license licence licensed mit licensing | 许可 许可证 授权 协议 版权
+install: install setup set-up installation installing | 安装 装 配置环境 部署
+run: run start launch command execute running | 运行 启动 命令 跑
+download: download downloads downloaded downloading | 下载
+language: language languages bilingual | 语言 双语
+chinese: chinese mandarin | 中文 汉语 普通话 国语 中文版
+english: english | 英文 英语 英文版
+test: test tests tested testing trial benchmark evaluate evaluated experiment | 测试 测过 测 实验 试验 检验
+result: result results accuracy accurate success correct performance numbers outcome effective reliable good-is | 结果 效果 准确率 准确 准不准 正确率 效果好 准 成绩 靠谱
+score: score scores scored scoring rating rate rated graded points point mark | 分 评分 打分 得分 多少分 几分 分数 评估
+passline: pass-line pass-mark threshold minimum-score passline cutoff | 及格线 最低分 过线 达标 合格 及格 没过 过关
+limit: limit limits limitation limitations weakness weaknesses downside downsides drawback drawbacks flaw flaws shortcoming cons | 局限 缺点 不足 短板 毛病 缺陷 问题在哪
+problem: problem problems bug bugs wrong mistake mistakes issue issues trouble error errors fault faults | 问题 错误 出错 坑 故障 bug 出过问题
+future: next plan plans planned roadmap upcoming future later improve improvements | 计划 下一步 以后 未来 接下来 后续 将来 改进 路线图
+use: use uses used usage | 用 使用 用途 用处
+suit: suitable suit appropriate good-for right-for recommended | 适合 合适 适用
+age: age ages old year-old years-old toddler toddlers preschool preschooler kindergarten month-old kid kids child children son daughter boy girl grade | 几岁 岁 年龄 孩子 小孩 宝宝 娃 儿童 小朋友 儿子 女儿 幼儿园 小学生 适读
+private: private privacy confidential secret secure security safe sensitive-data leak leaks leaking leaked expose personal-data personal-information | 隐私 保密 私密 机密 泄露 泄密 安全 私有信息 私人信息 泄漏
+upload: upload uploaded send sent sends cloud transmitted server servers sending | 上传 发送 发到 传到 云端 传给 发出去 服务器 传出去
+internet: internet online offline network wifi connection connected | 联网 网络 离线 断网 上网
+api: api apis openai subscription subscribe | api 接口 订阅 密钥
+model: model models llm gpt chatgpt ai-model | 模型 大模型 gpt chatgpt llm
+tool: tool tools software technology tech stack technologies program library libraries framework tech-stack built-with | 工具 软件 技术 用什么做 技术栈 框架 库 用啥做
+draw: draw drew drawn drawing drawings illustration illustrations illustrated illustrator art artwork picture pictures image images sketch sketches concept | 画 插画 插图 图片 图 草图 概念图 设计图 线稿 绘制 配图
+write: write wrote written writes author-of writing | 写 编写 撰写
+answer: answer answers answered answering reply replies respond response solution solutions key | 答案 回答 答 回复 作答 解答
+question: question questions ask asked asking asks | 问题 提问 问 提问题 问到
+voice: voice voices speech tts narration narrator voiceover voice-over text-to-speech audio | 配音 声音 语音 旁白 tts 音色 朗读
+sound: sound sounds music noise | 音乐 出声 发声 发出声音
+mouth: mouth lip lips beak lip-sync sync synced | 嘴 嘴巴 口型 嘴型 嘴形 对口型 同步
+subtitle: subtitle subtitles caption captions captioned subs | 字幕
+render: render rendering rendered renders | 渲染
+gpu: gpu graphics-card nvidia video-card graphics rtx | 显卡 gpu n卡
+computer: computer laptop pc hardware machine desktop requirements specs mac | 电脑 笔记本 配置 硬件 机器 台式
+film: film films movie movies video videos clip clips footage animation animations | 视频 影片 片子 动画 短片 片段 成片
+vertical: vertical tall portrait phone-format tiktok landscape widescreen wide shape shapes format formats horizontal | 竖屏 横屏 竖版 横版 画幅 抖音 版式 竖 横
+crop: crop cropped cut trimmed cropping | 裁 裁剪 剪出来 截 切掉 裁剪出来
+phone: phone phones mobile smartphone iphone android tablet ipad cellphone | 手机 移动端 平板 手机端 手机版
+page: page pages | 页 页数 内页 页码
+size: size big dimensions dimension large width inches kilobytes heavy weight measure | 多大 尺寸 大小 开本 体积 长宽 宽度 规格
+story: story plot storyline backstory tale narrative | 故事 情节 剧情 来历 讲什么 讲的什么
+scene: scene scenes puzzle puzzles | 场景 谜题 题 道题
+object: object objects item items thing things hidden hide-in | 物品 东西 藏 样东西
+print: print printed printing prints printer paper | 印刷 印 打印 纸 纸质 实体
+proof: proof physical sample-copy test-print | 样书 打样 试印 实体书 样品
+sharp: sharp blurry resolution dpi crisp quality clear clarity | 清晰 分辨率 模糊 dpi 清楚 糊
+stock: stock inventory warehouse ship ships shipping shipped demand delivery | 库存 囤货 仓库 发货 按需 囤
+royalty: royalty royalties earn earns | 版税 赚
+publish: publish published publishing release released launch-date launched live went-live go-live goes-live online-since | 发布 上架 上线 出版 公开发布 正式出现
+approve: approve approves approved approval sign-off permission authorize authorise reviews-it final-say | 批准 审批 审核 把关 审核过 同意
+review: review reviewed reviewing audit audited check checked checks checking verify verified validate validated validation inspect | 检查 核对 审查 核实 校验 查 验证
+difference: difference different differ compare comparison versus vs distinction | 区别 不同 差别 对比 比较 差异
+expression: expression expressions face faces emotion emotions feelings facial | 表情 表情包 情绪
+move: move moves movement movements motion action actions trick tricks gesture gestures | 动作 招式 移动
+walk: walk walks walking wander stroll | 走路 走动 走 散步 行走
+wave: wave waving waves | 挥手 打招呼
+fold: fold folds folded folding unfold transform transforms box cube | 折叠 折 变形 方块 盒子 变成方块 变方块
+overlap: overlap overlaps overlapping clip-through collision collide clipping | 穿模 重叠 碰撞 穿帮
+hide: hide close remove dismiss disable get-rid-of go-away put-away turn-off turn-it-off annoying close-it bring-back | 关掉 关闭 隐藏 收起 走开 去掉 消失 关了 挡住 叫回来 怎么关 关
+startle: startle startled scared jump jumpy flinch frightened afraid shy timid | 吓 受惊 害怕 胆小 怕 吓一跳
+cursor: cursor mouse pointer | 鼠标 光标 指针
+rust: rust rusty vines vine plant plants worn patched patches patch wrecked broken-looking moss leaves growing battered | 锈 生锈 藤蔓 补丁 植物 破 旧 锈迹
+personality: personality character-traits traits temperament | 性格 脾气 个性
+smart: smart clever intelligent dumb capable | 聪明 智能 厉害吗
+cookie: cookie cookies track tracking tracks tracker analytics-on monitor collect record log counted statistics | cookie 跟踪 统计 收集 记录 埋点 追踪 监控
+comment: comment comments commenting | 评论 留言
+post: post posts draft drafts posting | 帖子 发帖 草稿 帖
+contact: contact reach get-in-touch email message professionally touch talk-to connect-with | 联系 邮箱 联系方式 找到你 微信 沟通
+job: job work works worked working career employment employer experience employed cv resume background | 工作 经历 上班 职位 任职 就职 履历 简历 职业 工作经验
+finance: finance financial analyst banking accounting | 金融 财务 分析师
+estate: estate property real-estate | 房地产 地产 房产
+study: study studied degree university college school graduate graduated education educated major majored alma-mater diploma academic | 毕业 大学 学历 专业 学校 读书 学位 本科 教育 读大学 上学 院校 读完
+certificate: certificate certificates certified certification certifications qualification qualifications credential credentials scrum cspo agile course courses | 证书 认证 资质 cspo scrum 课程 资格 考证
+team: team company people person solo alone staff employees one-man individual colleagues | 团队 公司 几个人 个人 一个人 人员 员工 单人
+project: project projects portfolio works-featured | 项目 作品
+skill: skill skills | 技能 skill
+original: original own custom self-made | 原创 自己写 自研
+official: official offical third-party | 官方
+minutes: minutes-of notes note-taking transcript transcripts summarize summary meeting-minutes recap | 纪要 笔记 会议记录 整理会议 总结 会议纪要
+risk: risk risks | 风险
+database: database backend back-end sql hosted hosting host-it | 数据库 后台 后端 托管
+data: data dataset figures statistics-of | 数据 资料
+real: real actual genuine true fake invented made-up fictional authentic | 真实 真的 真 虚构 假 实际
+client: client clients customer customers employer employers | 客户 雇主 顾客
+transcribe: transcribe transcribes transcription transcribing record-audio recording recordings record-a listen listens live-audio | 转写 录音 听 转文字 识别语音 收音
+guess: guess guesses guessing hallucinate hallucination hallucinations invent invents made-up-answer lie makes-up | 编 瞎编 猜 乱答 幻觉 编造 胡说 乱说 瞎说
+unknown: not-know doesn't-know don't-know no-match unanswered unprepared no-answer unsure can't-find cannot-find can't-answer doesn't-have isn't-covered | 不知道 找不到 没有答案 答不上来 没答案 不会答 匹配不到 没有准备 没有对应
+silent: silent quiet statement statements sentence interrupt | 安静 陈述句 陈述 不出声 插话 普通的话
+speak: speak speaks talk talks talking say says speaking | 说话 讲话 开口 发言 说
+card: card cards answer-data | 卡片
+file: file files folder folders directory path | 文件 文件夹 目录 路径
+edit: edit change modify customize customise update edited changed | 修改 改 编辑 改动 自定义
+version: version versions edition release-number | 版本 版本号 版
+public: public publicly publicly-available available-version free-version | 公开版 公开 下载版 公开的
+include: include includes included contain contains have-access | 包含 包括 带
+browser: browser browsers safari firefox chrome edge opera | 浏览器 safari 火狐 firefox chrome
+button: button buttons tap | 按钮 按键
+narrow: narrow narrowest smallest pixels small minimum tiny | 最窄 最小 像素 窄
+theme: theme dark light dark-mode light-mode colour-scheme mode | 主题 深色 浅色 夜间 白天 模式
+design: design designed layout look looks style styled styles appearance ui | 设计 风格 布局 样子 外观
+home: home homepage front landing landing-page | 首页 主页
+inner: inner-pages other-pages inside-pages rest-of-the-pages subpages | 内页风格 其他页面 其它页面 别的页面
+accessibility: accessibility accessible lighthouse a11y | 无障碍 lighthouse
+filter: filter filters filtered filtering search sort | 筛选 搜索 过滤 查找
+share: share link url address shared sharing | 分享 链接 网址
+color: color colors colour colours palette contrast font fonts | 颜色 配色 字体 对比度
+motion: reduced-motion less-motion dizzy animation-off motion-sickness | 减少动态 减弱动态 头晕 减少动画 动态效果
+threed: 3d webgl three-d | 3d webgl
+word: word words long length lengthy | 字 多长 长度 字数 词 篇幅
+automatic: automatic automatically auto automated by-itself itself autopilot | 自动 自己
+sensitive: sensitive negative controversial hostile disagree disagreement angry | 敏感 负面 争议 反对
+weekly: weekly newsletter column issue-of blog article articles | 专栏 周报 每周 博客 文章
+like: likes like-count popular popularity engagement reactions | 点赞 受欢迎 互动 热门
+view: views view watched viewers youtube watching audience | 观看 播放 播放量 youtube
+cover: cover template templates graphic graphics-size | 封面 模板
+try: try demo tour example play interactive | 试 演示 体验 试用 试玩 导览 看看
+strong: best strongest strength specialize specialise specialty expertise excel good-at main-focus | 最擅长 擅长 强项 专长 最强 最好
+data-analysis: data-analytics data-analysis analytics analysis data-science | 数据分析 数据科学 分析
+merge: merge merged combine combined unify together-one | 合并 合在一起 合成一个
+security-points: security | 安全
+human: human person-do real-person actor filming film-a presenter host hosts hosted | 真人 主持 主持人 出镜 拍摄
+engine: engine cycles eevee | 引擎 cycles eevee
+training: training teach tutorial onboarding employees-video product-guide explain-to | 培训 教程 教学 产品介绍
+owner-decide: decide decides decided decision responsible responsibility | 决定 负责 说了算
+stop: stop stops prevent prevents avoid block catch catches filter-out | 防止 避免 拦住 拦 拦截 杜绝
+fail: fail fails failed failing failure blocked reject | 失败 没通过 不合格 不通过 不达标
+finish: finish finished complete completed ready done exists started | 做好 完成 做完 好了吗 能用 开始 做好了
+work-ok: function functions compatible compatibility support supports supported | 支持 兼容
