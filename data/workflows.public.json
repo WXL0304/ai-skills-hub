@@ -6834,12 +6834,12 @@
           "在手机上画面更小，最多每秒 30 帧"
         ],
         "future": [
-          "Small talk, and understanding more ways to ask",
+          "Understanding even more ways to ask",
           "Walking in the empty parts of a page on computers",
           "Leading visitors to what they ask for"
         ],
         "future_zh": [
-          "会闲聊，也能听懂更多问法",
+          "听懂更多问法",
           "在电脑上，走进网页的空白处",
           "带访客走到想看的内容旁边"
         ],
@@ -7177,10 +7177,10 @@
                 "rows": [
                   [
                     "1: It is there (live)",
-                    "Arrives, reacts, plays, keeps itself busy and answers questions about this site"
+                    "Arrives, reacts, plays and keeps itself busy"
                   ],
                   [
-                    "1.x: It can talk (next)",
+                    "1.x: It can talk (live)",
                     "Small talk, more ways to ask the same thing, and a clear “I don't know” when it is unsure"
                   ],
                   [
@@ -7195,10 +7195,10 @@
                 "rows_zh": [
                   [
                     "1：来到网站（已上线）",
-                    "出场、互动、表演、自己找事做，并回答关于本站的问题"
+                    "出场、互动、表演、自己找事做"
                   ],
                   [
-                    "1.x：会交流（下一步）",
+                    "1.x：会交流（已上线）",
                     "会闲聊，听懂同一个问题的更多问法，没把握时直说不知道"
                   ],
                   [
@@ -7232,9 +7232,9 @@
                 ],
                 "rows": [
                   [
-                    "New questions that led to the right page",
-                    "11 of 20",
-                    "22 December 2026"
+                    "New questions answered, written and graded by ChatGPT",
+                    "175 of 200 pass, average 91.8 of 100",
+                    "30 December 2026"
                   ],
                   [
                     "Network requests caused by 40 questions",
@@ -7259,9 +7259,9 @@
                 ],
                 "rows_zh": [
                   [
-                    "新问题中找对页面的数量",
-                    "20 个中有 11 个",
-                    "2026-12-22"
+                    "回答新问题，由 ChatGPT 出题并打分",
+                    "200 题中 175 题及格，平均 91.8 分",
+                    "2026-12-30"
                   ],
                   [
                     "40 个问题产生的网络请求",
@@ -7288,14 +7288,14 @@
               {
                 "type": "list",
                 "items": [
-                  "It matches words and does not understand a sentence. “What did you change last week?” found nothing.",
-                  "It stays in its corner and cannot make small talk yet.",
+                  "It compares words with questions it knows and does not truly understand a sentence, so an unusual question can still get the answer to a neighboring one.",
+                  "It stays in its corner and does not walk yet.",
                   "It has not been measured on a real phone, where it is smaller and runs at 30 frames a second at most.",
                   "No visitor's opinion has been collected yet."
                 ],
                 "items_zh": [
-                  "它只匹配词语，并不理解整句话。比如问“上周改了什么”，它找不到答案。",
-                  "它只待在角落里，也还不会闲聊。",
+                  "它把你的词和已知的问法对比，并不真正理解整句话，所以少见的问法仍可能得到相近问题的答案。",
+                  "它只待在角落里，还不会走动。",
                   "还没有在真实手机上测过。手机上它的画面更小，最多每秒 30 帧。",
                   "还没有收集过访客的意见。"
                 ]

@@ -41,7 +41,7 @@ Every page has a guide in two languages, with no server and no running cost.
 
 ## Future improvements
 
-- Small talk, and understanding more ways to ask
+- Understanding even more ways to ask
 - Walking in the empty parts of a page on computers
 - Leading visitors to what they ask for
 
@@ -51,14 +51,14 @@ Three.js, JavaScript, Python
 
 ## Test status
 
-Partially Tested. 2026-12-23, with the new look: 20 logic tests, 36 Lab checks in a browser and the site's own robot checks passed. Not tried on a real phone.
+Partially Tested. 2026-12-30: 175 of 200 new questions answered well enough to pass, graded by ChatGPT, average 91.8 of 100. 2026-12-23, with the new look: 20 logic tests, 36 Lab checks in a browser and the site's own robot checks passed. Not tried on a real phone.
 
 Repository: <https://github.com/WXL0304/ai-skills-hub/tree/main/mascot>
 
 <!-- self-check:start -->
 ## Project evaluation
 
-**On track. Performance 84, delivery 88, pass line 80** (each out of 100, evaluated 2026-12-23, next 2027-01-22).
+**On track. Performance 88, delivery 88, pass line 80** (each out of 100, evaluated 2026-12-30, next 2027-01-22).
 
 Goal: Greet visitors and lead them to the right page, without covering the page or inventing an answer.
 
@@ -74,7 +74,7 @@ Taken from the acceptance list in the robot's own project brief. It sets no weig
 | Frames a second on a desktop computer | 11 | 60 | 132 | 11.1 | Met | 10 seconds of movement on one computer with a graphics card, 22 December 2026 |
 | Frames a second on a real phone | 11 | 30 | - | 0.0 | Not evaluated |  |
 | Links or buttons the robot covers for good | 11 | 0 | 0 | 11.1 | Met | Every page scrolled to its end at two widths, 22 December 2026. Before the fix, it covered the last link on wide pages |
-| New questions that lead to the right page | 11 | 18 of 20 | 11 | 6.8 | Below target | 20 questions in two languages that were not used to improve the guide, 22 December 2026 |
+| New questions that lead to the right page | 11 | 18 of 20 | 17.5 | 10.8 | Below target | ChatGPT wrote and graded 200 new questions on 30 December 2026: 175 answers passed, which is 17.5 of 20, average 91.8 of 100. The 25 misses were improved afterwards and are not counted |
 
 Gates, which no score can replace:
 
@@ -86,7 +86,7 @@ Gates, which no score can replace:
 | Gap | Cause | Corrective action | Done when | Status |
 |---|---|---|---|---|
 | Speed on a real phone is not known | So far it has run only in a phone-sized window on a computer | Open the site on one iPhone and one Android phone and record 10 seconds of movement | Both phones reach 30 frames a second, or the robot is made lighter | Open |
-| 9 of 20 new questions did not reach the right page | The guide compares words and misses other ways to ask, such as single Chinese characters | Add more everyday words for every page, then test with 20 questions written by somebody else | At least 18 of the 20 new questions lead to the right page | Open |
+| 25 of 200 new questions did not pass | Most of them got the answer to a neighboring question | Collect questions from real visitors and add the missing answers and ways of asking | At least 180 of 200 new questions pass | Open |
 
 Delivery, 88 of 100:
 

@@ -1,0 +1,200 @@
+1|zh|single|-|我有个小网店，想装一个像你这样的机器人，大概需要多少预算？|xl01.quote
+2|zh|follow|我有个小网店，想装一个像你这样的机器人，大概需要多少预算？|它除了陪人聊天还能帮店里做什么？|xl01.helps
+3|zh|single|-|我想找人把公司的产品介绍做成动画，你们怎么收费？|video2d.quote
+4|zh|follow|我想找人把公司的产品介绍做成动画，你们怎么收费？|这种动画适合放在手机上看吗？|video2d.shapes
+5|zh|single|-|定制一只像那个猫头鹰一样的3D吉祥物贵不贵？|host.quote
+6|zh|follow|定制一只像那个猫头鹰一样的3D吉祥物贵不贵？|我的吉祥物以后可以用来录视频吗？|host.reuse
+7|zh|single|-|我想给班上的孩子买那本小熊活动书，10美元预算够买一本吗？|book.what
+8|zh|follow|我想给班上的孩子买那本小熊活动书，10美元预算够买一本吗？|它只是普通的涂色本吗？|book.what
+9|zh|single|-|用AI帮我写一本儿童书，能降低请插画师和排版人员的费用吗？|book.cheaper
+10|zh|follow|用AI帮我写一本儿童书，能降低请插画师和排版人员的费用吗？|哪些环节还是需要自己检查？|book.check
+11|zh|single|-|我们公司想试用实时会议助手，有企业版的收费方案吗？|meeting.quote
+12|zh|follow|我们公司想试用实时会议助手，有企业版的收费方案吗？|它主要能帮员工解决什么麻烦？|meeting.problem
+13|zh|single|-|如果我有几十个AI技能，找你们帮忙整理需要付多少钱？|skills.quote
+14|zh|follow|如果我有几十个AI技能，找你们帮忙整理需要付多少钱？|整理完以后怎么知道哪些技能能用？|hub.saves
+15|zh|single|-|请你们做一次项目风险评估的话，费用怎么算？|skills.riskquote
+16|zh|follow|请你们做一次项目风险评估的话，费用怎么算？|这种评估能帮助我明确谁负责处理风险吗？|skills.risk
+17|zh|single|-|你们那个检查会议纪要的工具需要单独付费购买吗？|skills.minutesquote
+18|zh|follow|你们那个检查会议纪要的工具需要单独付费购买吗？|它检查的是会议纪要里的哪些内容？|skills.minutesquote
+19|zh|single|-|Carbon Intelligence是一个需要买会员才能看的研究平台吗？|carbon.access
+20|zh|follow|Carbon Intelligence是一个需要买会员才能看的研究平台吗？|我可以从里面看到什么信息？|carbon.contents
+21|zh|single|-|我想找人帮忙检查LinkedIn文章写得好不好，你们接这种付费业务吗？|post.quote
+22|zh|follow|我想找人帮忙检查LinkedIn文章写得好不好，你们接这种付费业务吗？|你们判断文章质量主要靠什么？|post.what
+23|zh|single|-|我也想做一个个人作品集网站，找Isaac制作的话预算要多少？|site.quote
+24|zh|follow|我也想做一个个人作品集网站，找Isaac制作的话预算要多少？|为什么他选择做成现在这样的双语网站？|site.different
+25|zh|single|-|我想用AI练习做项目，但是不知道怎么证明自己做出来的东西有用，你有什么建议？|start.prove
+26|zh|follow|我想用AI练习做项目，但是不知道怎么证明自己做出来的东西有用，你有什么建议？|如果测试的结果不好，应该直接隐藏起来吗？|start.failures
+27|zh|single|-|我下周要参加一个英文产品会议，想自己准备一套问答助手，该提前准备些什么？|start.meeting
+28|zh|follow|我下周要参加一个英文产品会议，想自己准备一套问答助手，该提前准备些什么？|可以先不接麦克风，只用打字测试吗？|meeting.typing
+29|zh|single|-|我想给自己的博客加一个小向导，又怕影响别人看文章，怎么设计比较合适？|xl01.interrupt
+30|zh|follow|我想给自己的博客加一个小向导，又怕影响别人看文章，怎么设计比较合适？|你在访客不理你的时候会主动打扰他吗？|xl01.interrupt
+31|zh|single|-|如果我要自己做个网站机器人，怎样才能让它推荐真正相关的页面？|start.chatbot
+32|zh|follow|如果我要自己做个网站机器人，怎样才能让它推荐真正相关的页面？|你们这方面的测试目标是多少？|xl01.result
+33|zh|single|-|我准备录制一系列数学讲解视频，不想每集都真人出镜，有什么方案可以参考？|start.series
+34|zh|follow|我准备录制一系列数学讲解视频，不想每集都真人出镜，有什么方案可以参考？|这个方案可以让角色指着图表讲解吗？|host.points
+35|zh|single|-|我想做儿童故事书，但是不怎么懂亚马逊的出版要求，你建议我先看什么？|start.book
+36|zh|follow|我想做儿童故事书，但是不怎么懂亚马逊的出版要求，你建议我先看什么？|这个检查方法适用于哪种文件？|skills.kdp
+37|zh|single|-|我想把一个中文科普视频变成英文版，能借鉴这里的什么技术？|video2d.input2
+38|zh|follow|我想把一个中文科普视频变成英文版，能借鉴这里的什么技术？|你们目前使用的英文配音模型叫什么？|video2d.voices
+39|zh|single|-|我正在做企业内部AI工具，想把公开演示和真实工作资料隔离开，应该怎么设计？|start.separate
+40|zh|follow|我正在做企业内部AI工具，想把公开演示和真实工作资料隔离开，应该怎么设计？|上线前可以用程序检查有没有泄露密钥吗？|start.separate
+41|zh|single|-|那个会说话的猫头鹰是不是已经出现在网上的视频里了？|host.watch
+42|zh|follow|那个会说话的猫头鹰是不是已经出现在网上的视频里了？|观众能看到其他语言的字幕吗？|host.subs
+43|zh|single|-|你能给我介绍一下你的性格设定吗？|xl01.traits
+44|zh|follow|你能给我介绍一下你的性格设定吗？|是不是有人突然靠近你，你就会害怕？|xl01.startle
+45|zh|single|-|我第一次进来，能推荐一个比较有趣的作品让我体验一下吗？|start.which
+46|zh|single|-|这里有适合想了解AI自动化的人看的内容吗？|start.business
+47|zh|single|-|如果我是招聘经理，应该去哪里了解作者的个人经历？|owner.resume
+48|zh|single|-|网站主人现在是在读大学还是已经毕业了？|owner.study
+49|zh|single|-|网站上的项目是Isaac和什么AI一起完成的？|start.idea
+50|zh|single|-|为什么这个主页上会有一个可以调节分数的滑块？|site.gauge
+51|zh|single|-|项目评分里面有没有考察代码好不好维护？|score.delivery
+52|zh|single|-|没有完成验证的项目为什么也会出现在作品列表里？|site.status
+53|zh|single|-|你们有没有因为某个项目的重要条件不满足而停止发布的规则？|score.fail
+54|zh|single|-|我能在项目列表里面只看已经发布的作品吗？|site.filterprojects
+55|zh|single|-|有没有办法把好几个作品放在一起比较？|site.filterprojects
+56|zh|single|-|网站上那些软件发布记录来自什么地方？|site.news
+57|zh|single|-|你们的研究文章是根据新闻评论写的，还是会找原始材料？|research.sources
+58|zh|single|-|这个网站是人工翻译两种语言的吗，AI在里面起了什么作用？|site.translated
+59|zh|single|-|官网技能库里面可以按用途分类查找吗？|skills.search
+60|zh|single|-|想找能读PDF的Claude技能，该去哪里找？|skills.office
+61|zh|single|-|你们有没有专门帮程序员检查代码的技能？|skills.code
+62|zh|single|-|检查会议纪要的实验发现报价冲突了吗？|skills.conflict
+63|zh|single|-|项目风险审查工具实际生成过多少个风险条目？|skills.riskresult
+64|zh|single|-|那套儿童活动书的答案是独立管理的，还是跟谜题共用数据？|book.lists
+65|zh|single|-|猫头鹰主持人的视频为什么还没有达到预期评分？|host.gap
+66|zh|single|-|2D动画项目可以根据照片制作视频吗？|video2d.input2
+67|zh|single|-|小机器人的动作也是提前录好的视频吗？|xl01.live
+68|zh|single|-|你身上的履带和外壳是用网页代码做出来的吗？|xl01.tracks
+69|zh|single|-|你们碳市场周报的封面是怎么选择设计形式的？|weekly.cover
+70|zh|single|-|LinkedIn的帖子数据如果找不到可靠来源，还能靠其他评分过关吗？|post.nosource
+71|zh|two|-|我想看作者的简历和他的GitHub账号，你能指个路吗？|owner.resume+site.github
+72|zh|two|-|会议助手为什么要在本地运行，它现在还存在哪些风险？|meeting.risks
+73|zh|two|-|小熊书里的故事是谁写的，封面又是谁画的？|book.role
+74|zh|two|-|3D主持人现在表现得自然吗，修改视频需要真人重新出镜吗？|host.gap+host.retake
+75|zh|two|-|动画工具可以处理文章吗，生成的视频自带配音吗？|video2d.what+video2d.local
+76|zh|two|-|你是实时渲染出来的吗，谁写了你的程序？|xl01.live+xl01.maker
+77|zh|two|-|有没有专门针对项目风险的原创技能，它目前是什么验证状态？|skills.risk+skills.verified
+78|zh|two|-|Carbon Intelligence里面有政策信息吗，能自动生成周报草稿吗？|carbon.contents
+79|zh|two|-|给同行写LinkedIn评论时可以宣传自己的产品吗，每周计划评论几次？|comment.rules
+80|zh|two|-|网站是什么时候合并成现在这样的，合并前有什么不方便？|site.merge
+81|zh|none|-|Isaac最喜欢哪个篮球运动员？|
+82|zh|none|-|你们的机器人有没有卖给某家大型商场做导购？|
+83|zh|none|-|上个月作者花了多少钱投放亚马逊广告？|
+84|zh|none|-|现在打开这个网站的其他人有多少？|
+85|zh|none|-|你们能保证客户投资这些项目之后获得多少收益？|
+86|zh|none|-|Isaac的大学毕业论文题目是什么？|
+87|zh|none|-|你们公司目前有没有申请到美国政府的研发补贴？|
+88|zh|single|-|这个机器人在2028年会推出什么新功能？|xl01.future
+89|zh|none|-|作者每天在Claude上面消耗多少个token？|
+90|zh|none|-|你知道我手上这张信用卡是哪家银行的吗？|
+91|zh|talk|-|小朋友，你好呀！|
+92|zh|talk|-|哈哈哈，你的眼睛好有趣。|
+93|zh|talk|-|来，给你一个拥抱。|
+94|zh|talk|-|今天有没有好好照顾自己呀？|
+95|zh|talk|-|你这身装备挺酷的。|
+96|zh|talk|-|我来看你啦。|
+97|zh|talk|-|送你一朵小花。|
+98|zh|talk|-|行啦，不逗你了。|
+99|zh|talk|-|认识你很开心。|
+100|zh|talk|-|回头见，小伙伴。|
+101|en|single|-|We have a small business website with no customer support team. Would a little guide like you be expensive to operate?|xl01.quote
+102|en|follow|We have a small business website with no customer support team. Would a little guide like you be expensive to operate?|What could it help our visitors find?|xl01.helps
+103|en|single|-|Do you guys charge per minute to make the animated explainer videos?|video2d.quote
+104|en|follow|Do you guys charge per minute to make the animated explainer videos?|Would I need to record my own narration?|video2d.voices
+105|en|single|-|How much would it cost to commission a custom virtual news presenter?|host.quote
+106|en|follow|How much would it cost to commission a custom virtual news presenter?|Could the character be used for more than one episode?|host.reuse
+107|en|single|-|I'm looking for an affordable activity book for my niece. Is the Little Bear one under ten bucks?|book.price
+108|en|follow|I'm looking for an affordable activity book for my niece. Is the Little Bear one under ten bucks?|What would she actually do with the book?|book.what
+109|en|single|-|Does AI help make illustrated children's books more affordable to produce?|book.cheaper
+110|en|follow|Does AI help make illustrated children's books more affordable to produce?|How do you keep the quality under control?|book.check
+111|en|single|-|Is the meeting helper available to buy as a subscription for my team?|meeting.quote
+112|en|follow|Is the meeting helper available to buy as a subscription for my team?|What everyday business problem is it designed to solve?|meeting.problem
+113|en|single|-|Do you offer a paid service to maintain someone's AI skill collection?|skills.quote
+114|en|follow|Do you offer a paid service to maintain someone's AI skill collection?|Would that include keeping track of test results?|hub.saves
+115|en|single|-|How much would a project risk review from XLWave cost?|skills.riskquote
+116|en|follow|How much would a project risk review from XLWave cost?|Would I get something that tells my team what actions to take?|skills.risk
+117|en|single|-|Is your meeting note verification tool sold separately from the live meeting assistant?|skills.minutesquote
+118|en|follow|Is your meeting note verification tool sold separately from the live meeting assistant?|What mistakes is it designed to catch?|skills.meetingcheck
+119|en|single|-|Do analysts need to purchase access to the carbon intelligence platform?|carbon.access
+120|en|follow|Do analysts need to purchase access to the carbon intelligence platform?|What information has the tool brought together?|carbon.contents
+121|en|single|-|Can I pay you to improve my company's LinkedIn content?|post.quote
+122|en|follow|Can I pay you to improve my company's LinkedIn content?|What would your scoring method look for in a draft?|post.what
+123|en|single|-|Is there a price list for hiring Isaac to develop a personal website?|site.quote
+124|en|follow|Is there a price list for hiring Isaac to develop a personal website?|What makes this particular site different from a basic online resume?|site.different
+125|en|single|-|I'm learning to build AI automations. How should I document my work so other people can trust the results?|start.prove
+126|en|follow|I'm learning to build AI automations. How should I document my work so other people can trust the results?|What should I do with the things that didn't pass testing?|start.failures
+127|en|single|-|I'm terrible at remembering product details during sales presentations. How could I prepare a little assistant like the one here?|start.meeting
+128|en|follow|I'm terrible at remembering product details during sales presentations. How could I prepare a little assistant like the one here?|Could I try entering questions manually before using it in a call?|meeting.typing
+129|en|single|-|I'm thinking of adding a character to my online portfolio. How do I make sure it isn't annoying to visitors?|xl01.interrupt
+130|en|follow|I'm thinking of adding a character to my online portfolio. How do I make sure it isn't annoying to visitors?|Does yours have any special behavior while someone is scrolling?|xl01.interrupt
+131|en|single|-|How would you approach building a tiny website chatbot without a generative AI service?|start.chatbot
+132|en|follow|How would you approach building a tiny website chatbot without a generative AI service?|What does your own chatbot use to find a relevant answer?|start.chatbot
+133|en|single|-|I'd like to make an educational series with a cartoon host and animated diagrams. Is there an example here I can learn from?|start.series
+134|en|follow|I'd like to make an educational series with a cartoon host and animated diagrams. Is there an example here I can learn from?|Can the host do anything besides talk?|host.points
+135|en|single|-|I have a nearly finished coloring book and I'm worried Amazon will reject the file. Which of your tools should I investigate?|skills.kdp
+136|en|follow|I have a nearly finished coloring book and I'm worried Amazon will reject the file. Which of your tools should I investigate?|Has that tool been tried on a completed book?|skills.kdpresult
+137|en|single|-|I've written some training material in English and Chinese. How could I turn it into videos using fewer manual steps?|start.teach
+138|en|follow|I've written some training material in English and Chinese. How could I turn it into videos using fewer manual steps?|What language does your rendering pipeline use?|video2d.tech
+139|en|single|-|I'm creating a public portfolio from my work at a company. How can I avoid accidentally sharing confidential details?|start.separate
+140|en|follow|I'm creating a public portfolio from my work at a company. How can I avoid accidentally sharing confidential details?|What happens to information that isn't approved for publication?|hub.unapproved
+141|en|single|-|Are you an actual animated character or just a picture sitting in the corner?|xl01.live
+142|en|follow|Are you an actual animated character or just a picture sitting in the corner?|Do your facial expressions change while you're interacting with me?|xl01.face
+143|en|single|-|Can you give me the basic idea behind that little bear story?|book.story
+144|en|follow|Can you give me the basic idea behind that little bear story?|Is there a sample puzzle I can try before buying it?|book.try
+145|en|single|-|What should I check out first if I only have a few minutes on this site?|start.which
+146|en|single|-|Do you have anything here for someone who's interested in AI and business rather than coding?|start.business
+147|en|single|-|Where can I find more about the person running this place?|owner.resume
+148|en|single|-|Did Isaac study computer science at university?|owner.study
+149|en|single|-|Who decides what the AI is supposed to build?|owner.role
+150|en|single|-|What's that animated project scoring display on the homepage supposed to show?|site.gauge
+151|en|single|-|Does project delivery quality include security and documentation?|score.delivery
+152|en|single|-|Is something labeled a working prototype supposed to be a finished product?|site.status
+153|en|single|-|Are there any projects with results that still need improvement?|site.status
+154|en|single|-|Can a visitor see only the released projects?|site.filterprojects
+155|en|single|-|Is there a less visual way to browse the projects than the big cards?|site.filterprojects
+156|en|single|-|What kinds of updates do you include on the Activity page?|site.news
+157|en|single|-|How do I know the research figures haven't just been made up by AI?|research.sources
+158|en|single|-|Who prepared the Chinese-language version of the portfolio?|site.translated
+159|en|single|-|Is there a search box where I can describe a task and find a suitable skill?|skills.search
+160|en|single|-|Anything in here for working with Word documents?|skills.office
+161|en|single|-|Is there a skill that helps Claude review pull requests?|skills.code
+162|en|single|-|What's the difference between meeting-intelligence and the local meeting copilot?|skills.twomeeting
+163|en|single|-|Could the risk audit skill produce something resembling a project action plan?|skills.risk
+164|en|single|-|How do you maintain the relationship between the hidden objects and the answer pages?|book.lists
+165|en|single|-|What was the biggest performance problem with making the 3D presenter videos?|host.gap
+166|en|single|-|Can the animation studio work from something other than a written script?|video2d.input2
+167|en|single|-|Are your facial animations generated in advance or drawn as you move?|xl01.live
+168|en|single|-|Why does the little robot have tank-like tracks?|xl01.tracks
+169|en|single|-|How are the cover graphics for Carbon Intelligence posts made?|weekly.cover
+170|en|single|-|What does the LinkedIn post benchmark say about the opening two lines?|post.hook
+171|en|two|-|Where do I find Isaac's professional background and contact options?|owner.resume+site.contact
+172|en|two|-|Why was the live meeting tool created, and does it make the final decision about what to say?|meeting.why+meeting.speaks
+173|en|two|-|How is the Little Bear book printed when someone orders it, and can a child check their own answers?|book.stock+book.answers
+174|en|two|-|What happens to the owl's mouth when it speaks, and did you measure the voice synchronization?|host.beak
+175|en|two|-|Does the animated video pipeline provide a quality report, and can it check for layout issues?|video2d.what+video2d.warnings
+176|en|two|-|Are you able to answer questions in Chinese as well as English, and do you need an AI model?|xl01.langs+xl01.ai
+177|en|two|-|Who created the original skills, and where are the official skills credited?|skills.own+skills.versus
+178|en|two|-|Does the carbon research tool include auction information, and how were those numbers checked?|carbon.contents+carbon.nosource
+179|en|two|-|What should a good peer comment end with, and how do you handle disagreement?|comment.patterns+comment.sensitive
+180|en|two|-|What's the purpose of the showcase homepage, and why are the other pages simpler?|design.modes
+181|en|none|-|What's Isaac's favorite restaurant near his office?|
+182|en|none|-|How many agreements has the lab signed with Fortune 500 companies?|
+183|en|none|-|Do you know the name of the person who bought the very first Little Bear book?|
+184|en|none|-|How much did Isaac pay for his current graphics card?|
+185|en|none|-|What is the average age of all your website visitors?|
+186|en|none|-|Is the meeting copilot certified by a specific healthcare regulator?|
+187|en|none|-|What's the private email Isaac uses to sign into his bank?|
+188|en|single|-|Will the next version of XL-01 be released on February 14?|xl01.future
+189|en|none|-|How many vacation days does the creator have left this year?|
+190|en|none|-|Can you tell me what my boss said about me in their last private meeting?|
+191|en|talk|-|Oh hi, didn't see you there!|
+192|en|talk|-|That is one adorable little robot.|
+193|en|talk|-|High five, buddy.|
+194|en|talk|-|You seem like a friendly little dude.|
+195|en|talk|-|I like your rusty look.|
+196|en|talk|-|Don't mind me, just hanging out.|
+197|en|talk|-|Hope your little plant is doing okay.|
+198|en|talk|-|You're making this website feel alive.|
+199|en|talk|-|Take care of yourself, little guy.|
+200|en|talk|-|See you around!|

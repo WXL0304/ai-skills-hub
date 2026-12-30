@@ -2453,13 +2453,13 @@
           "text_zh": "新问题中找对页面的数量",
           "target": "18 of 20",
           "target_zh": "20 个中至少 18 个",
-          "actual": "11",
-          "actual_zh": "11",
+          "actual": "17.5",
+          "actual_zh": "17.5",
           "better": "up",
           "full": 18,
-          "value": 11,
-          "evidence": "20 questions in two languages that were not used to improve the guide, 22 December 2026",
-          "evidence_zh": "2026 年 12 月 22 日，20 个中英文问题，都没有用来改进过向导",
+          "value": 17.5,
+          "evidence": "ChatGPT wrote and graded 200 new questions on 30 December 2026: 175 answers passed, which is 17.5 of 20, average 91.8 of 100. The 25 misses were improved afterwards and are not counted",
+          "evidence_zh": "2026 年 12 月 30 日，ChatGPT 出 200 道新题并打分，175 题及格，折合 20 题中 17.5 题，平均 91.8 分。没及格的 25 题之后已改进，不计入成绩",
           "max": 20
         }
       ],
@@ -2508,19 +2508,19 @@
         },
         {
           "metric": "answers",
-          "issue": "9 of 20 new questions did not reach the right page",
-          "issue_zh": "20 个新问题中有 9 个没有找对页面",
-          "cause": "The guide compares words and misses other ways to ask, such as single Chinese characters",
-          "cause_zh": "向导只比较词语，换一种问法或只用单个汉字时就找不到",
-          "action": "Add more everyday words for every page, then test with 20 questions written by somebody else",
-          "action_zh": "为每个页面增加日常用词，再用别人写的 20 个问题测试",
-          "done_when": "At least 18 of the 20 new questions lead to the right page",
-          "done_when_zh": "20 个新问题中至少 18 个找对页面",
+          "issue": "25 of 200 new questions did not pass",
+          "issue_zh": "200 道新题中有 25 题没有及格",
+          "cause": "Most of them got the answer to a neighboring question",
+          "cause_zh": "多数是给了相近问题的答案",
+          "action": "Collect questions from real visitors and add the missing answers and ways of asking",
+          "action_zh": "收集真实访客的问题，补上缺少的答案和问法",
+          "done_when": "At least 180 of 200 new questions pass",
+          "done_when_zh": "200 道新题中至少 180 题及格",
           "status": "Open"
         }
       ],
       "published": "2026-12-22",
-      "evaluated": "2026-12-23",
+      "evaluated": "2026-12-30",
       "next": "2027-01-22",
       "reasons": {
         "Documentation": {

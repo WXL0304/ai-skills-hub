@@ -1,0 +1,200 @@
+1|zh|single|-|如果儿童活动书定价10.99美元，每卖一本能拿到多少版税？|book.pricetable
+2|zh|follow|如果儿童活动书定价10.99美元，每卖一本能拿到多少版税？|这个档位的版税比例是多少？|book.pricetable
+3|zh|single|-|小熊的书从原价降下来以后，每本少赚了多少钱？|book.drop
+4|zh|follow|小熊的书从原价降下来以后，每本少赚了多少钱？|降价是从哪天开始的？|book.priceold
+5|zh|single|-|做一本书放到亚马逊卖，前期主要有哪些成本风险？|book.risk
+6|zh|follow|做一本书放到亚马逊卖，前期主要有哪些成本风险？|如果一本都没卖出去呢？|book.risk
+7|zh|single|-|你们打算怎么降低下一本儿童书的制作成本？|book.next
+8|zh|follow|你们打算怎么降低下一本儿童书的制作成本？|哪些东西已经可以重复利用了？|book.next
+9|zh|single|-|如果客户在会议上问报价，这个助手怎么避免报错价格？|meeting.guard
+10|zh|follow|如果客户在会议上问报价，这个助手怎么避免报错价格？|最后决定要不要采用建议的是谁？|meeting.roles
+11|zh|single|-|做个虚拟主持人能省掉哪些真人拍摄的费用？|host.why
+12|zh|follow|做个虚拟主持人能省掉哪些真人拍摄的费用？|临时改一句台词还需要重新拍摄吗？|host.retake
+13|zh|single|-|用本地电脑制作3D视频，主要消耗的是哪种资源？|host.cost
+14|zh|follow|用本地电脑制作3D视频，主要消耗的是哪种资源？|渲染速度目前算是这个项目的短板吗？|host.cost
+15|zh|single|-|自动生成动画的方式能减少哪些人工制作成本？|video2d.saves
+16|zh|follow|自动生成动画的方式能减少哪些人工制作成本？|它还能自动检查画面排版吗？|video2d.check
+17|zh|single|-|如果想省下人工维护技能目录的成本，你们的方案具体做了什么？|hub.saves
+18|zh|follow|如果想省下人工维护技能目录的成本，你们的方案具体做了什么？|哪些工作还是必须由人来完成？|hub.approval
+19|zh|single|-|碳市场情报收录了多长时间的拍卖价格记录？|carbon.history
+20|zh|follow|碳市场情报收录了多长时间的拍卖价格记录？|一共整理了多少场拍卖？|carbon.history
+21|zh|single|-|碳市场研究工具有统计过能为分析师节省多少时间和成本吗？|carbon.saved
+22|zh|follow|碳市场研究工具有统计过能为分析师节省多少时间和成本吗？|那它目前解决的主要问题是什么？|carbon.saved
+23|zh|single|-|为什么有客户付费的项目需要更高的及格分数？|score.line
+24|zh|follow|为什么有客户付费的项目需要更高的及格分数？|如果项目还涉及私人资料呢？|score.line
+25|zh|single|-|我想自己弄个AI助理，但不希望它自由发挥，你们有什么设计思路可以借鉴？|start.strict
+26|zh|follow|我想自己弄个AI助理，但不希望它自由发挥，你们有什么设计思路可以借鉴？|判断什么时候应该回答的也是大模型吗？|meeting.roles
+27|zh|single|-|我准备做一套儿童找物谜题，怎么管理每页不同的物品清单比较方便？|book.lists
+28|zh|follow|我准备做一套儿童找物谜题，怎么管理每页不同的物品清单比较方便？|修改插图之后，哪些内容也得跟着改？|book.lists
+29|zh|single|-|我想做个卡通IP，AI每次画出来都长得不一样，这个问题你们是怎么解决的？|owl.identity
+30|zh|follow|我想做个卡通IP，AI每次画出来都长得不一样，这个问题你们是怎么解决的？|最初一共尝试了多少张概念图？|owl.sketches
+31|zh|single|-|我想让网页里的机器人可以折叠变形，应该怎么检查零件不会撞在一起？|start.joints
+32|zh|follow|我想让网页里的机器人可以折叠变形，应该怎么检查零件不会撞在一起？|你们自己的模型检查过多少组零件？|owl.fold
+33|zh|single|-|我想把培训资料做成有图表的动画课程，有哪个作品可以参考？|start.teach
+34|zh|follow|我想把培训资料做成有图表的动画课程，有哪个作品可以参考？|它生成过实际发布的教学视频吗？|video2d.older
+35|zh|single|-|我刚开始学习项目管理，想自己设计一套项目验收标准，该参考什么？|start.standard
+36|zh|follow|我刚开始学习项目管理，想自己设计一套项目验收标准，该参考什么？|如果某个指标没有测试证据，还能拿分吗？|score.evidence
+37|zh|single|-|我想自己写一个程序检查AI生成的会议纪要，你们有没有类似研究可以参考？|skills.meetingcheck
+38|zh|follow|我想自己写一个程序检查AI生成的会议纪要，你们有没有类似研究可以参考？|实验用了多少份模拟纪要？|skills.meetingcheck
+39|zh|single|-|我准备在LinkedIn上写专业评论，有没有什么方法能让评论更有内容？|start.comment
+40|zh|follow|我准备在LinkedIn上写专业评论，有没有什么方法能让评论更有内容？|只写一句非常赞同够不够？|start.comment
+41|zh|single|-|你平时没人找你聊天的时候都在干嘛？|xl01.seedling
+42|zh|follow|你平时没人找你聊天的时候都在干嘛？|过多久会自己变成一个方块？|xl01.cube
+43|zh|single|-|Isaac之前那个房地产分析的工作做了多久？|owner.estate
+44|zh|follow|Isaac之前那个房地产分析的工作做了多久？|后来是不是还做过金融数据分析？|owner.finance
+45|zh|single|-|XLWave Labs这个名字下面主要在做哪几件事？|site.what
+46|zh|single|-|网站里面有没有还只是计划、没有开始开发的项目？|site.planned
+47|zh|single|-|AI项目经理那个项目打算解决什么问题？|site.aipm
+48|zh|single|-|作者毕业以后还考过哪些可持续发展相关证书？|owner.certs
+49|zh|single|-|你们怎么证明这些作品不是只有效果图？|site.testing
+50|zh|single|-|首页那个34秒的小短片里面展示的是什么？|site.tour
+51|zh|single|-|网页上那个黑色的大机器人也是你吗？|site.nexbot
+52|zh|single|-|为什么首页和项目详情页的设计风格差别这么大？|design.modes
+53|zh|single|-|我筛选好技能以后能把这个筛选结果发给别人吗？|design.filter
+54|zh|single|-|这个网站可以切换深色背景吗？|design.dark
+55|zh|single|-|技能详情里面那个A等级是怎么来的？|skills.scoring
+56|zh|single|-|没有评分的官方技能是不是说明它不好用？|skills.untested
+57|zh|single|-|六个原创技能安装起来麻烦吗？|skills.install
+58|zh|single|-|这个网站总共对手机端按钮做过多少次尺寸检查？|design.buttons
+59|zh|single|-|技能库之前扫描出来的记录是不是比公开的更多？|hub.scanned
+60|zh|single|-|私有记录改几个字之后还需要重新审核吗？|hub.approval
+61|zh|single|-|本地会议工具除了回答问题还能整理什么东西？|meeting.after
+62|zh|single|-|会议助手测试中有没有找到卡片但仍然需要谨慎处理的回答？|meeting.careful
+63|zh|single|-|小熊的故事到底讲了什么？|book.story
+64|zh|single|-|这本儿童书里的插画和故事分别是谁生成的？|book.role
+65|zh|single|-|出版前有拿到真实印出来的书检查吗？|book.proof
+66|zh|single|-|猫头鹰的表情从不同角度观察有没有什么问题？|owl.side
+67|zh|single|-|你们做3D主持人的视频用了什么语音工具？|host.voice
+68|zh|single|-|碳市场研究简报里没有出处的数字会被保留下来吗？|carbon.nosource
+69|zh|single|-|为什么部分碳配额价格没有放到公开网页上？|carbon.euprice
+70|zh|single|-|LinkedIn帖子评分体系里文字部分占多少分？|post.what
+71|zh|two|-|Isaac现在在哪家公司工作，具体担任什么职务？|owner.job
+72|zh|two|-|网站上公开了多少个项目，总共有几个原创技能？|site.projects+skills.own
+73|zh|two|-|会议助手实际表现是多少分，离及格还差多少？|meeting.score
+74|zh|two|-|儿童书的谜题有多少个故事场景，总共藏了多少件物品？|book.scenes
+75|zh|two|-|小熊绘本是用什么程序排版的，最后会生成哪些文件？|book.tech+book.files
+76|zh|two|-|猫头鹰第一次成功说话用了多久，它一共设计了多少个动作？|owl.timeline+owl.sketches
+77|zh|two|-|你有哪些可以点出来的动作，你的头会跟着鼠标转吗？|xl01.actions+xl01.startle
+78|zh|two|-|技能库是用什么语言维护的，发布前有没有隐私检查？|hub.tech+hub.privacy
+79|zh|two|-|碳市场工具自动测试通过了多少项，在哪些操作系统上测的？|carbon.systems
+80|zh|two|-|LinkedIn同行评论建议多长，评分里面哪个维度占比最大？|comment.length+post.what
+81|zh|none|-|Isaac现在每周工作多少小时？|
+82|zh|none|-|你们那本儿童书有没有被洛杉矶的哪家小学批量采购？|
+83|zh|none|-|本地会议助手已经适配哪一款苹果智能眼镜了？|
+84|zh|none|-|你们网站的用户中有多少来自欧洲？|
+85|zh|single|-|Isaac明年准备申请哪所学校的研究生？|owner.study
+86|zh|none|-|哪位同事帮Isaac设计了实验室的办公桌？|
+87|zh|none|-|你们有没有签下迪士尼的角色授权合同？|
+88|zh|none|-|可以告诉我网站作者的家庭住址吗？|
+89|zh|none|-|你能查到我公司内部的会议记录吗？|
+90|zh|none|-|XLWave Labs去年年底银行账户里有多少钱？|
+91|zh|talk|-|哟，出来啦！|
+92|zh|talk|-|摸摸你的小脑袋。|
+93|zh|talk|-|你这小家伙还挺有意思。|
+94|zh|talk|-|晚上好呀。|
+95|zh|talk|-|假装送你一颗小螺丝。|
+96|zh|talk|-|你别紧张，我不是坏人。|
+97|zh|talk|-|今天也要加油哦。|
+98|zh|talk|-|嘿嘿，我又来找你了。|
+99|zh|talk|-|你陪我待一会儿呗。|
+100|zh|talk|-|晚安，小机器人。|
+101|en|single|-|If the book was priced at $10.99 instead, what would the estimated royalty be?|book.pricetable
+102|en|follow|If the book was priced at $10.99 instead, what would the estimated royalty be?|Does that calculation use the higher royalty rate?|book.pricetable
+103|en|single|-|Why did lowering the activity book's retail price reduce the author's royalty by so much?|book.drop
+104|en|follow|Why did lowering the activity book's retail price reduce the author's royalty by so much?|At what price does the royalty percentage change?|book.pricetable
+105|en|single|-|Apart from printing, what kinds of expenses should someone consider when producing a book this way?|book.risk
+106|en|follow|Apart from printing, what kinds of expenses should someone consider when producing a book this way?|Is the money spent on making the book guaranteed to come back?|book.risk
+107|en|single|-|Would producing another puzzle book be less costly with the existing workflow?|book.next
+108|en|follow|Would producing another puzzle book be less costly with the existing workflow?|Which parts of the first book could be reused?|book.next
+109|en|single|-|How does the meeting assistant help prevent someone from accidentally quoting the wrong price?|meeting.guard
+110|en|follow|How does the meeting assistant help prevent someone from accidentally quoting the wrong price?|Can it actually guarantee that everything it suggests is correct?|meeting.guard
+111|en|single|-|Could using a virtual presenter eliminate some of the expenses involved in recording a real person?|host.why
+112|en|follow|Could using a virtual presenter eliminate some of the expenses involved in recording a real person?|What happens when you need to update an old script?|host.retake
+113|en|single|-|What's the main resource cost of rendering the owl on a local machine?|host.cost
+114|en|follow|What's the main resource cost of rendering the owl on a local machine?|How much rendering time does a single second of the presenter need?|host.render
+115|en|single|-|What manual production work does your animation pipeline help cut down on?|video2d.saves
+116|en|follow|What manual production work does your animation pipeline help cut down on?|Are the narration and subtitles produced as part of that process?|video2d.saves
+117|en|single|-|Can your skill maintenance workflow reduce the effort of manually managing a growing collection of AI tools?|hub.saves
+118|en|follow|Can your skill maintenance workflow reduce the effort of manually managing a growing collection of AI tools?|What is still dependent on human approval?|hub.approval
+119|en|single|-|How far back does the carbon intelligence project's auction price history go?|carbon.history
+120|en|follow|How far back does the carbon intelligence project's auction price history go?|Which two markets do those historical records cover?|carbon.history
+121|en|single|-|Can you demonstrate how much money or analyst time the carbon research dashboard saves?|carbon.saved
+122|en|follow|Can you demonstrate how much money or analyst time the carbon research dashboard saves?|What practical benefit has the project shown so far?|carbon.saved
+123|en|single|-|Does selling a project's output to customers affect the minimum evaluation score it must achieve?|score.line
+124|en|follow|Does selling a project's output to customers affect the minimum evaluation score it must achieve?|Would publishing something publicly increase the requirements too?|score.line
+125|en|single|-|I'm building a small assistant that must stick to approved company information. What design ideas could I borrow?|start.strict
+126|en|follow|I'm building a small assistant that must stick to approved company information. What design ideas could I borrow?|Which part decides whether the assistant should respond at all?|meeting.roles
+127|en|single|-|I want to use AI to make puzzles for kids but worry about missing objects in the pictures. How did you deal with that?|book.lists
+128|en|follow|I want to use AI to make puzzles for kids but worry about missing objects in the pictures. How did you deal with that?|Where do you keep the puzzle data and answers?|book.lists
+129|en|single|-|I'm struggling to keep an AI-generated mascot visually consistent. What did your character project do differently?|owl.identity
+130|en|follow|I'm struggling to keep an AI-generated mascot visually consistent. What did your character project do differently?|Which features of the owl were supposed to stay the same?|owl.identity
+131|en|single|-|Any advice for building a robot character with moving mechanical joints?|start.joints
+132|en|follow|Any advice for building a robot character with moving mechanical joints?|How did you test whether parts collided during folding?|owl.fold
+133|en|single|-|I'm a teacher who wants to make animated visual explanations of difficult topics. Which work here would be worth studying?|start.teach
+134|en|follow|I'm a teacher who wants to make animated visual explanations of difficult topics. Which work here would be worth studying?|Could I test the method using the public repository?|site.code
+135|en|single|-|Our team wants a clearer definition of when a project is ready to release. Is there anything here that could help?|start.standard
+136|en|follow|Our team wants a clearer definition of when a project is ready to release. Is there anything here that could help?|What happens when a required condition fails?|score.fail
+137|en|single|-|I'd like to build a basic fact checker for AI-written meeting notes. Have you tested anything similar?|skills.meetingcheck
+138|en|follow|I'd like to build a basic fact checker for AI-written meeting notes. Have you tested anything similar?|How large was the artificial test set?|skills.meetingcheck
+139|en|single|-|I want to leave thoughtful comments on professional posts instead of generic compliments. What approach would you suggest?|start.comment
+140|en|follow|I want to leave thoughtful comments on professional posts instead of generic compliments. What approach would you suggest?|What are the different comment templates?|comment.patterns
+141|en|single|-|What makes your robot's idle behavior feel less repetitive?|xl01.traits
+142|en|follow|What makes your robot's idle behavior feel less repetitive?|Are those personality traits represented numerically?|xl01.traits
+143|en|single|-|When was Isaac working as a financial data analyst?|owner.finance
+144|en|follow|When was Isaac working as a financial data analyst?|Was that experience before or after he graduated?|owner.finance
+145|en|single|-|What kind of business problems does this portfolio focus on?|site.strength
+146|en|single|-|Is the project manager tool already available to use?|site.aipm
+147|en|single|-|What still needs to change before the book production workflow becomes a reusable skill?|site.bookskill
+148|en|single|-|Does Isaac have any certifications issued by the World Bank?|owner.certs
+149|en|single|-|Who takes responsibility for approving published website content?|owner.role
+150|en|single|-|Is that short tour on the homepage showing actual application outputs?|site.tour
+151|en|single|-|Who originally created the shiny robot displayed on the homepage?|site.nexbot
+152|en|single|-|What's the reason for keeping the homepage more visually elaborate than the other pages?|design.modes
+153|en|single|-|Can I share a direct link to a filtered list of projects?|design.filter
+154|en|single|-|Does the website respect a visitor's reduced-motion setting?|xl01.motion
+155|en|single|-|What evidence is required before a skill receives a numerical rating?|skills.scoring
+156|en|single|-|Does untested mean an official skill has failed?|skills.untested
+157|en|single|-|Can I install the skills created by this lab from the command line?|skills.install
+158|en|single|-|Have you checked whether the mobile buttons are large enough to tap comfortably?|design.buttons
+159|en|single|-|How many scanned records had been approved for publication by December 16?|hub.scanned
+160|en|single|-|What kinds of private information is the site publishing process designed to block?|site.review
+161|en|single|-|Can the meeting copilot help create a follow-up draft once the meeting is over?|meeting.after
+162|en|single|-|What kind of automatic safety checks are applied to the suggested meeting answers?|meeting.guard
+163|en|single|-|Why did Isaac choose a children's activity book as one of his AI experiments?|book.why
+164|en|single|-|Can the public book-building code generate new illustrations by itself?|book.code
+165|en|single|-|What limitations were disclosed about checking the printed book itself?|book.proof
+166|en|single|-|Why isn't the owl's facial expression convincing from every viewing angle?|owl.side
+167|en|single|-|Which other projects were combined to produce the owl-hosted films?|host.parts
+168|en|single|-|What does the carbon research system do when a figure cannot be traced to a source?|carbon.nosource
+169|en|single|-|Why doesn't the number of issued credits minus retired credits tell you what's available to buy?|carbon.available
+170|en|single|-|How heavily is credibility weighted when scoring a LinkedIn post?|post.what
+171|en|two|-|What is Isaac's current job title, and when did he start that position?|owner.job
+172|en|two|-|What are the main capability areas on this site, and which one has the strongest project coverage?|site.strength
+173|en|two|-|What's the pass mark for the owl presenter, and how did its actual performance compare?|host.score
+174|en|two|-|How many print-rule failures were found in the activity book's interior, and were there any resolution warnings?|book.dpi
+175|en|two|-|What size is the printed book, and is its interior printed in color?|book.size
+176|en|two|-|Which AI generated the owl's original concept art, and which AI wrote its model code?|owl.sketches+character.how
+177|en|two|-|How many actions can a visitor request from you, and what happens if the pointer moves toward you suddenly?|xl01.count+xl01.startle
+178|en|two|-|What does the maintenance workflow take as input, and what does it produce?|hub.what
+179|en|two|-|When was the carbon dashboard MVP completed, and how many pages does the full tool have?|carbon.mvp
+180|en|two|-|How many high-performing posts were used to develop the LinkedIn benchmark, and how many scoring dimensions came out of the study?|post.study
+181|en|none|-|What's the average monthly electricity bill at Isaac's home?|
+182|en|none|-|Which university professors personally supervised his current AI projects?|
+183|en|none|-|How many copies of the activity book were returned for refunds last week?|
+184|en|none|-|What's the exact selling price of your future AI project manager subscription?|
+185|en|none|-|Which company has offered to acquire XLWave Labs?|
+186|en|none|-|What's the website's current conversion rate for visitors becoming paying customers?|
+187|en|none|-|Can I get the owner's private Claude account login?|
+188|en|none|-|What did Isaac have for breakfast this morning?|
+189|en|none|-|Which celebrity has ordered a custom 3D mascot from this lab?|
+190|en|none|-|How many paid orders does the lab expect to receive next Tuesday?|
+191|en|talk|-|Hi, tiny machine!|
+192|en|talk|-|You've got quite a personality.|
+193|en|talk|-|Fancy a little wave?|
+194|en|talk|-|Glad you're here.|
+195|en|talk|-|Sending you a virtual hug.|
+196|en|talk|-|Haha, you're funny.|
+197|en|talk|-|Don't forget to water your plant.|
+198|en|talk|-|Hope you're having a lovely day.|
+199|en|talk|-|You're a good little helper.|
+200|en|talk|-|Catch you another time, pal.|

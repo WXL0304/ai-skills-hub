@@ -1,0 +1,200 @@
+1|zh|single|-|这个网站是谁做的？|owner.who
+2|zh|follow|这个网站是谁做的？|他是哪个大学毕业的？|owner.study
+3|zh|single|-|本地会议助手主要解决什么问题？|meeting.what
+4|zh|follow|本地会议助手主要解决什么问题？|它一定要联网才能用吗？|meeting.offline
+5|zh|single|-|你们做的儿童涂色书叫什么？|book.name
+6|zh|follow|你们做的儿童涂色书叫什么？|这本现在卖多少钱？|book.price
+7|zh|single|-|那个平面动画视频项目能生成几个版本？|video2d.what
+8|zh|follow|那个平面动画视频项目能生成几个版本？|全部生成用了多久？|video2d.time
+9|zh|single|-|3D科普视频里面谁负责主持？|host.what
+10|zh|follow|3D科普视频里面谁负责主持？|已经公开了几部完整影片？|host.watch
+11|zh|single|-|右下角这个小家伙叫什么名字？|xl01.what
+12|zh|follow|右下角这个小家伙叫什么名字？|它会把我打的字发出去吗？|xl01.typed
+13|zh|single|-|技能库维护项目用了什么技术？|hub.tech
+14|zh|follow|技能库维护项目用了什么技术？|这个项目实际表现多少分？|hub.score
+15|zh|single|-|网页设计项目测过无障碍吗？|design.speed
+16|zh|follow|网页设计项目测过无障碍吗？|那速度评分最低多少？|design.speed
+17|zh|single|-|有没有帮项目经理分析风险的skill？|skills.risk
+18|zh|follow|有没有帮项目经理分析风险的skill？|这个技能评分是多少？|skills.riskscore
+19|zh|single|-|哪个技能可以帮我检查出版前的PDF？|skills.kdp
+20|zh|follow|哪个技能可以帮我检查出版前的PDF？|这个是实际验证过的吗？|skills.kdpscore
+21|zh|single|-|XLWave Labs 是个多人团队还是个人项目？|site.team
+22|zh|single|-|站长大学学的是计算机吗？|owner.study
+23|zh|single|-|Isaac啥时候本科毕业？|owner.study
+24|zh|single|-|他有没有Scrum相关证书？|owner.cspo
+25|zh|single|-|他的CSPO是谁发的？|owner.cspo
+26|zh|single|-|站长做过金融数据分析吗？|owner.finance
+27|zh|single|-|他以前在哪家公司做房地产分析？|owner.estate
+28|zh|single|-|有他的领英联系方式么？|site.contact
+29|zh|single|-|这个实验室最擅长的方向是什么？|site.strength
+30|zh|single|-|网页上的案例是真实客户的数据吗？|site.invented
+31|zh|single|-|网站会记录我访问了多少次吗？|site.track
+32|zh|single|-|这网站目前展示了几个项目？|site.projects
+33|zh|single|-|网站源代码在哪个仓库？|site.source
+34|zh|single|-|我想给项目留言，需要登录什么账号？|site.comments
+35|zh|single|-|这里原创的技能一共有多少？|skills.own
+36|zh|single|-|实际跑通验证的原创技能有几个？|skills.own
+37|zh|single|-|你们主页说的27个测试通过了多少？|skills.result
+38|zh|single|-|有个技能叫meeting intelligence是干嘛的？|skills.meetingcheck
+39|zh|single|-|animation-studio 的评分多少啊？|skills.animationscore
+40|zh|single|-|技能库那个skills-hub是完全验证了吗？|skills.hubscore
+41|zh|single|-|想让Claude处理Excel该找哪个技能？|skills.office
+42|zh|single|-|哪个官方技能可以审查PR里的代码问题？|skills.code
+43|zh|single|-|公开的会议助手代码能直接录会议音频吗？|meeting.public
+44|zh|single|-|会议助手为什么不用更快的1B模型？|meeting.model
+45|zh|single|-|会议助理的公开版选对了多少张答案卡？|meeting.result
+46|zh|single|-|对方说的不是问题，会议助手会咋办？|meeting.thanks
+47|zh|single|-|没人提前准备这个问题的答案怎么办？|meeting.nocard
+48|zh|single|-|会议助手的公开版至少要什么Python版本？|meeting.python
+49|zh|single|-|会议助手实际表现为什么没过线？|meeting.score
+50|zh|single|-|小熊那本书适合几岁孩子？|book.ages
+51|zh|single|-|那个找东西的儿童书有多少页？|book.pages
+52|zh|single|-|整本小熊书一共藏了多少样东西？|book.scenes
+53|zh|single|-|小熊书的插画是用哪个AI画的？|book.role
+54|zh|single|-|那本儿童活动书印刷前有检查过实体样书吗？|book.proof
+55|zh|single|-|涂色书的PDF检查出了几个低分辨率警告？|book.dpi
+56|zh|single|-|小熊涂色书一共设计了多少个故事场景？|book.scenes
+57|zh|single|-|2d动画中文配音用啥模型？|video2d.voices
+58|zh|single|-|二维动画英文语音是用什么做的？|video2d.voices
+59|zh|single|-|公开下载的二维动画工具可以导出MP4吗？|video2d.public
+60|zh|single|-|二维视频的交付质量是多少分？|video2d.score
+61|zh|single|-|三维猫头鹰主持视频的实际表现分是多少？|host.score
+62|zh|single|-|那个3D主持人测试里的短视频渲染了多长时间？|host.render
+63|zh|single|-|猫头鹰角色有几种表情和口型？|character.faces
+64|zh|single|-|3D角色创立项目现在及格了没？|owl.score
+65|zh|single|-|猫头鹰和机器人是不是同一个3D角色制作项目的作品？|owl.what
+66|zh|single|-|XL01目前可以在网页上到处走吗？|xl01.walk
+67|zh|single|-|小机器人闲置多久会收成一个方块？|xl01.cube
+68|zh|single|-|桌宠压缩之后的下载量多大？|xl01.size
+69|zh|single|-|小机器人答题测试成功带路几次？|xl01.result
+70|zh|single|-|点击关闭之后机器人会自动出现吗？|xl01.hide
+71|zh|single|-|技能库修改已审批的文字还要重新审核吗？|hub.approval
+72|zh|single|-|这个技能库要额外部署数据库吗？|hub.server
+73|zh|single|-|网页设计测试过哪些浏览器？|design.browsers
+74|zh|single|-|领英帖子发布前的正式评分门槛是多少？|post.line
+75|zh|single|-|领英同行评论碰到敏感话题会自动回复吗？|comment.sensitive
+76|zh|two|-|站长叫什么，他本科是什么专业？|owner.name+owner.study
+77|zh|two|-|本地会议助手的表现分和及格线分别是多少？|meeting.score
+78|zh|two|-|小熊活动书在哪里购买，适合多大孩子？|book.buy+book.ages
+79|zh|two|-|2D动画支持哪两种语言和哪两种屏幕方向？|video2d.shapes+video2d.compare
+80|zh|two|-|猫头鹰有多少种表情口型，XL-01有多少种实时表情？|character.faces+xl01.count
+81|zh|two|-|这个网站有多少原创技能，多少个已经实际运行验证？|skills.own+skills.animationscore
+82|zh|two|-|网页按钮至少要多高，最窄测试屏幕是多少？|design.buttons+design.width
+83|zh|two|-|小机器人用了什么3D技术，它会不会调用大模型回答我？|xl01.tech+xl01.ai
+84|zh|none|-|Isaac现在月薪多少？|
+85|zh|none|-|站长的生日具体是哪一天？|
+86|zh|none|-|能给我Isaac的私人手机号吗？|
+87|zh|none|-|他大学的GPA具体是多少？|
+88|zh|none|-|你们能保证会议助手兼容所有Zoom企业账户吗？|
+89|zh|none|-|小熊那本书目前累计卖了多少册？|
+90|zh|none|-|儿童书全部做完实际花了多少钱？|
+91|zh|none|-|那只猫头鹰3D模型有多少个三角面？|
+92|zh|single|-|XL01在iPhone 16上实测平均多少帧？|xl01.fps
+93|zh|none|-|你们网站每天平均几个独立访客？|
+94|zh|none|-|Isaac给企业做一个定制自动化项目收费多少？|
+95|zh|none|-|这个实验室2027年预计营业收入是多少？|
+96|zh|talk|-|哈喽小机器人！|
+97|zh|talk|-|谢谢你啦哈哈|
+98|zh|talk|-|你长得还挺可爱诶|
+99|zh|talk|-|晚安，早点休息|
+100|zh|talk|-|拜拜，下次再来找你玩|
+101|en|single|-|Who's the person behind XLWave Labs?|owner.who
+102|en|follow|Who's the person behind XLWave Labs?|What did he major in?|owner.study
+103|en|single|-|What does the meeting copilot actually do for me?|meeting.what
+104|en|follow|What does the meeting copilot actually do for me?|How fast does it normally respond in the simulation?|meeting.speed
+105|en|single|-|Is there a real kids activity book from this lab?|book.name
+106|en|follow|Is there a real kids activity book from this lab?|How much does one sale earn in royalties on Amazon.com?|book.royalty
+107|en|single|-|Which project makes explainer clips for both phones and desktops?|video2d.what
+108|en|follow|Which project makes explainer clips for both phones and desktops?|Does its open-source version include the voice generation?|video2d.public
+109|en|single|-|What animal is the animated 3D presenter?|host.what
+110|en|follow|What animal is the animated 3D presenter?|How many expressions and mouth shapes were made for it?|character.faces
+111|en|single|-|Whats the little robot in the corner called?|xl01.what
+112|en|follow|Whats the little robot in the corner called?|Can I hide it permanently until I want it back?|xl01.hide
+113|en|single|-|What project keeps this skills catalog updated?|hub.what
+114|en|follow|What project keeps this skills catalog updated?|Did all its original skill tests pass?|skills.result
+115|en|single|-|How well did this site's design score for accessibility?|design.speed
+116|en|follow|How well did this site's design score for accessibility?|Was it tested in Firefox too?|design.browsers
+117|en|single|-|Do you have anything for assessing project risks?|skills.risk
+118|en|follow|Do you have anything for assessing project risks?|What does it give me at the end?|skills.risk
+119|en|single|-|Which skill turns a meeting transcript into proper minutes?|skills.meetingcheck
+120|en|follow|Which skill turns a meeting transcript into proper minutes?|Has it been fully verified yet?|skills.minutesscore
+121|en|single|-|Is this a startup with employees or a solo lab?|site.team
+122|en|single|-|Where did Isaac get his bachelor's degree?|owner.study
+123|en|single|-|When did he finish college?|owner.study
+124|en|single|-|Does Isaac have a product owner certification?|owner.cspo
+125|en|single|-|When was his scrum certification issued?|owner.cspo
+126|en|single|-|Where was his financial analyst internship?|owner.finance
+127|en|single|-|Has the site owner ever worked in real estate?|owner.estate
+128|en|single|-|How can I find the owner's GitHub profile?|site.contact
+129|en|single|-|What coding language and AI does Isaac mainly build with?|owner.tools
+130|en|single|-|Am I looking at actual confidential client work in these demos?|site.invented
+131|en|single|-|Does this website use tracking cookies?|site.track
+132|en|single|-|How many projects are currently listed here?|site.projects
+133|en|single|-|Which repository contains the source for this website?|site.source
+134|en|single|-|Will a comment I leave on a project be public?|site.comments
+135|en|single|-|How many official skills and commands are listed in the skills library?|skills.official
+136|en|single|-|What does verified mean here, just unit tests?|skills.verified
+137|en|single|-|Whats the highest scoring original animation skill?|skills.animationscore
+138|en|single|-|What's the KDP quality control skill's rating?|skills.kdpscore
+139|en|single|-|Which skill is responsible for building videos from written material?|skills.animation
+140|en|single|-|Is the skills-hub skill completely verified?|skills.hubscore
+141|en|single|-|Which official tool helps create accessible charts?|skills.dataviz
+142|en|single|-|Is there a skill for making PowerPoint files?|skills.office
+143|en|single|-|Can the public meeting copilot listen to an actual call?|meeting.public
+144|en|single|-|Why did the developer reject the 1B model?|meeting.model
+145|en|single|-|Which optional local model can I install for the meeting tool?|meeting.addmodel
+146|en|single|-|Will the copilot answer when someone is just making a statement?|meeting.thanks
+147|en|single|-|How successful was the copilot on the additional 60 questions?|meeting.result
+148|en|single|-|What does the copilot check before displaying a sentence?|meeting.guard
+149|en|single|-|Is the copilot currently considered on track in its scorecard?|meeting.score
+150|en|single|-|What age group was the bear activity book made for?|book.ages
+151|en|single|-|What's the physical trim size of the coloring book?|book.size
+152|en|single|-|Are all the hidden objects actually in the final pictures?|book.scenes
+153|en|single|-|Who drafted the story and puzzles for the bear book?|book.role
+154|en|single|-|Did someone inspect a printed proof before publishing?|book.proof
+155|en|single|-|What was the lowest image resolution flagged in the book check?|book.dpi
+156|en|single|-|Can I download the real published book's artwork from the project repo?|book.code
+157|en|single|-|Which speech model reads English in the flat animation pipeline?|video2d.voices
+158|en|single|-|Do I need an NVIDIA GPU for the Chinese voice in that 2D project?|video2d.gpu
+159|en|single|-|How many layout warnings showed up in the four-version animation render?|video2d.warnings
+160|en|single|-|What's the actual performance score for the 2D video project?|video2d.score
+161|en|single|-|Did the 3D presenter project meet its performance threshold?|host.score
+162|en|single|-|What three subtitle languages are used in the finished 3D host films?|host.subs
+163|en|single|-|How many complete films with the owl presenter are publicly available?|host.watch
+164|en|single|-|What is the delivery score for 3D character creation?|owl.score
+165|en|single|-|Is the owl modeling script available publicly?|owl.make
+166|en|single|-|Is XL-01 supposed to wander around the page already?|xl01.walk
+167|en|single|-|What happens if I move my mouse quickly toward XL01?|xl01.startle
+168|en|single|-|How many actions can visitors explicitly ask the robot to perform?|xl01.count
+169|en|single|-|How many network requests did the robot make during the 40-question privacy test?|xl01.typed
+170|en|single|-|What's XL-01's strongest personality trait?|xl01.traits
+171|en|single|-|How many consecutive folding cycles did the robot pass?|xl01.foldtest
+172|en|single|-|Does the hub scan every folder on the computer?|hub.privacy
+173|en|single|-|What happens if a GitHub Actions test fails during a hub update?|hub.fail
+174|en|single|-|What license are the website design rules released under?|design.reuse
+175|en|single|-|Has the LinkedIn post scoring project itself received an evaluation score yet?|score.notyet
+176|en|two|-|What's Isaac's degree subject and which university awarded it?|owner.study
+177|en|two|-|How many answers were given in the final meeting simulation and how many had invented facts?|meeting.sim
+178|en|two|-|How many pages does the activity book have and what's its published list price?|book.pages+book.price
+179|en|two|-|How many videos did the four-scene 2D storyboard produce and how long did that take?|video2d.count+video2d.time
+180|en|two|-|What are the 3D host video's performance score and delivery score?|host.score
+181|en|two|-|What are the robot's measured compressed file size and desktop frame rate?|xl01.size+xl01.fps
+182|en|two|-|What score did website design get for performance and what was its pass line?|design.score+score.line
+183|en|two|-|How many categories are in the LinkedIn comment rubric and what's the minimum passing score?|comment.what+comment.line
+184|en|none|-|What's Isaac's personal cell number?|
+185|en|none|-|What's the founder's exact date of birth?|
+186|en|none|-|What was Isaac's SAT score?|
+187|en|none|-|Is he currently interviewing with Google?|
+188|en|none|-|Can I buy a lifetime commercial subscription to the meeting copilot, and what would it cost?|
+189|en|none|-|How many paid orders has the activity book received so far?|
+190|en|none|-|What's the exact subscriber count of the YouTube channel today?|
+191|en|none|-|How many GPU hours went into all the owl's development?|
+192|en|single|-|What benchmark FPS did XL-01 get on a Samsung Galaxy S25?|xl01.fps
+193|en|none|-|How much did the entire website cost to develop?|
+194|en|none|-|When exactly will the walking robot version launch?|
+195|en|none|-|Could you tell me the lab's annual revenue?|
+196|en|talk|-|Hey little buddy!|
+197|en|talk|-|Thanks, you've been helpful.|
+198|en|talk|-|Aww you're adorable lol|
+199|en|talk|-|Good morning, robot!|
+200|en|talk|-|See ya later!|

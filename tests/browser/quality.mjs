@@ -163,7 +163,7 @@ await on({}, "zh/?xl01idle=4", async (p) => {
   await p.eval("document.querySelector('.xl01-pet').click()");
   ok(await p.eval("!document.querySelector('.xl01-panel').hidden && document.activeElement.id === 'xl01-q'"), "XL-01: clicking it opens the guide");
   await p.eval("xl01q = document.querySelector('#xl01-q'); xl01q.value = '碳市场'; document.querySelector('.xl01-form').requestSubmit()");
-  await sleep(200);
+  await until(p, "document.querySelectorAll('.xl01-msg.bot a').length"); // the first answer waits until the robot has learnt the facts
   ok(await p.eval("[...document.querySelectorAll('.xl01-msg.bot a')].some((a) => a.getAttribute('href').startsWith('./carbon/'))"), "XL-01: an answer links into the site, in the same language");
   await p.send("Input.dispatchKeyEvent", { type: "keyDown", key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 });
   ok(await p.eval("document.querySelector('.xl01-panel').hidden"), "XL-01: Escape closes the guide");
