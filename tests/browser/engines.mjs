@@ -21,7 +21,7 @@ async function webdriver(name, driver, browser, port) {
   const s = await call("POST", "/session", { capabilities: { alwaysMatch: options } }), at = `/session/${s.sessionId}`;
   await call("POST", `${at}/timeouts`, { script: 20000, pageLoad: 60000 });
   return { version: `${s.capabilities.browserName} ${s.capabilities.browserVersion}`, goto: (url) => call("POST", `${at}/url`, { url }),
-    eval: (code) => call("POST", `${at}/execute/async`, { script: `const done = arguments[arguments.length - 1]; Promise.resolve(eval(arguments[0])).then(done, (e) => done("ERROR " + e));`, args: [code] }),
+    eval: (code) => call("POST", `${at}/execute/async`, { script: `const done = arguments[arguments.length - 1]; ${/^(\(|new |!)/.test(code) || !code.includes(";") ? `Promise.resolve(${code}).then(done, (e) => done("ERROR " + e));` : `${code}; done(null);`}`, args: [] }),
     close: async () => { await call("DELETE", at).catch(() => {}); p.kill(); } };
 }
 async function devtools(path, port) {
@@ -38,7 +38,7 @@ for (const arg of process.argv.slice(2)) {
   const type = (q) => w.eval(`(() => { const q = document.querySelector('#q'); q.value = ${JSON.stringify(q)}; q.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`);
   const hits = () => w.eval("document.querySelectorAll('#hits .hit').length");
   for (const [lang, q, want] of [["", "owl", "projects/3d-character-creation/"], ["zh/", "会议纪要", "skills/#skill-meeting-intelligence"]]) {
-    await w.goto(`${site}${lang}search/`); await w.eval("localStorage.clear()"); await w.goto(`${site}${lang}search/`); ok(await ready(), `${lang || "en"} index loads`);
+    await w.goto(`${site}${lang}search/`); await ready(); await w.eval("localStorage.clear()"); await w.goto(`${site}${lang}search/?again=1`); ok(await ready(), `${lang || "en"} index loads`);
     await type(q); ok(await w.eval(`[...document.querySelectorAll('#hits h2 a')].slice(0, 3).some((a) => a.href.endsWith('${want}'))`), `${lang || "en"} finds the page`);
     await type("<img src=x onerror=document.title='bad'>"); ok(await w.eval("!document.querySelector('#hits img') && document.title !== 'bad'"), `${lang || "en"} markup in a question stays text`);
     for (const odd of ["%%%", "\\\\", "((", "😀", "a".repeat(5000)]) await type(odd);

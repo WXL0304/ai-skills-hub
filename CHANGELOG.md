@@ -4,6 +4,11 @@
 
 - One search for skills, projects and research, and a star to save any of them in your own browser. The ranking follows the method of qmd, by Tobi Lutke, and needs no AI model
 - qmd is listed as the first third-party skill, with what was tested and what was not
+- Both home pages share one design, with a 3D robot on stage and the projects in a 3D carousel
+- XL-01 has a new look as a self-repaired robot, and its own project page
+- The 3D character page covers both the owl and XL-01
+- The first screen says what the site is about, every project page starts with a 30-second summary, and phone pages are easier to read
+- Every project has a cover in the same design and a clearer description
 - XL-01 answers visitors' questions from approved facts, understands follow-ups and two questions in one sentence, chats a little, and says so when the site has no answer; no AI model is used. In an exam of 200 new questions written and graded by ChatGPT, the answers averaged 91.8 of 100
 
 ## 3.1.0 (2026-12-22)
