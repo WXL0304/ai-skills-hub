@@ -76,7 +76,7 @@ def index(d, lang):
     docs = []
     for page in sp.page_list(d):
         path = page[0]
-        kind = "project" if path.startswith("projects/") and path != "projects/" else "research" if path.startswith("carbon/") else "page" if path == "about/" else ""
+        kind = "project" if path.startswith("projects/") and path != "projects/" else "research" if path.startswith("carbon/") else "page" if path and path != "search/" else ""
         if kind:
             p = sp.Page(lang, path, "", "")
             docs.append({"u": path, "k": kind, "t": title(page), "d": page[2][int(zh)], "s": sections(page[3](p, d))})

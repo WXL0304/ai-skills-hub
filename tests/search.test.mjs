@@ -26,6 +26,13 @@ for (const lang of ["en", "zh"]) {
     for (const d of index[lang].docs) for (const [at] of d.s) if (at) assert.ok(readFileSync(new URL(`../dist/${lang === "zh" ? "zh/" : ""}${d.u}index.html`, import.meta.url), "utf8").includes(`id="${at}"`), `${d.u}#${at}`);
   });
 }
+// Two sets of 40 questions written by ChatGPT from the public site, in tests/search-exam-*.json. The first set was used to improve the ranking (35 right at first);
+// the second was new, and the ranking was not changed after it. They now show whether a change breaks something.
+for (const [n, least] of [[1, 38], [2, 37]]) test(`exam ${n}: at least ${least} of 40 answered in the first three`, () => {
+  const all = JSON.parse(readFileSync(new URL(`search-exam-${n}.json`, import.meta.url), "utf8"));
+  const missed = all.filter(({ lang, q, expect }) => { const got = find[lang](q).map((r) => r.doc.u); return expect.length ? !got.slice(0, 3).some((u) => expect.includes(u)) : got.length > 0; }).map((x) => x.q);
+  assert.ok(all.length - missed.length >= least, `missed: ${missed.join("; ")}`);
+});
 test("a half-typed word already finds the page", () => assert.ok(find.en("spreadsh").some((r) => r.doc.u === "skills/#skill-xlsx")));
 test("skills are found in the other language too", () => assert.ok(find.en("会议纪要").slice(0, 3).some((r) => r.doc.u === "skills/#skill-meeting-intelligence")));
 test("marks cover the words and lose no text", () => {

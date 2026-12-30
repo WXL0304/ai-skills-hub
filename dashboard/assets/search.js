@@ -2,7 +2,7 @@
 // The method follows qmd (https://github.com/tobi/qmd, MIT, by Tobi Lutke), written again without its code: BM25 with extra
 // weight for titles, the question widened with words that mean the same, and reciprocal rank fusion of the lists.
 const STOP = new Set("a an the this that these those it its is are was were be been do does did can could would will what which who how why when where of in on at for from with by as or and but if so then than any some all me my i you your we our they their there here to about into out up over please show find tell get have has".split(" "));
-const STOP_ZH = /请问|怎么样|怎么|如何|为什么|什么样|什么|哪些|哪个|哪里|有没有|是不是|能不能|可不可以|可以|一下|这个|那个|你们|我们|帮我|我想|想要|需要|关于|的|了|吗|呢|吧|啊|和|与|或|是|在|有|把|被|给|让|会|能|要|我|你|它|这|那|个|些/g;
+const STOP_ZH = /请问|怎么样|怎么|如何|为什么|什么样|什么|哪些|哪个|哪里|有没有|是不是|能不能|可不可以|可以|一下|这个|那个|你们|我们|帮我|我想|想要|需要|关于|的|了|吗|呢|吧|啊|和|与|是|我|你|它/g;   // no 会, 能 or 要: they are also parts of words such as 会议 and 纪要
 const HAN = /\p{Script=Han}/u;
 const FIELD = { title: 4, about: 1.5, body: 1 };   // a word in a title says more than one in the text
 
@@ -20,22 +20,19 @@ export function terms(text, question = false) {
   return out;
 }
 
-export function createSearch({ docs, words, subjects }) {
+// One ranked list: BM25 over units of text. A unit belongs to a page, and a page counts with its best unit.
+function ranker(units, vocabulary) {
   const post = new Map(), size = [];
-  docs.forEach((d, n) => {
+  units.forEach(({ parts }, n) => {
     const tf = new Map(); let len = 0;
-    const add = (text, w) => { for (const t of terms(text || "")) { tf.set(t, (tf.get(t) || 0) + w); len++; } };
-    add(d.t, FIELD.title); add(d.d, FIELD.about); add(d.x, FIELD.body);
-    for (const [, h, x] of d.s) { add(h, FIELD.about); add(x, FIELD.body); }
+    for (const [text, w] of parts) for (const t of terms(text || "")) { tf.set(t, (tf.get(t) || 0) + w); len++; }
     size.push(len);
-    for (const [t, f] of tf) { if (!post.has(t)) post.set(t, []); post.get(t).push([n, f]); }
+    for (const [t, f] of tf) { if (!post.has(t)) post.set(t, []); post.get(t).push([n, f]); vocabulary.add(t); }
   });
-  const mean = size.reduce((a, b) => a + b, 0) / docs.length;
-  const holds = (q, w) => (HAN.test(w) ? q.includes(w) : ` ${q.replace(/[^a-z0-9]+/g, " ")} `.includes(` ${w} `));
-
-  // Best first. `need` is the share of the words that a page must hold.
-  function rank(list, need, prefix = "") {
-    const uniq = [...new Set(list)], score = new Map(), hits = new Map();
+  const mean = size.reduce((x, y) => x + y, 0) / units.length;
+  // Best first. A page must hold more than half of the words when `strict`. A Latin word that is nowhere on the site counts double: the question is about something else.
+  return (list, strict, prefix = "") => {
+    const uniq = [...new Set(list)], score = new Map(), held = new Map(); let all = 0;
     for (const t of uniq) {
       let found = post.get(t) || [];
       if (t === prefix) {                            // the last word may still be half typed
@@ -43,26 +40,45 @@ export function createSearch({ docs, words, subjects }) {
         for (const [k, v] of post) if (k !== t && k.startsWith(t)) for (const [n, f] of v) best.set(n, Math.max(best.get(n) || 0, f * .6));
         found = [...best];
       }
-      const idf = Math.log(1 + (docs.length - found.length + .5) / (found.length + .5));
+      all += found.length || HAN.test(t) || vocabulary.has(t) ? 1 : 2;
+      const idf = Math.log(1 + (units.length - found.length + .5) / (found.length + .5));
       for (const [n, f] of found) {
         score.set(n, (score.get(n) || 0) + idf * f * 2.2 / (f + 1.2 * (.25 + .75 * size[n] / mean)));
-        hits.set(n, (hits.get(n) || 0) + 1);
+        held.set(n, (held.get(n) || 0) + 1);
       }
     }
-    return [...score].filter(([n]) => hits.get(n) / uniq.length >= need).map(([n, s]) => [n, s * (hits.get(n) / uniq.length)]).sort((a, b) => b[1] - a[1]).map(([n]) => n);
-  }
+    const best = new Map();
+    for (const [n, s] of score) {
+      const share = held.get(n) / all, page = units[n].page;
+      if (strict && !(share > .5 || (uniq.length < 3 && all < 4))) continue;
+      best.set(page, Math.max(best.get(page) || 0, s * share));
+    }
+    return [...best].sort((x, y) => y[1] - x[1]).map(([page]) => page);
+  };
+}
+
+export function createSearch({ docs, words, subjects }) {
+  const vocabulary = new Set();
+  const whole = ranker(docs.map((d, page) => ({ page, parts: [[d.t, FIELD.title], [d.d, FIELD.about], [d.x, FIELD.body], ...d.s.flatMap(([, h, x]) => [[h, FIELD.about], [x, FIELD.body]])] })), vocabulary);
+  const part = ranker(docs.flatMap((d, page) => [{ page, parts: [[d.t, FIELD.title], [d.d, FIELD.about], [d.x, FIELD.body]] }, ...d.s.map(([, h, x]) => ({ page, parts: [[d.t, FIELD.about], [h, FIELD.title], [x, FIELD.body]] }))]), vocabulary);
+  const holds = (q, w) => (HAN.test(w) ? q.includes(w) : ` ${q.replace(/[^a-z0-9]+/g, " ")} `.includes(` ${w} `));
 
   return function search(question) {
     const q = question.toLowerCase().trim(), own = terms(q, true);
     if (!own.length) return [];
-    const last = q.match(/[a-z0-9]{2,}$/)?.[0];
-    const wide = words.filter((g) => g.some((w) => holds(q, w))).flat().filter((w) => !holds(q, w)).flatMap((w) => terms(w, true));
+    const last = q.match(/[a-z0-9]{2,}$/)?.[0], prefix = last && stem(last);
+    const direct = whole(own, true, prefix), focus = part(own, true, prefix);
+    // When no page holds the words themselves, other words may stand in for them only if they cover most of the question.
+    const groups = words.filter((g) => g.some((w) => holds(q, w)));
+    const covered = groups.flat().filter((w) => holds(q, w)).flatMap((w) => terms(w, true));
+    const enough = direct.length || own.filter((t) => covered.includes(t)).length / own.length > .5;
+    const wide = enough ? groups.flat().filter((w) => !holds(q, w)).flatMap((w) => terms(w, true)) : [];
     const about = subjects.filter(([, list]) => list.some((w) => holds(q, w))).map(([u]) => docs.findIndex((d) => d.u === u)).filter((n) => n >= 0);
-    const lists = [[rank(own, .5, last && stem(last)), 2], [wide.length ? rank(wide, 0).slice(0, 8) : [], 1], [about, 1]];
+    const lists = [[direct, 2], [focus, 2], [wide.length ? whole(wide, false).slice(0, 8) : [], 1], [about, 1]];
     const total = new Map(), top = new Map();
     for (const [list, w] of lists) list.forEach((n, r) => { total.set(n, (total.get(n) || 0) + w / (61 + r)); top.set(n, Math.min(top.get(n) ?? 99, r)); });
     const marks = [...new Set([...own, ...wide])];
-    return [...total].map(([n, s]) => [n, s + (top.get(n) === 0 ? .05 : top.get(n) < 3 ? .02 : 0)]).sort((a, b) => b[1] - a[1]).map(([n]) => ({ doc: docs[n], ...passage(docs[n], own, marks) }));
+    return [...total].map(([n, s]) => [n, s + (top.get(n) === 0 ? .05 : top.get(n) < 3 ? .02 : 0)]).sort((x, y) => y[1] - x[1]).map(([n]) => ({ doc: docs[n], ...passage(docs[n], own, marks) }));
   };
 }
 

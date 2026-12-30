@@ -505,7 +505,7 @@ def skills_page(p, d):
 
 def search_page(p, d):
     lang = "zh" if p.zh else "en"
-    kinds = [("", p.t("Everything", "全部")), ("saved", p.t("Saved", "收藏")), ("skill", p.t("Skills", "技能")), ("project", p.t("Projects", "项目")), ("research", p.t("Research", "研究")), ("page", p.t("About", "关于"))]
+    kinds = [("", p.t("Everything", "全部")), ("saved", p.t("Saved", "收藏")), ("skill", p.t("Skills", "技能")), ("project", p.t("Projects", "项目")), ("research", p.t("Research", "研究")), ("page", p.t("Pages", "页面"))]
     texts = {"home": p.url("").removeprefix("./"), "index": f"{p.root}data/search.{lang}.json?v={p.version}", "count": p.t("{n} results", "{n} 条结果"),
              "none": p.t("Nothing matches. Try fewer or other words.", "没有匹配的内容。请减少或更换关键词。"),
              "nosaved": p.t("Nothing saved yet. Use the star beside a skill, project or result to save it in this browser.", "还没有收藏。点技能、项目或搜索结果旁的星标，就会保存在这个浏览器里。"),
