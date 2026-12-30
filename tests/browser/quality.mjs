@@ -68,6 +68,32 @@ await on({}, "skills/", async (p) => {
   await p.send("Input.dispatchKeyEvent", { type: "keyDown", key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 });
   ok(await p.eval("drawer.hidden"), "Escape closes the drawer");
 });
+// Search over the whole site, and items saved in the visitor's browser
+for (const [lang, q, at] of [["", "owl", "projects/3d-character-creation/"], ["zh/", "会议纪要", "skills/#skill-meeting-intelligence"]]) await on({}, lang + "search/", async (p) => {
+  const name = `search ${lang || "en"}`, hits = () => p.eval("document.querySelectorAll('#hits .hit').length"), star = (n) => p.eval(`document.querySelectorAll('#hits .save')[${n}].click()`);
+  ok(await until(p, "document.querySelector('#site-search').dataset.ready"), `${name}: the index loads`);
+  const all = await hits(); ok(all > 40, `${name}: everything is listed at first`);
+  await p.eval(`q.value='${q}'; q.dispatchEvent(new Event('input'))`);
+  ok(await p.eval(`[...document.querySelectorAll('#hits h2 a')].slice(0, 3).some((a) => a.getAttribute('href').includes('${at}'))`), `${name}: finds the page`);
+  ok(await hits() < all && await p.eval("document.querySelectorAll('#hits mark').length > 0 && location.search.includes('q=')"), `${name}: narrows, marks the words and keeps the question in the address`);
+  await p.eval("q.value='zzzzqq'; q.dispatchEvent(new Event('input'))"); ok(await hits() === 0 && await p.eval("!none.hidden"), `${name}: says when nothing matches`);
+  await p.eval("q.value=''; q.dispatchEvent(new Event('input'))"); await star(0); await star(2);
+  const first = await p.eval("document.querySelectorAll('#hits h2')[2].textContent");
+  await p.eval("document.querySelector('[data-kind=saved]').click()");
+  ok(await hits() === 2 && await p.eval("document.querySelector('#hits h2').textContent") === first, `${name}: saved items are listed, newest first`);
+  await star(0); await p.eval("document.querySelector('[data-kind=saved]').click()"); ok(await hits() === 1, `${name}: an item can be taken off the list`);
+  await p.eval("localStorage.removeItem('hub-saved')"); ok(!p.errors.length, `${name}: errors ${p.errors.join(" | ")}`);
+});
+await on({}, "skills/", async (p) => {
+  ok(await p.eval("document.querySelectorAll('.skill .save').length === document.querySelectorAll('.skill').length"), "every skill has a star");
+  await p.eval("document.querySelector('#skill-qmd .save').click()");
+  ok(await p.eval("drawer.hidden && document.querySelector('#skill-qmd .save').getAttribute('aria-pressed') === 'true' && JSON.parse(localStorage.getItem('hub-saved'))[0] === 'skills/#skill-qmd'"), "the star saves a skill and does not open its details");
+});
+await on({}, "zh/search/?in=saved", async (p) => {
+  await until(p, "document.querySelector('#site-search').dataset.ready");
+  ok(await p.eval("document.querySelectorAll('#hits .hit').length === 1 && document.querySelector('#hits a').getAttribute('href') === '../skills/#skill-qmd'"), "a skill saved on the English page is in the saved list of the Chinese page");
+  await p.eval("localStorage.removeItem('hub-saved')");
+});
 await on({}, "skills/?q=risk", async (p) => ok(await p.eval("q.value === 'risk' && [...document.querySelectorAll('.skill')].filter(x => !x.hidden).length >= 1"), "the overview task box fills the search"));
 await on({}, "skills/#skill-kdp-quality-control", async (p) => ok(await p.eval("document.querySelector('#skill-kdp-quality-control details').open && !drawer.hidden"), "a link to a skill opens it"));
 for (const lang of ["", "zh/"]) {

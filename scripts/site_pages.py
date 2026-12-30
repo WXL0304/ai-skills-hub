@@ -101,6 +101,11 @@ def tested(p, a):
     return f'<span class="t-{tone(a["test_status"])}">{p.t(a["test_status"])}</span>'
 
 
+def keep(path, name):
+    """Where app.js puts the star that saves this item in the visitor's own browser. Without JavaScript there is no star."""
+    return f' data-save="{escape(path)}" data-save-name="{escape(name)}"'
+
+
 def section(title, body, more_link="", ident=""):
     return f'<section{attr("id", ident)}><div class="head"><h2>{title}</h2>{more_link}</div>{body}</section>'
 
@@ -207,8 +212,10 @@ def cover(p, d, w, level):
             f'<img src="{p.asset(shot)}" alt="" width="720" height="720" loading="lazy" decoding="async"></figure>')
 
 
-def project_card(p, d, w, level="h3", more="", attrs=""):
+def project_card(p, d, w, level="h3", more="", attrs="", star=False):
     pr = w["project"]
+    if star:
+        attrs += keep(f"projects/{slug(w)}/", p.raw(w, "name"))
     return (f'<article class="project"{attrs}>{cover(p, d, w, level)}<div>{status(p, pr.get("status", "In development"))}'
             f'<p>{p.v(w, "description")}</p><p class="proof">{p.v(pr, "headline")}</p>{more}</div></article>')
 
@@ -298,12 +305,16 @@ def tour_figure(p, d):
             f'<figcaption>{p.v(d["site"]["tour"], "text")}</figcaption></figure>')
 
 
+def official_skills(d):
+    return sum(a["asset_type"] == "Skill" and a["source"] == "Official" for a in d["skills"])
+
+
 def headline_numbers(d):
     """Original and official skills are counted apart, so the official tools in use are never read as my own work."""
     s = d["stats"]
     return [(s["active_workflows"], "projects", "个项目"), (s["custom_skills"], "original skills", "个原创技能"),
             (sum(a["source"] == "Custom" and a["test_status"] == "Verified" for a in d["skills"]), "of them verified by a real run", "个原创技能经实际运行验证"),
-            (s["total_skills"] - s["custom_skills"], "official skills in use", "个在用的官方技能")]
+            (official_skills(d), "official skills in use", "个在用的官方技能")]
 
 
 def recent_activity(d, n=6):
@@ -441,7 +452,7 @@ def skill_item(p, a, cats, tests):
             f'data-status="{a["test_status"]}" data-score="{-1 if q["score"] is None else q["score"]}" data-updated="{updated}">'
             f'<div class="who"><h2>{escape(a["name"])}</h2><p>{p.v(a, "description")}</p></div>'
             f'<p class="facts"><span class="src-{a["source"].lower()}">{p.t(a["source"])}</span>{tested(p, a)}<span class="cat">{p.v(cats[a["category"]], "name")}</span><span class="score">{score_text(p, a)}</span></p>'
-            f'<div class="act">{quick}</div>'
+            f'<div class="act"{keep("skills/#" + a["id"], a["name"])}>{quick}</div>'
             f'<details data-event="skill/{a["name"]}"><summary>{p.t("Details", "详情")}<span class="sr"> {escape(a["name"])}</span></summary>'
             f'<div class="more-info">{f"<ul class=tags>{tags}</ul>" if tags else ""}{install}<dl>{"".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in rows)}</dl></div></details></li>')
 
@@ -488,6 +499,24 @@ def skills_page(p, d):
               f'<span aria-hidden="true">✕</span><span class="sr">{p.t("Close details", "关闭详情")}</span></button><div id="drawer-body"></div></aside>')
     return (f'{bar}<div class="wrap wb">{side}<div class="results"><ul id="skills" class="skills" data-view="list">{"".join(groups)}</ul>'
             f'<p id="none" class="none" hidden>{p.t("No skill matches. Try fewer words or clear the filters.", "没有匹配的技能。请减少关键词或清除筛选。")}</p></div>{drawer}</div>')
+
+
+# Search over the whole site. The index is made by site_search.py and ranked in the browser by assets/search.js.
+
+def search_page(p, d):
+    lang = "zh" if p.zh else "en"
+    kinds = [("", p.t("Everything", "全部")), ("saved", p.t("Saved", "收藏")), ("skill", p.t("Skills", "技能")), ("project", p.t("Projects", "项目")), ("research", p.t("Research", "研究")), ("page", p.t("About", "关于"))]
+    texts = {"home": p.url("").removeprefix("./"), "index": f"{p.root}data/search.{lang}.json?v={p.version}", "count": p.t("{n} results", "{n} 条结果"),
+             "none": p.t("Nothing matches. Try fewer or other words.", "没有匹配的内容。请减少或更换关键词。"),
+             "nosaved": p.t("Nothing saved yet. Use the star beside a skill, project or result to save it in this browser.", "还没有收藏。点技能、项目或搜索结果旁的星标，就会保存在这个浏览器里。"),
+             "failed": p.t("The search did not load. Reload the page to try again.", "搜索没有加载成功，请刷新页面重试。")}
+    data = "".join(f' data-{k}="{escape(v)}"' for k, v in texts.items())
+    links = "".join(f'<li><a href="{p.url(u)}">{p.t(en, zh)}</a></li>' for u, en, zh in NAV[1:])
+    return (f'<div id="site-search"{data}><div class="wb-bar"><div class="wrap"><h1>{p.t("Search", "搜索")}</h1>'
+            f'<label class="search"><span class="sr">{p.t("Search the whole site", "搜索全站")}</span>{p.icon("search")}<input id="q" type="search" autocomplete="off" placeholder="{p.t("Search skills, projects and research", "搜索技能、项目和研究")}"><kbd aria-hidden="true">/</kbd></label>'
+            f'{chips("scope", "kind", p.t("Search in", "搜索范围"), kinds)}<span id="count" class="count" role="status"></span></div></div>'
+            f'<div class="wrap wb-body"><ul id="hits" class="hits"></ul><p id="none" class="none" hidden></p>'
+            f'<noscript><p class="none">{p.t("The search needs JavaScript. These pages work without it:", "搜索需要 JavaScript。以下页面不需要：")}</p><ul class="links">{links}</ul></noscript></div></div>')
 
 
 # Projects
@@ -624,7 +653,7 @@ def projects_page(p, d):
                 f'<td>{escape(", ".join(w["dependencies"])) or "—"}</td><td>{code}</td></tr>')
     cases = d["cases"]
     states = [s for s in ["Released", "Working prototype", "In development"] if any(w["project"].get("status", "In development") == s for w in cases)]
-    cards = "".join(project_card(p, d, w, "h2", attrs=f' data-caps="{caps_of(w)}" data-status="{escape(w["project"].get("status", "In development"))}"') for w in cases)
+    cards = "".join(project_card(p, d, w, "h2", attrs=f' data-caps="{caps_of(w)}" data-status="{escape(w["project"].get("status", "In development"))}"', star=True) for w in cases)
     head = [p.t(en, zh) for en, zh in (("Project", "项目"), ("Stage", "阶段"), ("Evaluation", "评估状态"), ("Performance / delivery / line", "表现 / 交付 / 及格线"), ("Measured result", "实测结果"), ("Capability", "能力方向"), ("Built with", "使用技术"), ("Code", "代码"))]
     table = (f'<div class="compare-wrap"><table class="compare"><caption class="sr">{p.t("All projects side by side", "全部项目对比")}</caption><thead><tr>'
              + "".join(f'<th scope="col">{h}</th>' for h in head) + f'</tr></thead><tbody>{"".join(map(row, cases))}</tbody></table></div>')
@@ -843,6 +872,7 @@ def project_page(p, d, w):
         n = VIDEOS_AFTER.get(name, 1)
         body = "</section>".join(body.split("</section>", n)[:n]) + "</section>" + videos + body.split("</section>", n)[n]
         contents = "</li>".join(contents.split("</li>", n)[:n]) + f'</li><li><a href="#videos">{p.t("Published on YouTube", "已在 YouTube 发布")}</a></li>' + contents.split("</li>", n)[n]
+    buttons += f'<p class="keep"{keep(f"projects/{name}/", p.raw(w, "name"))}></p>'
     if name in STUDIO:
         top = studio_hero(p, w, buttons)
     else:
@@ -933,7 +963,7 @@ def about_page(p, d):
     built = p.t("The projects, the skills and this site were built together with Claude. I set the goals, decide what is published and am responsible for it.",
                 "这些项目、技能和本站都是与 Claude 共同完成的。目标和发布内容由我决定并负责。")
     privacy = p.t("This site counts page views and clicks without cookies or visitor IDs, and not at all when your browser asks not to be tracked.", "本站不使用 Cookie 或访客标识，只统计页面浏览和点击次数；浏览器开启“请勿跟踪”时完全不统计。") if d["counting"] else \
-        p.t("This site sets no cookies and does not count your visits. Your browser keeps only your theme and list view.", "本站不使用 Cookie，也不统计访问。浏览器只保存你选择的主题和列表视图。")
+        p.t("This site sets no cookies and does not count your visits. Your browser keeps only your settings and the items you save. They stay on your device.", "本站不使用 Cookie，也不统计访问。浏览器只保存你的设置和你收藏的内容，这些都留在你的设备上。")
     commenting = p.t(" Comments load from giscus.app and GitHub only after you choose to show them.", "只有在你点击显示评论后，页面才会连接 giscus.app 和 GitHub。") if (d.get("comments") or {}).get("category_id") or d["preview"] else ""
     return (f'<div class="wrap">{intro(p.t("About XLWave Labs", "关于 XLWave Labs"), p.t(*POSITION))}<div class="prose"><p>{bio}</p>'
             f'<h2>{p.t("How it is reviewed", "如何审核")}</h2><ul>{rules}</ul><h2>{p.t("Built with AI", "使用 AI 开发")}</h2><p>{built}</p>'
@@ -1016,7 +1046,8 @@ def page_list(d):
            ("workflows/", titles("Workflows", "工作流"), ("Step-by-step diagrams of AI workflows, from input to output, with the points where a person decides.", "AI 工作流从输入到输出的分步图解，以及由人决定的环节。"), workflows_page, "home"),
            ("research/", titles("Research", "研究"), ("Sourced research notes, repeatable AI experiments and the test evidence behind each skill.", "附来源的研究笔记、可重复的 AI 实验，以及每个技能的测试证据。"), research_page, "home"),
            ("activity/", titles("Activity", "动态"), ("Dated releases, test results, skills, research notes and milestones, plus the roadmap.", "带日期的版本、测试结果、技能、研究笔记和里程碑，以及路线图。"), activity_page, "home"),
-           ("about/", titles("About", "关于"), ("Who runs XLWave Labs, their background, how the work is reviewed and how to get in touch.", "XLWave Labs 由谁运营、个人背景、如何审核内容，以及联系方式。"), about_page, "home")]
+           ("about/", titles("About", "关于"), ("Who runs XLWave Labs, their background, how the work is reviewed and how to get in touch.", "XLWave Labs 由谁运营、个人背景、如何审核内容，以及联系方式。"), about_page, "home"),
+           ("search/", titles("Search", "搜索"), ("Search the skills, projects and research of XLWave Labs in one place, and open the items you saved.", "一处搜索 XLWave Labs 的技能、项目和研究，并查看你收藏的内容。"), search_page, "home")]
     for n in d["lab"]["carbon"]["notes"]:
         out.append((f'carbon/{n["slug"]}/', (f'{n["title"]} | {LAB}', f'{n.get("title_zh") or n["title"]} | {LAB}'), (n["summary"], n.get("summary_zh") or n["summary"]),
                     lambda p, d, n=n: note_page(p, d, n), "home"))
@@ -1069,6 +1100,8 @@ def render(d, page, lang, base, version, analytics=""):
         showcase = f'<link rel="stylesheet" href="{p.asset("try.css")}">\n<script src="{p.asset("try.js")}" defer></script>\n'
     if path == "projects/xl01-site-robot/":
         showcase = f'<link rel="stylesheet" href="{p.asset("try.css")}">\n'
+    if path == "search/":
+        showcase = f'<script type="module" src="{p.asset("search.js")}"></script>\n'
     robot = d.get("xl01") or {}
     connect = " ".join(x for x in (analytics, robot.get("agent", "")) if x)
     csp = "default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'" + (f"; connect-src 'self' {connect}" if connect else "")
@@ -1108,8 +1141,8 @@ def render(d, page, lang, base, version, analytics=""):
 </head>
 <body{attr('class', 'workbench' if path else 'showcase rd')}>
 <a class="skip" href="#main">{p.t('Skip to content', '跳到正文')}</a>
-<header><div class="wrap"><a class="brand" href="{p.url('')}">{p.icon('mark')}{LAB}</a><nav class="wide" aria-label="{p.t('Main', '主导航')}">{nav}</nav><details class="menu"><summary>{p.t('Menu', '菜单')}</summary><nav aria-label="{p.t('Main', '主导航')}">{nav}</nav></details>
-<div class="tools"><a href="{other}" hreflang="{'en' if p.zh else 'zh'}" lang="{'en' if p.zh else 'zh'}">{'英文' if p.zh else 'Chinese'}</a><button id="theme" type="button">{p.icon('theme')}<span class="sr">{p.t('Switch light or dark theme', '切换浅色或深色主题')}</span></button></div></div></header>
+<header><div class="wrap"><a class="brand" href="{p.url('')}">{p.icon('mark')}{LAB}</a><nav class="wide" aria-label="{p.t('Main', '主导航')}">{nav}</nav><details class="menu"><summary>{p.t('Menu', '菜单')}</summary><nav aria-label="{p.t('Main', '主导航')}">{nav}<a class="find" href="{p.url('search/')}"{attr("aria-current", "page" if path == "search/" else "")}>{p.t('Search', '搜索')}</a></nav></details>
+<div class="tools"><a class="find" href="{p.url('search/')}"{attr("aria-current", "page" if path == "search/" else "")}>{p.icon('search')}<span class="sr">{p.t('Search and saved items', '搜索和收藏')}</span></a><a href="{other}" hreflang="{'en' if p.zh else 'zh'}" lang="{'en' if p.zh else 'zh'}">{'英文' if p.zh else 'Chinese'}</a><button id="theme" type="button">{p.icon('theme')}<span class="sr">{p.t('Switch light or dark theme', '切换浅色或深色主题')}</span></button></div></div></header>
 <main id="main">{preview}{content}</main>
 <footer><div class="wrap"><p>{LAB}</p><p>{p.t('Updated', '更新于')} <time datetime="{d['updated']}">{d['updated']}</time></p><p>{p.out(REPO_URL, p.t('Source on GitHub', 'GitHub 源代码'), 'github/footer')}</p></div></footer>
 </body>

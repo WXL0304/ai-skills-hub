@@ -45,6 +45,35 @@ document.addEventListener("click", async (e) => {
   setTimeout(() => { label.textContent = before; }, 2000);
 });
 
+// Saved items are a list of addresses in this browser only, newest first. They never leave the device.
+const savedItems = () => { try { const x = JSON.parse(store.get("hub-saved")); return Array.isArray(x) ? x.filter((i) => typeof i === "string") : []; } catch { return []; } };
+function saveButton(path, name, words = false) {
+  const b = document.createElement("button"), icons = document.querySelector("#theme use").getAttribute("href").split("#")[0];
+  const say = (text) => { b.setAttribute("aria-label", text); b.title = text; };
+  const show = () => {
+    const on = savedItems().includes(path);
+    b.setAttribute("aria-pressed", String(on));
+    if (words) b.lastElementChild.textContent = zh ? (on ? "已收藏" : "收藏") : on ? "Saved" : "Save";
+    say(zh ? `${on ? "取消收藏" : "收藏"}：${name}` : `${on ? "Remove from saved" : "Save"}: ${name}`);
+    return on;
+  };
+  b.type = "button";
+  b.className = "save";
+  b.innerHTML = '<svg class="icon" aria-hidden="true"><use/></svg>' + (words ? "<span></span>" : "");
+  b.querySelector("use").setAttribute("href", `${icons}#star`);
+  b.addEventListener("click", () => {
+    const now = savedItems(), on = now.includes(path);
+    store.set("hub-saved", JSON.stringify(on ? now.filter((x) => x !== path) : [path, ...now]));
+    if (show() === on) say(zh ? "浏览器不允许保存" : "This browser does not allow saving");
+  });
+  addEventListener("storage", (e) => { if (e.key === "hub-saved") show(); });
+  addEventListener("pageshow", show);
+  show();
+  return b;
+}
+for (const x of document.querySelectorAll("[data-save]")) x.append(saveButton(x.dataset.save, x.dataset.saveName, x.classList.contains("keep")));
+globalThis.hubSaved = { savedItems, saveButton };
+
 // Comments come from giscus.app, which stores them in GitHub Discussions. The reader starts it, or returns from the GitHub sign-in.
 const comments = $("load-comments");
 if (comments) {
@@ -265,7 +294,7 @@ if ($("skills")) {
   };
   list.addEventListener("click", (e) => {
     const i = e.target.closest(".skill");
-    if (!i || e.target.closest("a, .quick")) return;
+    if (!i || e.target.closest("a, .quick, .save")) return;
     e.preventDefault();               // a click on the summary would also toggle the details in place
     show(i, e.detail === 0);
   });

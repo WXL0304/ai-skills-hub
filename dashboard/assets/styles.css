@@ -536,3 +536,23 @@ html:not(.js) .wb-bar .search { display: none; }
   .score.score tbody th { font-weight: 600; }
   .score td::before { content: attr(data-label); display: block; color: var(--muted); font-size: .85rem; }
 }
+
+/* Search page and saved items */
+.save { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: var(--r1); background: none; color: var(--muted); cursor: pointer; }
+.save:hover { background: var(--hover); color: var(--link); }
+.save[aria-pressed=true] { color: var(--link); }
+.save[aria-pressed=true] .icon { fill: currentColor; }
+.cards .project > .save { position: absolute; top: calc(56.25cqw + .3rem); right: .3rem; }   /* just under the 16 to 9 cover */
+.keep { margin-top: var(--s3); }
+.keep .save { width: auto; gap: .4rem; padding: 0 .9rem; font: inherit; font-size: 1rem; color: inherit; border: 1px solid var(--ink-control); }
+.keep .save:hover { background: var(--ink-2); }
+.keep .save[aria-pressed=true] { color: var(--accent-bright); }
+html:not(.js) .keep, html:not(.js) #site-search :is(.chips, .count) { display: none; }
+.hit { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--s4); padding-block: var(--s4); border-top: 1px solid var(--line); }
+.hit:first-child { border-top: 0; }
+.hit > div { min-width: 0; }
+.hit .kind { font-size: .85rem; color: var(--muted); }
+.hit h2 { font-size: 1.15rem; margin-block: .15rem .3rem; }
+.hit mark { background: none; color: var(--link); font-weight: 600; }
+.menu nav .find { display: none; }
+@media (max-width: 26rem) { .tools .find { display: none; } .menu nav .find { display: block; } }

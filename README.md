@@ -37,6 +37,7 @@ GitHub Actions never reads my computer. It only sees files in this repository.
 
 - **Official** skills are made by Anthropic and listed as tools I use. Their source code is not copied here.
 - **Custom** skills and workflows were built by me with Claude.
+- **Third-party** skills are made by others and credited to their authors. Their source code is not copied here.
 - **Verified** means a real run passed; the test note says what it covered.
 - **Unrated** means there is not enough evidence for a score.
 

@@ -22,6 +22,7 @@ jobs:
       - run: python scripts/run_evaluations.py --check
       - run: python scripts/generate_dashboard.py
       - run: python scripts/site_check.py
+      - run: node --test tests/search.test.mjs
       - run: node tests/browser/quality.mjs
       - run: node --test mascot/tests/logic.test.mjs
       - run: node mascot/tests/lab.browser.mjs
