@@ -37,6 +37,7 @@ GitHub Actions never reads my computer. It only sees files in this repository.
 
 - **Official** skills are made by Anthropic and listed as tools I use. Their source code is not copied here.
 - **Custom** skills and workflows were built by me with Claude.
+- **Third-party** skills are made by others and credited to their authors. Their source code is not copied here.
 - **Verified** means a real run passed; the test note says what it covered.
 - **Unrated** means there is not enough evidence for a score.
 
@@ -52,7 +53,7 @@ python scripts/hub.py --help
 python -m unittest discover tests
 ```
 
-See the [user guide](docs/user-guide.md), [maintenance guide](docs/maintenance.md), [architecture](docs/architecture.md), [design system](docs/design-system.md), [analytics](docs/analytics.md), [method](docs/methodology.md), [project evaluation](docs/project-evaluation.md), [scorecards](docs/scorecards.md) and [contributing notes](docs/contributing.md).
+See the [user guide](docs/user-guide.md), [maintenance guide](docs/maintenance.md), [architecture](docs/architecture.md), [design system](docs/design-system.md), [analytics](docs/analytics.md), [method](docs/methodology.md), [project evaluation](docs/project-evaluation.md), [scorecards](docs/scorecards.md), [site search](docs/site-search.md) and [contributing notes](docs/contributing.md).
 
 <!-- self-check:start -->
 ## Project evaluation

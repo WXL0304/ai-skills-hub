@@ -11,6 +11,7 @@ python scripts/security_check.py
 python -m unittest discover tests
 python scripts/run_evaluations.py --check
 node --test mascot/tests/logic.test.mjs
+python scripts/generate_dashboard.py && node --test tests/search.test.mjs
 node mascot/tests/lab.browser.mjs
 ```
 

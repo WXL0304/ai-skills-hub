@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "preview": false,
-  "updated": "2026-12-17",
+  "updated": "2026-12-30",
   "assets": [
     {
       "id": "cmd-init",
@@ -1206,6 +1206,49 @@
       "last_updated": "2026-12-15",
       "documentation": "https://github.com/WXL0304/ai-skills-hub/blob/main/skills/project-risk-audit/SKILL.md",
       "source_url": "https://github.com/WXL0304/ai-skills-hub/tree/main/skills/project-risk-audit"
+    },
+    {
+      "id": "skill-qmd",
+      "name": "qmd",
+      "asset_type": "Skill",
+      "description": "Searches Markdown notes and documents on your own computer, by keyword or by meaning, so an AI assistant can find the source.",
+      "description_zh": "在自己的电脑上搜索 Markdown 笔记和文档，可以按关键词或按意思查找，让 AI 助手找到原文。",
+      "category": "H",
+      "tags": [
+        "Search",
+        "Knowledge Base",
+        "Markdown",
+        "MCP"
+      ],
+      "source": "Third-Party",
+      "author": "Tobi Lutke",
+      "scope": "Personal",
+      "command": "/qmd:qmd",
+      "use_cases": [
+        "Personal notes",
+        "Meeting transcripts",
+        "Project documentation"
+      ],
+      "input": "Folders of Markdown files and a question",
+      "input_zh": "Markdown 文件夹和一个问题",
+      "output": "Ranked documents with the matching lines",
+      "output_zh": "按相关度排序的文档和匹配的行",
+      "dependencies": [
+        "Node.js 22+",
+        "@tobilu/qmd (npm)"
+      ],
+      "version": "2.9.0",
+      "license": "MIT",
+      "quality": {
+        "score": null,
+        "grade": "Unrated"
+      },
+      "test_status": "Partially Tested",
+      "test_note": "2026-12-30: version 2.9.0 installed on Linux and run on 28 Markdown files of this site's repository. Keyword search in English and Chinese found the right files, a made-up word found nothing, and reading a file by line numbers worked. Search by meaning, re-ranking and the MCP server were not tested.",
+      "test_note_zh": "2026-12-30：在 Linux 上安装 2.9.0 版，并在本站仓库的 28 个 Markdown 文件上运行。中英文关键词搜索都找到了正确的文件，编造的词没有结果，按行号读取文件正常。按意思搜索、重排和 MCP 服务尚未测试。",
+      "last_updated": "2026-12-30",
+      "documentation": "https://github.com/tobi/qmd#readme",
+      "source_url": "https://github.com/tobi/qmd"
     },
     {
       "id": "skill-run",

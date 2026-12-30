@@ -41,7 +41,7 @@ def _lines(name):
 def answers(d, lang):
     """content/answers/ for one language, with the counts filled in from the site's data. See docs/visitor-answers.md."""
     s = d["stats"]
-    counts = {"projects": s["active_workflows"], "custom": s["custom_skills"], "official": s["total_skills"] - s["custom_skills"],
+    counts = {"projects": s["active_workflows"], "custom": s["custom_skills"], "official": sp.official_skills(d),
               "verified": sum(x["source"] == "Custom" and x["test_status"] == "Verified" for x in d["skills"])}
     side = int(lang == "zh")
     facts, topic = [], ""
@@ -115,11 +115,11 @@ def guide(d):
               "现在我只用网站上已有的内容回答，还没有连接大模型。"),
             [link("projects/xl01-site-robot/", T("What I can do", "我会做什么")), link("projects/3d-character-creation/#xl01", T("How I was made", "我是怎么做出来的")), {"label": T("My code on GitHub", "我的代码（GitHub）"), "url": MASCOT_URL}])
         add(["xlwave", "this site", "what is this", "lab", "about you", "这个网站", "这是什么", "实验室", "做什么"],
-            (sp.POSITION[1] if zh else sp.POSITION[0]) + " " + T(f"There are {s['active_workflows']} projects, {s['custom_skills']} original skills ({verified} verified by a real run) and {s['total_skills'] - s['custom_skills']} official skills in use.",
-                f"这里有 {s['active_workflows']} 个项目、{s['custom_skills']} 个原创技能（其中 {verified} 个经实际运行验证），以及 {s['total_skills'] - s['custom_skills']} 个在用的官方技能。"),
+            (sp.POSITION[1] if zh else sp.POSITION[0]) + " " + T(f"There are {s['active_workflows']} projects, {s['custom_skills']} original skills ({verified} verified by a real run) and {sp.official_skills(d)} official skills in use.",
+                f"这里有 {s['active_workflows']} 个项目、{s['custom_skills']} 个原创技能（其中 {verified} 个经实际运行验证），以及 {sp.official_skills(d)} 个在用的官方技能。"),
             [link(""), link("about/")])
         add(["skill", "skills", "claude skill", "install", "技能", "安装"],
-            desc("skills/") + " " + T(f"{s['custom_skills']} original, {s['total_skills'] - s['custom_skills']} official.", f"原创 {s['custom_skills']} 个，官方 {s['total_skills'] - s['custom_skills']} 个。"),
+            desc("skills/") + " " + T(f"{s['custom_skills']} original, {sp.official_skills(d)} official.", f"原创 {s['custom_skills']} 个，官方 {sp.official_skills(d)} 个。"),
             [link("skills/")])
         add(["project", "projects", "portfolio", "work", "项目", "作品"],
             desc("projects/"), [link("projects/")] + [link(f"projects/{sp.slug(w)}/", V(w, "name")) for w in cases[:3]])

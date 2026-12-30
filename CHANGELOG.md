@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- One search for skills, projects and research, and a star to save any of them in your own browser. The ranking follows the method of qmd, by Tobi Lutke, and needs no AI model
+- qmd is listed as the first third-party skill, with what was tested and what was not
 - Both home pages share one design, with a 3D robot on stage and the projects in a 3D carousel
 - XL-01 has a new look as a self-repaired robot, and its own project page
 - The 3D character page covers both the owl and XL-01

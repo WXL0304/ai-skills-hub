@@ -5,12 +5,14 @@ The build adds a content fingerprint to every asset address, so a browser never 
 Usage: python scripts/generate_dashboard.py [--data FOLDER] [--out FOLDER]
 """
 import argparse
+import json
 import re
 import shutil
 from pathlib import Path
 
 import redirects
 import site_pages
+import site_search
 import xl01_guide
 from classify_skills import stats
 from common import DATA, MERGED, REPO, dumps, load, sha, utf8_stdout
@@ -76,6 +78,7 @@ def build(data, out):
     write(out / "data" / "guide.json", dumps(xl01_guide.guide(d)))
     for lang in ("en", "zh"):   # what XL-01 knows; loaded only when a visitor opens its panel
         xl01_guide.write_answers(d, lang, out / "data", write, dumps)
+        write(out / "data" / f"search.{lang}.json", json.dumps(site_search.index(d, lang), ensure_ascii=False, separators=(",", ":")) + "\n")
     pages = site_pages.page_list(d)
     for page in pages:
         for lang, folder in (("en", out), ("zh", out / "zh")):
