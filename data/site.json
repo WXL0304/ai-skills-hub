@@ -241,6 +241,78 @@
       "summary": "The fourth published issue of the weekly LinkedIn column, on Carbon at Risk (Nature Climate Change).",
       "summary_zh": "LinkedIn 周更栏目第四期已发布，主题为 Carbon at Risk（Nature Climate Change）。",
       "project": "wf-linkedin-weekly"
+    },
+    {
+      "date": "2026-12-23",
+      "name": "One design for both home pages",
+      "name_zh": "中英文首页统一设计",
+      "summary": "The English and Chinese home pages now have the same layout, moving background and animated terminal.",
+      "summary_zh": "中文和英文首页现在使用同样的布局、动态背景和终端动画。",
+      "project": "wf-website-design"
+    },
+    {
+      "date": "2026-12-23",
+      "name": "A 3D robot on the home page",
+      "name_zh": "首页加入 3D 机器人展示",
+      "summary": "NEXBOT turns toward the pointer and nods when clicked. The meeting copilot demo moved to its project page.",
+      "summary_zh": "NEXBOT 会转向鼠标，点击时会点头。会议助手的演示移到了它的项目页。",
+      "project": "wf-website-design"
+    },
+    {
+      "date": "2026-12-23",
+      "name": "XL-01 becomes a self-repaired robot",
+      "name_zh": "XL-01 换上自我修复的新造型",
+      "summary": "Worn ivory paint, rust and vines, a potted seedling in its chest drawer, and a repair it does by itself.",
+      "summary_zh": "磨损的象牙色外壳、锈迹和藤蔓，胸前抽屉里有一盆小苗，还会自己动手修理。",
+      "project": "wf-xl01-site-robot"
+    },
+    {
+      "date": "2026-12-26",
+      "name": "Project cards in a 3D carousel",
+      "name_zh": "首页项目改为 3D 轮播",
+      "summary": "One project stands in front with its neighbours at the sides. It moves by arrows, keys or dragging.",
+      "summary_zh": "一个项目在正中，相邻项目在两侧，可以用箭头、键盘或拖动切换。",
+      "project": "wf-website-design"
+    },
+    {
+      "date": "2026-12-26",
+      "name": "Two 3D characters on one page",
+      "name_zh": "两个 3D 角色合为一页",
+      "summary": "The 3D character page now shows how both the owl and the robot XL-01 were made.",
+      "summary_zh": "3D 角色创立页现在同时介绍猫头鹰和机器人 XL-01 的制作过程。",
+      "project": "wf-3d-character-creation"
+    },
+    {
+      "date": "2026-12-27",
+      "name": "A 30-second summary for every project",
+      "name_zh": "每个项目都有 30 秒摘要",
+      "summary": "Every project page starts with a short summary. The first screen says what the site is about, and phone pages are easier to read.",
+      "summary_zh": "每个项目页开头都有一段简短摘要。首屏说明了网站的内容，手机页面也更易读。",
+      "project": "wf-website-design"
+    },
+    {
+      "date": "2026-12-28",
+      "name": "One cover design for every project",
+      "name_zh": "项目封面统一设计",
+      "summary": "Every project has a cover in the same style, with a picture of real output and a clearer description.",
+      "summary_zh": "每个项目都有同一风格的封面，配上真实成果图和更清楚的介绍。",
+      "project": "wf-website-design"
+    },
+    {
+      "date": "2026-12-28",
+      "name": "XL-01 gets its own project page",
+      "name_zh": "XL-01 桌宠有了独立项目页",
+      "summary": "Its story, what version 1 can do, the plan for later versions, and buttons that move the real robot.",
+      "summary_zh": "介绍它的故事、第一版的功能和后续版本计划，还有按钮可以直接让机器人做动作。",
+      "project": "wf-xl01-site-robot"
+    },
+    {
+      "date": "2026-12-30",
+      "name": "XL-01 answers visitors’ questions",
+      "name_zh": "XL-01 能回答访客提问了",
+      "summary": "It answers in English and Chinese without an AI model. In an exam of 200 new questions written and graded by ChatGPT, the average was 91.8 of 100.",
+      "summary_zh": "不用 AI 模型，就能用中英文回答问题。在 ChatGPT 出题并评分的 200 道新题中，平均 91.8 分（满分 100）。",
+      "project": "wf-xl01-site-robot"
     }
   ],
   "links": [

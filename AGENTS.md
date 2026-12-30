@@ -15,6 +15,8 @@ Read this file before working in this repository.
 
 8. Keep the previous version in the cloud before publishing: before publishing a redesign or major page change, preserve the current live version in GitHub (tag, branch, or archive of the pre-publish commit), record the rollback path (tag/branch name and commit), and verify it exists on the remote before pushing the new version. Never publish in a way that leaves no cloud rollback.
 
+9. Record every update on the activity page: a change visitors can see goes into `milestones` in `data/site.json`, in English and Chinese, in the same pull request, dated the day it goes live (Los Angeles time), newest last. The checks fail without it. For a change not worth an entry, such as a typo, put `Activity: none` in the last commit message.
+
 ## Error log
 
 ### 2026-12-22 — In-page component misjudged as site-wide conflict

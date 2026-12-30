@@ -155,7 +155,7 @@ def activity(d):
         out.append({"kind": kind, "date": date, "name": name, "name_zh": name_zh, "text": text, "text_zh": text_zh, "url": url})
     for r in d["releases"]:
         add("Release", r["date"], f"{r['repo']} {r['tag']}", "Published on GitHub.", r["url"], None, "已在 GitHub 发布。")
-    for m in d["site"].get("milestones", []):
+    for m in reversed(d["site"].get("milestones", [])):    # added at the end of the list, so of one day the last comes first
         add("Milestone", m["date"], m["name"], m["summary"], f"projects/{m['project'].removeprefix('wf-')}/", m.get("name_zh"), m.get("summary_zh"))
     for k in d["site"].get("knowledge", []):
         if k.get("date"):
