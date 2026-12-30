@@ -47,4 +47,9 @@ ChatGPT wrote two sets of 40 questions from the public site. The first run of se
 
 ## Going back
 
-The site is built from the commit named in `HUB_VERSION` in `wxl0304.github.io`. Put the earlier commit back and push; the site is rebuilt from it. The state before this change is kept in the branch `pre-site-search-2026-12-30`.
+The live site is rebuilt from the `main` branch of this repository (`HUB_VERSION` in `wxl0304.github.io` says `main`). The state before this change is kept in the branch `pre-site-search-2026-12-30` (commit `359122b`). Two ways back:
+
+1. Put `359122b` in `HUB_VERSION` and push. The site is rebuilt from that commit at once.
+2. Or revert the merge on `main`: `git revert -m 1 <merge commit>`. The next rebuild, at most every 30 minutes, uses it.
+
+Saved items in visitors' browsers do no harm to the earlier version, which does not read them.
