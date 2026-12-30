@@ -313,6 +313,14 @@
       "summary": "It answers in English and Chinese without an AI model. In an exam of 200 new questions written and graded by ChatGPT, the average was 91.8 of 100.",
       "summary_zh": "不用 AI 模型，就能用中英文回答问题。在 ChatGPT 出题并评分的 200 道新题中，平均 91.8 分（满分 100）。",
       "project": "wf-xl01-site-robot"
+    },
+    {
+      "date": "2026-12-30",
+      "name": "The meeting copilot has a success story",
+      "name_zh": "会议助手有了成功案例",
+      "summary": "Its page now shows how XL-01 answers visitors with the same method, what is different and how it scored.",
+      "summary_zh": "项目页新增 XL-01 案例：它怎样用同样的方法回答访客、有哪些不同、考了多少分。",
+      "project": "wf-local-meeting-copilot"
     }
   ],
   "links": [

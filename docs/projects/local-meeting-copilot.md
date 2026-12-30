@@ -28,6 +28,7 @@ The open-source Meetingly app handles capture and transcription. A Python proxy 
 - Private version: 59 answers in the last simulation, with no invented facts and 4 that needed care
 - Private version: typically 2 to 2.4 seconds to the first sentence, with synthetic speech
 - Public demo: with a local model, the right card for 43 of 45 invented questions; 39 when only words are matched
+- Used on this site: XL-01 answers visitors with the same method; its answers averaged 91.8 of 100 on 200 new questions
 
 ## Business impact
 
@@ -41,6 +42,7 @@ Gives an approved answer during the call, with no fee for each question.
 
 ## Future improvements
 
+- Version 2.0, in progress: bring what worked in XL-01 back to meetings, starting with checked facts and a stricter check of every answer
 - Bring search by meaning into the private version
 - Compare a larger local model for the wording
 
