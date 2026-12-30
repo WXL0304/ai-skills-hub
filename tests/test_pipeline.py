@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import activity_check  # noqa: E402
 import classify_skills as cl  # noqa: E402
 import generate_dashboard as ge  # noqa: E402
 import portfolio as po  # noqa: E402
@@ -243,6 +244,18 @@ class Site(unittest.TestCase):
         d = {"skills": [], "workflows": [], "releases": [{"repo": "r", "tag": "v1", "date": "2026-01-02", "url": "https://x"}], "evaluations": [],
              "site": {"knowledge": [{"name": "undated", "summary": "", "url": "https://y"}], "milestones": []}}
         self.assertEqual([a["name"] for a in site_pages.activity(d)], ["r v1"])
+
+    def test_later_milestone_of_one_day_comes_first(self):
+        m = [{"date": "2026-01-02", "name": n, "summary": "", "project": "wf-a"} for n in ("first", "second")]
+        d = {"skills": [], "workflows": [], "releases": [], "evaluations": [], "site": {"milestones": m}}
+        self.assertEqual([a["name"] for a in site_pages.activity(d)], ["second", "first"])
+
+    def test_visible_change_needs_a_new_milestone(self):
+        old, new = [{"name": "a"}], [{"name": "a"}, {"name": "b"}]
+        self.assertTrue(activity_check.missing(["dashboard/assets/styles.css"], old, old, "Fix"))
+        self.assertFalse(activity_check.missing(["dashboard/assets/styles.css"], old, new, "Fix"))
+        self.assertFalse(activity_check.missing(["dashboard/assets/styles.css"], old, old, "Fix a typo\n\nActivity: none"))
+        self.assertFalse(activity_check.missing(["docs/maintenance.md"], old, old, "Docs"))
 
     def test_build_refuses_to_clear_other_folders(self):
         with tempfile.TemporaryDirectory() as d:

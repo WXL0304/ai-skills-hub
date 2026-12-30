@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -17,6 +19,8 @@ jobs:
         with:
           node-version: "24"
       - run: python scripts/validate_inventory.py
+      - if: github.event_name == 'pull_request'
+        run: python scripts/activity_check.py
       - run: python scripts/security_check.py
       - run: python -m unittest discover tests
       - run: python scripts/run_evaluations.py --check

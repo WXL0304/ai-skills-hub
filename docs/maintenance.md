@@ -16,7 +16,8 @@ The Quality workflow fails when a project evaluation is overdue. Measure again, 
 | Change | Edit | Then |
 |---|---|---|
 | A skill or project | `data/` on a branch, or `private/curation.json`, then `approve` and `add --ids` | `propose`, then a pull request |
-| Roadmap, capabilities, milestones | `data/site.json` on a branch | The same |
+| Anything visitors can see | Add a dated entry to `milestones` in `data/site.json`, both languages | `python scripts/activity_check.py` checks the last commit; pull requests run it |
+| Roadmap, capabilities | `data/site.json` on a branch | The same |
 | A test was run | `python scripts/hub.py test` | `propose` |
 | A project's results | `data/scorecards.json` | `scorecards.py --record`, `scorecards.py`, then `propose` |
 | A new project | Copy the [project charter](templates/project-charter.md) | Add its scorecard first; the checks fail without one |
