@@ -321,6 +321,14 @@
       "summary": "One search covers the skills, projects and research, and a star keeps any of them in your own browser. The method comes from qmd, which is now in the skills library.",
       "summary_zh": "一个搜索框就能查技能、项目和研究，点星标可以把内容收藏在自己的浏览器里。搜索方法借鉴自 qmd，它也已列入技能库。",
       "project": "wf-skills-hub-maintenance"
+    },
+    {
+      "date": "2026-12-30",
+      "name": "The meeting copilot has a success story",
+      "name_zh": "会议助手有了成功案例",
+      "summary": "Its page now shows how XL-01 answers visitors with the same method, what is different and how it scored.",
+      "summary_zh": "项目页新增 XL-01 案例：它怎样用同样的方法回答访客、有哪些不同、考了多少分。",
+      "project": "wf-local-meeting-copilot"
     }
   ],
   "links": [
