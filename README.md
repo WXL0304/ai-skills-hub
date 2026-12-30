@@ -53,7 +53,7 @@ python scripts/hub.py --help
 python -m unittest discover tests
 ```
 
-See the [user guide](docs/user-guide.md), [maintenance guide](docs/maintenance.md), [architecture](docs/architecture.md), [design system](docs/design-system.md), [analytics](docs/analytics.md), [method](docs/methodology.md), [project evaluation](docs/project-evaluation.md), [scorecards](docs/scorecards.md) and [contributing notes](docs/contributing.md).
+See the [user guide](docs/user-guide.md), [maintenance guide](docs/maintenance.md), [architecture](docs/architecture.md), [design system](docs/design-system.md), [analytics](docs/analytics.md), [method](docs/methodology.md), [project evaluation](docs/project-evaluation.md), [scorecards](docs/scorecards.md), [site search](docs/site-search.md) and [contributing notes](docs/contributing.md).
 
 <!-- self-check:start -->
 ## Project evaluation
