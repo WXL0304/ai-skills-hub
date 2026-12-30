@@ -30,3 +30,15 @@ jobs:
       - run: node tests/browser/quality.mjs
       - run: node --test mascot/tests/logic.test.mjs
       - run: node mascot/tests/lab.browser.mjs
+  engines:   # search and saved items in the browsers of the runner
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - run: python scripts/generate_dashboard.py
+      - run: node tests/browser/engines.mjs chrome="$(which google-chrome)" edge="$(which microsoft-edge)" firefox="$GECKOWEBDRIVER/geckodriver,$(which firefox)"

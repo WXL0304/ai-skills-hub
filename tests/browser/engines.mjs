@@ -33,7 +33,7 @@ async function devtools(path, port) {
 let failed = 0, port = 9500 + (process.pid % 50) * 10;
 for (const arg of process.argv.slice(2)) {
   const [name, where] = arg.split("="), [a, b] = where.split(","), w = b ? await webdriver(name, a, b, port++) : await devtools(a, port++), done = [];
-  const ok = (test, what) => { done.push(what); if (test !== true) { failed++; console.log(`FAIL ${name}: ${what} (${test})`); } };
+  const ok = (test, what) => { done.push(what); if (test === true) console.log(`PASS ${name}: ${what}`); else { failed++; console.log(`FAIL ${name}: ${what} (${test})`); } };
   const ready = () => w.eval("new Promise((r) => { const t = setInterval(() => { if (document.querySelector('#site-search').dataset.ready) { clearInterval(t); r(true); } }, 50); setTimeout(() => r(false), 10000); })");
   const type = (q) => w.eval(`(() => { const q = document.querySelector('#q'); q.value = ${JSON.stringify(q)}; q.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`);
   const hits = () => w.eval("document.querySelectorAll('#hits .hit').length");
@@ -54,6 +54,7 @@ for (const arg of process.argv.slice(2)) {
   await w.eval("localStorage.setItem('hub-saved', JSON.stringify([5, null, 'projects/gone/', 'skills/#skill-qmd']))"); await w.goto(`${site}zh/search/?in=saved`); await ready(); ok(await hits() === 1, "unknown saved entries are skipped");
   await w.eval("Storage.prototype.setItem = () => { throw new Error('blocked'); }; Storage.prototype.getItem = () => { throw new Error('blocked'); }"); await w.eval("document.querySelector('#hits .save').click()");
   ok(await w.eval("document.querySelector('#hits .save').title.includes('不允许保存')"), "blocked storage is said, and nothing breaks");
+  ok(await w.eval("(() => { const n = document.querySelector('.notice'), r = n && n.getBoundingClientRect(); return !!n && n.textContent.includes('不允许保存') && r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth; })()"), "the message is also on the screen, not only in the button title");
   broken = true; await w.goto(`${site}zh/search/?q=owl`); await sleep(500); ok(await w.eval("document.querySelector('#none').textContent.includes('没有加载成功')"), "a missing index is said"); broken = false;
   await w.goto(`${site}zh/projects/carbon-intelligence/`); ok(await w.eval("!!document.querySelector('h1') && !!document.querySelector('.keep .save')"), "a project page opens and has its star");
   console.log(`${name} (${w.version}): ${done.length} checks`); await w.close();

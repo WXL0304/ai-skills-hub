@@ -1,4 +1,5 @@
-// The search page. It ranks the site's pages in the visitor's browser; nothing typed here is sent anywhere, and no AI model runs.
+// The search page. It ranks the site's pages in the visitor's browser; no search service is asked and no AI model runs.
+// The question is kept in the address (?q=), so reloading or sharing that address shows it to the site host.
 // The method follows qmd (https://github.com/tobi/qmd, MIT, by Tobi Lutke), written again without its code: BM25 with extra
 // weight for titles, the question widened with words that mean the same, and reciprocal rank fusion of the lists.
 const STOP = new Set("a an the this that these those it its is are was were be been do does did can could would will what which who how why when where of in on at for from with by as or and but if so then than any some all me my i you your we our they their there here to about into out up over please show find tell get have has".split(" "));

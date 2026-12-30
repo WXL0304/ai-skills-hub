@@ -26,7 +26,9 @@ Only the search page loads the index, at about 70 KB compressed.
 
 ## Saved items
 
-The browser keeps a list of page addresses, newest first, in `localStorage` under `hub-saved`, for example `["skills/#skill-qmd", "projects/carbon-intelligence/"]`. Nothing is sent. Both languages share the list. Damaged data reads as an empty list, addresses that no longer exist are skipped, and the star says so when the browser refuses to save. The list does not move to another device, and clearing the browser's data removes it.
+The browser keeps a list of page addresses, newest first, in `localStorage` under `hub-saved`, for example `["skills/#skill-qmd", "projects/carbon-intelligence/"]`. The site sends the list nowhere. Both languages share the list. Damaged data reads as an empty list, addresses that no longer exist are skipped, and a message on the screen says so when the browser refuses to save. The list does not move to another device, and clearing the browser's data removes it.
+
+A search asks no search service. The words are kept in the page address (`?q=`), so a reload or a shared link shows them to the host of the site.
 
 ## Checks
 

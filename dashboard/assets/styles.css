@@ -544,6 +544,7 @@ html:not(.js) .wb-bar .search { display: none; }
 .save[aria-pressed=true] .icon { fill: currentColor; }
 .cards .project > .save { position: absolute; top: calc(56.25cqw + .3rem); right: .3rem; }   /* just under the 16 to 9 cover */
 .keep { margin-top: var(--s3); }
+.notice { position: fixed; left: 50%; bottom: var(--s4); transform: translateX(-50%); z-index: 6; width: max-content; max-width: calc(100% - 2 * var(--s4)); margin: 0; padding: var(--s3) var(--s4); border-radius: var(--r1); background: var(--ink); color: var(--on-ink); border: 1px solid var(--ink-control); }
 .keep .save { width: auto; gap: .4rem; padding: 0 .9rem; font: inherit; font-size: 1rem; color: inherit; border: 1px solid var(--ink-control); }
 .keep .save:hover { background: var(--ink-2); }
 .keep .save[aria-pressed=true] { color: var(--accent-bright); }

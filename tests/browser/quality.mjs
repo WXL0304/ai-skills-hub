@@ -28,13 +28,13 @@ const server = http.createServer(async (req, res) => {
 await new Promise((r) => server.on("listening", r));
 const site = `http://127.0.0.1:${server.address().port}${BASE}`;
 const pages = [...readFileSync(join(root, "sitemap.xml"), "utf8").matchAll(/<loc>https?:\/\/[^/]+\/(.*?)<\/loc>/g)].map((m) => m[1]);
-const failures = [], ok = (test, name) => { if (!test) { failures.push(name); console.log("FAIL", name); } };
+let views = 0;   // checks after the page views are listed one by one
+const failures = [], ok = (test, name) => { if (!test) { failures.push(name); console.log("FAIL", name); } else if (views === pages.length * 5) console.log("PASS", name); };
 const browser = await launch();
 const on = async (options, path, work, settle = 250) => { const p = await browser.page(options); try { await p.goto(site + path, settle); await work(p); } finally { await p.close(); } };
 // Waits for a condition instead of a fixed time: on a busy CI machine timers and animations can be seconds late.
 const until = (p, test, limit = 30000) => p.eval(`new Promise((r) => { const end = Date.now() + ${limit}, t = setInterval(() => { const done = Boolean(${test}); if (done || Date.now() > end) { clearInterval(t); r(done); } }, 100); })`);
 
-let views = 0;
 for (const path of pages) for (const [width, dark] of [[1280, false], [1280, true], [768, false], [375, false], [320, true]]) {
   await on({ width, height: 800, mobile: width < 700, dark }, path, async (p) => {
     const name = `${path || "home"} ${width}${dark ? " dark" : ""}`;
@@ -92,6 +92,13 @@ await on({}, "skills/", async (p) => {
 await on({}, "zh/search/?in=saved", async (p) => {
   await until(p, "document.querySelector('#site-search').dataset.ready");
   ok(await p.eval("document.querySelectorAll('#hits .hit').length === 1 && document.querySelector('#hits a').getAttribute('href') === '../skills/#skill-qmd'"), "a skill saved on the English page is in the saved list of the Chinese page");
+  await p.eval("localStorage.removeItem('hub-saved')");
+});
+await on({}, "search/", async (p) => {
+  await until(p, "document.querySelector('#site-search').dataset.ready");
+  ok(await p.eval("(() => { let n = 0; const add = window.addEventListener; window.addEventListener = function (...a) { n++; return add.apply(this, a); }; for (const x of ['o', 'ow', 'owl', 'ow', 'o', '']) { q.value = x; q.dispatchEvent(new Event('input')); } window.addEventListener = add; return n; })()") === 0, "typing in the search leaves no listeners behind");
+  await p.eval("localStorage.setItem('hub-saved', JSON.stringify(['about/'])); dispatchEvent(new StorageEvent('storage', { key: 'hub-saved' }))");
+  ok(await p.eval("document.querySelectorAll('.save[aria-pressed=true]').length") === 1, "saving in another tab shows here too");
   await p.eval("localStorage.removeItem('hub-saved')");
 });
 await on({}, "skills/?q=risk", async (p) => ok(await p.eval("q.value === 'risk' && [...document.querySelectorAll('.skill')].filter(x => !x.hidden).length >= 1"), "the overview task box fills the search"));
