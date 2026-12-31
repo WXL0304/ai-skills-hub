@@ -4207,16 +4207,16 @@
         "grade": "Unrated"
       },
       "test_status": "Partially Tested",
-      "test_note": "Issues No.002 to No.005 were published on 1, 8, 15 and 22 December 2026, each after a figure-by-figure check against the original source.",
-      "test_note_zh": "No.002 至 No.005 已于 2026 年 12 月 1、8、15、22 日发布，每期发布前都把数字与原文逐项核对。",
-      "last_updated": "2026-12-22",
+      "test_note": "Issues No.002 to No.006 were published on 1, 8, 15, 22 and 30 December 2026, each after a figure-by-figure check against the original source.",
+      "test_note_zh": "No.002 至 No.006 已于 2026 年 12 月 1、8、15、22、30 日发布，每期发布前都把数字与原文逐项核对。",
+      "last_updated": "2026-12-30",
       "documentation": "https://www.linkedin.com/in/xuanliangwang/",
       "source_url": "https://github.com/WXL0304/carbon-intelligence",
       "project": {
         "status": "Released",
         "repo": "https://github.com/WXL0304/carbon-intelligence",
-        "headline": "Four issues published in December 2026",
-        "headline_zh": "2026 年 12 月已发布四期",
+        "headline": "Five issues published in December 2026",
+        "headline_zh": "2026 年 12 月已发布五期",
         "problem": "Carbon market news is plentiful, but figures are often repeated without the original source, date or limits, so readers cannot tell what is established and what is still pending.",
         "problem_zh": "碳市场资讯很多，但数字常被转述时丢掉原文出处、日期和局限，读者分不清哪些已经确定、哪些仍在推进中。",
         "solution": "Carbon Intelligence is a weekly English LinkedIn column. Each issue takes one authoritative source, explains what it means for the industry, and checks every figure against the original text before publishing.",
@@ -4243,13 +4243,15 @@
           "No.002, 1 December 2026: Article 6 supply and contracted volume",
           "No.003, 8 December 2026: the EU CRCF Buyers' Club first purchases",
           "No.004, 15 December 2026: Singapore's international carbon credit channel",
-          "No.005, 22 December 2026: Carbon at Risk (Nature Climate Change)"
+          "No.005, 22 December 2026: Carbon at Risk (Nature Climate Change)",
+          "No.006, 30 December 2026: ERW four-year field trial — https://www.linkedin.com/feed/update/urn:li:share:7544253676153106432/"
         ],
         "results_zh": [
           "No.002，2026 年 12 月 1 日：Article 6 供给与已签约量",
           "No.003，2026 年 12 月 8 日：欧盟 CRCF Buyers' Club 首批采购",
           "No.004，2026 年 12 月 15 日：新加坡国际碳信用抵扣渠道",
-          "No.005，2026 年 12 月 22 日：Carbon at Risk（Nature Climate Change）"
+          "No.005，2026 年 12 月 22 日：Carbon at Risk（Nature Climate Change）",
+          "No.006，2026 年 12 月 30 日：ERW 四年田间试验 — https://www.linkedin.com/feed/update/urn:li:share:7544253676153106432/"
         ],
         "impact": "A public, dated record of carbon market analysis that readers can trace back to the original source of every figure. Audience size has not been measured here.",
         "impact_zh": "形成一份公开、带日期的碳市场分析记录，读者可以把每个数字追溯到原文出处。这里没有测量读者规模。",
@@ -4264,11 +4266,11 @@
           "分析不超出原文依据，不构成投资建议"
         ],
         "future": [
-          "Publish No.006 in the next weekly cycle",
+          "Publish No.007 in the next weekly cycle",
           "Add direct links to each published issue"
         ],
         "future_zh": [
-          "在下一个周周期发布 No.006",
+          "在下一个周周期发布 No.007",
           "补上每期已发布帖子的直达链接"
         ],
         "layers": [
@@ -4370,8 +4372,8 @@
             "blocks": [
               {
                 "type": "text",
-                "text": "Carbon Intelligence is a weekly English column on LinkedIn about carbon markets and carbon finance, subtitled Research · Markets · Policy · Finance. Four issues have been published, No.002 to No.005, in December 2026.",
-                "text_zh": "Carbon Intelligence 是 LinkedIn 上每周一期的英文栏目，主题是碳市场与碳金融，副标题为 Research · Markets · Policy · Finance。2026 年 12 月已发布四期，No.002 至 No.005。"
+                "text": "Carbon Intelligence is a weekly English column on LinkedIn about carbon markets and carbon finance, subtitled Research · Markets · Policy · Finance. Five issues have been published, No.002 to No.006, in December 2026.",
+                "text_zh": "Carbon Intelligence 是 LinkedIn 上每周一期的英文栏目，主题是碳市场与碳金融，副标题为 Research · Markets · Policy · Finance。2026 年 12 月已发布五期，No.002 至 No.006。"
               },
               {
                 "type": "list",
@@ -4379,14 +4381,22 @@
                   "No.002: Article 6 supply and contracted volume",
                   "No.003: the EU CRCF Buyers' Club first purchases",
                   "No.004: Singapore's international carbon credit channel",
-                  "No.005: Carbon at Risk (Nature Climate Change)"
+                  "No.005: Carbon at Risk (Nature Climate Change)",
+                  "No.006, 30 December 2026: ERW four-year field trial"
                 ],
                 "items_zh": [
                   "No.002：Article 6 供给与已签约量",
                   "No.003：欧盟 CRCF Buyers' Club 首批采购",
                   "No.004：新加坡国际碳信用抵扣渠道",
-                  "No.005：Carbon at Risk（Nature Climate Change）"
+                  "No.005：Carbon at Risk（Nature Climate Change）",
+                  "No.006，2026 年 12 月 30 日：ERW 四年田间试验"
                 ]
+              },
+              {
+                "type": "link",
+                "url": "https://www.linkedin.com/feed/update/urn:li:share:7544253676153106432/",
+                "label": "No.006 on LinkedIn (30 December 2026)",
+                "label_zh": "No.006 LinkedIn 原帖（2026 年 12 月 30 日）"
               },
               {
                 "type": "link",
