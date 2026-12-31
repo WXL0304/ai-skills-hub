@@ -4738,9 +4738,9 @@
         "grade": "Unrated"
       },
       "test_status": "Partially Tested",
-      "test_note": "Project records, 10 to 11 December 2026: tested in a real Google Meet call and in local simulations. On 2026-12-15 only the retrieval script was re-run.",
-      "test_note_zh": "项目记录（2026-12-10 至 11 日）：在一次真实的 Google Meet 会议和本地模拟中测试。2026-12-15 只重新运行了检索脚本。",
-      "last_updated": "2026-12-11",
+      "test_note": "Private version, 10 to 11 December 2026: tested in a real Google Meet call and in local simulations. Public version 2.0, 30 December 2026: tested with typed questions and simulated meetings only.",
+      "test_note_zh": "私有版本（2026-12-10 至 11 日）：在一次真实的 Google Meet 会议和本地模拟中测试。公开版 2.0（2026-12-30）：只用打字输入的问题和模拟会议测试过。",
+      "last_updated": "2026-12-30",
       "documentation": "Unknown",
       "source_url": "Unknown",
       "project": {
@@ -4748,62 +4748,64 @@
         "problem_zh": "在会议中用第二语言即时回答细节问题，同时不把对话内容传到云端。",
         "solution": "A local middle layer decides when to answer, retrieves approved facts, and removes sentences it cannot support.",
         "solution_zh": "本机中间层判断何时作答、检索已确认的事实，并剔除没有依据的句子。",
-        "architecture": "The open-source Meetingly app handles capture and transcription. A Python proxy adds BM25 retrieval, the agenda and output checks in front of a local 7B model.",
+        "architecture": "Public version 2.0 is plain Python: a table learned in advance finds the fact, phrase blocks word it, and only sentences from approved facts pass. The private version adds live audio through the open-source Meetingly app and still uses the first method, with a local 7B model.",
         "results": [
+          "Version 2.0, three new simulated meetings: 46 of 52 questions answered right, against 12 for the first version without a language model",
+          "Version 2.0, six earlier simulated meetings: 91 of 103 answers on the right topic, against 35, and no sentence outside the approved facts",
           "Private version: 59 answers in the last simulation, with no invented facts and 4 that needed care",
           "Private version: typically 2 to 2.4 seconds to the first sentence, with synthetic speech",
-          "Public demo: with a local model, the right card for 43 of 45 invented questions; 39 when only words are matched",
           "Used on this site: XL-01 answers visitors with the same method; its answers averaged 91.8 of 100 on 200 new questions"
         ],
-        "architecture_zh": "开源应用 Meetingly 负责录音与转写；Python 代理在本地 7B 模型前加入 BM25 检索、会议议程和输出检查。",
+        "architecture_zh": "公开版 2.0 只用 Python：事先学好的词表负责找到事实，词块负责组织语句，只有来自已批准事实的句子才能通过。私有版本通过开源应用 Meetingly 听取实时会议，目前仍用第一版的方法，配合本地 7B 模型。",
         "workflow": [
-          "Transcribe the call locally",
+          "Transcribe the call locally (private version)",
           "Detect a question",
-          "Retrieve approved answer cards",
-          "Draft with a local model",
+          "Find the approved fact",
+          "Word it from approved phrases",
           "Remove unsupported sentences",
-          "Write the minutes"
+          "Write the minutes (private version)"
         ],
         "workflow_zh": [
-          "本地转写会议",
+          "本地转写会议（私有版本）",
           "识别提问",
-          "检索已批准的回答",
-          "本地模型起草",
+          "找到已批准的事实",
+          "用已批准的词块组织语句",
           "剔除无依据的句子",
-          "生成会议纪要"
+          "生成会议纪要（私有版本）"
         ],
         "results_zh": [
+          "2.0 版，3 场全新模拟会议：52 个问题答对 46 个；不用语言模型的第一版答对 12 个",
+          "2.0 版，之前的 6 场模拟会议：103 个问题中 91 个答对话题，第一版是 35 个；没有一句话超出已批准的事实",
           "私有版本：最后一轮模拟作答 59 次，没有编造，4 次需要注意",
           "私有版本：合成语音测试中，到第一句出现的中位时间约 2 到 2.4 秒",
-          "公开演示：加本地模型后，45 道虚构问题答对 43 道；只按词语匹配时为 39 道",
           "已用在本站：XL-01 用同样的方法回答访客，在 200 道新题中平均 91.8 分（满分 100）"
         ],
         "impact": "Gives an approved answer during the call, with no fee for each question.",
         "impact_zh": "会议中随时给出已批准的回答，没有按次费用。",
         "limitations": [
-          "Without a local model, the public demo matches words only and can miss unusual phrasing",
-          "Needs a computer that can run a 7B model",
-          "Checks numbers and banned phrases, not every claim"
+          "It knows words and phrases, not meaning, so an unusual question can get the wrong fact, said with confidence",
+          "Version 2.0 has only been tested with typed questions and invented meetings, not in a real call",
+          "The version that listens to live calls still uses the first method and needs a computer that can run a 7B model"
         ],
         "limitations_zh": [
-          "不用本地模型时，公开演示只按词语匹配，非常规问法可能找不到正确回答",
-          "需要能运行 7B 模型的电脑",
-          "只检查数字和禁用表述，无法核对所有说法"
+          "它认得词语和说法，但不懂含义，问法特别时可能很肯定地答错",
+          "2.0 版只用打字输入的问题和虚构会议测试过，还没有用于真实会议",
+          "能听实时会议的版本仍用第一版的方法，需要能运行 7B 模型的电脑"
         ],
         "future": [
-          "Version 2.0, in progress: bring what worked in XL-01 back to meetings, starting with checked facts and a stricter check of every answer.",
-          "Bring search by meaning into the private version",
-          "Compare a larger local model for the wording"
+          "Have a person judge the wording in both languages",
+          "Bring version 2.0 into the version that listens to live calls, and time it in a real one",
+          "Test whether a small model that compares meanings finds more of the unusual questions"
         ],
         "future_zh": [
-          "2.0 版正在制作：把 XL-01 上验证有效的做法带回会议场景，先从核对过的事实和更严格的回答检查做起。",
-          "把按含义检索用到私有版本",
-          "对比更大的本地模型的措辞"
+          "请真人评判中英文的措辞",
+          "把 2.0 版用到能听实时会议的版本里，并在真实会议中计时",
+          "测试按含义比较的小模型能不能多认出一些特别的问法"
         ],
         "repo": "https://github.com/WXL0304/local-meeting-copilot",
         "status": "Working prototype",
-        "headline": "Right card found for 43 of 45 invented questions",
-        "headline_zh": "45 道虚构问题中，43 道找到正确卡片",
+        "headline": "Version 2.0 answered 46 of 52 questions right in new simulated meetings",
+        "headline_zh": "2.0 版在全新模拟会议中答对 52 题里的 46 题",
         "layers": [
           [
             "Capture",
@@ -4815,15 +4817,15 @@
           ],
           [
             "Find",
-            "BM25 search over approved answer cards"
+            "2.0: a table learned from example questions. Private version: BM25 word search"
           ],
           [
             "Word",
-            "A local 7B model drafts the reply"
+            "2.0: approved phrase blocks. Private version: a local 7B model"
           ],
           [
             "Guard",
-            "Numbers and phrases without support are removed"
+            "2.0: only sentences from approved facts pass. Private version: unsupported numbers and phrases are removed"
           ]
         ],
         "layers_zh": [
@@ -4837,22 +4839,23 @@
           ],
           [
             "检索",
-            "用 BM25 搜索已批准的回答"
+            "2.0 版：从问法示例中学到的词表；私有版本：BM25 词语搜索"
           ],
           [
-            "起草",
-            "本地 7B 模型组织语言"
+            "组织语句",
+            "2.0 版：已批准的词块；私有版本：本地 7B 模型"
           ],
           [
             "核查",
-            "剔除没有依据的数字和表述"
+            "2.0 版：只放行来自已批准事实的句子；私有版本：剔除没有依据的数字和表述"
           ]
         ],
         "media": [
           {
-            "src": "meeting-answers.webp",
-            "alt": "Terminal output: one question gets an approved answer, another gets a polite fallback",
-            "alt_zh": "终端输出：一个问题得到已批准的回答，另一个得到礼貌的缓答"
+            "src": "meeting-v2-talk-en.webp",
+            "src_zh": "meeting-v2-talk-zh.webp",
+            "alt": "Terminal conversation: version 2.0 answers a price question, two questions at once and a follow-up, stays silent on thanks, and offers to check an unknown question",
+            "alt_zh": "终端对话：2.0 版回答了价格、一句话里的两个问题和追问，听到道谢时保持安静，遇到未知问题时建议先确认"
           },
           {
             "src": "meeting-idea.webp",
@@ -4868,50 +4871,56 @@
             "blocks": [
               {
                 "type": "text",
-                "text": "This tool listens to a meeting on your own computer. When someone asks a question, it suggests an answer from cards you approved earlier. If no card fits, it suggests a polite \"let me check\" instead of guessing.",
-                "text_zh": "这个工具在你自己的电脑上听会议。有人提问时，它从你事先批准的回答卡片里给出建议回答。没有合适的卡片时，它会建议先说“我确认后再答复”，而不是乱猜。"
+                "text": "This tool helps you answer questions in a meeting. When someone asks something, it suggests an answer from facts you approved earlier. If no fact fits, it suggests a polite \"let me check\" instead of guessing.",
+                "text_zh": "这个工具帮你在会议中回答问题。有人提问时，它从你事先批准的事实里给出建议回答。没有合适的事实时，它会建议先说“我确认后再答复”，而不是乱猜。"
               },
               {
                 "type": "list",
                 "items": [
-                  "59 answers in the last long simulation, with no invented facts and 4 that needed care",
-                  "The language model runs locally, with no paid API"
+                  "Version 2.0 answered 46 of 52 questions right in three new simulated meetings; the first version, without a language model, 12",
+                  "It needs no language model and never said a sentence outside the approved facts in nine simulated meetings"
                 ],
                 "items_zh": [
-                  "最后一轮长时间模拟共作答 59 次，没有编造，4 次需要注意",
-                  "语言模型在本机运行，不用付费 API"
+                  "2.0 版在 3 场全新的模拟会议中答对 52 题里的 46 题；不用语言模型的第一版答对 12 题",
+                  "它不用语言模型；9 场模拟会议中，没有一句话超出已批准的事实"
                 ]
               },
               {
                 "type": "image",
-                "src": "meeting-local-model.webp",
-                "alt": "Terminal output: a price question gets an approved answer and an unknown question gets a polite reply",
-                "alt_zh": "终端输出：价格问题得到已批准的回答，未知问题得到礼貌的缓答",
-                "caption": "The public version with a local 7B model. All data here is invented.",
-                "caption_zh": "公开版本配合本地 7B 模型运行。这里的数据都是虚构的。"
+                "src": "meeting-v2-talk-en.webp",
+                "src_zh": "meeting-v2-talk-zh.webp",
+                "alt": "Terminal conversation: version 2.0 answers a price question, two questions at once and a follow-up, stays silent on thanks, and offers to check an unknown question",
+                "alt_zh": "终端对话：2.0 版回答了价格、一句话里的两个问题和追问，听到道谢时保持安静，遇到未知问题时建议先确认",
+                "caption": "A real conversation with the public version 2.0. All data here is invented.",
+                "caption_zh": "公开版 2.0 的真实对话。这里的数据都是虚构的。"
               },
               {
                 "type": "table",
                 "head": [
                   "What it can do",
-                  "Public code",
+                  "Public version 2.0",
                   "Private version"
                 ],
                 "head_zh": [
                   "功能",
-                  "公开代码",
+                  "公开版 2.0",
                   "私有版本"
                 ],
                 "rows": [
                   [
-                    "Answer a typed question from approved cards",
+                    "Answer from approved facts",
                     "Yes",
                     "Yes"
                   ],
                   [
-                    "Word the answer with a local model",
+                    "Two questions in one sentence, and follow-ups",
                     "Yes",
-                    "Yes"
+                    "Not yet"
+                  ],
+                  [
+                    "Answer without a language model",
+                    "Yes",
+                    "No"
                   ],
                   [
                     "Listen to a live meeting and transcribe it",
@@ -4921,19 +4930,83 @@
                 ],
                 "rows_zh": [
                   [
-                    "用已批准的卡片回答文字提问",
+                    "根据已批准的事实回答",
                     "是",
                     "是"
                   ],
                   [
-                    "用本地模型组织语句",
+                    "一句话里的两个问题，以及追问",
                     "是",
-                    "是"
+                    "还不能"
+                  ],
+                  [
+                    "不用语言模型就能回答",
+                    "是",
+                    "否"
                   ],
                   [
                     "听取实时会议并转写",
                     "否",
                     "是"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "version-2",
+            "title": "What is new in version 2.0",
+            "title_zh": "2.0 版有什么不同",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "The first version read out whole cards, or let a small language model word them. Version 2.0 puts each answer together from small approved pieces, so it can vary its words without changing a fact.",
+                "text_zh": "第一版要么照着整张卡片念，要么让小型语言模型组织语句。2.0 版用已批准的小块拼出每个回答，说法可以变，事实不会变。"
+              },
+              {
+                "type": "steps",
+                "items": [
+                  [
+                    "Split cards into facts",
+                    "30 cards became 60 short facts. The key part of each, such as \"450 dollars a month\", is never split or changed.",
+                    "A condition always stays with its fact."
+                  ],
+                  [
+                    "Learn how people ask",
+                    "The tool learned from about 2,900 example questions in English and Chinese. Finding a fact takes about a millisecond.",
+                    "No language model is needed."
+                  ],
+                  [
+                    "Follow the conversation",
+                    "It answers two questions in one sentence, understands \"Really?\" and \"How would you stop that?\", and avoids wording it has just used.",
+                    "When a question is unclear, it can ask back."
+                  ],
+                  [
+                    "Check every possible sentence",
+                    "The pieces can form 1,452 sentences, and the tests go through all of them. Anything else is never shown.",
+                    "This proves where a sentence comes from, not that it fits the question."
+                  ]
+                ],
+                "items_zh": [
+                  [
+                    "把卡片拆成事实",
+                    "30 张卡片拆成了 60 条简短的事实。每条的关键部分，例如“每月 450 美元”，不会被拆开或改动。",
+                    "有条件的事实，条件总是一起说。"
+                  ],
+                  [
+                    "学习别人怎么问",
+                    "它从大约 2,900 个中英文问法示例中学习，找到一条事实约需一毫秒。",
+                    "不需要语言模型。"
+                  ],
+                  [
+                    "跟上对话",
+                    "它能回答一句话里的两个问题，听得懂“真的吗？”和“那你们怎么避免？”，也会避开刚用过的说法。",
+                    "问题不清楚时，它会反问。"
+                  ],
+                  [
+                    "检查每一句可能的话",
+                    "这些小块能拼出 1,452 句话，测试会逐句检查，其他的话不会出现。",
+                    "这能证明句子有出处，但不能保证它答对了问题。"
                   ]
                 ]
               }
@@ -4971,8 +5044,8 @@
               },
               {
                 "type": "text",
-                "text": "Two things changed. Speech can now be turned into text on an ordinary desktop computer, and a small language model can word an answer in under a second. The important decisions are still made by simple rules.",
-                "text_zh": "有两件事变了：普通台式电脑已经能把语音转成文字，小型语言模型不到一秒就能组织好一句回答。重要的判断仍然由简单的规则完成。"
+                "text": "Two things changed. Speech can now be turned into text on an ordinary desktop computer, and an AI assistant can help one person write thousands of example questions. The important decisions are still made by simple rules.",
+                "text_zh": "有两件事变了：普通台式电脑已经能把语音转成文字；有了 AI 助手，一个人也能写出几千个问法示例。重要的判断仍然由简单的规则完成。"
               },
               {
                 "type": "table",
@@ -4994,17 +5067,17 @@
                   ],
                   [
                     "Python rules",
-                    "Decide whether to answer, find the card and check the result",
-                    "A small model is not reliable at these decisions"
+                    "Decide whether to answer, find the fact and check the result",
+                    "Rules can be tested one by one"
                   ],
                   [
-                    "A local 7B model",
+                    "A local 7B model, private version only",
                     "Words the answer from the chosen cards",
                     "It sounds natural and runs offline"
                   ],
                   [
                     "A person",
-                    "Approves the cards and decides what to say",
+                    "Approves the facts and decides what to say",
                     "The tool never speaks for you"
                   ]
                 ],
@@ -5016,17 +5089,17 @@
                   ],
                   [
                     "Python 规则",
-                    "判断要不要回答、找到卡片并检查结果",
-                    "小模型做这些判断不可靠"
+                    "判断要不要回答、找到事实并检查结果",
+                    "规则可以逐条测试"
                   ],
                   [
-                    "本地 7B 模型",
+                    "本地 7B 模型，只用于私有版本",
                     "根据选中的卡片组织语言",
                     "表达自然，而且可以离线运行"
                   ],
                   [
                     "人",
-                    "批准卡片，并决定说什么",
+                    "批准事实，并决定说什么",
                     "工具不会替你发言"
                   ]
                 ]
@@ -5040,8 +5113,8 @@
             "blocks": [
               {
                 "type": "text",
-                "text": "The value is a correct answer at the right moment, with no fee for each question because the model runs locally. The same cards can be used in every meeting.",
-                "text_zh": "价值在于及时给出正确回答。模型在本机运行，没有按次收费，同一套卡片每次会议都能用。"
+                "text": "The value is a correct answer at the right moment, with no fee for each question because everything runs locally. The same facts can be used in every meeting.",
+                "text_zh": "价值在于及时给出正确回答。全部在本机运行，没有按次收费，同一套事实每次会议都能用。"
               },
               {
                 "type": "table",
@@ -5099,9 +5172,14 @@
           },
           {
             "id": "making",
-            "title": "How it was built",
-            "title_zh": "这个工具是怎样做出来的",
+            "title": "How the first version was built",
+            "title_zh": "第一版是怎样做出来的",
             "blocks": [
+              {
+                "type": "text",
+                "text": "The version that listens to live calls still works this way.",
+                "text_zh": "能听实时会议的版本目前仍然这样工作。"
+              },
               {
                 "type": "clip",
                 "src": "flow-meeting-en.mp4",
@@ -5138,8 +5216,8 @@
                 "src": "meeting-cards.webp",
                 "alt": "Two invented answer cards, the banned phrases and the polite fallback sentence",
                 "alt_zh": "两张虚构的回答卡片、禁用语和礼貌的缓答句",
-                "caption": "Cards from the public version, written for an invented product.",
-                "caption_zh": "公开版本中的卡片，为虚构产品编写。"
+                "caption": "Cards of the first public version, written for an invented product.",
+                "caption_zh": "第一个公开版本中的卡片，为虚构产品编写。"
               },
               {
                 "type": "steps",
@@ -5208,8 +5286,8 @@
                 "src": "meeting-evaluation.webp",
                 "alt": "Terminal output of the 45-question evaluation, with the six misses listed",
                 "alt_zh": "45 题评估的终端输出，列出六个答错的问题",
-                "caption": "Real output of the word-only search, including its six misses.",
-                "caption_zh": "只按词语检索时的真实输出，包括六道答错的题。"
+                "caption": "Real output of the first version, searching by words only, including its six misses.",
+                "caption_zh": "第一版只按词语检索时的真实输出，包括六道答错的题。"
               }
             ]
           },
@@ -5245,6 +5323,11 @@
                     "One of 9 answers was invented in an early simulation",
                     "The model added a fact when no card fitted well",
                     "Weak matches now get a fixed, polite reply"
+                  ],
+                  [
+                    "In simulated meetings, version 2.0 sometimes repeated its last answer",
+                    "It mixed the new question with the one before",
+                    "A fact that was just given now counts less, and three new meetings tested the change"
                   ]
                 ],
                 "rows_zh": [
@@ -5262,6 +5345,11 @@
                     "早期模拟的 9 次回答中有 1 次是编造的",
                     "没有合适卡片时，模型自己补了内容",
                     "匹配度低时改用固定的礼貌回复"
+                  ],
+                  [
+                    "模拟会议中，2.0 版有时会重复上一个答案",
+                    "它把新问题和前一个问题混在了一起",
+                    "刚说过的事实现在不再优先，并用 3 场全新的会议重新测试"
                   ]
                 ]
               }
@@ -5272,6 +5360,78 @@
             "title": "Measured results",
             "title_zh": "实测结果",
             "blocks": [
+              {
+                "type": "table",
+                "head": [
+                  "Simulated meetings, first run, 30 December 2026",
+                  "First version, no language model",
+                  "Version 2.0"
+                ],
+                "head_zh": [
+                  "模拟会议，第一次运行，2026 年 12 月 30 日",
+                  "第一版，不用语言模型",
+                  "2.0 版"
+                ],
+                "rows": [
+                  [
+                    "Six meetings: right topic",
+                    "35 of 103",
+                    "91 of 103"
+                  ],
+                  [
+                    "Three new meetings after improvements: right fact",
+                    "12 of 52, topic only",
+                    "46 of 52"
+                  ],
+                  [
+                    "Questions nobody can answer, declined",
+                    "7 of 12",
+                    "9 of 12"
+                  ],
+                  [
+                    "Stayed quiet on statements",
+                    "44 of 45",
+                    "41 of 45"
+                  ],
+                  [
+                    "Sentences outside the approved facts",
+                    "Not measured",
+                    "0"
+                  ]
+                ],
+                "rows_zh": [
+                  [
+                    "6 场会议：答对话题",
+                    "35 / 103",
+                    "91 / 103"
+                  ],
+                  [
+                    "改进后的 3 场全新会议：答对具体事实",
+                    "12 / 52，只看话题",
+                    "46 / 52"
+                  ],
+                  [
+                    "没有答案的问题，不硬答",
+                    "7 / 12",
+                    "9 / 12"
+                  ],
+                  [
+                    "陈述句保持安静",
+                    "44 / 45",
+                    "41 / 45"
+                  ],
+                  [
+                    "超出已批准事实的句子",
+                    "没有测量",
+                    "0"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "A third of these meetings were in Chinese, which the first version cannot read. An older, harder set of 90 English questions is closer: 71 right for version 2.0, 63 for the first version with a local 7B model, and 19 without it. All facts, questions and meetings are invented and were written with Claude, so real calls may be harder.",
+                "text_zh": "这些会议有三分之一是中文，而第一版读不懂中文。另一套较难的 90 道英文题差距小一些：2.0 版答对 71 道，第一版配合本地 7B 模型答对 63 道，不用模型答对 19 道。事实、问题和会议都是虚构的，由 Claude 协助编写，真实会议可能更难。"
+              },
               {
                 "type": "table",
                 "head": [
@@ -5318,45 +5478,6 @@
                     "中位数约 2 到 2.4 秒"
                   ]
                 ]
-              },
-              {
-                "type": "table",
-                "head": [
-                  "Public version with a local model, invented data, 22 December 2026",
-                  "Result"
-                ],
-                "head_zh": [
-                  "公开版本加本地模型，虚构数据，2026 年 12 月 22 日",
-                  "结果"
-                ],
-                "rows": [
-                  [
-                    "Right card found",
-                    "43 of 45 questions, and 57 of 60 new ones"
-                  ],
-                  [
-                    "Stayed quiet on statements",
-                    "5 / 5"
-                  ],
-                  [
-                    "Declined questions with no card",
-                    "5 / 5"
-                  ]
-                ],
-                "rows_zh": [
-                  [
-                    "找到正确卡片",
-                    "43 / 45 题；另外 60 道新题答对 57 道"
-                  ],
-                  [
-                    "陈述句不作回答",
-                    "5 / 5"
-                  ],
-                  [
-                    "没有卡片的问题不硬答",
-                    "5 / 5"
-                  ]
-                ]
               }
             ]
           },
@@ -5367,8 +5488,8 @@
             "blocks": [
               {
                 "type": "text",
-                "text": "XL-01, the robot in the corner of this site, uses the method of this project: approved answers, a search that runs on the visitor's own device, and an honest \"I don't know\" when nothing fits. It has its own code, made for a website, and it works without a language model.",
-                "text_zh": "网站角落里的小机器人 XL-01，用的就是这个项目的方法：答案先经过批准，在访客自己的设备上查找，找不到就直说不知道。它有一套专为网站编写的代码，而且完全不用语言模型。"
+                "text": "XL-01, the robot in the corner of this site, uses the method of this project: approved answers, a search that runs on the visitor's own device, and an honest \"I don't know\" when nothing fits. It has its own code, made for a website. What worked there, answering without a language model, then came back to meetings in version 2.0.",
+                "text_zh": "网站角落里的小机器人 XL-01，用的就是这个项目的方法：答案先经过批准，在访客自己的设备上查找，找不到就直说不知道。它有一套专为网站编写的代码。在它身上验证有效的做法，也就是不用语言模型来回答，后来又带回了会议助手 2.0 版。"
               },
               {
                 "type": "image",
@@ -5383,34 +5504,34 @@
                 "type": "table",
                 "head": [
                   "Step",
-                  "Meeting copilot",
+                  "Meeting copilot 2.0",
                   "XL-01 on this site"
                 ],
                 "head_zh": [
                   "环节",
-                  "会议助手",
+                  "会议助手 2.0 版",
                   "本站的 XL-01"
                 ],
                 "rows": [
                   [
                     "Approved answers",
-                    "Answer cards for one meeting topic",
+                    "60 short facts about one invented product, in English and Chinese",
                     "824 short facts about this site, in English and Chinese"
                   ],
                   [
                     "Finding the answer",
-                    "Word search, better with a local 7B model",
-                    "Learned from examples of how people ask, with no language model"
+                    "Learned from examples of how people ask, with no language model",
+                    "The same idea, with its own code and examples"
                   ],
                   [
                     "Wording",
-                    "Drafted by the local model, then checked",
+                    "Put together from approved phrase blocks",
                     "Approved sentences only, some with more than one wording"
                   ],
                   [
                     "Harder questions",
-                    "One question at a time",
-                    "Also two questions in one sentence, and follow-up questions"
+                    "Two questions in one sentence, follow-ups, and sometimes a question back",
+                    "Two questions in one sentence, and follow-ups"
                   ],
                   [
                     "No answer found",
@@ -5421,23 +5542,23 @@
                 "rows_zh": [
                   [
                     "已批准的答案",
-                    "为一个会议主题准备的回答卡片",
+                    "关于一个虚构产品的 60 条简短事实，中英文都有",
                     "关于本站的 824 条简短事实，中英文都有"
                   ],
                   [
                     "查找答案",
-                    "按词语检索，加上本地 7B 模型效果更好",
-                    "从大量问法示例中学习，不用语言模型"
+                    "从问法示例中学习，不用语言模型",
+                    "同样的思路，代码和示例是自己的"
                   ],
                   [
                     "组织语句",
-                    "本地模型起草，再做检查",
+                    "用已批准的词块拼成",
                     "只说已批准的句子，部分答案有几种说法"
                   ],
                   [
                     "更难的问题",
-                    "一次回答一个问题",
-                    "还能回答一句话里的两个问题，也能接住追问"
+                    "一句话里的两个问题、追问，有时会反问",
+                    "一句话里的两个问题，以及追问"
                   ],
                   [
                     "找不到答案",
@@ -5517,16 +5638,16 @@
               {
                 "type": "list",
                 "items": [
-                  "Without a local model, the search matches words only, so an unusual question can miss the right card.",
-                  "The check covers numbers and banned phrases. A person must judge everything else.",
-                  "Synthetic speech is clearer than a real call with accents and noise.",
-                  "It needs a computer that can run a 7B model."
+                  "It knows words and phrases, not meaning, so an unusual question can get the wrong fact, said with confidence.",
+                  "Version 2.0 has only been tested with typed questions and invented meetings, not in a real call.",
+                  "The version that listens to live calls still uses the first method and needs a computer that can run a 7B model.",
+                  "Nobody outside the project has judged the wording yet."
                 ],
                 "items_zh": [
-                  "不用本地模型时，检索只按词语匹配，问法特别时可能找不到正确卡片。",
-                  "检查只覆盖数字和禁用语，其余内容要由人判断。",
-                  "合成语音比有口音和噪声的真实会议更清楚。",
-                  "需要一台能运行 7B 模型的电脑。"
+                  "它认得词语和说法，但不懂含义，问法特别时可能很肯定地答错。",
+                  "2.0 版只用打字输入的问题和虚构会议测试过，还没有用于真实会议。",
+                  "能听实时会议的版本仍用第一版的方法，需要能运行 7B 模型的电脑。",
+                  "措辞还没有请项目以外的人评判过。"
                 ]
               }
             ]
@@ -5539,14 +5660,14 @@
               {
                 "type": "list",
                 "items": [
-                  "Version 2.0, in progress: bring what worked in XL-01 back to meetings, starting with checked facts and a stricter check of every answer.",
-                  "Bring search by meaning into the private version.",
-                  "Compare a larger local model for the wording."
+                  "Have a person judge the wording in both languages.",
+                  "Bring version 2.0 into the version that listens to live calls, and time it in a real one.",
+                  "Test whether a small model that compares meanings finds more of the unusual questions."
                 ],
                 "items_zh": [
-                  "2.0 版正在制作：把 XL-01 上验证有效的做法带回会议场景，先从核对过的事实和更严格的回答检查做起。",
-                  "把按含义检索用到私有版本。",
-                  "对比更大的本地模型的措辞。"
+                  "请真人评判中英文的措辞。",
+                  "把 2.0 版用到能听实时会议的版本里，并在真实会议中计时。",
+                  "测试按含义比较的小模型能不能多认出一些特别的问法。"
                 ]
               }
             ]
@@ -5575,14 +5696,14 @@
                     "Try a statement as well, and see that it stays silent."
                   ],
                   [
-                    "Write your own cards",
-                    "Edit examples/cards.json, then run python evaluate.py to see the score.",
-                    "Update examples/questions.json too, or the score will not match your cards."
+                    "Have a conversation",
+                    "Run python copilot.py without a question, then type what the other side says, in English or Chinese.",
+                    "Try \"Really?\" after an answer."
                   ],
                   [
-                    "Add a local model",
-                    "Install Ollama, download qwen2.5:7b, and add --model qwen2.5:7b to the first command.",
-                    "This step is optional."
+                    "Write your own facts",
+                    "Edit examples/facts.json, then run python finder.py. It learns your facts in about 10 seconds.",
+                    "Keep each fact short, and add several ways of asking for it."
                   ]
                 ],
                 "items_zh": [
@@ -5593,18 +5714,18 @@
                   ],
                   [
                     "提一个问题",
-                    "在该文件夹中运行：python copilot.py \"How much is the pilot?\"",
+                    "在该文件夹中运行：python copilot.py \"试用多少钱？\"",
                     "也试试陈述句，它不会回答。"
                   ],
                   [
-                    "写自己的卡片",
-                    "编辑 examples/cards.json，再运行 python evaluate.py 查看得分。",
-                    "examples/questions.json 也要一起改，否则得分和卡片对不上。"
+                    "聊几句",
+                    "运行 python copilot.py，后面不加问题，然后输入对方说的话，中英文都可以。",
+                    "得到回答后，试试追问“真的吗？”"
                   ],
                   [
-                    "加上本地模型",
-                    "安装 Ollama，下载 qwen2.5:7b，再在第一条命令后加上 --model qwen2.5:7b。",
-                    "这一步可以不做。"
+                    "写自己的事实",
+                    "编辑 examples/facts.json，再运行 python finder.py，大约 10 秒就能学会。",
+                    "每条事实尽量短，并多写几种问法。"
                   ]
                 ]
               },

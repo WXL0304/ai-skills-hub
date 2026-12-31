@@ -246,7 +246,7 @@ def try_card(p, d):
     k, lang = d["lab"]["try"], "zh" if p.zh else "en"
     picks = "".join(f'<input type="radio" name="ask" id="ask{i}"{" checked" if i == 1 else ""}><label for="ask{i}">{escape(x["q"][lang])}</label>'
                     for i, x in enumerate(k["items"], 1))
-    kinds = {"answer": ("Approved answer", "已批准的回答"), "fallback": ("Polite delay", "礼貌延后"), "silent": ("Stays silent", "保持安静"), "flaw": ("Right fact, clumsy wording", "事实对，措辞笨拙")}
+    kinds = {"answer": ("Approved answer", "已批准的回答"), "fallback": ("Polite delay", "礼貌延后"), "silent": ("Stays silent", "保持安静"), "flaw": ("Wrong answer", "答错了")}
     answers = "".join(f'<p class="ans a{i} k-{x["kind"]}"><span class="kind">{p.t(*kinds[x["kind"]])}</span>{escape(x["a"][lang])}</p>' for i, x in enumerate(k["items"], 1))
     return (f'<section class="tryband" id="recorded-answers"><div class="wrap"><div class="try"><h2>{escape(k["title"][lang])}</h2>'
             f'<fieldset><legend>{escape(k["label"][lang])}</legend><div class="picks">{picks}</div></fieldset>'

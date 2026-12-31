@@ -47,17 +47,17 @@
     },
     "numbers": [
       {
-        "value": "43 / 45",
+        "value": "46 / 52",
         "label": {
-          "en": "invented questions matched to the right card, public version",
-          "zh": "道虚构问题找到正确卡片（公开版本）"
+          "en": "questions answered right in new simulated meetings, version 2.0",
+          "zh": "道问题在全新模拟会议中答对（2.0 版）"
         }
       },
       {
-        "value": "5 / 5",
+        "value": "0",
         "label": {
-          "en": "questions without a card were not answered with a guess",
-          "zh": "道没有卡片的问题没有硬答"
+          "en": "sentences outside the approved facts in nine simulated meetings, version 2.0",
+          "zh": "句话超出已批准的事实（2.0 版，9 场模拟会议）"
         }
       },
       {
@@ -72,16 +72,16 @@
       }
     ],
     "me": {
-      "en": "I approve every answer card and decide what is said in the meeting.",
-      "zh": "批准每张回答卡片，并决定在会上说什么。"
+      "en": "I approve the facts and decide what is said in the meeting.",
+      "zh": "批准每条事实，并决定在会上说什么。"
     },
     "ai": {
-      "en": "A local 7B model words the answer. Plain rules decide when to answer and which card fits.",
-      "zh": "本地 7B 模型组织语句；何时回答、用哪张卡片，由规则判断。"
+      "en": "Claude helped write the code, facts and tests. Version 2.0 answers without a language model; the private version uses a local 7B model.",
+      "zh": "Claude 协助编写代码、事实和测试。2.0 版不用语言模型作答，私有版本使用本地 7B 模型。"
     },
     "limit": {
-      "en": "The check covers numbers and banned phrases only, so a person must judge every suggestion.",
-      "zh": "自动检查只覆盖数字和禁用语，每条建议仍要由人判断。"
+      "en": "It can pick the wrong fact and say it with confidence, so a person must judge every suggestion.",
+      "zh": "它可能选错事实，还说得很肯定，所以每条建议仍要由人判断。"
     }
   },
   "wf-activity-book-production": {

@@ -12,22 +12,23 @@ A local middle layer decides when to answer, retrieves approved facts, and remov
 
 ## Architecture
 
-The open-source Meetingly app handles capture and transcription. A Python proxy adds BM25 retrieval, the agenda and output checks in front of a local 7B model.
+Public version 2.0 is plain Python: a table learned in advance finds the fact, phrase blocks word it, and only sentences from approved facts pass. The private version adds live audio through the open-source Meetingly app and still uses the first method, with a local 7B model.
 
 ## Workflow
 
-- Transcribe the call locally
+- Transcribe the call locally (private version)
 - Detect a question
-- Retrieve approved answer cards
-- Draft with a local model
+- Find the approved fact
+- Word it from approved phrases
 - Remove unsupported sentences
-- Write the minutes
+- Write the minutes (private version)
 
 ## Test results
 
+- Version 2.0, three new simulated meetings: 46 of 52 questions answered right, against 12 for the first version without a language model
+- Version 2.0, six earlier simulated meetings: 91 of 103 answers on the right topic, against 35, and no sentence outside the approved facts
 - Private version: 59 answers in the last simulation, with no invented facts and 4 that needed care
 - Private version: typically 2 to 2.4 seconds to the first sentence, with synthetic speech
-- Public demo: with a local model, the right card for 43 of 45 invented questions; 39 when only words are matched
 - Used on this site: XL-01 answers visitors with the same method; its answers averaged 91.8 of 100 on 200 new questions
 
 ## Business impact
@@ -36,15 +37,15 @@ Gives an approved answer during the call, with no fee for each question.
 
 ## Limitations
 
-- Without a local model, the public demo matches words only and can miss unusual phrasing
-- Needs a computer that can run a 7B model
-- Checks numbers and banned phrases, not every claim
+- It knows words and phrases, not meaning, so an unusual question can get the wrong fact, said with confidence
+- Version 2.0 has only been tested with typed questions and invented meetings, not in a real call
+- The version that listens to live calls still uses the first method and needs a computer that can run a 7B model
 
 ## Future improvements
 
-- Version 2.0, in progress: bring what worked in XL-01 back to meetings, starting with checked facts and a stricter check of every answer
-- Bring search by meaning into the private version
-- Compare a larger local model for the wording
+- Have a person judge the wording in both languages
+- Bring version 2.0 into the version that listens to live calls, and time it in a real one
+- Test whether a small model that compares meanings finds more of the unusual questions
 
 ## Technology
 
@@ -52,7 +53,7 @@ Python, Ollama, Meetingly (Apache-2.0)
 
 ## Test status
 
-Partially Tested. Project records, 10 to 11 December 2026: tested in a real Google Meet call and in local simulations. On 2026-12-15 only the retrieval script was re-run.
+Partially Tested. Private version, 10 to 11 December 2026: tested in a real Google Meet call and in local simulations. Public version 2.0, 30 December 2026: tested with typed questions and simulated meetings only.
 
 Repository: <https://github.com/WXL0304/local-meeting-copilot>
 
