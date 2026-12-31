@@ -10,8 +10,8 @@
       "zh": "选择一个问题"
     },
     "caption": {
-      "en": "Recorded answers from the public version with a local 7B model. All data is invented.",
-      "zh": "公开版本配合本地 7B 模型的真实回答记录，数据都是虚构的。"
+      "en": "Recorded answers of the public version 2.0, without a language model. All data is invented.",
+      "zh": "公开版 2.0 的真实回答记录，没有使用语言模型。数据都是虚构的。"
     },
     "items": [
       {
@@ -21,8 +21,19 @@
         },
         "kind": "answer",
         "a": {
-          "en": "It answers: “The pilot costs 450 dollars a month with no setup fee.” The fact comes from an approved card.",
-          "zh": "它回答：“The pilot costs 450 dollars a month with no setup fee.”（试用每月 450 美元，没有安装费。）内容来自已批准的卡片。"
+          "en": "It answers: “Sure. The pilot is 450 dollars a month. And there is no setup fee.” Both facts were approved.",
+          "zh": "它回答：“试用阶段的收费是每月 450 美元。另外，试用不另收安装费。”两条都是已批准的事实。"
+        }
+      },
+      {
+        "q": {
+          "en": "Is there a long contract, and how fast can we start?",
+          "zh": "合同要签很久吗，多久能开始用？"
+        },
+        "kind": "answer",
+        "a": {
+          "en": "Two questions, two answers: “Sure. You sign no long contract. Setting up takes about one week.”",
+          "zh": "两个问题都回答：“我们这边没有长期合同。另外，上线设置大约需要一周。”"
         }
       },
       {
@@ -32,8 +43,8 @@
         },
         "kind": "fallback",
         "a": {
-          "en": "No card covers this, so it suggests: “I want to give you the right answer, so let me check and come back to you today.”",
-          "zh": "没有对应的卡片，所以它建议说：“I want to give you the right answer, so let me check and come back to you today.”（我想给您准确的答案，请让我确认后今天回复您。）"
+          "en": "No fact covers this, so it suggests: “I want to give you the right answer, so let me check and come back to you today.”",
+          "zh": "没有对应的事实，所以它建议说：“我想给您准确的答案，请让我确认一下，今天回复您。”"
         }
       },
       {
@@ -49,13 +60,13 @@
       },
       {
         "q": {
-          "en": "Is the pilot free?",
-          "zh": "试用免费吗？"
+          "en": "Can your people come and feed the horses, too?",
+          "zh": "你们的人能不能来喂马？"
         },
         "kind": "flaw",
         "a": {
-          "en": "It answers: “No, the pilot does not cost free; it costs 450 dollars a month with no setup fee.” The fact is right, but the wording is clumsy.",
-          "zh": "它回答：“No, the pilot does not cost free; it costs 450 dollars a month with no setup fee.” 事实正确，但英文说法不太通顺。"
+          "en": "It should say that it will check. Instead it answers: “Sure. As for equipment, you can keep a list of bikes, boats and other gear.” The sentence is approved, but it does not fit the question.",
+          "zh": "它本该说需要确认，却回答：“在页面上，我们的名字会以小字保留在页面底部。”句子是批准过的，但答非所问。"
         }
       }
     ]

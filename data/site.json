@@ -329,6 +329,14 @@
       "summary": "Its page now shows how XL-01 answers visitors with the same method, what is different and how it scored.",
       "summary_zh": "项目页新增 XL-01 案例：它怎样用同样的方法回答访客、有哪些不同、考了多少分。",
       "project": "wf-local-meeting-copilot"
+    },
+    {
+      "date": "2026-12-30",
+      "name": "Meeting copilot 2.0",
+      "name_zh": "会议助手 2.0 版",
+      "summary": "It answers follow-ups and two questions at once, in English and Chinese, without a language model. In three new simulated meetings it answered 46 of 52 questions right.",
+      "summary_zh": "不用语言模型，也能用中英文回答追问和一句话里的两个问题。在 3 场全新的模拟会议中答对 52 题里的 46 题。",
+      "project": "wf-local-meeting-copilot"
     }
   ],
   "links": [
