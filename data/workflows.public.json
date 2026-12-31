@@ -4979,7 +4979,7 @@
                   [
                     "Follow the conversation",
                     "It answers two questions in one sentence, understands \"Really?\" and \"How would you stop that?\", and avoids wording it has just used.",
-                    "When a question is unclear, it can ask back."
+                    "When a question is unclear, it sometimes asks back, but not every time."
                   ],
                   [
                     "Check every possible sentence",
@@ -5000,8 +5000,8 @@
                   ],
                   [
                     "跟上对话",
-                    "它能回答一句话里的两个问题，听得懂“真的吗？”和“那你们怎么避免？”，也会避开刚用过的说法。",
-                    "问题不清楚时，它会反问。"
+                    "它能回答一句话里的两个问题，听得懂“真的吗？”和“那平时多久回复？”，也会避开刚用过的说法。",
+                    "问题不清楚时，它有时会反问，但不是每次都会。"
                   ],
                   [
                     "检查每一句可能的话",
@@ -5429,8 +5429,8 @@
               },
               {
                 "type": "text",
-                "text": "A third of these meetings were in Chinese, which the first version cannot read. An older, harder set of 90 English questions is closer: 71 right for version 2.0, 63 for the first version with a local 7B model, and 19 without it. All facts, questions and meetings are invented and were written with Claude, so real calls may be harder.",
-                "text_zh": "这些会议有三分之一是中文，而第一版读不懂中文。另一套较难的 90 道英文题差距小一些：2.0 版答对 71 道，第一版配合本地 7B 模型答对 63 道，不用模型答对 19 道。事实、问题和会议都是虚构的，由 Claude 协助编写，真实会议可能更难。"
+                "text": "A third of these meetings were in Chinese, which the first version cannot read. An older, harder set of 90 English questions is closer: 71 right for version 2.0, 63 for the first version with a local 7B model, and 19 without it. All facts, questions and meetings are invented and were written with Claude, so real calls may be harder. The project score further down was given to the first version; version 2.0 has not been scored yet.",
+                "text_zh": "这些会议有三分之一是中文，而第一版读不懂中文。另一套较难的 90 道英文题差距小一些：2.0 版答对 71 道，第一版配合本地 7B 模型答对 63 道，不用模型答对 19 道。事实、问题和会议都是虚构的，由 Claude 协助编写，真实会议可能更难。下方的项目评分是给第一版打的，2.0 版还没有评分。"
               },
               {
                 "type": "table",
